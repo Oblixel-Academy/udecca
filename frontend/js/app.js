@@ -3054,7 +3054,7 @@ function renderMobileBottomNav(activeTab) {
   tabs.forEach(function(t) {
     var isActive = t.id === activeTab;
     var color = isActive ? '#a855f7' : '#64748b';
-    h += '<a onclick="window.renderPage(' + String.fromCharCode(39) + t.id + String.fromCharCode(39) + ')" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;cursor:pointer;text-decoration:none;color:' + color + ';">';
+    h += '<a data-nav="' + t.id + '" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;cursor:pointer;text-decoration:none;color:' + color + ';">';
     h += '<i class="fa-solid ' + t.icon + '" style="font-size:18px;"></i>';
     h += '<span style="font-size:10px;font-weight:600;">' + t.label + '</span>';
     h += '</a>';
@@ -3197,13 +3197,13 @@ async function renderDashboard() {
 
 // ==================== SHARED SIDEBAR + MOBILE TABS ====================
 function renderUserSidebar(active) {
-  const isAdmin = currentUser && currentUser.role === 'admin';
+  const isAdmin = currentUser && (currentUser.role === 'admin' || currentUser.isMainAdmin);
   const tabs = [
-    { id: 'home',         icon: 'fa-house',         label: 'Home' },
-    { id: 'courses',      icon: 'fa-book-open',     label: 'Courses' },
-    { id: 'certificates', icon: 'fa-certificate',   label: 'Certificates' },
-    { id: 'community',    icon: 'fa-users',         label: 'Community' },
-    { id: 'profile',      icon: 'fa-user',          label: 'Me' }
+    { id: 'home',         route: 'dashboard',    icon: 'fa-house',         label: 'Home' },
+    { id: 'courses',      route: 'courses',      icon: 'fa-book-open',     label: 'Courses' },
+    { id: 'certificates', route: 'certificates', icon: 'fa-certificate',   label: 'Certificates' },
+    { id: 'community',    route: 'community',    icon: 'fa-users',         label: 'Community' },
+    { id: 'profile',      route: 'profile',      icon: 'fa-user',          label: 'Me' }
   ];
 
   let h = '<aside class="user-sidebar">';
@@ -3213,17 +3213,18 @@ function renderUserSidebar(active) {
   h += '</div>';
   h += '<div class="user-nav-section">Menu</div>';
   tabs.forEach(t => {
-    h += '<div class="user-nav-item' + (t.id === active ? ' active' : '') + '" data-user-nav="' + t.id + '">';
+    // Use inline onclick directly
+    h += '<div class="user-nav-item' + (t.id === active ? ' active' : '') + '" onclick="window.renderPage(' + "'" + t.route + "'" + ')" style="cursor:pointer;">';
     h += '<i class="fa-solid ' + t.icon + '"></i><span>' + t.label + '</span>';
     h += '</div>';
   });
   h += '<div style="flex:1"></div>';
   if (isAdmin) {
     h += '<div class="user-nav-section">Admin</div>';
-    h += '<div class="user-nav-item" data-user-nav="admin"><i class="fa-solid fa-crown"></i><span>Admin Console</span></div>';
+    h += '<div class="user-nav-item" onclick="window.renderPage(' + "'admin'" + ')" style="cursor:pointer;"><i class="fa-solid fa-crown"></i><span>Admin Console</span></div>';
   }
   h += '<div class="user-nav-section">Account</div>';
-  h += '<div class="user-nav-item" onclick="window.logout && window.logout()"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></div>';
+  h += '<div class="user-nav-item" onclick="window.logout && window.logout()" style="cursor:pointer;"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></div>';
   h += '</aside>';
   return h;
 }
