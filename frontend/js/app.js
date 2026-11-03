@@ -3068,14 +3068,7 @@ function renderAdminMobileNav(activeTab) {
 window.renderAdminMobileNav = renderAdminMobileNav;
 
 // The switchAdminTab function (will be used by the nav)
-window.switchAdminTab = function(tabId) {
-  if (typeof window.showAdminTab === 'function') {
-    window.showAdminTab(tabId);
-    window.renderAdminMobileNav(tabId);
-  } else {
-    console.warn('showAdminTab not defined yet');
-  }
-};
+
 
 function renderMobileBottomNav(activeTab) {
   var tabs = [
@@ -10737,3 +10730,51 @@ document.addEventListener('click', function(e) {
 
 console.log('%c✅ Global Nav Click Handler Attached', 'color: lime; font-weight: bold;');
 
+window.switchAdminTab = function(tabId) {
+  if (typeof _adminState === 'undefined' || !_adminState) {
+    console.warn('_adminState not ready');
+    return;
+  }
+  
+  console.log('🔄 Switching admin tab to:', tabId);
+  _adminState.activeTab = tabId;
+  
+  // 1. Hide all admin tabs
+  document.querySelectorAll('.admin-tab').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  
+  // 2. Show the selected tab
+  var target = document.querySelector('.admin-tab[data-admin-tab="' + tabId + '"]');
+  if (target) {
+    target.classList.add('active');
+  }
+  
+  // 3. Update the breadcrumb
+  var crumb = document.getElementById('adminCrumbCurrent');
+  if (crumb) {
+    var labels = {
+      overview: 'Overview',
+      users: 'Users',
+      courses: 'Courses',
+      vouchers: 'Vouchers',
+      certificates: 'Certificates',
+      analytics: 'Analytics',
+      settings: 'Settings'
+    };
+    crumb.textContent = labels[tabId] || 'Admin';
+  }
+  
+  // 4. Update the sidebar active state
+  document.querySelectorAll('.admin-nav-item[data-admin-nav]').forEach(function(el) {
+    el.classList.remove('active');
+    if (el.getAttribute('data-admin-nav') === tabId) {
+      el.classList.add('active');
+    }
+  });
+  
+  // 5. Update the mobile bottom nav highlight
+  if (typeof window.renderAdminMobileNav === 'function') {
+    window.renderAdminMobileNav(tabId);
+  }
+};
