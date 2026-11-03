@@ -3859,7 +3859,214 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   }, 1000);
 };
 
+
+// ==================== OBLIXEL CHALKBOARD PROTOTYPE ====================
+(function() {
+  var style = document.createElement('style');
+  style.textContent = `
+    #chalkboardOverlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #1a1b26; /* Dark slate */
+      display: none; flex-direction: column;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+    }
+    #chalkboardHeader {
+      height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 24px; background: #12131a;
+    }
+    #chalkboardArea {
+      flex: 1; position: relative; overflow: hidden;
+      display: flex; justify-content: center; align-items: center;
+    }
+    #chalkboardSvg {
+      width: 100%; height: 100%; position: absolute; inset: 0;
+    }
+    .chalk-line {
+      stroke: #a78bfa; stroke-width: 3; fill: none;
+      stroke-dasharray: 1000; stroke-dashoffset: 1000;
+      transition: stroke-dashoffset 1s ease;
+    }
+    .chalk-text {
+      fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif;
+      opacity: 0; transition: opacity 0.5s ease;
+    }
+    #chalkboardControls {
+      height: 80px; padding: 0 24px; background: #12131a;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; gap: 16px;
+    }
+    #chalkboardInput {
+      flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 15px; outline: none;
+    }
+    
+    /* The Siri Orb */
+    #siriOrb {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #06b6d4, #7c3aed);
+      position: absolute; bottom: 80px;
+      box-shadow: 0 0 40px rgba(124, 58, 237, 0.6);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      animation: orbFloat 4s ease-in-out infinite;
+    }
+    
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.05); }
+    }
+    
+    .orb-speaking {
+      box-shadow: 0 0 80px rgba(6, 182, 212, 0.8) !important;
+      animation: orbPulse 0.2s ease-in-out infinite alternate !important;
+    }
+    
+    @keyframes orbPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // The Chalkboard HTML
+  var html = `
+    <div id="chalkboardOverlay">
+      <div id="chalkboardHeader">
+        <div style="font-weight:800; font-size:16px;">🎓 Module 1: Introduction to Networking</div>
+        <button onclick="window.closeChalkboard()" style="background:rgba(255,255,255,0.1); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer;">✕ Exit</button>
+      </div>
+      <div id="chalkboardArea">
+        <svg id="chalkboardSvg" viewBox="0 0 1000 600">
+          <!-- The board will draw here -->
+        </svg>
+        <div id="siriOrb"></div>
+      </div>
+      <div id="chalkboardControls">
+        <input type="text" id="chalkboardInput" placeholder="Type a question... (or press Play to start the lesson)">
+        <button id="chalkboardPlayBtn" style="background:linear-gradient(90deg,#7c3aed,#06b6d4); border:none; color:#fff; padding:12px 24px; border-radius:12px; font-weight:700; cursor:pointer;">▶ Play Lesson</button>
+      </div>
+    </div>
+  `;
+  
+  // Create the container and append to body
+  var container = document.createElement('div');
+  container.innerHTML = html;
+  document.body.appendChild(container.firstElementChild);
+
+  // The Logic
+  var orb = document.getElementById('siriOrb');
+  var svg = document.getElementById('chalkboardSvg');
+  var playBtn = document.getElementById('chalkboardPlayBtn');
+  
+  window.openChalkboard = function() {
+    document.getElementById('chalkboardOverlay').style.display = 'flex';
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+  };
+
+  window.closeChalkboard = function() {
+    document.getElementById('chalkboardOverlay').style.display = 'none';
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    if(typeof renderPage === 'function') renderPage('dashboard');
+  };
+
+  window.startChalkboardLesson = function() {
+    playBtn.style.display = 'none';
+    var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
+    
+    var script = [
+      { text: `Hey ${userName}, welcome to Networking. Today we learn how computers talk.`, action: 'none' },
+      { text: `Here is your computer. It needs to send data to Google.`, action: 'drawPC' },
+      { text: `It sends the data to a router, which acts as a traffic director.`, action: 'drawRouter' },
+      { text: `And then, the router sends it to Google!`, action: 'drawGoogle' }
+    ];
+
+    var i = 0;
+    function playNext() {
+      if (i >= script.length) {
+        orb.classList.remove('orb-speaking');
+        return;
+      }
+      
+      var step = script[i];
+      
+      // Speak the text
+      var utterance = new SpeechSynthesisUtterance(step.text);
+      utterance.rate = 0.95;
+      
+      utterance.onstart = function() {
+        orb.classList.add('orb-speaking');
+        // Draw the action exactly when speech starts
+        if (step.action === 'drawPC') drawPC();
+        if (step.action === 'drawRouter') drawRouter();
+        if (step.action === 'drawGoogle') drawGoogle();
+      };
+      
+      utterance.onend = function() {
+        orb.classList.remove('orb-speaking');
+        i++;
+        setTimeout(playNext, 500); // 500ms pause between sentences
+      };
+      
+      speechSynthesis.speak(utterance);
+    }
+    
+    playNext();
+  };
+
+  // Drawing Functions
+  function drawPC() {
+    svg.innerHTML += `
+      <g class="chalk-group">
+        <rect x="100" y="200" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/>
+        <rect x="120" y="290" width="80" height="10" fill="#fff"/>
+        <text x="160" y="250" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Your PC</text>
+      </g>
+    `;
+    setTimeout(() => {
+      svg.querySelectorAll('.chalk-text').forEach(el => el.style.opacity = '1');
+    }, 100);
+  }
+
+  function drawRouter() {
+    svg.innerHTML += `
+      <g class="chalk-group">
+        <line x1="220" y1="240" x2="400" y2="240" stroke="#a78bfa" stroke-width="3" stroke-dasharray="10,5"/>
+        <path d="M 390 230 L 400 240 L 390 250" fill="none" stroke="#a78bfa" stroke-width="3"/>
+        <rect x="400" y="200" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/>
+        <text x="460" y="250" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Router</text>
+      </g>
+    `;
+    setTimeout(() => {
+      svg.querySelectorAll('.chalk-text').forEach(el => el.style.opacity = '1');
+    }, 100);
+  }
+
+  function drawGoogle() {
+    svg.innerHTML += `
+      <g class="chalk-group">
+        <line x1="520" y1="240" x2="700" y2="240" stroke="#a78bfa" stroke-width="3" stroke-dasharray="10,5"/>
+        <path d="M 690 230 L 700 240 L 690 250" fill="none" stroke="#a78bfa" stroke-width="3"/>
+        <circle cx="760" cy="240" r="60" stroke="#fff" stroke-width="3" fill="none"/>
+        <text x="760" y="250" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Google</text>
+      </g>
+    `;
+    setTimeout(() => {
+      svg.querySelectorAll('.chalk-text').forEach(el => el.style.opacity = '1');
+    }, 100);
+  }
+
+  // Bind the play button
+  playBtn.addEventListener('click', startChalkboardLesson);
+})();
 async function renderCourseDashboard(courseId) {
+  // INTERCEPT FOR AI TUTOR DEMO
+  if (courseId === 'ai-tutor') {
+    if (typeof window.openChalkboard === 'function') {
+      window.openChalkboard();
+      return;
+    }
+  }
   document.body.classList.remove('landing-mode');
   hideAIWidget();
   if (!currentUser) { renderPage('login'); return; }
