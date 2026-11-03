@@ -10504,3 +10504,47 @@ document.addEventListener('click', function(e) {
     }
   }
 });
+
+// ==================== GLOBAL NAV CLICK HANDLER ====================
+(function() {
+  // Wait for DOM to load
+  function attachNavHandlers() {
+    // Desktop nav links
+    document.querySelectorAll('[data-nav]').forEach(function(el) {
+      // Skip if already handled
+      if (el._navBound) return;
+      el._navBound = true;
+      
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        var target = this.getAttribute('data-nav');
+        if (target) {
+          console.log('🔀 Nav clicked:', target);
+          if (typeof window.renderPage === 'function') {
+            window.renderPage(target);
+          }
+        }
+      });
+    });
+    
+    console.log('✅ Nav handlers attached to', document.querySelectorAll('[data-nav]').length, 'elements');
+  }
+  
+  // Attach immediately if DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachNavHandlers);
+  } else {
+    attachNavHandlers();
+  }
+  
+  // Also re-attach after any page render (since HTML changes)
+  var origRenderPage = window.renderPage;
+  if (origRenderPage) {
+    window.renderPage = function(page) {
+      var result = origRenderPage.apply(this, arguments);
+      setTimeout(attachNavHandlers, 100);
+      return result;
+    };
+  }
+})();
+
