@@ -3992,15 +3992,38 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     orb.style.height = '80px';
     
     var script = [
-      { text: `Hello ${userName}! I am Professor obliXel. Welcome to Module One.`, action: 'none' },
-      { text: `Today, we are going to learn how computers talk to each other.`, action: 'drawTitle' },
-      { text: `By the end of this lesson, you will understand what a router is, and how data travels across the internet. Let's start with something familiar.`, action: 'none' },
-      { text: `Imagine you are sitting in Harare, at your computer.`, action: 'drawHarare' },
-      { text: `You want to send a message to your friend in Bulawayo.`, action: 'drawBulawayo' },
-      { text: `You cannot shout across the country. You need a middleman.`, action: 'none' },
-      { text: `This middleman is called a Router. Think of it like a post office.`, action: 'drawRouter' },
-      { text: `Your message goes to the router, and the router reads the address and sends it to Bulawayo.`, action: 'drawPaths' },
-      { text: `That is how the internet works. From Harare, to Bulawayo, to the rest of the world. Do you have any questions?`, action: 'none' }
+      // 1. Intro
+      { text: `Hello ${userName}. Welcome to Networking. Today, we are going to learn exactly how the internet works, using examples you know.`, action: 'clear' },
+      
+      // 2. What is a Network?
+      { text: `First, what is a network? It is simply two or more computers connected together.`, action: 'drawNetworkTitle' },
+      { text: `If you have two PCs in the same room, and a cable between them, that is a network.`, action: 'drawTwoPCs' },
+      { text: `But what if the computers are far apart? Like in Harare and Bulawayo?`, action: 'none' },
+      
+      // 3. Harare and Bulawayo
+      { text: `You have a computer in Harare. Your friend has a computer in Bulawayo.`, action: 'drawCities' },
+      { text: `You want to send a message to them. You cannot shout across 400 kilometers.`, action: 'none' },
+      
+      // 4. The Router
+      { text: `So, you connect your computer to a Router. A router is like a post office.`, action: 'drawRouter' },
+      { text: `The router reads the address on your message, and it sends it down the right path.`, action: 'drawPaths' },
+      { text: `Routers are the traffic directors of the internet.`, action: 'none' },
+      
+      // 5. Domains (DNS)
+      { text: `Now, imagine you want to visit Google. You do not memorize Google's IP address, like 142.250.190.46.`, action: 'drawGoogle' },
+      { text: `Instead, you type a name, like google.com. This is called a Domain.`, action: 'drawDomain' },
+      { text: `But computers do not understand names. They only understand numbers.`, action: 'none' },
+      { text: `So, your computer asks a DNS server. DNS is like a phonebook. It translates google.com into the IP address.`, action: 'drawDNS' },
+      
+      // 6. Stickman Example
+      { text: `Let's imagine you are sitting at your computer, typing a message.`, action: 'drawStickman' },
+      { text: `You press send. Your message is broken into small pieces called packets.`, action: 'drawPacket' },
+      { text: `These packets travel through the router, across the ocean cables, to the server.`, action: 'drawPathToServer' },
+      { text: `The server receives them, reassembles them, and sends a reply back to you.`, action: 'drawResponse' },
+      
+      // 7. Wrap up
+      { text: `That is networking. Networks, Routers, Domains, and Packets. You now know how the internet works.`, action: 'none' },
+      { text: `What questions do you have? Type them below, or speak into the mic.`, action: 'none' }
     ];
 
     var i = 0;
@@ -4106,6 +4129,70 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     setTimeout(function() { speak(response); }, 1000);
   }
 
+    // --- NEW DRAWING FUNCTIONS ---
+  function drawCities() {
+    drawPC(150, 250, "Harare");
+    drawPC(850, 250, "Bulawayo");
+    movePen(500, 250);
+  }
+
+  function drawGoogle() {
+    svg.innerHTML += `<g><circle cx="500" cy="150" r="50" stroke="#fff" stroke-width="3" fill="none"/><text x="500" y="160" class="chalk-text" text-anchor="middle" font-size="24" font-family="monospace">Google</text></g>`;
+    fadeInText();
+    movePen(500, 150);
+  }
+
+  function drawDomain() {
+    svg.innerHTML += `<text x="500" y="220" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">google.com</text>`;
+    fadeInText();
+    movePen(500, 220);
+  }
+
+  function drawDNS() {
+    svg.innerHTML += `<g><rect x="350" y="350" width="300" height="60" rx="8" stroke="#a78bfa" stroke-width="3" fill="none"/><text x="500" y="385" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">DNS Server (Phonebook)</text></g>`;
+    fadeInText();
+    movePen(500, 380);
+  }
+
+  function drawStickman() {
+    // Draw a simple stickman on the left
+    svg.innerHTML += `
+      <g stroke="#fff" stroke-width="3" fill="none">
+        <circle cx="150" cy="450" r="20" /> <!-- Head -->
+        <line x1="150" y1="470" x2="150" y2="510" /> <!-- Body -->
+        <line x1="150" y1="490" x2="130" y2="500" /> <!-- Left Arm -->
+        <line x1="150" y1="490" x2="170" y2="500" /> <!-- Right Arm -->
+        <line x1="150" y1="510" x2="130" y2="530" /> <!-- Left Leg -->
+        <line x1="150" y1="510" x2="170" y2="530" /> <!-- Right Leg -->
+      </g>
+    `;
+    // Draw his PC
+    drawPC(220, 490, "User");
+    movePen(150, 450);
+  }
+
+  function drawPacket() {
+    svg.innerHTML += `<rect x="280" y="470" width="30" height="20" fill="#06b6d4" class="chalk-text" /><text x="295" y="485" class="chalk-text" text-anchor="middle" font-size="10" font-family="monospace">PKT</text>`;
+    fadeInText();
+    movePen(280, 470);
+  }
+
+  function drawPathToServer() {
+    // Draw a line from user to router
+    svg.innerHTML += `<line x1="350" y1="480" x2="450" y2="480" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5,5"/>`;
+    // Draw server on the right
+    svg.innerHTML += `<g><rect x="700" y="420" width="100" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="750" y="460" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Server</text></g>`;
+    fadeInText();
+    movePen(750, 460);
+  }
+
+  function drawResponse() {
+    svg.innerHTML += `<line x1="700" y1="500" x2="350" y2="500" stroke="#10b981" stroke-width="3" stroke-dasharray="5,5"/>`;
+    svg.innerHTML += `<text x="500" y="520" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace" fill="#10b981">Response</text>`;
+    fadeInText();
+    movePen(500, 520);
+  }
+  // --- END NEW DRAWING FUNCTIONS ---
   playBtn.addEventListener('click', window.startChalkboardLesson);
 })();
 // ==================== END CHALKBOARD ====================
