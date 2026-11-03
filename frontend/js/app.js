@@ -3869,12 +3869,23 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   style.textContent = `
     #chalkboardOverlay { position: fixed; inset: 0; z-index: 9999; background: #1a1b26; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; }
     #chalkboardHeader { height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; padding: 0 24px; background: #12131a; }
-    #chalkboardArea { flex: 1; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+    #chalkboardArea { flex: 1; position: relative; overflow: hidden; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     
+    .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; opacity: 0; transition: opacity 0.5s ease; }
+    
+    /* The 3D Pen Hand */
+    #penHand { 
+      position: absolute; width: 80px; height: 80px; pointer-events: none; 
+      opacity: 0; z-index: 20;
+      transform: translate(-10%, -80%); /* Position the pen tip at the coordinate */
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+      transition: top 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), left 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+    }
+
     /* The Siri Orb */
     #siriOrbContainer { 
-      position: absolute; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; 
+      position: absolute; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; 
       box-shadow: 0 0 40px rgba(124,58,237,0.4); transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
       background: #000; z-index: 10;
       top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -3888,17 +3899,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     .orb-speaking { box-shadow: 0 0 80px rgba(6,182,212,0.8); }
     .orb-speaking .orb-blob { animation-duration: 1.5s; filter: blur(15px); }
 
-    /* The Drawing Hand */
-    #chalkHand { position: absolute; width: 40px; height: 40px; pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 20; }
-    #chalkHand svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
-    
-    .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; opacity: 0; transition: opacity 0.5s ease; }
-    .chalk-line { stroke: #06b6d4; stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1s linear; }
-
-    #chalkboardControls { height: 80px; padding: 0 24px; background: #12131a; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 16px; }
+    #chalkboardControls { height: 80px; padding: 0 24px; background: #12131a; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; }
     #chalkboardInput { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 15px; outline: none; }
     .mic-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.1); color: #fff; font-size: 20px; transition: all 0.3s ease; }
     .mic-btn.recording { background: #ef4444; box-shadow: 0 0 20px rgba(239,68,68,0.6); }
+    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; }
     .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; }
   `;
   document.head.appendChild(style);
@@ -3906,17 +3911,20 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var html = `
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
-        <div style="font-weight:800; font-size:16px;">🎓 Module 1: How Computers Talk</div>
+        <div style="font-weight:800; font-size:16px;">🎓 Module 1: Networking Fundamentals</div>
         <button onclick="window.closeChalkboard()" style="background:rgba(255,255,255,0.1); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer;">✕ Exit</button>
       </div>
       <div id="chalkboardArea">
         <svg id="chalkboardSvg" viewBox="0 0 1000 600"></svg>
         
-        <!-- The Drawing Hand -->
-        <div id="chalkHand">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
-            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+        <!-- The 3D Pen Hand -->
+        <div id="penHand">
+          <svg viewBox="0 0 100 100" fill="none">
+            <!-- Hand -->
+            <path d="M 30 90 L 50 50 L 80 30" stroke="#fcd34d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="80" cy="30" r="6" fill="#fcd34d" />
+            <!-- Pen -->
+            <path d="M 70 40 L 90 20" stroke="#111" stroke-width="6" stroke-linecap="round" />
           </svg>
         </div>
 
@@ -3929,6 +3937,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       <div id="chalkboardControls">
         <button class="mic-btn" id="micBtn" title="Ask a question">🎤</button>
         <input type="text" id="chalkboardInput" placeholder="Ask the professor a question...">
+        <button class="send-btn" id="sendBtn" title="Send message">➤</button>
         <button class="play-btn" id="chalkboardPlayBtn">▶ Start Learning</button>
       </div>
     </div>
@@ -3941,12 +3950,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var svg = document.getElementById('chalkboardSvg');
   var playBtn = document.getElementById('chalkboardPlayBtn');
   var micBtn = document.getElementById('micBtn');
+  var sendBtn = document.getElementById('sendBtn');
   var inputBox = document.getElementById('chalkboardInput');
-  var hand = document.getElementById('chalkHand');
+  var penHand = document.getElementById('penHand');
   
   var isMuted = true;
-  var recognition = null;
-  var isSpeaking = false;
 
   window.openChalkboard = function() { 
     document.getElementById('chalkboardOverlay').style.display = 'flex'; 
@@ -3965,65 +3973,41 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
   function speak(text, callback) {
     if (isMuted) { if(callback) setTimeout(callback, 1000); return; }
-    
     speechSynthesis.cancel();
-    isSpeaking = true;
-    
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
-    utterance.pitch = 1.05;
     utterance.onstart = function() { orb.classList.add('orb-speaking'); };
-    utterance.onend = function() { orb.classList.remove('orb-speaking'); isSpeaking = false; if(callback) callback(); };
-    utterance.onerror = function(e) { orb.classList.remove('orb-speaking'); isSpeaking = false; if(callback) callback(); };
+    utterance.onend = function() { orb.classList.remove('orb-speaking'); if(callback) callback(); };
     speechSynthesis.speak(utterance);
   }
 
   window.startChalkboardLesson = function() {
     playBtn.style.display = 'none';
     isMuted = false;
-    micBtn.title = "Mute Mic";
     
     var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
     
-    // The Orb moves to the top right
-    orb.style.top = '100px';
-    orb.style.left = 'calc(100% - 100px)';
-    orb.style.width = '80px';
-    orb.style.height = '80px';
+    // Move Orb to top right
+    orb.style.top = '80px';
+    orb.style.left = 'calc(100% - 80px)';
+    orb.style.width = '60px';
+    orb.style.height = '60px';
     
+    // FIXED SCRIPT (No accidental clear)
     var script = [
-      // 1. Intro
-      { text: `Hello ${userName}. Welcome to Networking. Today, we are going to learn exactly how the internet works, using examples you know.`, action: 'clear' },
-      
-      // 2. What is a Network?
-      { text: `First, what is a network? It is simply two or more computers connected together.`, action: 'drawNetworkTitle' },
-      { text: `If you have two PCs in the same room, and a cable between them, that is a network.`, action: 'drawTwoPCs' },
-      { text: `But what if the computers are far apart? Like in Harare and Bulawayo?`, action: 'none' },
-      
-      // 3. Harare and Bulawayo
-      { text: `You have a computer in Harare. Your friend has a computer in Bulawayo.`, action: 'drawCities' },
-      { text: `You want to send a message to them. You cannot shout across 400 kilometers.`, action: 'none' },
-      
-      // 4. The Router
-      { text: `So, you connect your computer to a Router. A router is like a post office.`, action: 'drawRouter' },
-      { text: `The router reads the address on your message, and it sends it down the right path.`, action: 'drawPaths' },
-      { text: `Routers are the traffic directors of the internet.`, action: 'none' },
-      
-      // 5. Domains (DNS)
-      { text: `Now, imagine you want to visit Google. You do not memorize Google's IP address, like 142.250.190.46.`, action: 'drawGoogle' },
-      { text: `Instead, you type a name, like google.com. This is called a Domain.`, action: 'drawDomain' },
-      { text: `But computers do not understand names. They only understand numbers.`, action: 'none' },
-      { text: `So, your computer asks a DNS server. DNS is like a phonebook. It translates google.com into the IP address.`, action: 'drawDNS' },
-      
-      // 6. Stickman Example
-      { text: `Let's imagine you are sitting at your computer, typing a message.`, action: 'drawStickman' },
-      { text: `You press send. Your message is broken into small pieces called packets.`, action: 'drawPacket' },
-      { text: `These packets travel through the router, across the ocean cables, to the server.`, action: 'drawPathToServer' },
-      { text: `The server receives them, reassembles them, and sends a reply back to you.`, action: 'drawResponse' },
-      
-      // 7. Wrap up
-      { text: `That is networking. Networks, Routers, Domains, and Packets. You now know how the internet works.`, action: 'none' },
-      { text: `What questions do you have? Type them below, or speak into the mic.`, action: 'none' }
+      { text: `Hello ${userName}. Welcome to Networking. Today, we learn how the internet works.`, action: 'clear' },
+      { text: `First, what is a network? It is two or more computers connected together.`, action: 'drawNetworkTitle' },
+      { text: `Imagine two PCs in the same room.`, action: 'drawTwoPCs' },
+      { text: `But what if they are far apart? Like Harare and Bulawayo.`, action: 'drawCities' },
+      { text: `You cannot shout across the country. You need a Router.`, action: 'drawRouter' },
+      { text: `The router reads the address and sends the data down the right path.`, action: 'drawPaths' },
+      { text: `Now imagine you want to visit Google. You type a Domain name: google.com.`, action: 'drawDomain' },
+      { text: `Computers don't understand names. They need numbers called IP addresses.`, action: 'drawDNS' },
+      { text: `So, a DNS server translates the name into the IP address. Like a phonebook.`, action: 'none' },
+      { text: `When you send a message, it breaks into small packets.`, action: 'drawStickman' },
+      { text: `These packets travel through the router and cables.`, action: 'drawPathToServer' },
+      { text: `The server receives them and sends a response back to you.`, action: 'drawResponse' },
+      { text: `That is networking. Routers, Domains, and Packets. What questions do you have?`, action: 'none' }
     ];
 
     var i = 0;
@@ -4031,14 +4015,19 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       if (i >= script.length) return;
       var step = script[i];
       
-      if (step.action === 'drawTitle') {
-        svg.innerHTML += `<text x="500" y="100" class="chalk-text" text-anchor="middle" font-size="28" font-family="monospace">How Computers Talk</text>`;
-        setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
-      }
-      if (step.action === 'drawHarare') drawHarare();
-      if (step.action === 'drawBulawayo') drawBulawayo();
-      if (step.action === 'drawRouter') drawRouter();
-      if (step.action === 'drawPaths') drawPaths();
+      // Clear only on the first step
+      if (step.action === 'clear') svg.innerHTML = '';
+      
+      if (step.action === 'drawNetworkTitle') drawText(500, 100, "What is a Network?", 32);
+      if (step.action === 'drawTwoPCs') { drawPC(200, 300, "PC 1"); drawPC(800, 300, "PC 2"); drawLine(260, 340, 740, 340, "#06b6d4"); }
+      if (step.action === 'drawCities') { drawPC(150, 300, "Harare"); drawPC(850, 300, "Bulawayo"); }
+      if (step.action === 'drawRouter') drawRouter(500, 300);
+      if (step.action === 'drawPaths') { drawLine(210, 340, 450, 340, "#a78bfa"); drawLine(550, 340, 790, 340, "#a78bfa"); }
+      if (step.action === 'drawDomain') drawText(500, 100, "google.com", 32);
+      if (step.action === 'drawDNS') drawDNS();
+      if (step.action === 'drawStickman') drawStickman();
+      if (step.action === 'drawPathToServer') drawPathToServer();
+      if (step.action === 'drawResponse') drawResponse();
       
       speak(step.text, function() {
         i++;
@@ -4048,151 +4037,124 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     playNext();
   };
 
-  function drawHarare() {
-    svg.innerHTML += `<g><rect x="100" y="250" width="140" height="90" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="170" y="300" class="chalk-text" text-anchor="middle" font-size="22" font-family="monospace">Harare</text></g>`;
-    setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
-    // Animate hand to Harare (simplified)
-    moveHandTo(170, 295);
+  // Drawing Helpers
+  function drawText(x, y, text, size) {
+    svg.innerHTML += `<text x="${x}" y="${y}" class="chalk-text" text-anchor="middle" font-size="${size}" font-family="monospace">${text}</text>`;
+    movePen(x, y); fadeInText();
   }
-  function drawBulawayo() {
-    svg.innerHTML += `<g><rect x="760" y="250" width="140" height="90" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="830" y="300" class="chalk-text" text-anchor="middle" font-size="22" font-family="monospace">Bulawayo</text></g>`;
-    setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
-    moveHandTo(830, 295);
+  
+  function drawPC(x, y, label) {
+    svg.innerHTML += `<g><rect x="${x-60}" y="${y-40}" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="${x}" y="${y+5}" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">${label}</text></g>`;
+    movePen(x, y); fadeInText();
   }
-  function drawRouter() {
-    svg.innerHTML += `<g><circle cx="500" cy="295" r="60" stroke="#a78bfa" stroke-width="3" fill="none"/><text x="500" y="305" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">Router</text></g>`;
-    setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
-    moveHandTo(500, 295);
-  }
-  function drawPaths() {
-    svg.innerHTML += `<g><line x1="240" y1="295" x2="440" y2="295" stroke="#06b6d4" stroke-width="4" stroke-dasharray="10,5"/><path d="M 430 285 L 440 295 L 430 305" fill="none" stroke="#06b6d4" stroke-width="4"/><line x1="560" y1="295" x2="760" y2="295" stroke="#06b6d4" stroke-width="4" stroke-dasharray="10,5"/><path d="M 750 285 L 760 295 L 750 305" fill="none" stroke="#06b6d4" stroke-width="4"/></g>`;
-    moveHandTo(750, 295);
+  
+  function drawRouter(x, y) {
+    svg.innerHTML += `<g><circle cx="${x}" cy="${y}" r="50" stroke="#a78bfa" stroke-width="3" fill="none"/><text x="${x}" y="${y+5}" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Router</text></g>`;
+    movePen(x, y); fadeInText();
   }
 
-  // Animate Hand to specific X, Y
-  function moveHandTo(x, y) {
-    hand.style.opacity = '1';
-    // Convert SVG coords to % for CSS
-    var xPct = (x / 1000) * 100;
-    var yPct = (y / 600) * 100;
-    hand.style.left = xPct + '%';
-    hand.style.top = yPct + '%';
-    setTimeout(function() { hand.style.opacity = '0'; }, 1200);
+  function drawLine(x1, y1, x2, y2, color) {
+    svg.innerHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="4" stroke-dasharray="10,5"/>`;
+    movePen(x2, y2); fadeInText();
   }
 
-  // Speech Recognition setup
-  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    recognition = new SpeechRec();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.onstart = function() { micBtn.classList.add('recording'); micBtn.classList.remove('muted'); };
-    recognition.onresult = function(event) { var text = event.results[0][0].transcript; inputBox.value = text; handleStudentQuestion(text); };
-    recognition.onend = function() { micBtn.classList.remove('recording'); if(isMuted) micBtn.classList.add('muted'); };
-  }
-
-  micBtn.addEventListener('click', function() {
-    isMuted = !isMuted;
-    if(isMuted) { micBtn.classList.add('muted'); if(recognition) recognition.stop(); }
-    else { micBtn.classList.remove('muted'); if(recognition) { try { recognition.start(); } catch(e){} } }
-  });
-
-  // Text Input Composer
-  inputBox.addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-      var text = inputBox.value;
-      if (text.trim()) {
-        inputBox.value = '';
-        handleStudentQuestion(text);
-      }
-    }
-  });
-
-  function handleStudentQuestion(text) {
-    if(!text.trim()) return;
-    speechSynthesis.cancel();
-    
-    svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="#fbbf24">Student: "${text}"</text>`;
-    setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
-    
-    var response = "That is a great question! ";
-    if (text.toLowerCase().includes('router')) {
-      response += "A router is like a post office. It receives your message and sends it to the right destination. Routers connect different networks together.";
-    } else if (text.toLowerCase().includes('harare') || text.toLowerCase().includes('bulawayo')) {
-      response += "Yes, data travels from city to city using cables and routers. It happens in milliseconds.";
-    } else if (text.toLowerCase().includes('internet')) {
-      response += "The internet is a global network of computers connected by cables and routers.";
-    } else {
-      response += "In networking, everything is connected. Data is broken into small packets and sent across the network. What else would you like to know?";
-    }
-    
-    setTimeout(function() { speak(response); }, 1000);
-  }
-
-    // --- NEW DRAWING FUNCTIONS ---
   function drawCities() {
-    drawPC(150, 250, "Harare");
-    drawPC(850, 250, "Bulawayo");
-    movePen(500, 250);
-  }
-
-  function drawGoogle() {
-    svg.innerHTML += `<g><circle cx="500" cy="150" r="50" stroke="#fff" stroke-width="3" fill="none"/><text x="500" y="160" class="chalk-text" text-anchor="middle" font-size="24" font-family="monospace">Google</text></g>`;
-    fadeInText();
-    movePen(500, 150);
+    drawPC(150, 250, "Harare"); drawPC(850, 250, "Bulawayo"); movePen(500, 250);
   }
 
   function drawDomain() {
-    svg.innerHTML += `<text x="500" y="220" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">google.com</text>`;
-    fadeInText();
-    movePen(500, 220);
+    svg.innerHTML += `<text x="500" y="200" class="chalk-text" text-anchor="middle" font-size="28" font-family="monospace">google.com</text>`;
+    fadeInText(); movePen(500, 200);
   }
 
   function drawDNS() {
     svg.innerHTML += `<g><rect x="350" y="350" width="300" height="60" rx="8" stroke="#a78bfa" stroke-width="3" fill="none"/><text x="500" y="385" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">DNS Server (Phonebook)</text></g>`;
-    fadeInText();
-    movePen(500, 380);
+    fadeInText(); movePen(500, 380);
   }
 
   function drawStickman() {
-    // Draw a simple stickman on the left
     svg.innerHTML += `
       <g stroke="#fff" stroke-width="3" fill="none">
-        <circle cx="150" cy="450" r="20" /> <!-- Head -->
-        <line x1="150" y1="470" x2="150" y2="510" /> <!-- Body -->
-        <line x1="150" y1="490" x2="130" y2="500" /> <!-- Left Arm -->
-        <line x1="150" y1="490" x2="170" y2="500" /> <!-- Right Arm -->
-        <line x1="150" y1="510" x2="130" y2="530" /> <!-- Left Leg -->
-        <line x1="150" y1="510" x2="170" y2="530" /> <!-- Right Leg -->
+        <circle cx="150" cy="450" r="20" />
+        <line x1="150" y1="470" x2="150" y2="510" />
+        <line x1="150" y1="490" x2="130" y2="500" />
+        <line x1="150" y1="490" x2="170" y2="500" />
+        <line x1="150" y1="510" x2="130" y2="530" />
+        <line x1="150" y1="510" x2="170" y2="530" />
       </g>
     `;
-    // Draw his PC
     drawPC(220, 490, "User");
-    movePen(150, 450);
-  }
-
-  function drawPacket() {
-    svg.innerHTML += `<rect x="280" y="470" width="30" height="20" fill="#06b6d4" class="chalk-text" /><text x="295" y="485" class="chalk-text" text-anchor="middle" font-size="10" font-family="monospace">PKT</text>`;
-    fadeInText();
-    movePen(280, 470);
+    movePen(150, 450); fadeInText();
   }
 
   function drawPathToServer() {
-    // Draw a line from user to router
     svg.innerHTML += `<line x1="350" y1="480" x2="450" y2="480" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5,5"/>`;
-    // Draw server on the right
     svg.innerHTML += `<g><rect x="700" y="420" width="100" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="750" y="460" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Server</text></g>`;
-    fadeInText();
-    movePen(750, 460);
+    fadeInText(); movePen(750, 460);
   }
 
   function drawResponse() {
     svg.innerHTML += `<line x1="700" y1="500" x2="350" y2="500" stroke="#10b981" stroke-width="3" stroke-dasharray="5,5"/>`;
     svg.innerHTML += `<text x="500" y="520" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace" fill="#10b981">Response</text>`;
-    fadeInText();
-    movePen(500, 520);
+    fadeInText(); movePen(500, 520);
   }
-  // --- END NEW DRAWING FUNCTIONS ---
+
+  function fadeInText() {
+    setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
+  }
+
+  // Move the Pen Hand
+  function movePen(x, y) {
+    penHand.style.opacity = '1';
+    var xPct = (x / 1000) * 100;
+    var yPct = (y / 600) * 100;
+    penHand.style.left = xPct + '%';
+    penHand.style.top = yPct + '%';
+    setTimeout(function() { penHand.style.opacity = '0'; }, 1200);
+  }
+
+  // Mic setup
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var recognition = new SpeechRec();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onstart = function() { micBtn.classList.add('recording'); micBtn.classList.remove('muted'); };
+    recognition.onresult = function(event) { var text = event.results[0][0].transcript; inputBox.value = text; handleStudentQuestion(text); };
+    recognition.onend = function() { micBtn.classList.remove('recording'); if(isMuted) micBtn.classList.add('muted'); };
+
+    micBtn.addEventListener('click', function() {
+      isMuted = !isMuted;
+      if(isMuted) { micBtn.classList.add('muted'); recognition.stop(); }
+      else { micBtn.classList.remove('muted'); try { recognition.start(); } catch(e){} }
+    });
+  }
+
+  // Text Composer
+  inputBox.addEventListener('keypress', function(e) { if (e.key === 'Enter') { sendMessage(); } });
+  sendBtn.addEventListener('click', sendMessage);
+
+  function sendMessage() {
+    var text = inputBox.value;
+    if (!text.trim()) return;
+    inputBox.value = '';
+    handleStudentQuestion(text);
+  }
+
+  function handleStudentQuestion(text) {
+    speechSynthesis.cancel();
+    svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="#fbbf24">Student: "${text}"</text>`;
+    fadeInText();
+    
+    var response = "That is a great question! ";
+    if (text.toLowerCase().includes('router')) response += "A router is like a post office. It receives your message and sends it to the right destination. Routers connect different networks together.";
+    else if (text.toLowerCase().includes('harare') || text.toLowerCase().includes('bulawayo')) response += "Yes, data travels from city to city using cables and routers. It happens in milliseconds.";
+    else if (text.toLowerCase().includes('internet')) response += "The internet is a global network of computers connected by cables and routers.";
+    else response += "In networking, everything is connected. Data is broken into small packets and sent across the network. What else would you like to know?";
+    
+    setTimeout(function() { speak(response); }, 1000);
+  }
+
   playBtn.addEventListener('click', window.startChalkboardLesson);
 })();
 // ==================== END CHALKBOARD ====================
