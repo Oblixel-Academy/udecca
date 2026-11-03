@@ -1089,14 +1089,7 @@ function renderPage(page) {
     }
   }
   
-  // Always show the bottom nav if the user is logged in
-  if (currentUser && typeof window.renderMobileBottomNav === 'function') {
-    // Map page to active tab
-    var activeTab = page;
-    if (page === 'library' || page === 'courses') activeTab = 'courses';
-    if (page === 'exams') activeTab = 'certificates'; // Or whatever tab you want
-    window.renderMobileBottomNav(activeTab);
-  }
+
   debugLog(`Rendering page: ${page}`);
   if (page === 'landing') renderLandingPage();
   else if (page === 'dashboard') renderDashboard();
