@@ -1068,7 +1068,18 @@ function renderPage(page) {
   } catch (e) {}
 
   if (currentUser && page === 'landing') { page = 'dashboard'; }
-    currentPage = page;
+      currentPage = page;
+  
+  // Handle bottom nav visibility based on page
+  var bottomNav = document.getElementById('mobileBottomNav');
+  if (bottomNav) bottomNav.remove(); // Always remove the old one
+  
+  if (currentUser && page !== 'landing' && page !== 'login' && page !== 'register' && page !== 'admin') {
+    if (typeof window.renderMobileBottomNav === 'function') {
+      // Render the student bottom nav
+      window.renderMobileBottomNav(page);
+    }
+  }
   
   // Always show the bottom nav if the user is logged in
   if (currentUser && typeof window.renderMobileBottomNav === 'function') {
@@ -10628,4 +10639,43 @@ document.addEventListener('click', function(e) {
   }
 });
 console.log('✅ Bulletproof nav delegation attached to document.body');
+
+
+// ==================== GLOBAL NAV CLICK HANDLER (DELEGATION) ====================
+document.addEventListener('click', function(e) {
+  // Find the closest clickable element
+  var target = e.target.closest('a, button, [data-nav]');
+  
+  if (!target) return;
+  
+  var navTarget = target.getAttribute('data-nav');
+  var onclickAttr = target.getAttribute('onclick');
+  
+  // Log for debugging
+  console.log('%c[NAV CLICK]', 'color: cyan; font-weight: bold;', {
+    element: target.tagName,
+    id: target.id,
+    dataNav: navTarget,
+    onclick: onclickAttr
+  });
+  
+  // If it has a data-nav, handle the routing manually
+  if (navTarget) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Close mobile menu if open
+    var mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenu) mobileMenu.classList.add('hidden');
+    
+    // Route to the page
+    if (typeof window.renderPage === 'function') {
+      window.renderPage(navTarget);
+    }
+    return;
+  }
+  
+}, false);
+
+console.log('%c✅ Global Nav Click Handler Attached', 'color: lime; font-weight: bold;');
 
