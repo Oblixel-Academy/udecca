@@ -3964,7 +3964,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
 
 
-// ==================== OBLIXEL CHALKBOARD ====================
+// ==================== OBLIXEL CHALKBOARD (PROFESSOR CARLOS) ====================
 (function() {
   var style = document.createElement('style');
   style.textContent = `
@@ -3973,35 +3973,23 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     #chalkboardArea { flex: 1; position: relative; overflow: hidden; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     
-    /* SVG Animations */
-    .chalk-group { opacity: 0; transition: opacity 0.8s ease-in-out, transform 0.8s ease; transform: scale(0.95); }
-    .chalk-group.visible { opacity: 1; transform: scale(1); }
-    .chalk-group.fading { opacity: 0; transform: scale(0.9); }
-    
+    .chalk-group { opacity: 0; transition: opacity 0.5s ease; }
+    .chalk-group.visible { opacity: 1; }
     .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; }
-    .chalk-line { stroke: #06b6d4; stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.5s ease-in-out; }
+    .chalk-line { stroke-width: 3; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1s linear; }
     .chalk-line.draw { stroke-dashoffset: 0; }
     
-    /* The Siri Orb */
-    #siriOrbContainer { 
-      position: absolute; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; 
-      box-shadow: 0 0 40px rgba(124,58,237,0.4); transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
-      background: #000; z-index: 10;
-      top: 50%; left: 50%; transform: translate(-50%, -50%);
-    }
+    #siriOrbContainer { position: absolute; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 40px rgba(124,58,237,0.4); transition: all 1s ease; background: #000; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%); }
     .orb-blob { position: absolute; width: 100%; height: 100%; border-radius: 50%; filter: blur(20px); animation: blobFloat 6s ease-in-out infinite; }
     .orb-blob-1 { background: #7c3aed; top: -10%; left: -10%; animation-delay: 0s; }
     .orb-blob-2 { background: #06b6d4; bottom: -10%; right: -10%; animation-delay: 2s; }
     .orb-blob-3 { background: #ec4899; top: 20%; left: 20%; animation-delay: 4s; }
     @keyframes blobFloat { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(20px,-30px) scale(1.1);} 66%{transform:translate(-20px,20px) scale(0.9);} }
     
-    .orb-speaking { box-shadow: 0 0 80px rgba(6,182,212,0.8); }
-    .orb-speaking .orb-blob { animation-duration: 1.5s; filter: blur(15px); }
+    .orb-speaking { box-shadow: 0 0 80px rgba(6,182,212,0.8); top: 80px !important; left: calc(100% - 80px) !important; width: 60px !important; height: 60px !important; }
 
     #chalkboardControls { height: 80px; padding: 0 24px; background: #12131a; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; }
     #chalkboardInput { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 15px; outline: none; }
-    .mic-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.1); color: #fff; font-size: 20px; transition: all 0.3s ease; }
-    .mic-btn.recording { background: #ef4444; box-shadow: 0 0 20px rgba(239,68,68,0.6); }
     .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; }
     .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; }
   `;
@@ -4010,7 +3998,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var html = `
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
-        <div style="font-weight:800; font-size:16px;">🎓 Module 1: Networking Fundamentals</div>
+        <div style="font-weight:800; font-size:16px;">🎓 Professor Carlos — Live AI Classroom</div>
         <button onclick="window.closeChalkboard()" style="background:rgba(255,255,255,0.1); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer;">✕ Exit</button>
       </div>
       <div id="chalkboardArea">
@@ -4022,10 +4010,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         </div>
       </div>
       <div id="chalkboardControls">
-        <button class="mic-btn" id="micBtn" title="Ask a question">🎤</button>
-        <input type="text" id="chalkboardInput" placeholder="Ask the professor a question...">
+        <input type="text" id="chalkboardInput" placeholder="Ask Professor Carlos a question...">
         <button class="send-btn" id="sendBtn" title="Send message">➤</button>
-        <button class="play-btn" id="chalkboardPlayBtn">▶ Start Learning</button>
+        <button class="play-btn" id="chalkboardPlayBtn">▶ Start Lesson</button>
       </div>
     </div>
   `;
@@ -4036,266 +4023,132 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var orb = document.getElementById('siriOrbContainer');
   var svg = document.getElementById('chalkboardSvg');
   var playBtn = document.getElementById('chalkboardPlayBtn');
-  var micBtn = document.getElementById('micBtn');
   var sendBtn = document.getElementById('sendBtn');
   var inputBox = document.getElementById('chalkboardInput');
-  
-  var isMuted = true;
+  var conversationHistory = [];
 
-  window.openChalkboard = function() { 
-    document.getElementById('chalkboardOverlay').style.display = 'flex'; 
-    if ('speechSynthesis' in window) {
-      var u = new SpeechSynthesisUtterance(' ');
-      u.volume = 0;
-      speechSynthesis.speak(u);
-    }
-  };
-  
-  window.closeChalkboard = function() { 
-    document.getElementById('chalkboardOverlay').style.display = 'none'; 
-    if('speechSynthesis' in window) speechSynthesis.cancel(); 
-    if(typeof renderPage === 'function') renderPage('dashboard'); 
-  };
+  window.openChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'flex'; };
+  window.closeChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'none'; speechSynthesis.cancel(); if(typeof renderPage === 'function') renderPage('dashboard'); };
 
   function speak(text, callback) {
-    if (isMuted) { if(callback) setTimeout(callback, 1000); return; }
     speechSynthesis.cancel();
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
     utterance.onstart = function() { orb.classList.add('orb-speaking'); };
-    utterance.onend = function() { orb.classList.remove('orb-speaking'); if(callback) callback(); };
+    utterance.onend = function() { if(callback) callback(); };
     speechSynthesis.speak(utterance);
   }
 
   window.startChalkboardLesson = function() {
     playBtn.style.display = 'none';
-    isMuted = false;
-    
     var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
     
-    // Move Orb to top right
-    orb.style.top = '80px';
-    orb.style.left = 'calc(100% - 80px)';
-    orb.style.width = '60px';
-    orb.style.height = '60px';
+    var intro = `Hello ${userName}! I am Professor Carlos. I am your personal AI tutor. Today, we are going to learn how networks work. Ask me any question, and I will draw it on the board for you.`;
     
-    // The Choreography Script
-    var script = [
-      // Step 1: Intro (Board Empty)
-      { speech: `Hello ${userName}. Welcome to Networking. Today, we learn how the internet works.`, action: 'clear' },
-      
-      // Step 2: The Network Concept
-      { speech: `First, what is a network? It is two or more computers connected together.`, action: 'drawNetwork' },
-      { speech: `If I have two PCs in a room, connected by a cable, that is a local network.`, action: 'none' },
-      
-      // Step 3: Wide Area Network
-      { speech: `But what if the computers are far apart? Like Harare and Bulawayo.`, action: 'clear' },
-      { speech: `You cannot shout across 400 kilometers.`, action: 'drawCities' },
-      
-      // Step 4: The Router
-      { speech: `So, you need a Router. A router is like a post office. It reads the address and sends the data down the right path.`, action: 'drawRouter' },
-      { speech: `Your message goes to the router, and the router sends it to Bulawayo.`, action: 'drawPaths' },
-      
-      // Step 5: Domains & DNS
-      { speech: `Now imagine you want to visit Google. You type a name, like google.com.`, action: 'clear' },
-      { speech: `But computers do not understand names. They only understand numbers called IP addresses.`, action: 'drawDNS' },
-      { speech: `A DNS server is like a phonebook. It translates google.com into the IP address.`, action: 'none' },
-      
-      // Step 6: Packets & Real world
-      { speech: `When you send a message, it breaks into small pieces called packets.`, action: 'clear' },
-      { speech: `These packets travel through routers, across the ocean cables, to the server.`, action: 'drawPackets' },
-      { speech: `The server reassembles them and sends a reply back to you. That is networking.`, action: 'none' }
-    ];
-
-    var i = 0;
-    function playNext() {
-      if (i >= script.length) return;
-      var step = script[i];
-      
-      // Trigger Action
-      if (step.action === 'clear') fadeOutAll();
-      if (step.action === 'drawNetwork') drawNetwork();
-      if (step.action === 'drawCities') drawCities();
-      if (step.action === 'drawRouter') drawRouter();
-      if (step.action === 'drawPaths') drawPaths();
-      if (step.action === 'drawDNS') drawDNS();
-      if (step.action === 'drawPackets') drawPackets();
-      
-      // Speak and wait for it to finish before next step
-      speak(step.speech, function() {
-        i++;
-        setTimeout(playNext, 500);
-      });
-    }
-    playNext();
+    speak(intro);
+    
+    svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="28" font-family="monospace" opacity="1">Welcome, ${userName}.</text>`;
   };
 
-  // --- DRAWING FUNCTIONS ---
-  
-  function fadeOutAll() {
-    var groups = svg.querySelectorAll('.chalk-group');
-    groups.forEach(g => {
-      g.classList.remove('visible');
-      g.classList.add('fading');
-    });
-    setTimeout(() => { svg.innerHTML = ''; }, 800);
-  }
+  sendBtn.addEventListener('click', handleQuestion);
+  inputBox.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleQuestion(); });
 
-  function createGroup(id) {
-    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    g.setAttribute('class', 'chalk-group');
-    g.setAttribute('id', 'group-' + id);
-    svg.appendChild(g);
-    // Trigger animation
-    setTimeout(() => g.classList.add('visible'), 50);
-    return g;
-  }
-
-  function drawNetwork() {
-    var g1 = createGroup('pc1');
-    g1.innerHTML = `
-      <rect x="150" y="250" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/>
-      <text x="210" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">PC 1</text>
-    `;
-    
-    var g2 = createGroup('pc2');
-    g2.innerHTML = `
-      <rect x="730" y="250" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/>
-      <text x="790" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">PC 2</text>
-    `;
-    
-    var g3 = createGroup('line1');
-    g3.innerHTML = `<line x1="270" y1="290" x2="730" y2="290" class="chalk-line" />`;
-    setTimeout(() => g3.querySelector('.chalk-line').classList.add('draw'), 500);
-  }
-
-  function drawCities() {
-    // Drawn as real PC monitors
-    var g1 = createGroup('harare');
-    g1.innerHTML = `
-      <rect x="100" y="200" width="140" height="90" rx="6" stroke="#fff" stroke-width="3" fill="none"/>
-      <rect x="150" y="290" width="40" height="20" fill="#fff"/>
-      <text x="170" y="255" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">Harare</text>
-    `;
-    
-    var g2 = createGroup('bulawayo');
-    g2.innerHTML = `
-      <rect x="760" y="200" width="140" height="90" rx="6" stroke="#fff" stroke-width="3" fill="none"/>
-      <rect x="810" y="290" width="40" height="20" fill="#fff"/>
-      <text x="830" y="255" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">Bulawayo</text>
-    `;
-  }
-
-  function drawRouter() {
-    // Drawn as an actual router (box with antennas)
-    var g = createGroup('router');
-    g.innerHTML = `
-      <rect x="420" y="300" width="160" height="60" rx="10" stroke="#fff" stroke-width="3" fill="none"/>
-      <line x1="440" y1="300" x2="440" y2="260" stroke="#fff" stroke-width="3"/>
-      <line x1="560" y1="300" x2="560" y2="260" stroke="#fff" stroke-width="3"/>
-      <circle cx="500" cy="330" r="15" stroke="#a78bfa" stroke-width="3" fill="none"/>
-      <text x="500" y="390" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Router</text>
-    `;
-  }
-
-  function drawPaths() {
-    var g = createGroup('paths');
-    g.innerHTML = `
-      <line x1="240" y1="245" x2="420" y2="320" class="chalk-line" stroke="#a78bfa"/>
-      <line x1="580" y1="320" x2="760" y2="245" class="chalk-line" stroke="#a78bfa"/>
-    `;
-    setTimeout(() => {
-      g.querySelectorAll('.chalk-line').forEach(l => l.classList.add('draw'));
-    }, 100);
-  }
-
-  function drawDNS() {
-    var g = createGroup('dns');
-    g.innerHTML = `
-      <text x="500" y="150" class="chalk-text" text-anchor="middle" font-size="32" font-family="monospace">google.com</text>
-      <text x="500" y="200" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace">(Domain Name)</text>
-      <rect x="350" y="350" width="300" height="80" rx="8" stroke="#06b6d4" stroke-width="3" fill="none"/>
-      <text x="500" y="395" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">DNS Server</text>
-      <line x1="500" y1="220" x2="500" y2="350" class="chalk-line" stroke="#06b6d4"/>
-    `;
-    setTimeout(() => g.querySelector('.chalk-line').classList.add('draw'), 500);
-  }
-
-  function drawPackets() {
-    var g = createGroup('packets');
-    // Draw a stickman
-    g.innerHTML = `
-      <circle cx="150" cy="400" r="30" stroke="#fff" stroke-width="3" fill="none" />
-      <line x1="150" y1="430" x2="150" y2="480" stroke="#fff" stroke-width="3" />
-      <line x1="150" y1="450" x2="120" y2="470" stroke="#fff" stroke-width="3" />
-      <line x1="150" y1="450" x2="180" y2="470" stroke="#fff" stroke-width="3" />
-      <line x1="150" y1="480" x2="130" y2="520" stroke="#fff" stroke-width="3" />
-      <line x1="150" y1="480" x2="170" y2="520" stroke="#fff" stroke-width="3" />
-      <text x="150" y="560" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace">User</text>
-    `;
-    
-    // Draw the server
-    var g2 = createGroup('server');
-    g2.innerHTML = `
-      <rect x="750" y="380" width="120" height="140" rx="6" stroke="#fff" stroke-width="3" fill="none"/>
-      <line x1="770" y1="410" x2="850" y2="410" stroke="#fff" stroke-width="3"/>
-      <line x1="770" y1="440" x2="850" y2="440" stroke="#fff" stroke-width="3"/>
-      <line x1="770" y1="470" x2="850" y2="470" stroke="#fff" stroke-width="3"/>
-      <text x="810" y="550" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace">Server</text>
-    `;
-
-    // Draw packets (small boxes)
-    var g3 = createGroup('packet-flow');
-    g3.innerHTML = `
-      <rect x="250" y="460" width="20" height="15" fill="#06b6d4" />
-      <rect x="350" y="460" width="20" height="15" fill="#06b6d4" />
-      <rect x="450" y="460" width="20" height="15" fill="#06b6d4" />
-      <rect x="550" y="460" width="20" height="15" fill="#06b6d4" />
-      <rect x="650" y="460" width="20" height="15" fill="#06b6d4" />
-      <text x="500" y="500" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace" fill="#06b6d4">Data Packets</text>
-    `;
-  }
-
-  // Mic setup
-  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var recognition = new SpeechRec();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.onstart = function() { micBtn.classList.add('recording'); micBtn.classList.remove('muted'); };
-    recognition.onresult = function(event) { var text = event.results[0][0].transcript; inputBox.value = text; handleStudentQuestion(text); };
-    recognition.onend = function() { micBtn.classList.remove('recording'); if(isMuted) micBtn.classList.add('muted'); };
-
-    micBtn.addEventListener('click', function() {
-      isMuted = !isMuted;
-      if(isMuted) { micBtn.classList.add('muted'); recognition.stop(); }
-      else { micBtn.classList.remove('muted'); try { recognition.start(); } catch(e){} }
-    });
-  }
-
-  // Text Composer
-  inputBox.addEventListener('keypress', function(e) { if (e.key === 'Enter') { sendMessage(); } });
-  sendBtn.addEventListener('click', sendMessage);
-
-  function sendMessage() {
-    var text = inputBox.value;
-    if (!text.trim()) return;
+  function handleQuestion() {
+    var text = inputBox.value.trim();
+    if (!text) return;
     inputBox.value = '';
-    handleStudentQuestion(text);
+    
+    // Show thinking state
+    svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" opacity="1">Thinking...</text>`;
+    orb.classList.add('orb-speaking');
+
+    var token = localStorage.getItem('auth_token');
+    
+    fetch('/api/tutor/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ question: text, history: conversationHistory })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.error) throw new Error(data.error);
+      
+      conversationHistory.push({ role: 'user', content: text });
+      conversationHistory.push({ role: 'assistant', content: JSON.stringify(data) });
+      
+      orb.classList.remove('orb-speaking');
+      
+      // Draw and Speak
+      renderBoard(data.board_actions);
+      speak(data.speech);
+      
+      // Save history
+      if (conversationHistory.length > 10) conversationHistory = conversationHistory.slice(-10);
+    })
+    .catch(err => {
+      svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="red" opacity="1">Error: ${err.message}</text>`;
+      orb.classList.remove('orb-speaking');
+    });
   }
 
-  function handleStudentQuestion(text) {
-    speechSynthesis.cancel();
-    var g = createGroup('student-q');
-    g.innerHTML = `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="#fbbf24">Student: "${text}"</text>`;
-    
-    var response = "That is a great question! ";
-    if (text.toLowerCase().includes('router')) response += "A router is like a post office. It receives your message and sends it to the right destination. Routers connect different networks together.";
-    else if (text.toLowerCase().includes('harare') || text.toLowerCase().includes('bulawayo')) response += "Yes, data travels from city to city using cables and routers. It happens in milliseconds.";
-    else if (text.toLowerCase().includes('internet')) response += "The internet is a global network of computers connected by cables and routers.";
-    else response += "In networking, everything is connected. Data is broken into small packets and sent across the network. What else would you like to know?";
-    
-    setTimeout(function() { speak(response); }, 1000);
+  function renderBoard(actions) {
+    if (!actions || actions.length === 0) return;
+    svg.innerHTML = ''; // Clear board
+
+    actions.forEach((act, i) => {
+      setTimeout(() => {
+        if (act.type === 'spawn') {
+          var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute('class', 'chalk-group');
+          g.innerHTML = getAssetSvg(act.asset, act.x, act.y);
+          svg.appendChild(g);
+          setTimeout(() => g.classList.add('visible'), 50);
+        }
+        if (act.type === 'text') {
+          var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute('class', 'chalk-group');
+          g.innerHTML = `<text x="${act.x}" y="${act.y}" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="${act.color || '#fff'}">${act.text}</text>`;
+          svg.appendChild(g);
+          setTimeout(() => g.classList.add('visible'), 50);
+        }
+        if (act.type === 'line') {
+          var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute('class', 'chalk-group');
+          g.innerHTML = `<line x1="${act.x1}" y1="${act.y1}" x2="${act.x2}" y2="${act.y2}" stroke="${act.color || '#06b6d4'}" class="chalk-line" />`;
+          svg.appendChild(g);
+          setTimeout(() => { g.classList.add('visible'); g.querySelector('.chalk-line').classList.add('draw'); }, 50);
+        }
+      }, i * 500); // Stagger drawings by 500ms
+    });
+  }
+
+  // --- SVG ASSET LIBRARY ---
+  function getAssetSvg(type, x, y) {
+    if (type === 'pc') {
+      return `<rect x="${x-60}" y="${y-40}" width="120" height="80" rx="6" stroke="#fff" stroke-width="3" fill="none"/><rect x="${x-20}" y="${y+40}" width="40" height="15" fill="#fff"/>`;
+    }
+    if (type === 'server') {
+      return `<rect x="${x-40}" y="${y-60}" width="80" height="120" rx="6" stroke="#fff" stroke-width="3" fill="none"/><line x1="${x-20}" y1="${y-30}" x2="${x+20}" y2="${y-30}" stroke="#fff" stroke-width="3"/><line x1="${x-20}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#fff" stroke-width="3"/><line x1="${x-20}" y1="${y+30}" x2="${x+20}" y2="${y+30}" stroke="#fff" stroke-width="3"/>`;
+    }
+    if (type === 'router') {
+      return `<rect x="${x-60}" y="${y-20}" width="120" height="40" rx="8" stroke="#a78bfa" stroke-width="3" fill="none"/><line x1="${x-40}" y1="${y-20}" x2="${x-40}" y2="${y-50}" stroke="#fff" stroke-width="3"/><line x1="${x+40}" y1="${y-20}" x2="${x+40}" y2="${y-50}" stroke="#fff" stroke-width="3"/>`;
+    }
+    if (type === 'stickman' || type === 'user') {
+      return `<circle cx="${x}" cy="${y-40}" r="20" stroke="#fff" stroke-width="3" fill="none"/><line x1="${x}" y1="${y-20}" x2="${x}" y2="${y+30}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x-20}" y2="${y+20}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x+20}" y2="${y+20}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x-15}" y2="${y+60}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x+15}" y2="${y+60}" stroke="#fff" stroke-width="3"/>`;
+    }
+    if (type === 'cloud') {
+      return `<path d="M ${x-50} ${y+10} Q ${x-50} ${y-30} ${x-20} ${y-30} Q ${x-10} ${y-60} ${x+20} ${y-40} Q ${x+50} ${y-50} ${x+50} ${y-10} Q ${x+70} ${y-10} ${x+70} ${y+10} Z" stroke="#06b6d4" stroke-width="3" fill="none"/>`;
+    }
+    if (type === 'lock') {
+      return `<rect x="${x-20}" y="${y-10}" width="40" height="30" rx="4" stroke="#fbbf24" stroke-width="3" fill="none"/><path d="M ${x-12} ${y-10} L ${x-12} ${y-25} A 12 12 0 0 1 ${x+12} ${y-25} L ${x+12} ${y-10}" stroke="#fbbf24" stroke-width="3" fill="none"/>`;
+    }
+    if (type === 'packet') {
+      return `<rect x="${x-15}" y="${y-15}" width="30" height="30" fill="#06b6d4"/><text x="${x}" y="${y+5}" fill="#fff" font-size="10" font-family="monospace" text-anchor="middle">PKT</text>`;
+    }
+    if (type === 'domain') {
+      return `<text x="${x}" y="${y}" fill="#a78bfa" font-size="24" font-family="monospace" text-anchor="middle">google.com</text>`;
+    }
+    return '';
   }
 
   playBtn.addEventListener('click', window.startChalkboardLesson);
