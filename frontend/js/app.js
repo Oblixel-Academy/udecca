@@ -3871,15 +3871,30 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     #chalkboardHeader { height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; padding: 0 24px; background: #12131a; }
     #chalkboardArea { flex: 1; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
-    .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; opacity: 0; transition: opacity 0.5s ease; }
-    #siriOrbContainer { position: absolute; bottom: 80px; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 40px rgba(124,58,237,0.4); transition: transform 0.1s ease, box-shadow 0.3s ease; background: #000; }
+    
+    /* The Siri Orb */
+    #siriOrbContainer { 
+      position: absolute; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; 
+      box-shadow: 0 0 40px rgba(124,58,237,0.4); transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
+      background: #000; z-index: 10;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
     .orb-blob { position: absolute; width: 100%; height: 100%; border-radius: 50%; filter: blur(20px); animation: blobFloat 6s ease-in-out infinite; }
     .orb-blob-1 { background: #7c3aed; top: -10%; left: -10%; animation-delay: 0s; }
     .orb-blob-2 { background: #06b6d4; bottom: -10%; right: -10%; animation-delay: 2s; }
     .orb-blob-3 { background: #ec4899; top: 20%; left: 20%; animation-delay: 4s; }
     @keyframes blobFloat { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(20px,-30px) scale(1.1);} 66%{transform:translate(-20px,20px) scale(0.9);} }
-    .orb-speaking { box-shadow: 0 0 80px rgba(6,182,212,0.8); transform: scale(1.05); }
+    
+    .orb-speaking { box-shadow: 0 0 80px rgba(6,182,212,0.8); }
     .orb-speaking .orb-blob { animation-duration: 1.5s; filter: blur(15px); }
+
+    /* The Drawing Hand */
+    #chalkHand { position: absolute; width: 40px; height: 40px; pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 20; }
+    #chalkHand svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
+    
+    .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; opacity: 0; transition: opacity 0.5s ease; }
+    .chalk-line { stroke: #06b6d4; stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1s linear; }
+
     #chalkboardControls { height: 80px; padding: 0 24px; background: #12131a; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 16px; }
     #chalkboardInput { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 15px; outline: none; }
     .mic-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.1); color: #fff; font-size: 20px; transition: all 0.3s ease; }
@@ -3891,11 +3906,20 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var html = `
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
-        <div style="font-weight:800; font-size:16px;">🎓 Module 1: How Computers Talk (Zimbabwe Lesson)</div>
+        <div style="font-weight:800; font-size:16px;">🎓 Module 1: How Computers Talk</div>
         <button onclick="window.closeChalkboard()" style="background:rgba(255,255,255,0.1); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer;">✕ Exit</button>
       </div>
       <div id="chalkboardArea">
         <svg id="chalkboardSvg" viewBox="0 0 1000 600"></svg>
+        
+        <!-- The Drawing Hand -->
+        <div id="chalkHand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+          </svg>
+        </div>
+
         <div id="siriOrbContainer">
           <div class="orb-blob orb-blob-1"></div>
           <div class="orb-blob orb-blob-2"></div>
@@ -3904,8 +3928,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       </div>
       <div id="chalkboardControls">
         <button class="mic-btn" id="micBtn" title="Ask a question">🎤</button>
-        <input type="text" id="chalkboardInput" placeholder="Type a question...">
-        <button class="play-btn" id="chalkboardPlayBtn">▶ Play Lesson</button>
+        <input type="text" id="chalkboardInput" placeholder="Ask the professor a question...">
+        <button class="play-btn" id="chalkboardPlayBtn">▶ Start Learning</button>
       </div>
     </div>
   `;
@@ -3917,12 +3941,15 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var svg = document.getElementById('chalkboardSvg');
   var playBtn = document.getElementById('chalkboardPlayBtn');
   var micBtn = document.getElementById('micBtn');
+  var inputBox = document.getElementById('chalkboardInput');
+  var hand = document.getElementById('chalkHand');
+  
   var isMuted = true;
   var recognition = null;
+  var isSpeaking = false;
 
   window.openChalkboard = function() { 
     document.getElementById('chalkboardOverlay').style.display = 'flex'; 
-    // Force the browser to unlock audio by speaking a silent utterance
     if ('speechSynthesis' in window) {
       var u = new SpeechSynthesisUtterance(' ');
       u.volume = 0;
@@ -3939,38 +3966,41 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   function speak(text, callback) {
     if (isMuted) { if(callback) setTimeout(callback, 1000); return; }
     
-    // Cancel any previous speech
     speechSynthesis.cancel();
+    isSpeaking = true;
     
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
     utterance.pitch = 1.05;
     utterance.onstart = function() { orb.classList.add('orb-speaking'); };
-    utterance.onend = function() { orb.classList.remove('orb-speaking'); if(callback) callback(); };
-    utterance.onerror = function(e) { 
-      console.warn('Speech error:', e);
-      orb.classList.remove('orb-speaking'); 
-      if(callback) callback(); 
-    };
+    utterance.onend = function() { orb.classList.remove('orb-speaking'); isSpeaking = false; if(callback) callback(); };
+    utterance.onerror = function(e) { orb.classList.remove('orb-speaking'); isSpeaking = false; if(callback) callback(); };
     speechSynthesis.speak(utterance);
   }
 
   window.startChalkboardLesson = function() {
     playBtn.style.display = 'none';
-    isMuted = false; // Unmute for the lesson
+    isMuted = false;
     micBtn.title = "Mute Mic";
     
     var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
     
+    // The Orb moves to the top right
+    orb.style.top = '100px';
+    orb.style.left = 'calc(100% - 100px)';
+    orb.style.width = '80px';
+    orb.style.height = '80px';
+    
     var script = [
-      { text: `Hello ${userName}, my name is Professor obliXel. Welcome to Module One: How Computers Talk.`, action: 'clear' },
-      { text: `In this lesson, we will learn how data travels from one computer to another using a real-world Zimbabwe example.`, action: 'drawTitle' },
-      { text: `Imagine you are in Harare, sitting at your computer.`, action: 'drawHarare' },
+      { text: `Hello ${userName}! I am Professor obliXel. Welcome to Module One.`, action: 'none' },
+      { text: `Today, we are going to learn how computers talk to each other.`, action: 'drawTitle' },
+      { text: `By the end of this lesson, you will understand what a router is, and how data travels across the internet. Let's start with something familiar.`, action: 'none' },
+      { text: `Imagine you are sitting in Harare, at your computer.`, action: 'drawHarare' },
       { text: `You want to send a message to your friend in Bulawayo.`, action: 'drawBulawayo' },
-      { text: `You cannot just shout across the country. You need a middleman.`, action: 'none' },
-      { text: `This middleman is called a Router.`, action: 'drawRouter' },
-      { text: `Your message goes to the router, and the router sends it to Bulawayo.`, action: 'drawPaths' },
-      { text: `That is the core of networking. From Harare to Bulawayo, and to the rest of the world. Now you try. Ask me a question below.`, action: 'none' }
+      { text: `You cannot shout across the country. You need a middleman.`, action: 'none' },
+      { text: `This middleman is called a Router. Think of it like a post office.`, action: 'drawRouter' },
+      { text: `Your message goes to the router, and the router reads the address and sends it to Bulawayo.`, action: 'drawPaths' },
+      { text: `That is how the internet works. From Harare, to Bulawayo, to the rest of the world. Do you have any questions?`, action: 'none' }
     ];
 
     var i = 0;
@@ -3978,7 +4008,6 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       if (i >= script.length) return;
       var step = script[i];
       
-      if (step.action === 'clear') svg.innerHTML = '';
       if (step.action === 'drawTitle') {
         svg.innerHTML += `<text x="500" y="100" class="chalk-text" text-anchor="middle" font-size="28" font-family="monospace">How Computers Talk</text>`;
         setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
@@ -3999,26 +4028,43 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   function drawHarare() {
     svg.innerHTML += `<g><rect x="100" y="250" width="140" height="90" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="170" y="300" class="chalk-text" text-anchor="middle" font-size="22" font-family="monospace">Harare</text></g>`;
     setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
+    // Animate hand to Harare (simplified)
+    moveHandTo(170, 295);
   }
   function drawBulawayo() {
     svg.innerHTML += `<g><rect x="760" y="250" width="140" height="90" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="830" y="300" class="chalk-text" text-anchor="middle" font-size="22" font-family="monospace">Bulawayo</text></g>`;
     setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
+    moveHandTo(830, 295);
   }
   function drawRouter() {
     svg.innerHTML += `<g><circle cx="500" cy="295" r="60" stroke="#a78bfa" stroke-width="3" fill="none"/><text x="500" y="305" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">Router</text></g>`;
     setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
+    moveHandTo(500, 295);
   }
   function drawPaths() {
     svg.innerHTML += `<g><line x1="240" y1="295" x2="440" y2="295" stroke="#06b6d4" stroke-width="4" stroke-dasharray="10,5"/><path d="M 430 285 L 440 295 L 430 305" fill="none" stroke="#06b6d4" stroke-width="4"/><line x1="560" y1="295" x2="760" y2="295" stroke="#06b6d4" stroke-width="4" stroke-dasharray="10,5"/><path d="M 750 285 L 760 295 L 750 305" fill="none" stroke="#06b6d4" stroke-width="4"/></g>`;
+    moveHandTo(750, 295);
   }
 
+  // Animate Hand to specific X, Y
+  function moveHandTo(x, y) {
+    hand.style.opacity = '1';
+    // Convert SVG coords to % for CSS
+    var xPct = (x / 1000) * 100;
+    var yPct = (y / 600) * 100;
+    hand.style.left = xPct + '%';
+    hand.style.top = yPct + '%';
+    setTimeout(function() { hand.style.opacity = '0'; }, 1200);
+  }
+
+  // Speech Recognition setup
   if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     recognition = new SpeechRec();
     recognition.continuous = false;
     recognition.interimResults = false;
     recognition.onstart = function() { micBtn.classList.add('recording'); micBtn.classList.remove('muted'); };
-    recognition.onresult = function(event) { var text = event.results[0][0].transcript; document.getElementById('chalkboardInput').value = text; handleStudentQuestion(text); };
+    recognition.onresult = function(event) { var text = event.results[0][0].transcript; inputBox.value = text; handleStudentQuestion(text); };
     recognition.onend = function() { micBtn.classList.remove('recording'); if(isMuted) micBtn.classList.add('muted'); };
   }
 
@@ -4028,16 +4074,34 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     else { micBtn.classList.remove('muted'); if(recognition) { try { recognition.start(); } catch(e){} } }
   });
 
+  // Text Input Composer
+  inputBox.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      var text = inputBox.value;
+      if (text.trim()) {
+        inputBox.value = '';
+        handleStudentQuestion(text);
+      }
+    }
+  });
+
   function handleStudentQuestion(text) {
     if(!text.trim()) return;
     speechSynthesis.cancel();
+    
     svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="#fbbf24">Student: "${text}"</text>`;
     setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
     
     var response = "That is a great question! ";
-    if (text.toLowerCase().includes('router')) response += "A router is like a post office. It receives your message and sends it to the right destination.";
-    else if (text.toLowerCase().includes('harare') || text.toLowerCase().includes('bulawayo')) response += "Yes, data travels from city to city using cables and routers.";
-    else response += "In networking, everything is connected. Data is broken into small packets and sent across the network.";
+    if (text.toLowerCase().includes('router')) {
+      response += "A router is like a post office. It receives your message and sends it to the right destination. Routers connect different networks together.";
+    } else if (text.toLowerCase().includes('harare') || text.toLowerCase().includes('bulawayo')) {
+      response += "Yes, data travels from city to city using cables and routers. It happens in milliseconds.";
+    } else if (text.toLowerCase().includes('internet')) {
+      response += "The internet is a global network of computers connected by cables and routers.";
+    } else {
+      response += "In networking, everything is connected. Data is broken into small packets and sent across the network. What else would you like to know?";
+    }
     
     setTimeout(function() { speak(response); }, 1000);
   }
