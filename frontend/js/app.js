@@ -3884,7 +3884,6 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     #chalkboardInput { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 15px; outline: none; }
     .mic-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.1); color: #fff; font-size: 20px; transition: all 0.3s ease; }
     .mic-btn.recording { background: #ef4444; box-shadow: 0 0 20px rgba(239,68,68,0.6); }
-    .mic-btn.muted { background: rgba(255,255,255,0.05); color: #666; }
     .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; }
   `;
   document.head.appendChild(style);
@@ -3904,7 +3903,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         </div>
       </div>
       <div id="chalkboardControls">
-        <button class="mic-btn muted" id="micBtn">🎤</button>
+        <button class="mic-btn" id="micBtn" title="Ask a question">🎤</button>
         <input type="text" id="chalkboardInput" placeholder="Type a question...">
         <button class="play-btn" id="chalkboardPlayBtn">▶ Play Lesson</button>
       </div>
@@ -3921,40 +3920,78 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var isMuted = true;
   var recognition = null;
 
-  window.openChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'flex'; };
-  window.closeChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'none'; if('speechSynthesis' in window) speechSynthesis.cancel(); if(typeof renderPage === 'function') renderPage('dashboard'); };
+  window.openChalkboard = function() { 
+    document.getElementById('chalkboardOverlay').style.display = 'flex'; 
+    // Force the browser to unlock audio by speaking a silent utterance
+    if ('speechSynthesis' in window) {
+      var u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    }
+  };
+  
+  window.closeChalkboard = function() { 
+    document.getElementById('chalkboardOverlay').style.display = 'none'; 
+    if('speechSynthesis' in window) speechSynthesis.cancel(); 
+    if(typeof renderPage === 'function') renderPage('dashboard'); 
+  };
 
   function speak(text, callback) {
     if (isMuted) { if(callback) setTimeout(callback, 1000); return; }
+    
+    // Cancel any previous speech
+    speechSynthesis.cancel();
+    
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
+    utterance.pitch = 1.05;
     utterance.onstart = function() { orb.classList.add('orb-speaking'); };
     utterance.onend = function() { orb.classList.remove('orb-speaking'); if(callback) callback(); };
+    utterance.onerror = function(e) { 
+      console.warn('Speech error:', e);
+      orb.classList.remove('orb-speaking'); 
+      if(callback) callback(); 
+    };
     speechSynthesis.speak(utterance);
   }
 
   window.startChalkboardLesson = function() {
     playBtn.style.display = 'none';
+    isMuted = false; // Unmute for the lesson
+    micBtn.title = "Mute Mic";
+    
     var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
+    
     var script = [
-      { text: `Hey ${userName}, welcome to Networking. Today, let's learn how computers talk using Zimbabwe!`, action: 'clear' },
+      { text: `Hello ${userName}, my name is Professor obliXel. Welcome to Module One: How Computers Talk.`, action: 'clear' },
+      { text: `In this lesson, we will learn how data travels from one computer to another using a real-world Zimbabwe example.`, action: 'drawTitle' },
       { text: `Imagine you are in Harare, sitting at your computer.`, action: 'drawHarare' },
       { text: `You want to send a message to your friend in Bulawayo.`, action: 'drawBulawayo' },
       { text: `You cannot just shout across the country. You need a middleman.`, action: 'none' },
       { text: `This middleman is called a Router.`, action: 'drawRouter' },
       { text: `Your message goes to the router, and the router sends it to Bulawayo.`, action: 'drawPaths' },
-      { text: `That is how the internet works, from Harare to Bulawayo, and to the rest of the world.`, action: 'none' }
+      { text: `That is the core of networking. From Harare to Bulawayo, and to the rest of the world. Now you try. Ask me a question below.`, action: 'none' }
     ];
+
     var i = 0;
     function playNext() {
       if (i >= script.length) return;
       var step = script[i];
+      
       if (step.action === 'clear') svg.innerHTML = '';
+      if (step.action === 'drawTitle') {
+        svg.innerHTML += `<text x="500" y="100" class="chalk-text" text-anchor="middle" font-size="28" font-family="monospace">How Computers Talk</text>`;
+        setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
+      }
       if (step.action === 'drawHarare') drawHarare();
       if (step.action === 'drawBulawayo') drawBulawayo();
       if (step.action === 'drawRouter') drawRouter();
       if (step.action === 'drawPaths') drawPaths();
-      speak(step.text, function() { i++; setTimeout(playNext, 500); });
+      
+      speak(step.text, function() {
+        i++;
+        setTimeout(playNext, 500);
+      });
     }
     playNext();
   };
@@ -3996,10 +4033,12 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     speechSynthesis.cancel();
     svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="#fbbf24">Student: "${text}"</text>`;
     setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
+    
     var response = "That is a great question! ";
     if (text.toLowerCase().includes('router')) response += "A router is like a post office. It receives your message and sends it to the right destination.";
     else if (text.toLowerCase().includes('harare') || text.toLowerCase().includes('bulawayo')) response += "Yes, data travels from city to city using cables and routers.";
     else response += "In networking, everything is connected. Data is broken into small packets and sent across the network.";
+    
     setTimeout(function() { speak(response); }, 1000);
   }
 
