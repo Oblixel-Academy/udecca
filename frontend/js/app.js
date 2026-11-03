@@ -1072,11 +1072,19 @@ function renderPage(page) {
   
   // Handle bottom nav visibility based on page
   var bottomNav = document.getElementById('mobileBottomNav');
-  if (bottomNav) bottomNav.remove(); // Always remove the old one
+  if (bottomNav) bottomNav.remove();
   
-  if (currentUser && page !== 'landing' && page !== 'login' && page !== 'register' && page !== 'admin') {
+  var adminNav = document.getElementById('adminMobileNav');
+  if (adminNav) adminNav.remove();
+  
+  if (currentUser && page === 'admin') {
+    // Show the Admin mobile nav
+    if (typeof window.renderAdminMobileNav === 'function') {
+      window.renderAdminMobileNav('overview');
+    }
+  } else if (currentUser && page !== 'landing' && page !== 'login' && page !== 'register') {
+    // Show the Student mobile nav
     if (typeof window.renderMobileBottomNav === 'function') {
-      // Render the student bottom nav
       window.renderMobileBottomNav(page);
     }
   }
@@ -3034,6 +3042,48 @@ function renderLogin() {
 // ==================== DASHBOARD v15 (Sidebar + Next Step) ====================
 
 // ==================== MOBILE BOTTOM NAV ====================
+// ==================== ADMIN MOBILE BOTTOM NAV ====================
+function renderAdminMobileNav(activeTab) {
+  var tabs = [
+    { id: 'overview',    icon: 'fa-chart-pie', label: 'Overview' },
+    { id: 'users',       icon: 'fa-users',     label: 'Users' },
+    { id: 'courses',     icon: 'fa-book',      label: 'Courses' },
+    { id: 'vouchers',    icon: 'fa-ticket',    label: 'Vouchers' },
+    { id: 'certificates',icon: 'fa-certificate', label: 'Certs' },
+    { id: 'analytics',   icon: 'fa-chart-line', label: 'Analytics' },
+    { id: 'settings',    icon: 'fa-gear',      label: 'Settings' }
+  ];
+
+  var h = '<nav id="adminMobileNav" style="position:fixed;bottom:0;left:0;right:0;height:64px;background:#0f172a;border-top:1px solid rgba(255,255,255,0.1);z-index:9999;display:flex;align-items:center;overflow-x:auto;padding:0 8px;scrollbar-width:none;">';
+  
+  tabs.forEach(function(t) {
+    var isActive = t.id === activeTab;
+    var color = isActive ? '#a855f7' : '#64748b';
+    var bg = isActive ? 'rgba(168,85,247,0.1)' : 'transparent';
+    
+    h += '<a onclick="window.switchAdminTab(\'' + t.id + '\')" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:70px;cursor:pointer;text-decoration:none;color:' + color + ';background:' + bg + ';border-radius:10px;padding:8px 4px;">';
+    h += '<i class="fa-solid ' + t.icon + '" style="font-size:18px;pointer-events:none;"></i>';
+    h += '<span style="font-size:10px;font-weight:600;pointer-events:none;white-space:nowrap;">' + t.label + '</span>';
+    h += '</a>';
+  });
+  h += '</nav>';
+
+  var existing = document.getElementById('adminMobileNav');
+  if (existing) existing.remove();
+  document.body.insertAdjacentHTML('beforeend', h);
+}
+window.renderAdminMobileNav = renderAdminMobileNav;
+
+// The switchAdminTab function (will be used by the nav)
+window.switchAdminTab = function(tabId) {
+  if (typeof window.showAdminTab === 'function') {
+    window.showAdminTab(tabId);
+    window.renderAdminMobileNav(tabId);
+  } else {
+    console.warn('showAdminTab not defined yet');
+  }
+};
+
 function renderMobileBottomNav(activeTab) {
   var tabs = [
     { id: 'dashboard',    route: 'dashboard',    icon: 'fa-house', label: 'Home' },
@@ -10644,7 +10694,19 @@ console.log('✅ Bulletproof nav delegation attached to document.body');
 // ==================== GLOBAL NAV CLICK HANDLER (DELEGATION) ====================
 document.addEventListener('click', function(e) {
   // Ignore clicks inside the mobile bottom nav
-  if (e.target.closest('#mobileBottomNav')) return;
+  if (e.target.closest('#mobileBottomNav') || e.target.closest('#adminMobileNav')) return;
+  
+  // Handle admin sidebar nav clicks
+  var adminNav = e.target.closest('[data-admin-nav]');
+  if (adminNav) {
+    e.preventDefault();
+    e.stopPropagation();
+    var tabId = adminNav.getAttribute('data-admin-nav');
+    if (typeof window.switchAdminTab === 'function') {
+      window.switchAdminTab(tabId);
+    }
+    return;
+  }
   
   // Find the closest clickable element
   var target = e.target.closest('a, button, [data-nav]');
