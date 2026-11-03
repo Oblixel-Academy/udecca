@@ -875,6 +875,9 @@ function updateAuthUI() {
     if (hamburgerBtn) hamburgerBtn.style.display = 'block';
     const navbarLogo = document.getElementById('navbarLogo');
     if (navbarLogo) navbarLogo.style.display = 'none';
+    if (typeof window.renderMobileBottomNav === 'function') {
+      window.renderMobileBottomNav('dashboard'); // Default to dashboard tab
+    }
     if (currentUser.role === 'admin' || currentUser.isMainAdmin) {
       if (adminLink) { adminLink.classList.remove('hidden'); adminLink.style.display = 'flex'; }
       if (adminLinkMobile) { adminLinkMobile.classList.remove('hidden'); adminLinkMobile.style.display = 'block'; }
@@ -1047,7 +1050,18 @@ function renderPage(page) {
   else if (page === 'exams') renderExams();
   else if (page === 'certificates') renderCertificates();
   else if (page === 'profile') renderProfile();
-  else if (page === 'admin') renderAdmin();
+  else if (page === 'admin') { 
+    try { 
+      if (typeof renderAdmin === 'function') {
+        renderAdmin(); 
+      } else {
+        document.getElementById('app-root').innerHTML = '<div style="padding:40px;text-align:center;"><h2>Admin Panel Loading...</h2><p>The admin module is still loading. Please try again.</p></div>';
+      }
+    } catch(e) { 
+      console.error('Admin error:', e); 
+      document.getElementById('app-root').innerHTML = '<div style="padding:40px;text-align:center;color:red;"><h2>Admin Error</h2><p>' + e.message + '</p></div>';
+    } 
+  }
   else if (page === 'community') renderCommunity();
   else if (page === 'login') renderLogin();
   else if (page === 'register') renderRegister();
@@ -10547,4 +10561,29 @@ document.addEventListener('click', function(e) {
     };
   }
 })();
+
+
+// ==================== BULLETPROOF NAV CLICK DELEGATION ====================
+document.addEventListener('click', function(e) {
+  // Check if the clicked element (or its parent) has the data-nav attribute
+  var link = e.target.closest('[data-nav]');
+  
+  if (!link) return;
+  
+  // Ignore if it's inside the mobile menu and the menu is closed (though it shouldn't be)
+  e.preventDefault();
+  e.stopPropagation();
+  
+  var target = link.getAttribute('data-nav');
+  console.log('🔀 Nav clicked:', target);
+  
+  if (target && typeof window.renderPage === 'function') {
+    // Close mobile menu if open
+    var mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenu) mobileMenu.classList.add('hidden');
+    
+    window.renderPage(target);
+  }
+});
+console.log('✅ Bulletproof nav delegation attached to document.body');
 
