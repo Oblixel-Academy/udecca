@@ -3872,17 +3872,15 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     #chalkboardArea { flex: 1; position: relative; overflow: hidden; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     
-    .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; opacity: 0; transition: opacity 0.5s ease; }
+    /* SVG Animations */
+    .chalk-group { opacity: 0; transition: opacity 0.8s ease-in-out, transform 0.8s ease; transform: scale(0.95); }
+    .chalk-group.visible { opacity: 1; transform: scale(1); }
+    .chalk-group.fading { opacity: 0; transform: scale(0.9); }
     
-    /* The 3D Pen Hand */
-    #penHand { 
-      position: absolute; width: 80px; height: 80px; pointer-events: none; 
-      opacity: 0; z-index: 20;
-      transform: translate(-10%, -80%); /* Position the pen tip at the coordinate */
-      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
-      transition: top 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), left 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
-    }
-
+    .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; }
+    .chalk-line { stroke: #06b6d4; stroke-width: 4; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.5s ease-in-out; }
+    .chalk-line.draw { stroke-dashoffset: 0; }
+    
     /* The Siri Orb */
     #siriOrbContainer { 
       position: absolute; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; 
@@ -3916,18 +3914,6 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       </div>
       <div id="chalkboardArea">
         <svg id="chalkboardSvg" viewBox="0 0 1000 600"></svg>
-        
-        <!-- The 3D Pen Hand -->
-        <div id="penHand">
-          <svg viewBox="0 0 100 100" fill="none">
-            <!-- Hand -->
-            <path d="M 30 90 L 50 50 L 80 30" stroke="#fcd34d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="80" cy="30" r="6" fill="#fcd34d" />
-            <!-- Pen -->
-            <path d="M 70 40 L 90 20" stroke="#111" stroke-width="6" stroke-linecap="round" />
-          </svg>
-        </div>
-
         <div id="siriOrbContainer">
           <div class="orb-blob orb-blob-1"></div>
           <div class="orb-blob orb-blob-2"></div>
@@ -3952,7 +3938,6 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var micBtn = document.getElementById('micBtn');
   var sendBtn = document.getElementById('sendBtn');
   var inputBox = document.getElementById('chalkboardInput');
-  var penHand = document.getElementById('penHand');
   
   var isMuted = true;
 
@@ -3993,21 +3978,32 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     orb.style.width = '60px';
     orb.style.height = '60px';
     
-    // FIXED SCRIPT (No accidental clear)
+    // The Choreography Script
     var script = [
-      { text: `Hello ${userName}. Welcome to Networking. Today, we learn how the internet works.`, action: 'clear' },
-      { text: `First, what is a network? It is two or more computers connected together.`, action: 'drawNetworkTitle' },
-      { text: `Imagine two PCs in the same room.`, action: 'drawTwoPCs' },
-      { text: `But what if they are far apart? Like Harare and Bulawayo.`, action: 'drawCities' },
-      { text: `You cannot shout across the country. You need a Router.`, action: 'drawRouter' },
-      { text: `The router reads the address and sends the data down the right path.`, action: 'drawPaths' },
-      { text: `Now imagine you want to visit Google. You type a Domain name: google.com.`, action: 'drawDomain' },
-      { text: `Computers don't understand names. They need numbers called IP addresses.`, action: 'drawDNS' },
-      { text: `So, a DNS server translates the name into the IP address. Like a phonebook.`, action: 'none' },
-      { text: `When you send a message, it breaks into small packets.`, action: 'drawStickman' },
-      { text: `These packets travel through the router and cables.`, action: 'drawPathToServer' },
-      { text: `The server receives them and sends a response back to you.`, action: 'drawResponse' },
-      { text: `That is networking. Routers, Domains, and Packets. What questions do you have?`, action: 'none' }
+      // Step 1: Intro (Board Empty)
+      { speech: `Hello ${userName}. Welcome to Networking. Today, we learn how the internet works.`, action: 'clear' },
+      
+      // Step 2: The Network Concept
+      { speech: `First, what is a network? It is two or more computers connected together.`, action: 'drawNetwork' },
+      { speech: `If I have two PCs in a room, connected by a cable, that is a local network.`, action: 'none' },
+      
+      // Step 3: Wide Area Network
+      { speech: `But what if the computers are far apart? Like Harare and Bulawayo.`, action: 'clear' },
+      { speech: `You cannot shout across 400 kilometers.`, action: 'drawCities' },
+      
+      // Step 4: The Router
+      { speech: `So, you need a Router. A router is like a post office. It reads the address and sends the data down the right path.`, action: 'drawRouter' },
+      { speech: `Your message goes to the router, and the router sends it to Bulawayo.`, action: 'drawPaths' },
+      
+      // Step 5: Domains & DNS
+      { speech: `Now imagine you want to visit Google. You type a name, like google.com.`, action: 'clear' },
+      { speech: `But computers do not understand names. They only understand numbers called IP addresses.`, action: 'drawDNS' },
+      { speech: `A DNS server is like a phonebook. It translates google.com into the IP address.`, action: 'none' },
+      
+      // Step 6: Packets & Real world
+      { speech: `When you send a message, it breaks into small pieces called packets.`, action: 'clear' },
+      { speech: `These packets travel through routers, across the ocean cables, to the server.`, action: 'drawPackets' },
+      { speech: `The server reassembles them and sends a reply back to you. That is networking.`, action: 'none' }
     ];
 
     var i = 0;
@@ -4015,21 +4011,17 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       if (i >= script.length) return;
       var step = script[i];
       
-      // Clear only on the first step
-      if (step.action === 'clear') svg.innerHTML = '';
-      
-      if (step.action === 'drawNetworkTitle') drawText(500, 100, "What is a Network?", 32);
-      if (step.action === 'drawTwoPCs') { drawPC(200, 300, "PC 1"); drawPC(800, 300, "PC 2"); drawLine(260, 340, 740, 340, "#06b6d4"); }
-      if (step.action === 'drawCities') { drawPC(150, 300, "Harare"); drawPC(850, 300, "Bulawayo"); }
-      if (step.action === 'drawRouter') drawRouter(500, 300);
-      if (step.action === 'drawPaths') { drawLine(210, 340, 450, 340, "#a78bfa"); drawLine(550, 340, 790, 340, "#a78bfa"); }
-      if (step.action === 'drawDomain') drawText(500, 100, "google.com", 32);
+      // Trigger Action
+      if (step.action === 'clear') fadeOutAll();
+      if (step.action === 'drawNetwork') drawNetwork();
+      if (step.action === 'drawCities') drawCities();
+      if (step.action === 'drawRouter') drawRouter();
+      if (step.action === 'drawPaths') drawPaths();
       if (step.action === 'drawDNS') drawDNS();
-      if (step.action === 'drawStickman') drawStickman();
-      if (step.action === 'drawPathToServer') drawPathToServer();
-      if (step.action === 'drawResponse') drawResponse();
+      if (step.action === 'drawPackets') drawPackets();
       
-      speak(step.text, function() {
+      // Speak and wait for it to finish before next step
+      speak(step.speech, function() {
         i++;
         setTimeout(playNext, 500);
       });
@@ -4037,80 +4029,130 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     playNext();
   };
 
-  // Drawing Helpers
-  function drawText(x, y, text, size) {
-    svg.innerHTML += `<text x="${x}" y="${y}" class="chalk-text" text-anchor="middle" font-size="${size}" font-family="monospace">${text}</text>`;
-    movePen(x, y); fadeInText();
-  }
+  // --- DRAWING FUNCTIONS ---
   
-  function drawPC(x, y, label) {
-    svg.innerHTML += `<g><rect x="${x-60}" y="${y-40}" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="${x}" y="${y+5}" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">${label}</text></g>`;
-    movePen(x, y); fadeInText();
-  }
-  
-  function drawRouter(x, y) {
-    svg.innerHTML += `<g><circle cx="${x}" cy="${y}" r="50" stroke="#a78bfa" stroke-width="3" fill="none"/><text x="${x}" y="${y+5}" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Router</text></g>`;
-    movePen(x, y); fadeInText();
+  function fadeOutAll() {
+    var groups = svg.querySelectorAll('.chalk-group');
+    groups.forEach(g => {
+      g.classList.remove('visible');
+      g.classList.add('fading');
+    });
+    setTimeout(() => { svg.innerHTML = ''; }, 800);
   }
 
-  function drawLine(x1, y1, x2, y2, color) {
-    svg.innerHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="4" stroke-dasharray="10,5"/>`;
-    movePen(x2, y2); fadeInText();
+  function createGroup(id) {
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute('class', 'chalk-group');
+    g.setAttribute('id', 'group-' + id);
+    svg.appendChild(g);
+    // Trigger animation
+    setTimeout(() => g.classList.add('visible'), 50);
+    return g;
+  }
+
+  function drawNetwork() {
+    var g1 = createGroup('pc1');
+    g1.innerHTML = `
+      <rect x="150" y="250" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/>
+      <text x="210" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">PC 1</text>
+    `;
+    
+    var g2 = createGroup('pc2');
+    g2.innerHTML = `
+      <rect x="730" y="250" width="120" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/>
+      <text x="790" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">PC 2</text>
+    `;
+    
+    var g3 = createGroup('line1');
+    g3.innerHTML = `<line x1="270" y1="290" x2="730" y2="290" class="chalk-line" />`;
+    setTimeout(() => g3.querySelector('.chalk-line').classList.add('draw'), 500);
   }
 
   function drawCities() {
-    drawPC(150, 250, "Harare"); drawPC(850, 250, "Bulawayo"); movePen(500, 250);
+    // Drawn as real PC monitors
+    var g1 = createGroup('harare');
+    g1.innerHTML = `
+      <rect x="100" y="200" width="140" height="90" rx="6" stroke="#fff" stroke-width="3" fill="none"/>
+      <rect x="150" y="290" width="40" height="20" fill="#fff"/>
+      <text x="170" y="255" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">Harare</text>
+    `;
+    
+    var g2 = createGroup('bulawayo');
+    g2.innerHTML = `
+      <rect x="760" y="200" width="140" height="90" rx="6" stroke="#fff" stroke-width="3" fill="none"/>
+      <rect x="810" y="290" width="40" height="20" fill="#fff"/>
+      <text x="830" y="255" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">Bulawayo</text>
+    `;
   }
 
-  function drawDomain() {
-    svg.innerHTML += `<text x="500" y="200" class="chalk-text" text-anchor="middle" font-size="28" font-family="monospace">google.com</text>`;
-    fadeInText(); movePen(500, 200);
+  function drawRouter() {
+    // Drawn as an actual router (box with antennas)
+    var g = createGroup('router');
+    g.innerHTML = `
+      <rect x="420" y="300" width="160" height="60" rx="10" stroke="#fff" stroke-width="3" fill="none"/>
+      <line x1="440" y1="300" x2="440" y2="260" stroke="#fff" stroke-width="3"/>
+      <line x1="560" y1="300" x2="560" y2="260" stroke="#fff" stroke-width="3"/>
+      <circle cx="500" cy="330" r="15" stroke="#a78bfa" stroke-width="3" fill="none"/>
+      <text x="500" y="390" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Router</text>
+    `;
+  }
+
+  function drawPaths() {
+    var g = createGroup('paths');
+    g.innerHTML = `
+      <line x1="240" y1="245" x2="420" y2="320" class="chalk-line" stroke="#a78bfa"/>
+      <line x1="580" y1="320" x2="760" y2="245" class="chalk-line" stroke="#a78bfa"/>
+    `;
+    setTimeout(() => {
+      g.querySelectorAll('.chalk-line').forEach(l => l.classList.add('draw'));
+    }, 100);
   }
 
   function drawDNS() {
-    svg.innerHTML += `<g><rect x="350" y="350" width="300" height="60" rx="8" stroke="#a78bfa" stroke-width="3" fill="none"/><text x="500" y="385" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">DNS Server (Phonebook)</text></g>`;
-    fadeInText(); movePen(500, 380);
-  }
-
-  function drawStickman() {
-    svg.innerHTML += `
-      <g stroke="#fff" stroke-width="3" fill="none">
-        <circle cx="150" cy="450" r="20" />
-        <line x1="150" y1="470" x2="150" y2="510" />
-        <line x1="150" y1="490" x2="130" y2="500" />
-        <line x1="150" y1="490" x2="170" y2="500" />
-        <line x1="150" y1="510" x2="130" y2="530" />
-        <line x1="150" y1="510" x2="170" y2="530" />
-      </g>
+    var g = createGroup('dns');
+    g.innerHTML = `
+      <text x="500" y="150" class="chalk-text" text-anchor="middle" font-size="32" font-family="monospace">google.com</text>
+      <text x="500" y="200" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace">(Domain Name)</text>
+      <rect x="350" y="350" width="300" height="80" rx="8" stroke="#06b6d4" stroke-width="3" fill="none"/>
+      <text x="500" y="395" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace">DNS Server</text>
+      <line x1="500" y1="220" x2="500" y2="350" class="chalk-line" stroke="#06b6d4"/>
     `;
-    drawPC(220, 490, "User");
-    movePen(150, 450); fadeInText();
+    setTimeout(() => g.querySelector('.chalk-line').classList.add('draw'), 500);
   }
 
-  function drawPathToServer() {
-    svg.innerHTML += `<line x1="350" y1="480" x2="450" y2="480" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5,5"/>`;
-    svg.innerHTML += `<g><rect x="700" y="420" width="100" height="80" rx="8" stroke="#fff" stroke-width="3" fill="none"/><text x="750" y="460" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace">Server</text></g>`;
-    fadeInText(); movePen(750, 460);
-  }
+  function drawPackets() {
+    var g = createGroup('packets');
+    // Draw a stickman
+    g.innerHTML = `
+      <circle cx="150" cy="400" r="30" stroke="#fff" stroke-width="3" fill="none" />
+      <line x1="150" y1="430" x2="150" y2="480" stroke="#fff" stroke-width="3" />
+      <line x1="150" y1="450" x2="120" y2="470" stroke="#fff" stroke-width="3" />
+      <line x1="150" y1="450" x2="180" y2="470" stroke="#fff" stroke-width="3" />
+      <line x1="150" y1="480" x2="130" y2="520" stroke="#fff" stroke-width="3" />
+      <line x1="150" y1="480" x2="170" y2="520" stroke="#fff" stroke-width="3" />
+      <text x="150" y="560" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace">User</text>
+    `;
+    
+    // Draw the server
+    var g2 = createGroup('server');
+    g2.innerHTML = `
+      <rect x="750" y="380" width="120" height="140" rx="6" stroke="#fff" stroke-width="3" fill="none"/>
+      <line x1="770" y1="410" x2="850" y2="410" stroke="#fff" stroke-width="3"/>
+      <line x1="770" y1="440" x2="850" y2="440" stroke="#fff" stroke-width="3"/>
+      <line x1="770" y1="470" x2="850" y2="470" stroke="#fff" stroke-width="3"/>
+      <text x="810" y="550" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace">Server</text>
+    `;
 
-  function drawResponse() {
-    svg.innerHTML += `<line x1="700" y1="500" x2="350" y2="500" stroke="#10b981" stroke-width="3" stroke-dasharray="5,5"/>`;
-    svg.innerHTML += `<text x="500" y="520" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace" fill="#10b981">Response</text>`;
-    fadeInText(); movePen(500, 520);
-  }
-
-  function fadeInText() {
-    setTimeout(function() { svg.querySelectorAll('.chalk-text').forEach(function(el) { el.style.opacity = '1'; }); }, 100);
-  }
-
-  // Move the Pen Hand
-  function movePen(x, y) {
-    penHand.style.opacity = '1';
-    var xPct = (x / 1000) * 100;
-    var yPct = (y / 600) * 100;
-    penHand.style.left = xPct + '%';
-    penHand.style.top = yPct + '%';
-    setTimeout(function() { penHand.style.opacity = '0'; }, 1200);
+    // Draw packets (small boxes)
+    var g3 = createGroup('packet-flow');
+    g3.innerHTML = `
+      <rect x="250" y="460" width="20" height="15" fill="#06b6d4" />
+      <rect x="350" y="460" width="20" height="15" fill="#06b6d4" />
+      <rect x="450" y="460" width="20" height="15" fill="#06b6d4" />
+      <rect x="550" y="460" width="20" height="15" fill="#06b6d4" />
+      <rect x="650" y="460" width="20" height="15" fill="#06b6d4" />
+      <text x="500" y="500" class="chalk-text" text-anchor="middle" font-size="16" font-family="monospace" fill="#06b6d4">Data Packets</text>
+    `;
   }
 
   // Mic setup
@@ -4143,8 +4185,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
   function handleStudentQuestion(text) {
     speechSynthesis.cancel();
-    svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="#fbbf24">Student: "${text}"</text>`;
-    fadeInText();
+    var g = createGroup('student-q');
+    g.innerHTML = `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="#fbbf24">Student: "${text}"</text>`;
     
     var response = "That is a great question! ";
     if (text.toLowerCase().includes('router')) response += "A router is like a post office. It receives your message and sends it to the right destination. Routers connect different networks together.";
