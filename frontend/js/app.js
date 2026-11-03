@@ -3991,7 +3991,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     #chalkboardControls { height: 80px; padding: 0 24px; background: #12131a; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; }
     #chalkboardInput { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 15px; outline: none; }
     .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; }
+    .send-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
     .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .offline-banner { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none; }
   `;
   document.head.appendChild(style);
 
@@ -3999,6 +4001,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
         <div style="font-weight:800; font-size:16px;">🎓 Professor Carlos — Live AI Classroom</div>
+        <div class="offline-banner" id="offlineBanner">📡 Lecture Mode: Network is busy</div>
         <button onclick="window.closeChalkboard()" style="background:rgba(255,255,255,0.1); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer;">✕ Exit</button>
       </div>
       <div id="chalkboardArea">
@@ -4025,10 +4028,24 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var playBtn = document.getElementById('chalkboardPlayBtn');
   var sendBtn = document.getElementById('sendBtn');
   var inputBox = document.getElementById('chalkboardInput');
+  var offlineBanner = document.getElementById('offlineBanner');
+  
   var conversationHistory = [];
+  var isOffline = false;
 
   window.openChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'flex'; };
   window.closeChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'none'; speechSynthesis.cancel(); if(typeof renderPage === 'function') renderPage('dashboard'); };
+
+  function setOfflineMode(script) {
+    isOffline = true;
+    offlineBanner.style.display = 'block';
+    inputBox.disabled = true;
+    inputBox.placeholder = 'Live Q&A disabled. Please listen to the lecture.';
+    sendBtn.disabled = true;
+    sendBtn.title = 'Live Q&A unavailable';
+    playBtn.textContent = '▶ Start Lecture';
+    return script;
+  }
 
   function speak(text, callback) {
     speechSynthesis.cancel();
@@ -4039,26 +4056,69 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     speechSynthesis.speak(utterance);
   }
 
-  window.startChalkboardLesson = function() {
+  window.startChalkboardLesson = async function() {
     playBtn.style.display = 'none';
-    var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
     
-    var intro = `Hello ${userName}! I am Professor Carlos. I am your personal AI tutor. Today, we are going to learn how networks work. Ask me any question, and I will draw it on the board for you.`;
-    
-    speak(intro);
-    
-    svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="28" font-family="monospace" opacity="1">Welcome, ${userName}.</text>`;
+    // Check status
+    try {
+      var statusRes = await fetch('/api/tutor/status');
+      var statusData = await statusRes.json();
+      
+      if (statusData.status === 'offline') {
+        // Offline mode: play the full curriculum
+        var script = setOfflineMode(statusData.script);
+        var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
+        
+        speak(`Hello ${userName}. The network is a bit busy, so we will learn from the lecture. Let's begin.`);
+        
+        setTimeout(function() {
+          playScript(script, 0);
+        }, 3000);
+      } else {
+        // Online mode: intro + enable live Q&A
+        var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
+        speak(`Hello ${userName}! I am Professor Carlos. Ask me anything, and I will draw it.`);
+      }
+    } catch (e) {
+      console.error('Status check failed:', e);
+      // If status check fails, assume offline
+      playBtn.click();
+    }
   };
 
+  function playScript(script, index) {
+    if (index >= script.length) {
+      svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace" fill="#fbbf24">End of lecture. Thank you.</text>`;
+      return;
+    }
+
+    var step = script[index];
+    
+    // Execute board actions
+    if (step.board_actions) {
+      renderBoard(step.board_actions);
+    }
+    
+    // Speak the text
+    speak(step.speech, function() {
+      // If pause, wait then continue
+      var delay = step.pause || 800;
+      setTimeout(function() {
+        playScript(script, index + 1);
+      }, delay);
+    });
+  }
+
+  // Live Q&A
   sendBtn.addEventListener('click', handleQuestion);
   inputBox.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleQuestion(); });
 
   function handleQuestion() {
+    if (isOffline) return;
     var text = inputBox.value.trim();
     if (!text) return;
     inputBox.value = '';
     
-    // Show thinking state
     svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" opacity="1">Thinking...</text>`;
     orb.classList.add('orb-speaking');
 
@@ -4071,18 +4131,21 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     })
     .then(res => res.json())
     .then(data => {
-      if (data.error) throw new Error(data.error);
+      if (data.error === 'AI_UNAVAILABLE') {
+        setOfflineMode(data.script);
+        var script = data.script;
+        speak('The network is busy. Let me teach you from the lecture instead.');
+        setTimeout(function() { playScript(script, 0); }, 3000);
+        return;
+      }
       
       conversationHistory.push({ role: 'user', content: text });
       conversationHistory.push({ role: 'assistant', content: JSON.stringify(data) });
       
       orb.classList.remove('orb-speaking');
-      
-      // Draw and Speak
       renderBoard(data.board_actions);
       speak(data.speech);
       
-      // Save history
       if (conversationHistory.length > 10) conversationHistory = conversationHistory.slice(-10);
     })
     .catch(err => {
@@ -4091,11 +4154,14 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     });
   }
 
+  // Render Board
   function renderBoard(actions) {
-    if (!actions || actions.length === 0) return;
-    svg.innerHTML = ''; // Clear board
-
+    if (!actions) return;
+    if (actions[0] && actions[0].type === 'clear') svg.innerHTML = '';
+    
     actions.forEach((act, i) => {
+      if (act.type === 'clear') return;
+      
       setTimeout(() => {
         if (act.type === 'spawn') {
           var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -4118,29 +4184,29 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           svg.appendChild(g);
           setTimeout(() => { g.classList.add('visible'); g.querySelector('.chalk-line').classList.add('draw'); }, 50);
         }
-      }, i * 500); // Stagger drawings by 500ms
+      }, i * 600);
     });
   }
 
-  // --- SVG ASSET LIBRARY ---
+  // SVG ASSET LIBRARY
   function getAssetSvg(type, x, y) {
     if (type === 'pc') {
-      return `<rect x="${x-60}" y="${y-40}" width="120" height="80" rx="6" stroke="#fff" stroke-width="3" fill="none"/><rect x="${x-20}" y="${y+40}" width="40" height="15" fill="#fff"/>`;
+      return `<rect x="${x-60}" y="${y-40}" width="120" height="80" rx="6" stroke="#06b6d4" stroke-width="3" fill="rgba(6,182,212,0.1)"/><rect x="${x-20}" y="${y+40}" width="40" height="15" fill="#06b6d4"/><circle cx="${x}" cy="${y}" r="8" fill="#06b6d4"/>`;
     }
     if (type === 'server') {
-      return `<rect x="${x-40}" y="${y-60}" width="80" height="120" rx="6" stroke="#fff" stroke-width="3" fill="none"/><line x1="${x-20}" y1="${y-30}" x2="${x+20}" y2="${y-30}" stroke="#fff" stroke-width="3"/><line x1="${x-20}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#fff" stroke-width="3"/><line x1="${x-20}" y1="${y+30}" x2="${x+20}" y2="${y+30}" stroke="#fff" stroke-width="3"/>`;
+      return `<rect x="${x-40}" y="${y-60}" width="80" height="120" rx="6" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,0.1)"/><line x1="${x-20}" y1="${y-30}" x2="${x+20}" y2="${y-30}" stroke="#a78bfa" stroke-width="3"/><line x1="${x-20}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#a78bfa" stroke-width="3"/><line x1="${x-20}" y1="${y+30}" x2="${x+20}" y2="${y+30}" stroke="#a78bfa" stroke-width="3"/>`;
     }
     if (type === 'router') {
-      return `<rect x="${x-60}" y="${y-20}" width="120" height="40" rx="8" stroke="#a78bfa" stroke-width="3" fill="none"/><line x1="${x-40}" y1="${y-20}" x2="${x-40}" y2="${y-50}" stroke="#fff" stroke-width="3"/><line x1="${x+40}" y1="${y-20}" x2="${x+40}" y2="${y-50}" stroke="#fff" stroke-width="3"/>`;
+      return `<rect x="${x-60}" y="${y-20}" width="120" height="40" rx="8" stroke="#fbbf24" stroke-width="3" fill="rgba(251,191,36,0.1)"/><line x1="${x-40}" y1="${y-20}" x2="${x-40}" y2="${y-50}" stroke="#fbbf24" stroke-width="3"/><line x1="${x+40}" y1="${y-20}" x2="${x+40}" y2="${y-50}" stroke="#fbbf24" stroke-width="3"/>`;
     }
-    if (type === 'stickman' || type === 'user') {
-      return `<circle cx="${x}" cy="${y-40}" r="20" stroke="#fff" stroke-width="3" fill="none"/><line x1="${x}" y1="${y-20}" x2="${x}" y2="${y+30}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x-20}" y2="${y+20}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x+20}" y2="${y+20}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x-15}" y2="${y+60}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x+15}" y2="${y+60}" stroke="#fff" stroke-width="3"/>`;
+    if (type === 'user' || type === 'stickman') {
+      return `<circle cx="${x}" cy="${y-40}" r="20" stroke="#10b981" stroke-width="3" fill="rgba(16,185,129,0.1)"/><line x1="${x}" y1="${y-20}" x2="${x}" y2="${y+30}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x-20}" y2="${y+20}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x+20}" y2="${y+20}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x-15}" y2="${y+60}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x+15}" y2="${y+60}" stroke="#10b981" stroke-width="3"/>`;
     }
     if (type === 'cloud') {
-      return `<path d="M ${x-50} ${y+10} Q ${x-50} ${y-30} ${x-20} ${y-30} Q ${x-10} ${y-60} ${x+20} ${y-40} Q ${x+50} ${y-50} ${x+50} ${y-10} Q ${x+70} ${y-10} ${x+70} ${y+10} Z" stroke="#06b6d4" stroke-width="3" fill="none"/>`;
+      return `<path d="M ${x-50} ${y+10} Q ${x-50} ${y-30} ${x-20} ${y-30} Q ${x-10} ${y-60} ${x+20} ${y-40} Q ${x+50} ${y-50} ${x+50} ${y-10} Q ${x+70} ${y-10} ${x+70} ${y+10} Z" stroke="#ec4899" stroke-width="3" fill="rgba(236,72,153,0.1)"/>`;
     }
     if (type === 'lock') {
-      return `<rect x="${x-20}" y="${y-10}" width="40" height="30" rx="4" stroke="#fbbf24" stroke-width="3" fill="none"/><path d="M ${x-12} ${y-10} L ${x-12} ${y-25} A 12 12 0 0 1 ${x+12} ${y-25} L ${x+12} ${y-10}" stroke="#fbbf24" stroke-width="3" fill="none"/>`;
+      return `<rect x="${x-20}" y="${y-10}" width="40" height="30" rx="4" stroke="#fbbf24" stroke-width="3" fill="rgba(251,191,36,0.15)"/><path d="M ${x-12} ${y-10} L ${x-12} ${y-25} A 12 12 0 0 1 ${x+12} ${y-25} L ${x+12} ${y-10}" stroke="#fbbf24" stroke-width="3" fill="none"/>`;
     }
     if (type === 'packet') {
       return `<rect x="${x-15}" y="${y-15}" width="30" height="30" fill="#06b6d4"/><text x="${x}" y="${y+5}" fill="#fff" font-size="10" font-family="monospace" text-anchor="middle">PKT</text>`;
