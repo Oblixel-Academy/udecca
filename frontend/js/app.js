@@ -1041,7 +1041,16 @@ function renderPage(page) {
   } catch (e) {}
 
   if (currentUser && page === 'landing') { page = 'dashboard'; }
-  currentPage = page;
+    currentPage = page;
+  
+  // Always show the bottom nav if the user is logged in
+  if (currentUser && typeof window.renderMobileBottomNav === 'function') {
+    // Map page to active tab
+    var activeTab = page;
+    if (page === 'library' || page === 'courses') activeTab = 'courses';
+    if (page === 'exams') activeTab = 'certificates'; // Or whatever tab you want
+    window.renderMobileBottomNav(activeTab);
+  }
   debugLog(`Rendering page: ${page}`);
   if (page === 'landing') renderLandingPage();
   else if (page === 'dashboard') renderDashboard();
@@ -2517,6 +2526,8 @@ window.openBookCheckout = function(bookId, priceTag) {
 
 function renderLandingPage() {
   document.body.classList.add('landing-mode');
+  var nav = document.getElementById('mobileBottomNav');
+  if (nav) nav.remove();
   var __nav = document.getElementById('mobileBottomNav'); if (__nav) __nav.remove();
   console.log('🏠 Rendering landing page with', coursesData.length, 'courses');
   const root = document.getElementById('app-root');
@@ -2995,7 +3006,9 @@ function renderMobileBottomNav(activeTab) {
   ];
 
   // Add admin tab only if user is admin
-  if (currentUser && (currentUser.role === 'admin' || currentUser.isMainAdmin)) {
+    // Add admin tab only if user is admin
+  var isAdmin = currentUser && (currentUser.role === 'admin' || currentUser.isMainAdmin);
+  if (isAdmin) {
     tabs.push({ id: 'admin', icon: 'fa-crown', label: 'Admin' });
   }
 
@@ -10340,7 +10353,9 @@ async function __obliXelBoot__() {
     }
     updateAuthUI();
     // HARD GUARANTEE: Force admin links visible
-    if (currentUser && (currentUser.role === 'admin' || currentUser.isMainAdmin)) {
+      // Add admin tab only if user is admin
+  var isAdmin = currentUser && (currentUser.role === 'admin' || currentUser.isMainAdmin);
+  if (isAdmin) {
       setTimeout(function() {
         var al = document.getElementById('admin-nav-link');
         var alm = document.getElementById('admin-nav-link-mobile');
