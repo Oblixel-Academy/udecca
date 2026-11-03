@@ -3036,27 +3036,26 @@ function renderLogin() {
 // ==================== MOBILE BOTTOM NAV ====================
 function renderMobileBottomNav(activeTab) {
   var tabs = [
-    { id: 'dashboard',    icon: 'fa-house', label: 'Home' },
-    { id: 'courses',      icon: 'fa-book',  label: 'Courses' },
-    { id: 'certificates', icon: 'fa-award', label: 'Certs' },
-    { id: 'community',    icon: 'fa-users', label: 'Social' },
-    { id: 'profile',      icon: 'fa-user',  label: 'Me' }
+    { id: 'dashboard',    route: 'dashboard',    icon: 'fa-house', label: 'Home' },
+    { id: 'courses',      route: 'courses',      icon: 'fa-book',  label: 'Courses' },
+    { id: 'certificates', route: 'certificates', icon: 'fa-award', label: 'Certs' },
+    { id: 'community',    route: 'community',    icon: 'fa-users', label: 'Social' },
+    { id: 'profile',      route: 'profile',      icon: 'fa-user',  label: 'Me' }
   ];
 
-  // Add admin tab only if user is admin
-    // Add admin tab only if user is admin
-  var isAdmin = currentUser && (currentUser.role === 'admin' || currentUser.isMainAdmin);
-  if (isAdmin) {
-    tabs.push({ id: 'admin', icon: 'fa-crown', label: 'Admin' });
+  if (currentUser && (currentUser.role === 'admin' || currentUser.isMainAdmin)) {
+    tabs.push({ id: 'admin', route: 'admin', icon: 'fa-crown', label: 'Admin' });
   }
 
   var h = '<nav id="mobileBottomNav" style="display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:#0f172a;border-top:1px solid rgba(255,255,255,0.1);z-index:9999;justify-content:space-around;align-items:center;padding:0 8px;">';
+  
   tabs.forEach(function(t) {
     var isActive = t.id === activeTab;
     var color = isActive ? '#a855f7' : '#64748b';
-    h += '<a data-nav="' + t.id + '" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;cursor:pointer;text-decoration:none;color:' + color + ';">';
-    h += '<i class="fa-solid ' + t.icon + '" style="font-size:18px;"></i>';
-    h += '<span style="font-size:10px;font-weight:600;">' + t.label + '</span>';
+    // Use inline onclick directly on the A tag
+    h += '<a onclick="window.renderPage(' + String.fromCharCode(39) + t.route + String.fromCharCode(39) + ')" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;cursor:pointer;text-decoration:none;color:' + color + ';">';
+    h += '<i class="fa-solid ' + t.icon + '" style="font-size:18px;pointer-events:none;"></i>';
+    h += '<span style="font-size:10px;font-weight:600;pointer-events:none;">' + t.label + '</span>';
     h += '</a>';
   });
   h += '</nav>';
@@ -10644,6 +10643,9 @@ console.log('✅ Bulletproof nav delegation attached to document.body');
 
 // ==================== GLOBAL NAV CLICK HANDLER (DELEGATION) ====================
 document.addEventListener('click', function(e) {
+  // Ignore clicks inside the mobile bottom nav
+  if (e.target.closest('#mobileBottomNav')) return;
+  
   // Find the closest clickable element
   var target = e.target.closest('a, button, [data-nav]');
   
