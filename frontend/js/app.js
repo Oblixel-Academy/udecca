@@ -1,4 +1,31 @@
-﻿// ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 1 ====================
+﻿// ==================== GLOBAL CLICK LOGGER ====================
+document.addEventListener('click', function(e) {
+  var el = e.target;
+  var tag = el.tagName;
+  var id = el.id ? '#' + el.id : '';
+  var cls = el.className ? '.' + el.className.split(' ').join('.') : '';
+  var nav = el.getAttribute ? el.getAttribute('data-nav') : null;
+  var onclick = el.getAttribute ? el.getAttribute('onclick') : null;
+  
+  console.log('%c[CLICK]', 'color: cyan; font-weight: bold;', {
+    element: tag + id + cls,
+    dataNav: nav,
+    onclick: onclick,
+    x: e.clientX,
+    y: e.clientY
+  });
+  
+  // Also check if there is an error in the click handler
+  try {
+    // We don't call anything here, just let the event bubble
+  } catch (err) {
+    console.error('[CLICK ERROR]', err);
+  }
+}, true); // Use capture phase to catch everything
+
+console.log('%c✅ Click Logger Attached', 'color: lime; font-weight: bold;');
+
+// ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 1 ====================
 
 // ==================== OFFLINE DETECTION & GLOBAL FETCH GUARD ====================
 (function() {
