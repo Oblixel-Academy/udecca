@@ -4095,20 +4095,23 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   };
 
   // --- VIBRATING ORB LOGIC ---
-  function speak(text, callback) {
+  function speak(text, callback, isLecture) {
     speechSynthesis.cancel();
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
     
     utterance.onstart = function() { 
       orb.classList.add('orb-speaking'); 
-      // Start the vibration
       orb.classList.add('orb-vibrating');
     };
     
     utterance.onend = function() { 
-      orb.classList.remove('orb-speaking'); 
-      orb.classList.remove('orb-vibrating'); // Stop vibration
+      // If we are in a lecture, keep the orb in the top-right (orb-speaking) 
+      // but stop the vibration until the next sentence.
+      if (!isLecture) {
+        orb.classList.remove('orb-speaking'); 
+      }
+      orb.classList.remove('orb-vibrating'); 
       if(callback) callback(); 
     };
     
@@ -4130,11 +4133,13 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         sendBtn.disabled = true;
         
         var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
-        speak(`Hello ${userName}. The network is a bit busy, so we will learn from the lecture. Let's begin.`);
-        setTimeout(function() { playScript(statusData.script, 0); }, 3000);
+        // Greeting in the center (isLecture = false)
+        speak(`Hello ${userName}. The network is a bit busy, so we will learn from the lecture. Let's begin.`, function() {
+          setTimeout(function() { playScript(statusData.script, 0); }, 500);
+        }, false);
       } else {
         var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
-        speak(`Hello ${userName}! I am Professor Carlos. Ask me anything, and I will draw it.`);
+        speak(`Hello ${userName}! I am Professor Carlos. Ask me anything, and I will draw it.`, null, false);
       }
     } catch (e) {
       console.error('Status check failed:', e);
@@ -4151,10 +4156,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     var step = script[index];
     if (step.board_actions) renderBoard(step.board_actions);
     
+    // Pass TRUE for isLecture so the orb stays in the top right
     speak(step.speech, function() {
       var delay = step.pause || 800;
       setTimeout(function() { playScript(script, index + 1); }, delay);
-    });
+    }, true);
   }
 
   sendBtn.addEventListener('click', handleQuestion);
