@@ -7882,6 +7882,7 @@ function renderAdminPendingCertsContent() {
     h += '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--a-elevated);border-radius:10px;flex-wrap:wrap;gap:10px;">';
     h += '<div><strong style="color:var(--a-text)">' + escapeHtml(p.userName || p.userEmail) + '</strong><div style="font-size:12px;color:var(--a-muted);margin-top:2px;">' + escapeHtml(p.courseName) + ' · ' + p.score + '% · ' + (p.certificateId || 'N/A') + '</div></div>';
     h += '<div style="display:flex;gap:8px;">';
+        h += '<button class="admin-btn" style="background:#f59e0b;color:#000;" onclick="window.manageCertStatus(\'' + (p.certificateId || p.id) + '\', \'active\')">Manage Status</button>';
     h += '<button class="admin-btn" onclick="window.approveCertificateItem(\'' + p.id + '\')">Approve</button>';
     h += '<button class="admin-btn admin-btn-danger" onclick="window.rejectCertificateItem(\'' + p.id + '\')">Reject</button>';
     h += '</div></div>';
@@ -10819,4 +10820,60 @@ window.switchAdminTab = function(tabId) {
   if (typeof window.renderAdminMobileNav === 'function') {
     window.renderAdminMobileNav(tabId);
   }
+};
+
+
+// ==================== ADMIN: MANAGE CERTIFICATE STATUS ====================
+window.manageCertStatus = async function(certificateId, currentStatus) {
+  const statuses = ['active', 'suspended', 'revoked'];
+  const selectOptions = statuses.map(s => `<option value="${s}" ${s === (currentStatus || 'active') ? 'selected' : ''}>${s.toUpperCase()}</option>`).join('');
+
+  const html = `
+    <div id="certStatusModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(4px);z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px;">
+      <div style="background:#161b22;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px;max-width:400px;width:100%;">
+        <h3 style="margin-top:0;">Manage Certificate</h3>
+        <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">Certificate: ${certificateId}</p>
+        
+        <label style="font-size:12px;font-weight:700;color:#cbd5e1;text-transform:uppercase;">New Status</label>
+        <select id="newCertStatus" style="width:100%;padding:12px;margin-top:6px;border-radius:8px;background:#0d1117;color:#fff;border:1px solid #30363d;">
+          ${selectOptions}
+        </select>
+
+        <label style="font-size:12px;font-weight:700;color:#cbd5e1;text-transform:uppercase;margin-top:16px;display:block;">Reason (optional)</label>
+        <input id="certStatusReason" type="text" placeholder="e.g. Payment dispute" style="width:100%;padding:12px;margin-top:6px;border-radius:8px;background:#0d1117;color:#fff;border:1px solid #30363d;">
+
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <button onclick="document.getElementById('certStatusModal').remove()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #30363d;background:transparent;color:#fff;cursor:pointer;">Cancel</button>
+          <button id="saveCertStatusBtn" style="flex:1;padding:10px;border-radius:8px;background:#7c3aed;border:none;color:#fff;font-weight:700;cursor:pointer;">Save</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML('beforeend', html);
+
+  document.getElementById('saveCertStatusBtn').addEventListener('click', async function() {
+    const newStatus = document.getElementById('newCertStatus').value;
+    const reason = document.getElementById('certStatusReason').value;
+    const token = localStorage.getItem('auth_token');
+    this.disabled = true;
+    this.textContent = 'Saving...';
+
+    try {
+      const res = await fetch('/api/admin/certificates/' + certificateId + '/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ status: newStatus, reason: reason })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      
+      showToast('Certificate marked as ' + newStatus, 'success');
+      document.getElementById('certStatusModal').remove();
+      if (typeof renderAdmin === 'function') renderAdmin();
+    } catch (e) {
+      showToast('Failed: ' + e.message, 'error');
+      this.disabled = false;
+      this.textContent = 'Save';
+    }
+  });
 };
