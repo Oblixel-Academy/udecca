@@ -4,74 +4,310 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Certificate Verification — obliXel Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #0a0a1a; --panel: #0f172a; --text: #f8fafc; --muted: #94a3b8; --accent: #8b5cf6; }
+    :root { 
+      --bg: #080d1b; 
+      --panel: #0f172a; 
+      --border: rgba(255,255,255,0.08);
+      --text: #f8fafc; 
+      --muted: #94a3b8; 
+      --accent: #8b5cf6; 
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-    .container { width: 100%; max-width: 600px; padding: 40px 20px; }
-    .logo { font-size: 24px; font-weight: 900; text-align: center; margin-bottom: 10px; }
-    .logo span { color: var(--accent); }
-    .subtitle { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 30px; }
-    .search-box { display: flex; gap: 10px; margin-bottom: 30px; }
-    .search-box input { flex: 1; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 15px; outline: none; }
-    .search-box button { padding: 14px 24px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
     
-    .result { display: none; }
+    body { 
+      background: radial-gradient(circle at 50% 0%, #1e1b4b, #080d1b 70%);
+      color: var(--text); 
+      font-family: 'Inter', system-ui, sans-serif; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+    }
+    
+    .container { 
+      width: 100%; 
+      max-width: 640px; 
+      padding: 60px 20px; 
+    }
+    
+    /* HEADER */
+    .brand { 
+      text-align: center; 
+      margin-bottom: 40px; 
+    }
+    .brand-logo { 
+      width: 64px; height: 64px; 
+      background: linear-gradient(135deg, var(--accent), #06b6d4);
+      border-radius: 20px; 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center;
+      font-weight: 900; 
+      font-size: 28px; 
+      color: #fff; 
+      margin-bottom: 16px;
+      box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+    }
+    .brand-title { 
+      font-size: 26px; 
+      font-weight: 900; 
+      letter-spacing: -0.5px; 
+    }
+    .brand-subtitle { 
+      color: var(--muted); 
+      font-size: 14px; 
+      margin-top: 6px; 
+    }
+
+    /* SEARCH BOX */
+    .search-box { 
+      display: flex; 
+      gap: 10px; 
+      margin-bottom: 40px; 
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .search-box input { 
+      flex: 1; 
+      padding: 14px 16px; 
+      border-radius: 10px; 
+      border: none; 
+      background: transparent; 
+      color: #fff; 
+      font-size: 15px; 
+      font-family: monospace;
+      letter-spacing: 1px;
+      outline: none; 
+    }
+    .search-box input::placeholder {
+      color: #64748b;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0;
+    }
+    .search-box button { 
+      padding: 14px 28px; 
+      border-radius: 10px; 
+      border: none; 
+      background: linear-gradient(135deg, var(--accent), #06b6d4);
+      color: #fff; 
+      font-weight: 700; 
+      font-size: 14px;
+      cursor: pointer; 
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .search-box button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+    }
+    
+    /* RESULT CARD */
+    .result { 
+      display: none; 
+      animation: slideUp 0.4s ease;
+    }
     .result.show { display: block; }
     
-    .status-box { padding: 24px; border-radius: 16px; margin-bottom: 20px; }
-    .status-box h2 { font-size: 22px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-    .status-box p { font-size: 14px; color: #cbd5e1; line-height: 1.5; }
-    
-    .details { background: var(--panel); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; }
-    .detail-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STATUS BANNER */
+    .status-banner { 
+      padding: 28px; 
+      border-radius: 20px; 
+      margin-bottom: 20px; 
+      position: relative;
+      overflow: hidden;
+    }
+    .status-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .status-title { 
+      font-size: 24px; 
+      font-weight: 800; 
+      margin-bottom: 6px; 
+      letter-spacing: -0.5px;
+    }
+    .status-desc { 
+      font-size: 14px; 
+      opacity: 0.9; 
+      line-height: 1.5; 
+    }
+    .status-reason {
+      font-size: 13px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.2);
+      font-style: italic;
+    }
+
+    /* DETAILS PANEL */
+    .details { 
+      background: var(--panel); 
+      border: 1px solid var(--border); 
+      border-radius: 20px; 
+      padding: 8px 24px; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .detail-row { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      padding: 16px 0; 
+      border-bottom: 1px solid var(--border); 
+    }
     .detail-row:last-child { border-bottom: none; }
-    .detail-label { color: var(--muted); font-size: 14px; }
-    .detail-value { font-weight: 700; font-size: 14px; text-align: right; }
-    
-    .support { text-align: center; margin-top: 20px; padding: 16px; background: rgba(255,255,255,0.05); border-radius: 12px; display: none; }
+    .detail-label { 
+      color: var(--muted); 
+      font-size: 13px; 
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .detail-value { 
+      font-weight: 600; 
+      font-size: 15px; 
+      text-align: right; 
+      color: var(--text);
+    }
+    .detail-value.mono {
+      font-family: monospace;
+      letter-spacing: 0.5px;
+    }
+
+    /* SUPPORT BOX */
+    .support { 
+      text-align: center; 
+      margin-top: 20px; 
+      padding: 24px; 
+      background: rgba(239, 68, 68, 0.05); 
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 16px; 
+      display: none; 
+    }
     .support.show { display: block; }
-    .support a { display: inline-block; margin-top: 10px; padding: 10px 20px; background: #ef4444; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 14px; }
-    
-    .footer { text-align: center; margin-top: 40px; color: var(--muted); font-size: 12px; }
-    .footer a { color: var(--accent); text-decoration: none; }
+    .support p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .support a { 
+      display: inline-block; 
+      padding: 12px 24px; 
+      background: var(--red); 
+      color: #fff; 
+      text-decoration: none; 
+      border-radius: 10px; 
+      font-weight: 700; 
+      font-size: 14px; 
+      transition: transform 0.2s;
+    }
+    .support a:hover {
+      transform: translateY(-1px);
+      background: #dc2626;
+    }
+
+    /* FOOTER */
+    .footer { 
+      text-align: center; 
+      margin-top: 60px; 
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); 
+      font-size: 13px; 
+    }
+    .footer a { 
+      color: var(--accent); 
+      text-decoration: none; 
+      font-weight: 600;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* STATUS THEMES */
+    .theme-valid { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .theme-valid .status-icon { background: rgba(16, 185, 129, 0.2); color: var(--green); }
+    .theme-valid .status-title { color: var(--green); }
+
+    .theme-suspended { background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(239, 68, 68, 0.05)); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .theme-suspended .status-icon { background: rgba(245, 158, 11, 0.2); color: var(--yellow); }
+    .theme-suspended .status-title { color: var(--yellow); }
+
+    .theme-revoked { background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(0, 0, 0, 0.2)); border: 1px solid rgba(239, 68, 68, 0.3); }
+    .theme-revoked .status-icon { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+    .theme-revoked .status-title { color: var(--red); }
+
+    .theme-expired { background: linear-gradient(135deg, rgba(100, 116, 139, 0.15), rgba(0, 0, 0, 0.2)); border: 1px solid rgba(100, 116, 139, 0.3); }
+    .theme-expired .status-icon { background: rgba(100, 116, 139, 0.2); color: var(--muted); }
+    .theme-expired .status-title { color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="logo">O <span>obliXel</span> Academy</div>
-    <div class="subtitle">Certificate Verification Portal</div>
+    
+    <!-- BRAND -->
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div class="brand-title">obliXel <span style="color: var(--accent);">Academy</span></div>
+      <div class="brand-subtitle">Certificate Verification Portal</div>
+    </div>
 
+    <!-- SEARCH -->
     <form class="search-box" id="verifyForm">
-      <input type="text" id="certIdInput" placeholder="Enter Certificate ID (e.g. OBX-CCP-XXXXX)">
+      <input type="text" id="certIdInput" placeholder="Enter Certificate ID (e.g. OBX-CCP-XXXXX)" autocomplete="off">
       <button type="submit">Verify</button>
     </form>
 
+    <!-- RESULT -->
     <div class="result" id="verifyResult">
-      <div class="status-box" id="statusBox">
-        <h2 id="statusTitle"></h2>
-        <p id="statusDesc"></p>
-        <p id="statusReason" style="margin-top: 10px; font-style: italic; opacity: 0.8;"></p>
+      
+      <!-- Status Banner -->
+      <div class="status-banner" id="statusBanner">
+        <div class="status-icon" id="statusIcon">✓</div>
+        <div class="status-title" id="statusTitle">Certificate Valid</div>
+        <div class="status-desc" id="statusDesc">This certificate is authentic and currently valid.</div>
+        <div class="status-reason" id="statusReason" style="display:none;"></div>
       </div>
 
+      <!-- Details -->
       <div class="details">
         <div class="detail-row"><span class="detail-label">Student</span><span class="detail-value" id="certStudent">—</span></div>
         <div class="detail-row"><span class="detail-label">Course</span><span class="detail-value" id="certCourse">—</span></div>
         <div class="detail-row"><span class="detail-label">Issued</span><span class="detail-value" id="certIssued">—</span></div>
         <div class="detail-row"><span class="detail-label">Expires</span><span class="detail-value" id="certExpires">—</span></div>
         <div class="detail-row"><span class="detail-label">Score</span><span class="detail-value" id="certScore">—</span></div>
-        <div class="detail-row"><span class="detail-label">Certificate ID</span><span class="detail-value" id="certId">—</span></div>
+        <div class="detail-row"><span class="detail-label">Certificate ID</span><span class="detail-value mono" id="certId">—</span></div>
         <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value" id="certStatus">—</span></div>
       </div>
 
+      <!-- Support -->
       <div class="support" id="supportBox">
         <p>If you believe this is a mistake, please contact obliXel Support.</p>
         <a href="mailto:support@oblixelacademy.com">📧 Contact Support</a>
       </div>
     </div>
 
+    <!-- FOOTER -->
     <div class="footer">
-      obliXel Academy — Verify certificates issued by our platform.<br>
+      obliXel Academy — Verify certificates issued by our platform.<br><br>
       <a href="/">← Back to obliXel Academy</a>
     </div>
   </div>
@@ -83,7 +319,8 @@
       if (!id) return;
 
       const resultEl = document.getElementById('verifyResult');
-      const statusBox = document.getElementById('statusBox');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusIcon = document.getElementById('statusIcon');
       const statusTitle = document.getElementById('statusTitle');
       const statusDesc = document.getElementById('statusDesc');
       const statusReason = document.getElementById('statusReason');
@@ -91,13 +328,6 @@
 
       try {
         const res = await fetch('/api/verify/' + id);
-        
-        if (res.status === 404) {
-          resultEl.classList.remove('show');
-          alert('Certificate not found. Please check the ID and try again.');
-          return;
-        }
-
         const data = await res.json();
         
         if (!data.found || !data.certificate) {
@@ -112,48 +342,48 @@
         // Populate Details
         document.getElementById('certStudent').textContent = cert.studentName || 'Student';
         document.getElementById('certCourse').textContent = cert.courseName || 'Certification';
-        document.getElementById('certIssued').textContent = cert.issueDate ? new Date(cert.issueDate).toLocaleDateString() : 'N/A';
-        document.getElementById('certExpires').textContent = cert.expiryDate ? new Date(cert.expiryDate).toLocaleDateString() : 'No Expiry';
+        document.getElementById('certIssued').textContent = cert.issueDate ? new Date(cert.issueDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'N/A';
+        document.getElementById('certExpires').textContent = cert.expiryDate ? new Date(cert.expiryDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'No Expiry';
         document.getElementById('certScore').textContent = cert.score ? cert.score + '%' : 'N/A';
         document.getElementById('certId').textContent = cert.certificateId;
         document.getElementById('certStatus').textContent = status.toUpperCase();
 
-        // Reset
-        statusReason.textContent = '';
+        // Reset classes
+        statusBanner.className = 'status-banner';
+        statusReason.style.display = 'none';
         supportBox.classList.remove('show');
 
-        // Set Status Appearance
+        // Apply Theme & Content
         if (status === 'suspended') {
-          statusBox.style.background = 'rgba(245,158,11,0.1)';
-          statusBox.style.border = '1px solid rgba(245,158,11,0.3)';
-          statusTitle.innerHTML = '⚠️ Certificate Suspended';
-          statusTitle.style.color = '#f59e0b';
+          statusBanner.classList.add('theme-suspended');
+          statusIcon.textContent = '⚠️';
+          statusTitle.textContent = 'Certificate Suspended';
           statusDesc.textContent = 'This certificate has been temporarily suspended and is not currently valid.';
-          if (data.reason) statusReason.textContent = 'Reason: ' + data.reason;
+          if (data.reason) { statusReason.style.display = 'block'; statusReason.textContent = 'Reason: ' + data.reason; }
           supportBox.classList.add('show');
         } else if (status === 'revoked') {
-          statusBox.style.background = 'rgba(239,68,68,0.1)';
-          statusBox.style.border = '1px solid rgba(239,68,68,0.3)';
-          statusTitle.innerHTML = '🚫 Certificate Revoked';
-          statusTitle.style.color = '#ef4444';
+          statusBanner.classList.add('theme-revoked');
+          statusIcon.textContent = '🚫';
+          statusTitle.textContent = 'Certificate Revoked';
           statusDesc.textContent = 'This certificate has been permanently revoked and is no longer valid.';
-          if (data.reason) statusReason.textContent = 'Reason: ' + data.reason;
+          if (data.reason) { statusReason.style.display = 'block'; statusReason.textContent = 'Reason: ' + data.reason; }
           supportBox.classList.add('show');
         } else if (status === 'expired') {
-          statusBox.style.background = 'rgba(100,116,139,0.1)';
-          statusBox.style.border = '1px solid rgba(100,116,139,0.3)';
-          statusTitle.innerHTML = '⌛ Certificate Expired';
-          statusTitle.style.color = '#94a3b8';
-          statusDesc.textContent = 'This certificate has passed its expiry date.';
+          statusBanner.classList.add('theme-expired');
+          statusIcon.textContent = '⌛';
+          statusTitle.textContent = 'Certificate Expired';
+          statusDesc.textContent = 'This certificate has passed its expiry date. It is no longer valid.';
         } else {
-          statusBox.style.background = 'rgba(16,185,129,0.1)';
-          statusBox.style.border = '1px solid rgba(16,185,129,0.3)';
-          statusTitle.innerHTML = '✅ Certificate Valid';
-          statusTitle.style.color = '#10b981';
+          statusBanner.classList.add('theme-valid');
+          statusIcon.textContent = '✓';
+          statusTitle.textContent = 'Certificate Valid';
           statusDesc.textContent = 'This certificate is authentic and currently valid.';
         }
 
         resultEl.classList.add('show');
+        
+        // Scroll to result smoothly
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       } catch (err) {
         console.error(err);
