@@ -4215,11 +4215,16 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   // Render Board
   function renderBoard(actions) {
     if (!actions) return;
-    if (actions[0] && actions[0].type === 'clear') svg.innerHTML = '';
     
+    // Clear the board immediately if requested
+    if (actions[0] && actions[0].type === 'clear') {
+      svg.innerHTML = '';
+      actions = actions.slice(1); // Remove the clear action from the queue
+    }
+    
+    // Stagger the drawings
     actions.forEach((act, i) => {
-      if (act.type === 'clear') return;
-      
+      // 800ms delay between each drawing
       setTimeout(() => {
         if (act.type === 'spawn') {
           var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
