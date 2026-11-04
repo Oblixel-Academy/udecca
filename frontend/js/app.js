@@ -4121,6 +4121,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   window.startChalkboardLesson = async function() {
     playBtn.style.display = 'none';
     
+    // UNLOCK AUDIO: Speak a silent utterance immediately on click
+    var unlockUtterance = new SpeechSynthesisUtterance(' ');
+    unlockUtterance.volume = 0;
+    speechSynthesis.speak(unlockUtterance);
+    
     try {
       var statusRes = await fetch('/api/tutor/status');
       var statusData = await statusRes.json();
@@ -4224,7 +4229,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     
     // Stagger the drawings
     actions.forEach((act, i) => {
-      // 800ms delay between each drawing
+      // 1000ms delay between each drawing (1 second per item)
       setTimeout(() => {
         if (act.type === 'spawn') {
           var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -4259,7 +4264,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           svg.appendChild(img);
           setTimeout(() => img.classList.add('visible'), 100);
         }
-      }, i * 600);
+      }, i * 1000);
     });
   }
 
