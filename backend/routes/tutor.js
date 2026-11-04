@@ -96,18 +96,11 @@ const CURRICULUM_SCRIPT = [
     ]
   },
   {
-    speech: "Now, the physical boxes. You might have seen a modem, a router, and a switch. Let me show you the difference. A modem connects your home to your internet provider. A router directs traffic. A switch connects devices in the same room.",
+    speech: "Now, the physical boxes. You might have seen a modem, a router, and a switch. Let me show you what a real Cisco Router looks like.",
     board_actions: [
       { type: 'clear' },
-      { type: 'spawn', asset: 'cloud', x: 150, y: 250 },
-      { type: 'text', text: 'Internet', x: 150, y: 180, color: '#a78bfa' },
-      { type: 'line', x1: 200, y1: 280, x2: 350, y2: 280, color: '#fff' },
-      { type: 'text', text: 'Modem', x: 350, y: 250, color: '#fbbf24' },
-      { type: 'spawn', asset: 'router', x: 500, y: 300 },
-      { type: 'text', text: 'Router', x: 500, y: 400, color: '#06b6d4' },
-      { type: 'line', x1: 560, y1: 300, x2: 700, y2: 300, color: '#fff' },
-      { type: 'spawn', asset: 'pc', x: 750, y: 300 },
-      { type: 'text', text: 'Switch → PC', x: 750, y: 400, color: '#10b981' }
+      { type: 'image', url: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80&fit=crop', x: 250, y: 100, width: 500, height: 350 },
+      { type: 'text', text: 'Real Cisco Router', x: 500, y: 500, color: '#fbbf24' }
     ]
   },
   {
