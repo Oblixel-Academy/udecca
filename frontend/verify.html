@@ -129,14 +129,45 @@
       overflow: hidden;
     }
     .status-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%; /* Make it a perfect circle */
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      margin-bottom: 16px;
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      position: relative;
+      /* Default glow for valid */
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4), inset 0 -2px 5px rgba(0,0,0,0.2);
+      /* Animation for a subtle pulse */
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4), inset 0 -2px 5px rgba(0,0,0,0.2); }
+      50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.8), inset 0 -2px 5px rgba(0,0,0,0.2); }
+      100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4), inset 0 -2px 5px rgba(0,0,0,0.2); }
+    }
+
+    /* Override colors for other status themes */
+    .theme-suspended .status-icon {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), inset 0 -2px 5px rgba(0,0,0,0.2);
+      animation: none;
+    }
+    .theme-revoked .status-icon {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4), inset 0 -2px 5px rgba(0,0,0,0.2);
+      animation: none;
+    }
+    .theme-expired .status-icon {
+      background: linear-gradient(135deg, #64748b, #475569);
+      box-shadow: 0 0 20px rgba(100, 116, 139, 0.4), inset 0 -2px 5px rgba(0,0,0,0.2);
+      animation: none;
     }
     .status-title { 
       font-size: 24px; 
