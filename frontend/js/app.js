@@ -3966,6 +3966,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
 // ==================== OBLIXEL CHALKBOARD (PROFESSOR CARLOS) ====================
 (function() {
+  // --- 1. CSS INJECTION ---
   var style = document.createElement('style');
   style.textContent = `
     #chalkboardOverlay { position: fixed; inset: 0; z-index: 10000; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; padding-bottom: 80px; }
@@ -3990,11 +3991,10 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     #siriOrbContainer { 
       position: absolute; width: 140px; height: 140px; border-radius: 50%; 
       overflow: hidden; box-shadow: 0 0 50px rgba(124,58,237,0.5); 
-      transition: top 1.5s cubic-bezier(0.4, 0, 0.2, 1), left 1.5s cubic-bezier(0.4, 0, 0.2, 1), width 1.5s ease, height 1.5s ease; 
+      transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
       background: #000; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%);
       border: 2px solid rgba(255,255,255,0.1);
     }
-    
     .orb-blob { position: absolute; width: 100%; height: 100%; border-radius: 50%; filter: blur(25px); opacity: 0.8; }
     .orb-blob-1 { background: #7c3aed; top: -20%; left: -20%; animation: orbSpin1 6s linear infinite; }
     .orb-blob-2 { background: #06b6d4; bottom: -20%; right: -20%; animation: orbSpin2 8s linear infinite; }
@@ -4004,15 +4004,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     @keyframes orbSpin2 { 0% { transform: rotate(0deg) scale(1.2); } 50% { transform: rotate(-180deg) scale(1); } 100% { transform: rotate(-360deg) scale(1.2); } }
     @keyframes orbSpin3 { 0% { transform: rotate(0deg) translate(20px, 0); } 50% { transform: rotate(180deg) translate(0, 20px); } 100% { transform: rotate(360deg) translate(20px, 0); } }
 
-    /* ORB SPEAKING STATE (MOVES TO TOP RIGHT & SHRINKS) */
-    .orb-speaking { 
-      top: 30px !important; left: calc(100% - 60px) !important; 
-      width: 60px !important; height: 60px !important; 
-      box-shadow: 0 0 100px rgba(6,182,212,1);
-    }
+    .orb-speaking { top: 30px !important; left: calc(100% - 60px) !important; width: 60px !important; height: 60px !important; box-shadow: 0 0 100px rgba(6,182,212,1); }
     .orb-speaking .orb-blob { animation-duration: 1s; filter: blur(15px); opacity: 1; }
 
-    /* ORB VIBRATION KEYFRAMES */
     @keyframes orbVibrate {
       0% { transform: translate(-50%, -50%) scale(1); }
       25% { transform: translate(-50%, -52%) scale(1.05); }
@@ -4046,6 +4040,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   `;
   document.head.appendChild(style);
 
+  // --- 2. HTML INJECTION ---
   var html = `
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
@@ -4094,38 +4089,41 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     if(typeof renderPage === 'function') renderPage('dashboard'); 
   };
 
-  // --- VIBRATING ORB LOGIC ---
+  // --- 3. AUDIO & ORB LOGIC ---
   function speak(text, callback, isLecture) {
     speechSynthesis.cancel();
-    var utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.95;
     
-    utterance.onstart = function() { 
-      orb.classList.add('orb-speaking'); 
-      orb.classList.add('orb-vibrating');
-    };
-    
-    utterance.onend = function() { 
-      // If we are in a lecture, keep the orb in the top-right (orb-speaking) 
-      // but stop the vibration until the next sentence.
-      if (!isLecture) {
-        orb.classList.remove('orb-speaking'); 
-      }
-      orb.classList.remove('orb-vibrating'); 
-      if(callback) callback(); 
-    };
-    
-    speechSynthesis.speak(utterance);
+    // Force a small timeout to ensure the cancel takes effect
+    setTimeout(() => {
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      
+      utterance.onstart = function() { 
+        orb.classList.add('orb-speaking'); 
+        orb.classList.add('orb-vibrating');
+      };
+      
+      utterance.onend = function() { 
+        if (!isLecture) {
+          orb.classList.remove('orb-speaking'); 
+        }
+        orb.classList.remove('orb-vibrating'); 
+        if(callback) callback(); 
+      };
+      
+      speechSynthesis.speak(utterance);
+    }, 50);
   }
 
+  // --- 4. MAIN START LOGIC ---
   window.startChalkboardLesson = async function() {
     playBtn.style.display = 'none';
     
-    // UNLOCK AUDIO: Speak a silent utterance immediately on click
-    var unlockUtterance = new SpeechSynthesisUtterance(' ');
-    unlockUtterance.volume = 0;
-    speechSynthesis.speak(unlockUtterance);
-    
+    // Unlock audio on click
+    var unlock = new SpeechSynthesisUtterance(' ');
+    unlock.volume = 0;
+    speechSynthesis.speak(unlock);
+
     try {
       var statusRes = await fetch('/api/tutor/status');
       var statusData = await statusRes.json();
@@ -4138,7 +4136,6 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         sendBtn.disabled = true;
         
         var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
-        // Greeting in the center (isLecture = false)
         speak(`Hello ${userName}. The network is a bit busy, so we will learn from the lecture. Let's begin.`, function() {
           setTimeout(function() { playScript(statusData.script, 0); }, 500);
         }, false);
@@ -4152,6 +4149,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     }
   };
 
+  // --- 5. THE LECTURE SCRIPT PLAYER ---
   function playScript(script, index) {
     if (index >= script.length) {
       svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="24">End of lecture.</text>`;
@@ -4159,15 +4157,23 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     }
 
     var step = script[index];
-    if (step.board_actions) renderBoard(step.board_actions);
     
-    // Pass TRUE for isLecture so the orb stays in the top right
-    speak(step.speech, function() {
-      var delay = step.pause || 800;
-      setTimeout(function() { playScript(script, index + 1); }, delay);
-    }, true);
+    // 1. Start drawing immediately
+    if (step.board_actions) {
+      renderBoard(step.board_actions);
+    }
+    
+    // 2. Wait 600ms for drawings to start, then speak
+    setTimeout(() => {
+      speak(step.speech, function() {
+        // When speaking ends, wait for the pause, then go to next step
+        var delay = step.pause || 1000;
+        setTimeout(function() { playScript(script, index + 1); }, delay);
+      }, true);
+    }, 600);
   }
 
+  // --- 6. LIVE Q&A LOGIC ---
   sendBtn.addEventListener('click', handleQuestion);
   inputBox.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleQuestion(); });
 
@@ -4176,6 +4182,10 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     var text = inputBox.value.trim();
     if (!text) return;
     inputBox.value = '';
+    
+    // Stop current speech if any
+    speechSynthesis.cancel();
+    orb.classList.remove('orb-vibrating');
     
     svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24" opacity="1">Thinking...</text>`;
     orb.classList.add('orb-speaking');
@@ -4217,19 +4227,18 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     });
   }
 
-  // Render Board
+  // --- 7. THE DRAWING ENGINE ---
   function renderBoard(actions) {
     if (!actions) return;
     
-    // Clear the board immediately if requested
+    // Clear the board if requested
     if (actions[0] && actions[0].type === 'clear') {
       svg.innerHTML = '';
-      actions = actions.slice(1); // Remove the clear action from the queue
+      actions = actions.slice(1); // Remove clear from queue
     }
     
-    // Stagger the drawings
+    // Stagger the drawings by 1000ms (1 second)
     actions.forEach((act, i) => {
-      // 1000ms delay between each drawing (1 second per item)
       setTimeout(() => {
         if (act.type === 'spawn') {
           var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -4252,7 +4261,6 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           svg.appendChild(g);
           setTimeout(() => { g.classList.add('visible'); g.querySelector('.chalk-line').classList.add('draw'); }, 50);
         }
-        // NEW: IMAGE ACTION
         if (act.type === 'image') {
           var img = document.createElementNS("http://www.w3.org/2000/svg", "image");
           img.setAttribute('href', act.url);
@@ -4264,88 +4272,35 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           svg.appendChild(img);
           setTimeout(() => img.classList.add('visible'), 100);
         }
-      }, i * 1000);
+      }, i * 1000); // 1 second per item
     });
   }
 
-  // --- HIGH-QUALITY SVG ASSET LIBRARY ---
+  // --- 8. SVG ASSETS ---
   function getAssetSvg(type, x, y) {
     if (type === 'pc') {
-      return `
-        <rect x="${x-70}" y="${y-60}" width="140" height="85" rx="8" stroke="#06b6d4" stroke-width="3" fill="#1e293b"/>
-        <rect x="${x-55}" y="${y-45}" width="110" height="55" rx="4" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
-        <circle cx="${x-35}" cy="${y-30}" r="4" fill="#10b981"/>
-        <rect x="${x-25}" y="${y-35}" width="60" height="4" fill="#06b6d4" opacity="0.6"/>
-        <rect x="${x-25}" y="${y-25}" width="40" height="4" fill="#06b6d4" opacity="0.6"/>
-        <path d="M ${x-20} ${y+25} L ${x+20} ${y+25} L ${x+30} ${y+40} L ${x-30} ${y+40} Z" fill="#06b6d4" opacity="0.3"/>
-      `;
+      return `<rect x="${x-70}" y="${y-60}" width="140" height="85" rx="8" stroke="#06b6d4" stroke-width="3" fill="#1e293b"/><rect x="${x-55}" y="${y-45}" width="110" height="55" rx="4" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/><circle cx="${x-35}" cy="${y-30}" r="4" fill="#10b981"/><rect x="${x-25}" y="${y-35}" width="60" height="4" fill="#06b6d4" opacity="0.6"/><rect x="${x-25}" y="${y-25}" width="40" height="4" fill="#06b6d4" opacity="0.6"/><path d="M ${x-20} ${y+25} L ${x+20} ${y+25} L ${x+30} ${y+40} L ${x-30} ${y+40} Z" fill="#06b6d4" opacity="0.3"/>`;
     }
     if (type === 'server') {
-      return `
-        <rect x="${x-60}" y="${y-80}" width="120" height="160" rx="8" stroke="#a78bfa" stroke-width="3" fill="#1e293b"/>
-        <rect x="${x-45}" y="${y-65}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
-        <circle cx="${x-35}" cy="${y-50}" r="4" fill="#10b981"/>
-        <rect x="${x-20}" y="${y-55}" width="50" height="4" fill="#a78bfa" opacity="0.5"/>
-        <rect x="${x-45}" y="${y-20}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
-        <circle cx="${x-35}" cy="${y-5}" r="4" fill="#10b981"/>
-        <rect x="${x-20}" y="${y-10}" width="50" height="4" fill="#a78bfa" opacity="0.5"/>
-        <rect x="${x-45}" y="${y+25}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
-        <circle cx="${x-35}" cy="${y+40}" r="4" fill="#10b981"/>
-        <rect x="${x-20}" y="${y+35}" width="50" height="4" fill="#a78bfa" opacity="0.5"/>
-        <rect x="${x-40}" y="${y+75}" width="80" height="5" fill="#a78bfa"/>
-      `;
+      return `<rect x="${x-60}" y="${y-80}" width="120" height="160" rx="8" stroke="#a78bfa" stroke-width="3" fill="#1e293b"/><rect x="${x-45}" y="${y-65}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y-50}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y-55}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-45}" y="${y-20}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y-5}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y-10}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-45}" y="${y+25}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y+40}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y+35}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-40}" y="${y+75}" width="80" height="5" fill="#a78bfa"/>`;
     }
     if (type === 'router') {
-      return `
-        <rect x="${x-80}" y="${y-35}" width="160" height="70" rx="12" stroke="#fbbf24" stroke-width="3" fill="#1e293b"/>
-        <rect x="${x-65}" y="${y-25}" width="130" height="50" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
-        <circle cx="${x-30}" cy="${y}" r="5" fill="#10b981"/>
-        <circle cx="${x}" cy="${y}" r="5" fill="#10b981"/>
-        <circle cx="${x+30}" cy="${y}" r="5" fill="#10b981"/>
-        <line x1="${x-40}" y1="${y-35}" x2="${x-60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${x+40}" y1="${y-35}" x2="${x+60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${x}" y1="${y-35}" x2="${x}" y2="${y-85}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
-      `;
+      return `<rect x="${x-80}" y="${y-35}" width="160" height="70" rx="12" stroke="#fbbf24" stroke-width="3" fill="#1e293b"/><rect x="${x-65}" y="${y-25}" width="130" height="50" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/><circle cx="${x-30}" cy="${y}" r="5" fill="#10b981"/><circle cx="${x}" cy="${y}" r="5" fill="#10b981"/><circle cx="${x+30}" cy="${y}" r="5" fill="#10b981"/><line x1="${x-40}" y1="${y-35}" x2="${x-60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><line x1="${x+40}" y1="${y-35}" x2="${x+60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><line x1="${x}" y1="${y-35}" x2="${x}" y2="${y-85}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>`;
     }
     if (type === 'user' || type === 'stickman') {
-      return `
-        <circle cx="${x}" cy="${y-55}" r="28" stroke="#10b981" stroke-width="4" fill="#1e293b"/>
-        <circle cx="${x-10}" cy="${y-60}" r="4" fill="#10b981"/>
-        <circle cx="${x+10}" cy="${y-60}" r="4" fill="#10b981"/>
-        <path d="M ${x-10} ${y-45} Q ${x} ${y-35} ${x+10} ${y-45}" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M ${x-15} ${y-70} Q ${x} ${y-90} ${x+15} ${y-70}" stroke="#10b981" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <line x1="${x}" y1="${y-27}" x2="${x}" y2="${y+35}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${x}" y1="${y-10}" x2="${x-35}" y2="${y+15}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${x}" y1="${y-10}" x2="${x+35}" y2="${y+15}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${x}" y1="${y+35}" x2="${x-30}" y2="${y+80}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${x}" y1="${y+35}" x2="${x+30}" y2="${y+80}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-      `;
+      return `<circle cx="${x}" cy="${y-55}" r="28" stroke="#10b981" stroke-width="4" fill="#1e293b"/><circle cx="${x-10}" cy="${y-60}" r="4" fill="#10b981"/><circle cx="${x+10}" cy="${y-60}" r="4" fill="#10b981"/><path d="M ${x-10} ${y-45} Q ${x} ${y-35} ${x+10} ${y-45}" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M ${x-15} ${y-70} Q ${x} ${y-90} ${x+15} ${y-70}" stroke="#10b981" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="${x}" y1="${y-27}" x2="${x}" y2="${y+35}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/><line x1="${x}" y1="${y-10}" x2="${x-35}" y2="${y+15}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/><line x1="${x}" y1="${y-10}" x2="${x+35}" y2="${y+15}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/><line x1="${x}" y1="${y+35}" x2="${x-30}" y2="${y+80}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/><line x1="${x}" y1="${y+35}" x2="${x+30}" y2="${y+80}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>`;
     }
     if (type === 'cloud') {
-      return `
-        <path d="M ${x-70} ${y+15} Q ${x-85} ${y-45} ${x-25} ${y-45} Q ${x-15} ${y-95} ${x+35} ${y-60} Q ${x+80} ${y-85} ${x+80} ${y-15} Q ${x+105} ${y-15} ${x+90} ${y+35} Z" stroke="#ec4899" stroke-width="4" fill="#1e293b"/>
-        <path d="M ${x-70} ${y+15} Q ${x-85} ${y-45} ${x-25} ${y-45} Q ${x-15} ${y-95} ${x+35} ${y-60} Q ${x+80} ${y-85} ${x+80} ${y-15} Q ${x+105} ${y-15} ${x+90} ${y+35} Z" fill="#ec4899" opacity="0.15"/>
-      `;
+      return `<path d="M ${x-70} ${y+15} Q ${x-85} ${y-45} ${x-25} ${y-45} Q ${x-15} ${y-95} ${x+35} ${y-60} Q ${x+80} ${y-85} ${x+80} ${y-15} Q ${x+105} ${y-15} ${x+90} ${y+35} Z" stroke="#ec4899" stroke-width="4" fill="#1e293b"/><path d="M ${x-70} ${y+15} Q ${x-85} ${y-45} ${x-25} ${y-45} Q ${x-15} ${y-95} ${x+35} ${y-60} Q ${x+80} ${y-85} ${x+80} ${y-15} Q ${x+105} ${y-15} ${x+90} ${y+35} Z" fill="#ec4899" opacity="0.15"/>`;
     }
     if (type === 'lock') {
-      return `
-        <rect x="${x-30}" y="${y-15}" width="60" height="50" rx="8" stroke="#fbbf24" stroke-width="4" fill="#1e293b"/>
-        <path d="M ${x-18} ${y-15} L ${x-18} ${y-45} A 18 18 0 0 1 ${x+18} ${y-45} L ${x+18} ${y-15}" stroke="#fbbf24" stroke-width="4" fill="none"/>
-        <circle cx="${x}" cy="${y+10}" r="6" fill="#fbbf24"/>
-        <rect x="${x-2}" y="${y+10}" width="4" height="12" fill="#fbbf24"/>
-      `;
+      return `<rect x="${x-30}" y="${y-15}" width="60" height="50" rx="8" stroke="#fbbf24" stroke-width="4" fill="#1e293b"/><path d="M ${x-18} ${y-15} L ${x-18} ${y-45} A 18 18 0 0 1 ${x+18} ${y-45} L ${x+18} ${y-15}" stroke="#fbbf24" stroke-width="4" fill="none"/><circle cx="${x}" cy="${y+10}" r="6" fill="#fbbf24"/><rect x="${x-2}" y="${y+10}" width="4" height="12" fill="#fbbf24"/>`;
     }
     if (type === 'packet') {
-      return `
-        <rect x="${x-25}" y="${y-25}" width="50" height="50" rx="6" fill="#06b6d4" opacity="0.9"/>
-        <text x="${x}" y="${y+7}" fill="#000" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">PKT</text>
-      `;
+      return `<rect x="${x-25}" y="${y-25}" width="50" height="50" rx="6" fill="#06b6d4" opacity="0.9"/><text x="${x}" y="${y+7}" fill="#000" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">PKT</text>`;
     }
     if (type === 'domain') {
-      return `
-        <rect x="${x-110}" y="${y-25}" width="220" height="50" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="3"/>
-        <text x="${x}" y="${y+10}" fill="#a78bfa" font-size="28" font-weight="bold" font-family="monospace" text-anchor="middle">google.com</text>
-      `;
+      return `<rect x="${x-110}" y="${y-25}" width="220" height="50" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="3"/><text x="${x}" y="${y+10}" fill="#a78bfa" font-size="28" font-weight="bold" font-family="monospace" text-anchor="middle">google.com</text>`;
     }
     return '';
   }
