@@ -3968,49 +3968,29 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 (function() {
   var style = document.createElement('style');
   style.textContent = `
-    /* OVERLAY */
-    #chalkboardOverlay { position: fixed; inset: 0; z-index: 10000; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; padding-bottom: 80px; /* Space for mobile nav */ }
-    
-    /* HEADER */
-    #chalkboardHeader { 
-      min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); 
-      display: flex; justify-content: space-between; align-items: center; 
-      padding: 10px 16px; background: #161b22; gap: 10px; flex-wrap: wrap;
-    }
+    #chalkboardOverlay { position: fixed; inset: 0; z-index: 10000; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; padding-bottom: 80px; }
+    #chalkboardHeader { min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #161b22; gap: 10px; flex-wrap: wrap; }
     #chalkboardTitle { font-weight: 800; font-size: 16px; flex: 1; min-width: 150px; }
-    .offline-banner { 
-      background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); 
-      padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; 
-      display: none; margin: 0 10px;
-    }
-    #chalkboardExit { 
-      background: rgba(255,255,255,0.1); border: none; color: #fff; 
-      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; 
-    }
-
-    /* BOARD AREA */
+    .offline-banner { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; display: none; margin: 0 10px; }
+    #chalkboardExit { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
     #chalkboardArea { flex: 1; position: relative; overflow: hidden; background: #0d1117; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     
     .chalk-group { opacity: 0; transition: opacity 0.8s ease; }
     .chalk-group.visible { opacity: 1; }
-    
-    /* REALISTIC HANDWRITING TEXT */
-    .chalk-text { 
-      fill: #e6edf3; 
-      font-family: 'Kalam', 'Caveat', 'Comic Sans MS', cursive, sans-serif; 
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-    
+    .chalk-text { fill: #e6edf3; font-family: 'Kalam', 'Caveat', 'Comic Sans MS', cursive, sans-serif; font-weight: 700; letter-spacing: 0.5px; }
     .chalk-line { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.5s ease-in-out; }
     .chalk-line.draw { stroke-dashoffset: 0; }
     
-    /* THE REACTING SIRI ORB */
+    /* REAL IMAGE SUPPORT */
+    .chalk-image { opacity: 0; transition: opacity 1s ease; border: 4px solid #fff; border-radius: 12px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+    .chalk-image.visible { opacity: 1; }
+
+    /* THE VIBRATING SIRI ORB */
     #siriOrbContainer { 
       position: absolute; width: 140px; height: 140px; border-radius: 50%; 
       overflow: hidden; box-shadow: 0 0 50px rgba(124,58,237,0.5); 
-      transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
+      transition: top 1.5s cubic-bezier(0.4, 0, 0.2, 1), left 1.5s cubic-bezier(0.4, 0, 0.2, 1), width 1.5s ease, height 1.5s ease; 
       background: #000; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%);
       border: 2px solid rgba(255,255,255,0.1);
     }
@@ -4020,12 +4000,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     .orb-blob-2 { background: #06b6d4; bottom: -20%; right: -20%; animation: orbSpin2 8s linear infinite; }
     .orb-blob-3 { background: #ec4899; top: 20%; left: 20%; animation: orbSpin3 10s linear infinite; }
     
-    /* Orb Animations */
     @keyframes orbSpin1 { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
     @keyframes orbSpin2 { 0% { transform: rotate(0deg) scale(1.2); } 50% { transform: rotate(-180deg) scale(1); } 100% { transform: rotate(-360deg) scale(1.2); } }
     @keyframes orbSpin3 { 0% { transform: rotate(0deg) translate(20px, 0); } 50% { transform: rotate(180deg) translate(0, 20px); } 100% { transform: rotate(360deg) translate(20px, 0); } }
 
-    /* When speaking, the orb moves to top-right and shrinks */
+    /* ORB SPEAKING STATE (MOVES TO TOP RIGHT & SHRINKS) */
     .orb-speaking { 
       top: 30px !important; left: calc(100% - 60px) !important; 
       width: 60px !important; height: 60px !important; 
@@ -4033,47 +4012,34 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     }
     .orb-speaking .orb-blob { animation-duration: 1s; filter: blur(15px); opacity: 1; }
 
-    /* CONTROLS */
-    #chalkboardControls { 
-      min-height: 80px; padding: 12px 16px; background: #161b22; 
-      border-top: 1px solid rgba(255,255,255,0.1); 
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    /* ORB VIBRATION KEYFRAMES */
+    @keyframes orbVibrate {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      25% { transform: translate(-50%, -52%) scale(1.05); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+      75% { transform: translate(-50%, -48%) scale(1.05); }
+      100% { transform: translate(-50%, -50%) scale(1); }
     }
-    #chalkboardInput { 
-      flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); 
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; 
-      padding: 12px 16px; color: #fff; font-size: 14px; outline: none; 
-    }
-    .send-btn { 
-      width: 48px; height: 48px; border-radius: 50%; border: none; 
-      cursor: pointer; display: flex; justify-content: center; align-items: center; 
-      background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; 
-      flex-shrink: 0;
-    }
-    .send-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
-    .play-btn { 
-      background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; 
-      color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; 
-      cursor: pointer; font-size: 14px; flex-shrink: 0;
-    }
+    .orb-vibrating { animation: orbVibrate 0.15s infinite !important; }
 
-    /* MOBILE RESPONSIVE */
+    #chalkboardControls { min-height: 80px; padding: 12px 16px; background: #161b22; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #chalkboardInput { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; outline: none; }
+    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; flex-shrink: 0; }
+    .send-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
+    .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; flex-shrink: 0; }
+
     @media (max-width: 768px) {
-      #chalkboardOverlay { padding-bottom: 70px; } /* Space for bottom nav */
+      #chalkboardOverlay { padding-bottom: 70px; }
       #chalkboardHeader { flex-direction: column; align-items: flex-start; padding: 10px; }
       #chalkboardTitle { font-size: 14px; }
       .offline-banner { font-size: 10px; padding: 4px 8px; margin: 5px 0; }
       #chalkboardExit { position: absolute; top: 10px; right: 10px; padding: 6px 12px; font-size: 12px; }
-      
-      /* Hide bottom nav when chalkboard is active */
       body.chalkboard-active #mobileBottomNav { display: none !important; }
       body.chalkboard-active #adminMobileNav { display: none !important; }
-      
       #chalkboardControls { flex-wrap: wrap; justify-content: center; padding: 10px; }
       #chalkboardInput { width: 100%; min-width: 0; }
       .send-btn { width: 40px; height: 40px; }
       .play-btn { width: 100%; text-align: center; }
-      
       #siriOrbContainer { width: 100px; height: 100px; }
       .orb-speaking { top: 20px !important; left: calc(100% - 50px) !important; width: 40px !important; height: 40px !important; }
     }
@@ -4128,32 +4094,24 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     if(typeof renderPage === 'function') renderPage('dashboard'); 
   };
 
-  // --- REACTING ORB (Web Audio API) ---
-  function startOrbReaction() {
-    // We can't easily analyze SpeechSynthesis output in all browsers,
-    // so we simulate the reaction based on speaking state.
-    if (speechSynthesis.speaking) {
-      orb.style.boxShadow = '0 0 120px rgba(236,72,153,0.8)';
-      orb.style.transform = 'translate(-50%, -50%) scale(1.1)';
-      setTimeout(startOrbReaction, 100);
-    } else {
-      orb.style.boxShadow = '0 0 50px rgba(124,58,237,0.5)';
-      orb.style.transform = 'translate(-50%, -50%) scale(1)';
-    }
-  }
-
+  // --- VIBRATING ORB LOGIC ---
   function speak(text, callback) {
     speechSynthesis.cancel();
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
+    
     utterance.onstart = function() { 
       orb.classList.add('orb-speaking'); 
-      startOrbReaction();
+      // Start the vibration
+      orb.classList.add('orb-vibrating');
     };
+    
     utterance.onend = function() { 
       orb.classList.remove('orb-speaking'); 
+      orb.classList.remove('orb-vibrating'); // Stop vibration
       if(callback) callback(); 
     };
+    
     speechSynthesis.speak(utterance);
   }
 
@@ -4234,6 +4192,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       conversationHistory.push({ role: 'assistant', content: JSON.stringify(data) });
       
       orb.classList.remove('orb-speaking');
+      orb.classList.remove('orb-vibrating');
+      
       renderBoard(data.board_actions);
       speak(data.speech);
       
@@ -4242,6 +4202,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     .catch(err => {
       svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" fill="red" opacity="1">Error: ${err.message}</text>`;
       orb.classList.remove('orb-speaking');
+      orb.classList.remove('orb-vibrating');
     });
   }
 
@@ -4275,78 +4236,99 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           svg.appendChild(g);
           setTimeout(() => { g.classList.add('visible'); g.querySelector('.chalk-line').classList.add('draw'); }, 50);
         }
+        // NEW: IMAGE ACTION
+        if (act.type === 'image') {
+          var img = document.createElementNS("http://www.w3.org/2000/svg", "image");
+          img.setAttribute('href', act.url);
+          img.setAttribute('x', act.x);
+          img.setAttribute('y', act.y);
+          img.setAttribute('width', act.width || 300);
+          img.setAttribute('height', act.height || 200);
+          img.setAttribute('class', 'chalk-image');
+          svg.appendChild(img);
+          setTimeout(() => img.classList.add('visible'), 100);
+        }
       }, i * 600);
     });
   }
 
-  // --- REALISTIC SVG ASSET LIBRARY ---
+  // --- HIGH-QUALITY SVG ASSET LIBRARY ---
   function getAssetSvg(type, x, y) {
     if (type === 'pc') {
       return `
-        <rect x="${x-60}" y="${y-50}" width="120" height="70" rx="6" stroke="#06b6d4" stroke-width="3" fill="#161b22"/>
-        <rect x="${x-50}" y="${y-40}" width="100" height="50" rx="3" fill="#06b6d4" opacity="0.2"/>
-        <line x1="${x-30}" y1="${y-20}" x2="${x+10}" y2="${y-20}" stroke="#06b6d4" stroke-width="2"/>
-        <line x1="${x-30}" y1="${y-10}" x2="${x+20}" y2="${y-10}" stroke="#06b6d4" stroke-width="2"/>
-        <rect x="${x-15}" y="${y+20}" width="30" height="15" fill="#06b6d4"/>
+        <rect x="${x-70}" y="${y-60}" width="140" height="85" rx="8" stroke="#06b6d4" stroke-width="3" fill="#1e293b"/>
+        <rect x="${x-55}" y="${y-45}" width="110" height="55" rx="4" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+        <circle cx="${x-35}" cy="${y-30}" r="4" fill="#10b981"/>
+        <rect x="${x-25}" y="${y-35}" width="60" height="4" fill="#06b6d4" opacity="0.6"/>
+        <rect x="${x-25}" y="${y-25}" width="40" height="4" fill="#06b6d4" opacity="0.6"/>
+        <path d="M ${x-20} ${y+25} L ${x+20} ${y+25} L ${x+30} ${y+40} L ${x-30} ${y+40} Z" fill="#06b6d4" opacity="0.3"/>
       `;
     }
     if (type === 'server') {
       return `
-        <rect x="${x-50}" y="${y-70}" width="100" height="140" rx="8" stroke="#a78bfa" stroke-width="3" fill="#161b22"/>
-        <rect x="${x-40}" y="${y-60}" width="80" height="30" rx="3" fill="#a78bfa" opacity="0.2"/>
-        <circle cx="${x-30}" cy="${y-45}" r="4" fill="#10b981"/>
-        <rect x="${x-40}" y="${y-20}" width="80" height="30" rx="3" fill="#a78bfa" opacity="0.2"/>
-        <circle cx="${x-30}" cy="${y-5}" r="4" fill="#10b981"/>
-        <rect x="${x-40}" y="${y+20}" width="80" height="30" rx="3" fill="#a78bfa" opacity="0.2"/>
-        <circle cx="${x-30}" cy="${y+35}" r="4" fill="#10b981"/>
+        <rect x="${x-60}" y="${y-80}" width="120" height="160" rx="8" stroke="#a78bfa" stroke-width="3" fill="#1e293b"/>
+        <rect x="${x-45}" y="${y-65}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+        <circle cx="${x-35}" cy="${y-50}" r="4" fill="#10b981"/>
+        <rect x="${x-20}" y="${y-55}" width="50" height="4" fill="#a78bfa" opacity="0.5"/>
+        <rect x="${x-45}" y="${y-20}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+        <circle cx="${x-35}" cy="${y-5}" r="4" fill="#10b981"/>
+        <rect x="${x-20}" y="${y-10}" width="50" height="4" fill="#a78bfa" opacity="0.5"/>
+        <rect x="${x-45}" y="${y+25}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+        <circle cx="${x-35}" cy="${y+40}" r="4" fill="#10b981"/>
+        <rect x="${x-20}" y="${y+35}" width="50" height="4" fill="#a78bfa" opacity="0.5"/>
+        <rect x="${x-40}" y="${y+75}" width="80" height="5" fill="#a78bfa"/>
       `;
     }
     if (type === 'router') {
       return `
-        <rect x="${x-70}" y="${y-30}" width="140" height="60" rx="10" stroke="#fbbf24" stroke-width="3" fill="#161b22"/>
-        <line x1="${x-40}" y1="${y-30}" x2="${x-40}" y2="${y-70}" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
-        <line x1="${x+40}" y1="${y-30}" x2="${x+40}" y2="${y-70}" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="${x-20}" cy="${y}" r="4" fill="#10b981"/>
-        <circle cx="${x}" cy="${y}" r="4" fill="#10b981"/>
-        <circle cx="${x+20}" cy="${y}" r="4" fill="#10b981"/>
+        <rect x="${x-80}" y="${y-35}" width="160" height="70" rx="12" stroke="#fbbf24" stroke-width="3" fill="#1e293b"/>
+        <rect x="${x-65}" y="${y-25}" width="130" height="50" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+        <circle cx="${x-30}" cy="${y}" r="5" fill="#10b981"/>
+        <circle cx="${x}" cy="${y}" r="5" fill="#10b981"/>
+        <circle cx="${x+30}" cy="${y}" r="5" fill="#10b981"/>
+        <line x1="${x-40}" y1="${y-35}" x2="${x-60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${x+40}" y1="${y-35}" x2="${x+60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y-35}" x2="${x}" y2="${y-85}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
       `;
     }
     if (type === 'user' || type === 'stickman') {
       return `
-        <circle cx="${x}" cy="${y-50}" r="25" stroke="#10b981" stroke-width="4" fill="#161b22"/>
-        <circle cx="${x-8}" cy="${y-55}" r="3" fill="#10b981"/>
-        <circle cx="${x+8}" cy="${y-55}" r="3" fill="#10b981"/>
-        <path d="M ${x-8} ${y-42} Q ${x} ${y-35} ${x+8} ${y-42}" stroke="#10b981" stroke-width="3" fill="none"/>
-        <line x1="${x}" y1="${y-25}" x2="${x}" y2="${y+30}" stroke="#10b981" stroke-width="4"/>
-        <line x1="${x}" y1="${y-10}" x2="${x-30}" y2="${y+10}" stroke="#10b981" stroke-width="4"/>
-        <line x1="${x}" y1="${y-10}" x2="${x+30}" y2="${y+10}" stroke="#10b981" stroke-width="4"/>
-        <line x1="${x}" y1="${y+30}" x2="${x-25}" y2="${y+70}" stroke="#10b981" stroke-width="4"/>
-        <line x1="${x}" y1="${y+30}" x2="${x+25}" y2="${y+70}" stroke="#10b981" stroke-width="4"/>
+        <circle cx="${x}" cy="${y-55}" r="28" stroke="#10b981" stroke-width="4" fill="#1e293b"/>
+        <circle cx="${x-10}" cy="${y-60}" r="4" fill="#10b981"/>
+        <circle cx="${x+10}" cy="${y-60}" r="4" fill="#10b981"/>
+        <path d="M ${x-10} ${y-45} Q ${x} ${y-35} ${x+10} ${y-45}" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M ${x-15} ${y-70} Q ${x} ${y-90} ${x+15} ${y-70}" stroke="#10b981" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y-27}" x2="${x}" y2="${y+35}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y-10}" x2="${x-35}" y2="${y+15}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y-10}" x2="${x+35}" y2="${y+15}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y+35}" x2="${x-30}" y2="${y+80}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y+35}" x2="${x+30}" y2="${y+80}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
       `;
     }
     if (type === 'cloud') {
       return `
-        <path d="M ${x-60} ${y+10} Q ${x-70} ${y-40} ${x-20} ${y-40} Q ${x-10} ${y-80} ${x+30} ${y-50} Q ${x+70} ${y-70} ${x+70} ${y-10} Q ${x+90} ${y-10} ${x+80} ${y+30} Z" stroke="#ec4899" stroke-width="4" fill="#161b22"/>
-        <path d="M ${x-60} ${y+10} Q ${x-70} ${y-40} ${x-20} ${y-40} Q ${x-10} ${y-80} ${x+30} ${y-50} Q ${x+70} ${y-70} ${x+70} ${y-10} Q ${x+90} ${y-10} ${x+80} ${y+30} Z" fill="#ec4899" opacity="0.1"/>
+        <path d="M ${x-70} ${y+15} Q ${x-85} ${y-45} ${x-25} ${y-45} Q ${x-15} ${y-95} ${x+35} ${y-60} Q ${x+80} ${y-85} ${x+80} ${y-15} Q ${x+105} ${y-15} ${x+90} ${y+35} Z" stroke="#ec4899" stroke-width="4" fill="#1e293b"/>
+        <path d="M ${x-70} ${y+15} Q ${x-85} ${y-45} ${x-25} ${y-45} Q ${x-15} ${y-95} ${x+35} ${y-60} Q ${x+80} ${y-85} ${x+80} ${y-15} Q ${x+105} ${y-15} ${x+90} ${y+35} Z" fill="#ec4899" opacity="0.15"/>
       `;
     }
     if (type === 'lock') {
       return `
-        <rect x="${x-25}" y="${y-10}" width="50" height="40" rx="6" stroke="#fbbf24" stroke-width="4" fill="#161b22"/>
-        <path d="M ${x-15} ${y-10} L ${x-15} ${y-35} A 15 15 0 0 1 ${x+15} ${y-35} L ${x+15} ${y-10}" stroke="#fbbf24" stroke-width="4" fill="none"/>
-        <circle cx="${x}" cy="${y+10}" r="5" fill="#fbbf24"/>
+        <rect x="${x-30}" y="${y-15}" width="60" height="50" rx="8" stroke="#fbbf24" stroke-width="4" fill="#1e293b"/>
+        <path d="M ${x-18} ${y-15} L ${x-18} ${y-45} A 18 18 0 0 1 ${x+18} ${y-45} L ${x+18} ${y-15}" stroke="#fbbf24" stroke-width="4" fill="none"/>
+        <circle cx="${x}" cy="${y+10}" r="6" fill="#fbbf24"/>
+        <rect x="${x-2}" y="${y+10}" width="4" height="12" fill="#fbbf24"/>
       `;
     }
     if (type === 'packet') {
       return `
-        <rect x="${x-20}" y="${y-20}" width="40" height="40" rx="4" fill="#06b6d4" opacity="0.8"/>
-        <text x="${x}" y="${y+6}" fill="#000" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">PKT</text>
+        <rect x="${x-25}" y="${y-25}" width="50" height="50" rx="6" fill="#06b6d4" opacity="0.9"/>
+        <text x="${x}" y="${y+7}" fill="#000" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">PKT</text>
       `;
     }
     if (type === 'domain') {
       return `
-        <rect x="${x-100}" y="${y-20}" width="200" height="40" rx="8" fill="#161b22" stroke="#a78bfa" stroke-width="2"/>
-        <text x="${x}" y="${y+8}" fill="#a78bfa" font-size="24" font-weight="bold" font-family="monospace" text-anchor="middle">google.com</text>
+        <rect x="${x-110}" y="${y-25}" width="220" height="50" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="3"/>
+        <text x="${x}" y="${y+10}" fill="#a78bfa" font-size="28" font-weight="bold" font-family="monospace" text-anchor="middle">google.com</text>
       `;
     }
     return '';
