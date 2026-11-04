@@ -3968,44 +3968,127 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 (function() {
   var style = document.createElement('style');
   style.textContent = `
-    #chalkboardOverlay { position: fixed; inset: 0; z-index: 9999; background: #1a1b26; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; }
-    #chalkboardHeader { height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; padding: 0 24px; background: #12131a; }
-    #chalkboardArea { flex: 1; position: relative; overflow: hidden; }
+    /* OVERLAY */
+    #chalkboardOverlay { position: fixed; inset: 0; z-index: 10000; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; padding-bottom: 80px; /* Space for mobile nav */ }
+    
+    /* HEADER */
+    #chalkboardHeader { 
+      min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); 
+      display: flex; justify-content: space-between; align-items: center; 
+      padding: 10px 16px; background: #161b22; gap: 10px; flex-wrap: wrap;
+    }
+    #chalkboardTitle { font-weight: 800; font-size: 16px; flex: 1; min-width: 150px; }
+    .offline-banner { 
+      background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); 
+      padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; 
+      display: none; margin: 0 10px;
+    }
+    #chalkboardExit { 
+      background: rgba(255,255,255,0.1); border: none; color: #fff; 
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; 
+    }
+
+    /* BOARD AREA */
+    #chalkboardArea { flex: 1; position: relative; overflow: hidden; background: #0d1117; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     
-    .chalk-group { opacity: 0; transition: opacity 0.5s ease; }
+    .chalk-group { opacity: 0; transition: opacity 0.8s ease; }
     .chalk-group.visible { opacity: 1; }
-    .chalk-text { fill: #fff; font-family: 'Comic Sans MS', cursive, sans-serif; }
-    .chalk-line { stroke-width: 3; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1s linear; }
+    
+    /* REALISTIC HANDWRITING TEXT */
+    .chalk-text { 
+      fill: #e6edf3; 
+      font-family: 'Kalam', 'Caveat', 'Comic Sans MS', cursive, sans-serif; 
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    .chalk-line { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.5s ease-in-out; }
     .chalk-line.draw { stroke-dashoffset: 0; }
     
-    #siriOrbContainer { position: absolute; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 40px rgba(124,58,237,0.4); transition: all 1s ease; background: #000; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-    .orb-blob { position: absolute; width: 100%; height: 100%; border-radius: 50%; filter: blur(20px); animation: blobFloat 6s ease-in-out infinite; }
-    .orb-blob-1 { background: #7c3aed; top: -10%; left: -10%; animation-delay: 0s; }
-    .orb-blob-2 { background: #06b6d4; bottom: -10%; right: -10%; animation-delay: 2s; }
-    .orb-blob-3 { background: #ec4899; top: 20%; left: 20%; animation-delay: 4s; }
-    @keyframes blobFloat { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(20px,-30px) scale(1.1);} 66%{transform:translate(-20px,20px) scale(0.9);} }
+    /* THE REACTING SIRI ORB */
+    #siriOrbContainer { 
+      position: absolute; width: 140px; height: 140px; border-radius: 50%; 
+      overflow: hidden; box-shadow: 0 0 50px rgba(124,58,237,0.5); 
+      transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
+      background: #000; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
     
-    .orb-speaking { box-shadow: 0 0 80px rgba(6,182,212,0.8); top: 80px !important; left: calc(100% - 80px) !important; width: 60px !important; height: 60px !important; }
+    .orb-blob { position: absolute; width: 100%; height: 100%; border-radius: 50%; filter: blur(25px); opacity: 0.8; }
+    .orb-blob-1 { background: #7c3aed; top: -20%; left: -20%; animation: orbSpin1 6s linear infinite; }
+    .orb-blob-2 { background: #06b6d4; bottom: -20%; right: -20%; animation: orbSpin2 8s linear infinite; }
+    .orb-blob-3 { background: #ec4899; top: 20%; left: 20%; animation: orbSpin3 10s linear infinite; }
+    
+    /* Orb Animations */
+    @keyframes orbSpin1 { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+    @keyframes orbSpin2 { 0% { transform: rotate(0deg) scale(1.2); } 50% { transform: rotate(-180deg) scale(1); } 100% { transform: rotate(-360deg) scale(1.2); } }
+    @keyframes orbSpin3 { 0% { transform: rotate(0deg) translate(20px, 0); } 50% { transform: rotate(180deg) translate(0, 20px); } 100% { transform: rotate(360deg) translate(20px, 0); } }
 
-    #chalkboardControls { height: 80px; padding: 0 24px; background: #12131a; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; }
-    #chalkboardInput { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 15px; outline: none; }
-    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; }
+    /* When speaking, the orb moves to top-right and shrinks */
+    .orb-speaking { 
+      top: 30px !important; left: calc(100% - 60px) !important; 
+      width: 60px !important; height: 60px !important; 
+      box-shadow: 0 0 100px rgba(6,182,212,1);
+    }
+    .orb-speaking .orb-blob { animation-duration: 1s; filter: blur(15px); opacity: 1; }
+
+    /* CONTROLS */
+    #chalkboardControls { 
+      min-height: 80px; padding: 12px 16px; background: #161b22; 
+      border-top: 1px solid rgba(255,255,255,0.1); 
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    #chalkboardInput { 
+      flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); 
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; 
+      padding: 12px 16px; color: #fff; font-size: 14px; outline: none; 
+    }
+    .send-btn { 
+      width: 48px; height: 48px; border-radius: 50%; border: none; 
+      cursor: pointer; display: flex; justify-content: center; align-items: center; 
+      background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; 
+      flex-shrink: 0;
+    }
     .send-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
-    .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; }
-    .offline-banner { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none; }
+    .play-btn { 
+      background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; 
+      color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; 
+      cursor: pointer; font-size: 14px; flex-shrink: 0;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      #chalkboardOverlay { padding-bottom: 70px; } /* Space for bottom nav */
+      #chalkboardHeader { flex-direction: column; align-items: flex-start; padding: 10px; }
+      #chalkboardTitle { font-size: 14px; }
+      .offline-banner { font-size: 10px; padding: 4px 8px; margin: 5px 0; }
+      #chalkboardExit { position: absolute; top: 10px; right: 10px; padding: 6px 12px; font-size: 12px; }
+      
+      /* Hide bottom nav when chalkboard is active */
+      body.chalkboard-active #mobileBottomNav { display: none !important; }
+      body.chalkboard-active #adminMobileNav { display: none !important; }
+      
+      #chalkboardControls { flex-wrap: wrap; justify-content: center; padding: 10px; }
+      #chalkboardInput { width: 100%; min-width: 0; }
+      .send-btn { width: 40px; height: 40px; }
+      .play-btn { width: 100%; text-align: center; }
+      
+      #siriOrbContainer { width: 100px; height: 100px; }
+      .orb-speaking { top: 20px !important; left: calc(100% - 50px) !important; width: 40px !important; height: 40px !important; }
+    }
   `;
   document.head.appendChild(style);
 
   var html = `
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
-        <div style="font-weight:800; font-size:16px;">🎓 Professor Carlos — Live AI Classroom</div>
+        <div id="chalkboardTitle">🎓 Professor Carlos</div>
         <div class="offline-banner" id="offlineBanner">📡 Lecture Mode: Network is busy</div>
-        <button onclick="window.closeChalkboard()" style="background:rgba(255,255,255,0.1); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer;">✕ Exit</button>
+        <button id="chalkboardExit" onclick="window.closeChalkboard()">✕ Exit</button>
       </div>
       <div id="chalkboardArea">
-        <svg id="chalkboardSvg" viewBox="0 0 1000 600"></svg>
+        <svg id="chalkboardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg>
         <div id="siriOrbContainer">
           <div class="orb-blob orb-blob-1"></div>
           <div class="orb-blob orb-blob-2"></div>
@@ -4013,8 +4096,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         </div>
       </div>
       <div id="chalkboardControls">
-        <input type="text" id="chalkboardInput" placeholder="Ask Professor Carlos a question...">
-        <button class="send-btn" id="sendBtn" title="Send message">➤</button>
+        <input type="text" id="chalkboardInput" placeholder="Ask Professor Carlos...">
+        <button class="send-btn" id="sendBtn" title="Send">➤</button>
         <button class="play-btn" id="chalkboardPlayBtn">▶ Start Lesson</button>
       </div>
     </div>
@@ -4033,83 +4116,89 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var conversationHistory = [];
   var isOffline = false;
 
-  window.openChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'flex'; };
-  window.closeChalkboard = function() { document.getElementById('chalkboardOverlay').style.display = 'none'; speechSynthesis.cancel(); if(typeof renderPage === 'function') renderPage('dashboard'); };
+  window.openChalkboard = function() { 
+    document.body.classList.add('chalkboard-active');
+    document.getElementById('chalkboardOverlay').style.display = 'flex'; 
+  };
+  
+  window.closeChalkboard = function() { 
+    document.body.classList.remove('chalkboard-active');
+    document.getElementById('chalkboardOverlay').style.display = 'none'; 
+    speechSynthesis.cancel(); 
+    if(typeof renderPage === 'function') renderPage('dashboard'); 
+  };
 
-  function setOfflineMode(script) {
-    isOffline = true;
-    offlineBanner.style.display = 'block';
-    inputBox.disabled = true;
-    inputBox.placeholder = 'Live Q&A disabled. Please listen to the lecture.';
-    sendBtn.disabled = true;
-    sendBtn.title = 'Live Q&A unavailable';
-    playBtn.textContent = '▶ Start Lecture';
-    return script;
+  // --- REACTING ORB (Web Audio API) ---
+  function startOrbReaction() {
+    // We can't easily analyze SpeechSynthesis output in all browsers,
+    // so we simulate the reaction based on speaking state.
+    if (speechSynthesis.speaking) {
+      orb.style.boxShadow = '0 0 120px rgba(236,72,153,0.8)';
+      orb.style.transform = 'translate(-50%, -50%) scale(1.1)';
+      setTimeout(startOrbReaction, 100);
+    } else {
+      orb.style.boxShadow = '0 0 50px rgba(124,58,237,0.5)';
+      orb.style.transform = 'translate(-50%, -50%) scale(1)';
+    }
   }
 
   function speak(text, callback) {
     speechSynthesis.cancel();
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
-    utterance.onstart = function() { orb.classList.add('orb-speaking'); };
-    utterance.onend = function() { if(callback) callback(); };
+    utterance.onstart = function() { 
+      orb.classList.add('orb-speaking'); 
+      startOrbReaction();
+    };
+    utterance.onend = function() { 
+      orb.classList.remove('orb-speaking'); 
+      if(callback) callback(); 
+    };
     speechSynthesis.speak(utterance);
   }
 
   window.startChalkboardLesson = async function() {
     playBtn.style.display = 'none';
     
-    // Check status
     try {
       var statusRes = await fetch('/api/tutor/status');
       var statusData = await statusRes.json();
       
       if (statusData.status === 'offline') {
-        // Offline mode: play the full curriculum
-        var script = setOfflineMode(statusData.script);
+        isOffline = true;
+        offlineBanner.style.display = 'block';
+        inputBox.disabled = true;
+        inputBox.placeholder = 'Live Q&A disabled. Listening to lecture.';
+        sendBtn.disabled = true;
+        
         var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
-        
         speak(`Hello ${userName}. The network is a bit busy, so we will learn from the lecture. Let's begin.`);
-        
-        setTimeout(function() {
-          playScript(script, 0);
-        }, 3000);
+        setTimeout(function() { playScript(statusData.script, 0); }, 3000);
       } else {
-        // Online mode: intro + enable live Q&A
         var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
         speak(`Hello ${userName}! I am Professor Carlos. Ask me anything, and I will draw it.`);
       }
     } catch (e) {
       console.error('Status check failed:', e);
-      // If status check fails, assume offline
       playBtn.click();
     }
   };
 
   function playScript(script, index) {
     if (index >= script.length) {
-      svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="18" font-family="monospace" fill="#fbbf24">End of lecture. Thank you.</text>`;
+      svg.innerHTML += `<text x="500" y="550" class="chalk-text" text-anchor="middle" font-size="24">End of lecture.</text>`;
       return;
     }
 
     var step = script[index];
+    if (step.board_actions) renderBoard(step.board_actions);
     
-    // Execute board actions
-    if (step.board_actions) {
-      renderBoard(step.board_actions);
-    }
-    
-    // Speak the text
     speak(step.speech, function() {
-      // If pause, wait then continue
       var delay = step.pause || 800;
-      setTimeout(function() {
-        playScript(script, index + 1);
-      }, delay);
+      setTimeout(function() { playScript(script, index + 1); }, delay);
     });
   }
 
-  // Live Q&A
   sendBtn.addEventListener('click', handleQuestion);
   inputBox.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleQuestion(); });
 
@@ -4119,7 +4208,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     if (!text) return;
     inputBox.value = '';
     
-    svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" opacity="1">Thinking...</text>`;
+    svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24" opacity="1">Thinking...</text>`;
     orb.classList.add('orb-speaking');
 
     var token = localStorage.getItem('auth_token');
@@ -4132,10 +4221,12 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     .then(res => res.json())
     .then(data => {
       if (data.error === 'AI_UNAVAILABLE') {
-        setOfflineMode(data.script);
-        var script = data.script;
-        speak('The network is busy. Let me teach you from the lecture instead.');
-        setTimeout(function() { playScript(script, 0); }, 3000);
+        isOffline = true;
+        offlineBanner.style.display = 'block';
+        inputBox.disabled = true;
+        sendBtn.disabled = true;
+        speak('The network is busy. Let me teach you from the lecture.');
+        setTimeout(function() { playScript(data.script, 0); }, 3000);
         return;
       }
       
@@ -4149,7 +4240,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       if (conversationHistory.length > 10) conversationHistory = conversationHistory.slice(-10);
     })
     .catch(err => {
-      svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="red" opacity="1">Error: ${err.message}</text>`;
+      svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" fill="red" opacity="1">Error: ${err.message}</text>`;
       orb.classList.remove('orb-speaking');
     });
   }
@@ -4173,7 +4264,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         if (act.type === 'text') {
           var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
           g.setAttribute('class', 'chalk-group');
-          g.innerHTML = `<text x="${act.x}" y="${act.y}" class="chalk-text" text-anchor="middle" font-size="20" font-family="monospace" fill="${act.color || '#fff'}">${act.text}</text>`;
+          g.innerHTML = `<text x="${act.x}" y="${act.y}" class="chalk-text" text-anchor="middle" font-size="26" fill="${act.color || '#e6edf3'}">${act.text}</text>`;
           svg.appendChild(g);
           setTimeout(() => g.classList.add('visible'), 50);
         }
@@ -4188,31 +4279,75 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     });
   }
 
-  // SVG ASSET LIBRARY
+  // --- REALISTIC SVG ASSET LIBRARY ---
   function getAssetSvg(type, x, y) {
     if (type === 'pc') {
-      return `<rect x="${x-60}" y="${y-40}" width="120" height="80" rx="6" stroke="#06b6d4" stroke-width="3" fill="rgba(6,182,212,0.1)"/><rect x="${x-20}" y="${y+40}" width="40" height="15" fill="#06b6d4"/><circle cx="${x}" cy="${y}" r="8" fill="#06b6d4"/>`;
+      return `
+        <rect x="${x-60}" y="${y-50}" width="120" height="70" rx="6" stroke="#06b6d4" stroke-width="3" fill="#161b22"/>
+        <rect x="${x-50}" y="${y-40}" width="100" height="50" rx="3" fill="#06b6d4" opacity="0.2"/>
+        <line x1="${x-30}" y1="${y-20}" x2="${x+10}" y2="${y-20}" stroke="#06b6d4" stroke-width="2"/>
+        <line x1="${x-30}" y1="${y-10}" x2="${x+20}" y2="${y-10}" stroke="#06b6d4" stroke-width="2"/>
+        <rect x="${x-15}" y="${y+20}" width="30" height="15" fill="#06b6d4"/>
+      `;
     }
     if (type === 'server') {
-      return `<rect x="${x-40}" y="${y-60}" width="80" height="120" rx="6" stroke="#a78bfa" stroke-width="3" fill="rgba(167,139,250,0.1)"/><line x1="${x-20}" y1="${y-30}" x2="${x+20}" y2="${y-30}" stroke="#a78bfa" stroke-width="3"/><line x1="${x-20}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#a78bfa" stroke-width="3"/><line x1="${x-20}" y1="${y+30}" x2="${x+20}" y2="${y+30}" stroke="#a78bfa" stroke-width="3"/>`;
+      return `
+        <rect x="${x-50}" y="${y-70}" width="100" height="140" rx="8" stroke="#a78bfa" stroke-width="3" fill="#161b22"/>
+        <rect x="${x-40}" y="${y-60}" width="80" height="30" rx="3" fill="#a78bfa" opacity="0.2"/>
+        <circle cx="${x-30}" cy="${y-45}" r="4" fill="#10b981"/>
+        <rect x="${x-40}" y="${y-20}" width="80" height="30" rx="3" fill="#a78bfa" opacity="0.2"/>
+        <circle cx="${x-30}" cy="${y-5}" r="4" fill="#10b981"/>
+        <rect x="${x-40}" y="${y+20}" width="80" height="30" rx="3" fill="#a78bfa" opacity="0.2"/>
+        <circle cx="${x-30}" cy="${y+35}" r="4" fill="#10b981"/>
+      `;
     }
     if (type === 'router') {
-      return `<rect x="${x-60}" y="${y-20}" width="120" height="40" rx="8" stroke="#fbbf24" stroke-width="3" fill="rgba(251,191,36,0.1)"/><line x1="${x-40}" y1="${y-20}" x2="${x-40}" y2="${y-50}" stroke="#fbbf24" stroke-width="3"/><line x1="${x+40}" y1="${y-20}" x2="${x+40}" y2="${y-50}" stroke="#fbbf24" stroke-width="3"/>`;
+      return `
+        <rect x="${x-70}" y="${y-30}" width="140" height="60" rx="10" stroke="#fbbf24" stroke-width="3" fill="#161b22"/>
+        <line x1="${x-40}" y1="${y-30}" x2="${x-40}" y2="${y-70}" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        <line x1="${x+40}" y1="${y-30}" x2="${x+40}" y2="${y-70}" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${x-20}" cy="${y}" r="4" fill="#10b981"/>
+        <circle cx="${x}" cy="${y}" r="4" fill="#10b981"/>
+        <circle cx="${x+20}" cy="${y}" r="4" fill="#10b981"/>
+      `;
     }
     if (type === 'user' || type === 'stickman') {
-      return `<circle cx="${x}" cy="${y-40}" r="20" stroke="#10b981" stroke-width="3" fill="rgba(16,185,129,0.1)"/><line x1="${x}" y1="${y-20}" x2="${x}" y2="${y+30}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x-20}" y2="${y+20}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x+20}" y2="${y+20}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x-15}" y2="${y+60}" stroke="#10b981" stroke-width="3"/><line x1="${x}" y1="${y+30}" x2="${x+15}" y2="${y+60}" stroke="#10b981" stroke-width="3"/>`;
+      return `
+        <circle cx="${x}" cy="${y-50}" r="25" stroke="#10b981" stroke-width="4" fill="#161b22"/>
+        <circle cx="${x-8}" cy="${y-55}" r="3" fill="#10b981"/>
+        <circle cx="${x+8}" cy="${y-55}" r="3" fill="#10b981"/>
+        <path d="M ${x-8} ${y-42} Q ${x} ${y-35} ${x+8} ${y-42}" stroke="#10b981" stroke-width="3" fill="none"/>
+        <line x1="${x}" y1="${y-25}" x2="${x}" y2="${y+30}" stroke="#10b981" stroke-width="4"/>
+        <line x1="${x}" y1="${y-10}" x2="${x-30}" y2="${y+10}" stroke="#10b981" stroke-width="4"/>
+        <line x1="${x}" y1="${y-10}" x2="${x+30}" y2="${y+10}" stroke="#10b981" stroke-width="4"/>
+        <line x1="${x}" y1="${y+30}" x2="${x-25}" y2="${y+70}" stroke="#10b981" stroke-width="4"/>
+        <line x1="${x}" y1="${y+30}" x2="${x+25}" y2="${y+70}" stroke="#10b981" stroke-width="4"/>
+      `;
     }
     if (type === 'cloud') {
-      return `<path d="M ${x-50} ${y+10} Q ${x-50} ${y-30} ${x-20} ${y-30} Q ${x-10} ${y-60} ${x+20} ${y-40} Q ${x+50} ${y-50} ${x+50} ${y-10} Q ${x+70} ${y-10} ${x+70} ${y+10} Z" stroke="#ec4899" stroke-width="3" fill="rgba(236,72,153,0.1)"/>`;
+      return `
+        <path d="M ${x-60} ${y+10} Q ${x-70} ${y-40} ${x-20} ${y-40} Q ${x-10} ${y-80} ${x+30} ${y-50} Q ${x+70} ${y-70} ${x+70} ${y-10} Q ${x+90} ${y-10} ${x+80} ${y+30} Z" stroke="#ec4899" stroke-width="4" fill="#161b22"/>
+        <path d="M ${x-60} ${y+10} Q ${x-70} ${y-40} ${x-20} ${y-40} Q ${x-10} ${y-80} ${x+30} ${y-50} Q ${x+70} ${y-70} ${x+70} ${y-10} Q ${x+90} ${y-10} ${x+80} ${y+30} Z" fill="#ec4899" opacity="0.1"/>
+      `;
     }
     if (type === 'lock') {
-      return `<rect x="${x-20}" y="${y-10}" width="40" height="30" rx="4" stroke="#fbbf24" stroke-width="3" fill="rgba(251,191,36,0.15)"/><path d="M ${x-12} ${y-10} L ${x-12} ${y-25} A 12 12 0 0 1 ${x+12} ${y-25} L ${x+12} ${y-10}" stroke="#fbbf24" stroke-width="3" fill="none"/>`;
+      return `
+        <rect x="${x-25}" y="${y-10}" width="50" height="40" rx="6" stroke="#fbbf24" stroke-width="4" fill="#161b22"/>
+        <path d="M ${x-15} ${y-10} L ${x-15} ${y-35} A 15 15 0 0 1 ${x+15} ${y-35} L ${x+15} ${y-10}" stroke="#fbbf24" stroke-width="4" fill="none"/>
+        <circle cx="${x}" cy="${y+10}" r="5" fill="#fbbf24"/>
+      `;
     }
     if (type === 'packet') {
-      return `<rect x="${x-15}" y="${y-15}" width="30" height="30" fill="#06b6d4"/><text x="${x}" y="${y+5}" fill="#fff" font-size="10" font-family="monospace" text-anchor="middle">PKT</text>`;
+      return `
+        <rect x="${x-20}" y="${y-20}" width="40" height="40" rx="4" fill="#06b6d4" opacity="0.8"/>
+        <text x="${x}" y="${y+6}" fill="#000" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">PKT</text>
+      `;
     }
     if (type === 'domain') {
-      return `<text x="${x}" y="${y}" fill="#a78bfa" font-size="24" font-family="monospace" text-anchor="middle">google.com</text>`;
+      return `
+        <rect x="${x-100}" y="${y-20}" width="200" height="40" rx="8" fill="#161b22" stroke="#a78bfa" stroke-width="2"/>
+        <text x="${x}" y="${y+8}" fill="#a78bfa" font-size="24" font-weight="bold" font-family="monospace" text-anchor="middle">google.com</text>
+      `;
     }
     return '';
   }
