@@ -44,7 +44,7 @@ app.post('/api/payments/linkwa/webhook',
 // ==================== END LINKWA WEBHOOK ====================
 const PORT = process.env.PORT || 5001;
 
-console.log(`\nÃ°Å¸â€Â§ ENVIRONMENT CHECK:`);
+console.log(`\nÃ°Å¸"Â§ ENVIRONMENT CHECK:`);
 console.log(`   DEEPSEEK_API_KEY: ${process.env.DEEPSEEK_API_KEY ? '✅ Present (' + process.env.DEEPSEEK_API_KEY.substring(0, 12) + '...)' : 'Å’ MISSING'}`);
 console.log(`   JWT_SECRET: ${process.env.JWT_SECRET ? '✅ Present' : 'Å’ MISSING'}`);
 console.log(`   MONGODB_URI: ${process.env.MONGODB_URI ? '✅ Present (Atlas)' : 'Å’ MISSING'}`);
@@ -404,7 +404,7 @@ async function startServer() {
     console.log(`\nÃ°Å¸Å¡â‚¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
     console.log(`📚 API: http://localhost:${PORT}/api`);
     console.log(`Ã°Å¸Å’Â Frontend: http://localhost:${PORT}`);
-    console.log(`Ã°Å¸â€Â Verify: http://localhost:${PORT}/verify/:id`);
+    console.log(`Ã°Å¸"Â Verify: http://localhost:${PORT}/verify/:id`);
     console.log(`   DeepSeek AI: ${process.env.DEEPSEEK_API_KEY ? '✅ Connected' : 'Å’ Fallback'}\n`);
   });
 }
