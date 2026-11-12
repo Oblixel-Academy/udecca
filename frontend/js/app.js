@@ -4172,6 +4172,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   window.startChalkboardLesson = async function() {
     window.autoTeachMode = true;
     window.autoTeachMode = true;
+    window.autoTeachMode = true;
     playBtn.style.display = 'none';
     svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24">Loading syllabus...</text>`;
     
@@ -4249,7 +4250,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     var text = typeof autoText === 'string' ? autoText : inputBox.value.trim();
     if (!text) return;
     
-    // If user typed something, turn OFF autoTeachMode so he listens
+    // If user typed something, turn OFF autoTeachMode so he listens to the user
     if (typeof autoText !== 'string') {
       window.autoTeachMode = false;
       inputBox.value = '';
@@ -4257,7 +4258,6 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     
     speechSynthesis.cancel();
     
-    // Send orb to center and wipe board only if user is asking
     if (typeof autoText !== 'string') {
       orbToCenter();
       setTimeout(() => { svg.innerHTML = ''; }, 500);
@@ -4295,12 +4295,16 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       
       renderBoard(data.board_actions);
       
+      // THE HARD LOOP
       var speakCallback = function() {
          if (window.autoTeachMode) {
+            // Force 3 seconds pause so user can read the board before next chapter
             setTimeout(() => {
-               // Hidden prompt to force next step
-               handleQuestion("Continue teaching the next part of the lesson. Do not ask me if I understand. Just teach the next step in detail and draw it on the board. Clear the board if moving to a new concept.");
-            }, 2000);
+               // Check if user interrupted while he was speaking
+               if (!window.autoTeachMode) return; 
+               
+               handleQuestion("Continue teaching the next part of the lesson. Do not ask me if I understand. Do not stop. Just teach the next step in detail and draw it on the board. Clear the board if moving to a new concept.");
+            }, 3000); 
          }
       };
       
