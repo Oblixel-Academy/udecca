@@ -4142,11 +4142,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       if (currentSentence >= sentences.length) {
         // All done speaking
         orb.classList.remove('orb-vibrating'); 
-        // ONLY bring orb to center if it's a live Q&A session waiting for user input
-        // Do NOT bring it to center if he is actively lecturing
-        if (!isLecture) {
-           orb.classList.remove('orb-speaking'); 
-        }
+        // KEEP the orb-speaking class so it stays in the corner!
         if(callback) callback();
         return;
       }
@@ -4174,6 +4170,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
   // --- 4. MAIN START LOGIC ---
   window.startChalkboardLesson = async function() {
+    window.autoTeachMode = true;
+    window.autoTeachMode = true;
     playBtn.style.display = 'none';
     svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24">Loading syllabus...</text>`;
     
@@ -4181,6 +4179,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     var unlock = new SpeechSynthesisUtterance(' ');
     unlock.volume = 0;
     speechSynthesis.speak(unlock);
+    
+    // Turn on auto-teach mode
+    window.autoTeachMode = true;
 
     try {
       var token = localStorage.getItem('auth_token');
@@ -4243,20 +4244,25 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   sendBtn.addEventListener('click', handleQuestion);
   inputBox.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleQuestion(); });
 
-  function handleQuestion() {
+  function handleQuestion(autoText) {
     if (isOffline) return;
-    var text = inputBox.value.trim();
+    var text = typeof autoText === 'string' ? autoText : inputBox.value.trim();
     if (!text) return;
-    inputBox.value = '';
     
-    // Stop current speech if any
+    // If user typed something, turn OFF autoTeachMode so he listens
+    if (typeof autoText !== 'string') {
+      window.autoTeachMode = false;
+      inputBox.value = '';
+    }
+    
     speechSynthesis.cancel();
     
-    // Send orb to center and wipe board
-    orbToCenter();
-    setTimeout(() => { svg.innerHTML = ''; }, 500); // Clear board after fade out
-    
-    svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24" opacity="1">Thinking...</text>`;
+    // Send orb to center and wipe board only if user is asking
+    if (typeof autoText !== 'string') {
+      orbToCenter();
+      setTimeout(() => { svg.innerHTML = ''; }, 500);
+      svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24" opacity="1">Thinking...</text>`;
+    }
 
     var token = localStorage.getItem('auth_token');
     
@@ -4282,38 +4288,28 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       
       orbToCorner();
       
+      if (data.board_actions && data.board_actions[0] && data.board_actions[0].type === 'clear') {
+         svg.innerHTML = '';
+         data.board_actions = data.board_actions.slice(1);
+      }
+      
       renderBoard(data.board_actions);
-      speak(data.speech, function() {
-        // When he finishes speaking, check if we should auto-continue
-        if (window.autoTeachMode) {
-           setTimeout(() => {
-             // Send a hidden prompt to keep teaching
-             fetch('/api/tutor/ask', {
-               method: 'POST',
-               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('auth_token') },
-               body: JSON.stringify({ 
-                 question: "Continue teaching the next part of the lesson. Do not ask me if I understand. Just teach the next step in detail.", 
-                 history: conversationHistory 
-               })
-             }).then(res => res.json()).then(nextData => {
-                if (nextData.speech) {
-                  renderBoard(nextData.board_actions);
-                  speak(nextData.speech, function() {
-                    // Loop again if still in autoTeachMode
-                    if (window.autoTeachMode) window.dispatchEvent(new Event('continueTeaching'));
-                  });
-                }
-             });
-           }, 2000); // 2 second pause between lessons
-        }
-      });
+      
+      var speakCallback = function() {
+         if (window.autoTeachMode) {
+            setTimeout(() => {
+               handleQuestion("Continue teaching the next part of the lesson. Do not ask me if I understand. Just teach the next step in detail and draw it on the board. Clear the board if moving to a new concept.");
+            }, 1500);
+         }
+      };
+      
+      speak(data.speech, speakCallback);
       
       if (conversationHistory.length > 10) conversationHistory = conversationHistory.slice(-10);
     })
     .catch(err => {
       svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="20" fill="red" opacity="1">Error: ${err.message}</text>`;
-      orb.classList.remove('orb-speaking');
-      orb.classList.remove('orb-vibrating');
+      orbToCenter();
     });
   }
 
