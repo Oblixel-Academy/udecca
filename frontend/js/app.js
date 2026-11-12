@@ -4004,7 +4004,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     @keyframes orbSpin2 { 0% { transform: rotate(0deg) scale(1.2); } 50% { transform: rotate(-180deg) scale(1); } 100% { transform: rotate(-360deg) scale(1.2); } }
     @keyframes orbSpin3 { 0% { transform: rotate(0deg) translate(20px, 0); } 50% { transform: rotate(180deg) translate(0, 20px); } 100% { transform: rotate(360deg) translate(20px, 0); } }
 
-    .orb-speaking { top: 30px !important; left: calc(100% - 60px) !important; width: 60px !important; height: 60px !important; box-shadow: 0 0 100px rgba(6,182,212,1); }
+    .orb-speaking { top: calc(100% - 120px) !important; left: calc(100% - 90px) !important; width: 60px !important; height: 60px !important; box-shadow: 0 0 100px rgba(6,182,212,1); opacity: 0.8; }
     .orb-speaking .orb-blob { animation-duration: 1s; filter: blur(15px); opacity: 1; }
 
     @keyframes orbVibrate {
@@ -4049,7 +4049,21 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         <button id="chalkboardExit" onclick="window.closeChalkboard()">✕ Exit</button>
       </div>
       <div id="chalkboardArea">
-        <svg id="chalkboardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg>
+        <svg id="chalkboardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#06b6d4" />
+    </marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="serverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a3241" />
+      <stop offset="100%" stop-color="#161b22" />
+    </linearGradient>
+  </defs>
+</svg>
         <div id="siriOrbContainer">
           <div class="orb-blob orb-blob-1"></div>
           <div class="orb-blob orb-blob-2"></div>
@@ -4093,26 +4107,41 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   function speak(text, callback, isLecture) {
     speechSynthesis.cancel();
     
-    // Force a small timeout to ensure the cancel takes effect
-    setTimeout(() => {
-      var utterance = new SpeechSynthesisUtterance(text);
+    // Split text into sentences to prevent Chrome's 15-second cutoff bug
+    var sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+    var currentSentence = 0;
+
+    orb.classList.add('orb-speaking'); 
+    orb.classList.add('orb-vibrating');
+
+    function speakNext() {
+      if (currentSentence >= sentences.length) {
+        // All done
+        if (!isLecture) orb.classList.remove('orb-speaking'); 
+        orb.classList.remove('orb-vibrating'); 
+        if(callback) callback();
+        return;
+      }
+
+      var utterance = new SpeechSynthesisUtterance(sentences[currentSentence].trim());
       utterance.rate = 0.95;
       
-      utterance.onstart = function() { 
-        orb.classList.add('orb-speaking'); 
-        orb.classList.add('orb-vibrating');
+      utterance.onend = function() {
+        currentSentence++;
+        // Add a tiny 200ms pause between sentences for a natural feel
+        setTimeout(speakNext, 200); 
       };
       
-      utterance.onend = function() { 
-        if (!isLecture) {
-          orb.classList.remove('orb-speaking'); 
-        }
-        orb.classList.remove('orb-vibrating'); 
-        if(callback) callback(); 
+      utterance.onerror = function(e) {
+        console.warn("Speech error, skipping sentence:", e);
+        currentSentence++;
+        speakNext();
       };
-      
+
       speechSynthesis.speak(utterance);
-    }, 50);
+    }
+
+    setTimeout(speakNext, 50);
   }
 
   // --- 4. MAIN START LOGIC ---
@@ -4254,10 +4283,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           svg.appendChild(g);
           setTimeout(() => g.classList.add('visible'), 50);
         }
-        if (act.type === 'line') {
+        if (act.type === 'line' || act.type === 'arrow') {
           var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
           g.setAttribute('class', 'chalk-group');
-          g.innerHTML = `<line x1="${act.x1}" y1="${act.y1}" x2="${act.x2}" y2="${act.y2}" stroke="${act.color || '#06b6d4'}" class="chalk-line" />`;
+          var marker = act.type === 'arrow' ? 'marker-end="url(#arrowhead)"' : '';
+          g.innerHTML = `<line x1="${act.x1}" y1="${act.y1}" x2="${act.x2}" y2="${act.y2}" stroke="${act.color || '#06b6d4'}" stroke-width="4" ${marker} filter="url(#glow)" class="chalk-line" />`;
           svg.appendChild(g);
           setTimeout(() => { g.classList.add('visible'); g.querySelector('.chalk-line').classList.add('draw'); }, 50);
         }
@@ -4283,6 +4313,27 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     }
     if (type === 'server') {
       return `<rect x="${x-60}" y="${y-80}" width="120" height="160" rx="8" stroke="#a78bfa" stroke-width="3" fill="#1e293b"/><rect x="${x-45}" y="${y-65}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y-50}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y-55}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-45}" y="${y-20}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y-5}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y-10}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-45}" y="${y+25}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y+40}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y+35}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-40}" y="${y+75}" width="80" height="5" fill="#a78bfa"/>`;
+    }
+        if (type === 'database') {
+      return `<g filter="url(#glow)">
+        <path d="M ${x-50} ${y-60} L ${x+50} ${y-60} L ${x+70} ${y-40} L ${x-30} ${y-40} Z" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+        <path d="M ${x-30} ${y-40} L ${x+70} ${y-40} L ${x+70} ${y+60} L ${x-30} ${y+60} Z" fill="url(#serverGrad)" stroke="#06b6d4" stroke-width="2"/>
+        <path d="M ${x-50} ${y-60} L ${x-30} ${y-40} L ${x-30} ${y+60} L ${x-50} ${y+40} Z" fill="#161b22" stroke="#06b6d4" stroke-width="2"/>
+        <ellipse cx="${x-10}" cy="${y-40}" rx="40" ry="10" fill="#0d1117" stroke="#06b6d4" stroke-width="2"/>
+        <ellipse cx="${x-10}" cy="${y-20}" rx="40" ry="10" fill="#0d1117" stroke="#06b6d4" stroke-width="2"/>
+        <ellipse cx="${x-10}" cy="${y}" rx="40" ry="10" fill="#0d1117" stroke="#06b6d4" stroke-width="2"/>
+        <circle cx="${x+20}" cy="${y-40}" r="3" fill="#10b981"/>
+        <circle cx="${x+20}" cy="${y-20}" r="3" fill="#10b981"/>
+        <circle cx="${x+20}" cy="${y}" r="3" fill="#10b981"/>
+      </g>`;
+    }
+    if (type === 'firewall') {
+      return `<g filter="url(#glow)">
+        <path d="M ${x-50} ${y-50} L ${x+50} ${y-50} L ${x+70} ${y-30} L ${x-30} ${y-30} Z" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+        <path d="M ${x-30} ${y-30} L ${x+70} ${y-30} L ${x+70} ${y+50} L ${x-30} ${y+50} Z" fill="url(#serverGrad)" stroke="#ef4444" stroke-width="2"/>
+        <path d="M ${x-50} ${y-50} L ${x-30} ${y-30} L ${x-30} ${y+50} L ${x-50} ${y+30} Z" fill="#161b22" stroke="#ef4444" stroke-width="2"/>
+        <path d="M ${x} ${y-40} L ${x+10} ${y-20} L ${x-10} ${y-20} L ${x+5} ${y} L ${x-15} ${y+10} L ${x-5} ${y-20} L ${x-20} ${y-20} Z" fill="#ef4444" />
+      </g>`;
     }
     if (type === 'router') {
       return `<rect x="${x-80}" y="${y-35}" width="160" height="70" rx="12" stroke="#fbbf24" stroke-width="3" fill="#1e293b"/><rect x="${x-65}" y="${y-25}" width="130" height="50" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/><circle cx="${x-30}" cy="${y}" r="5" fill="#10b981"/><circle cx="${x}" cy="${y}" r="5" fill="#10b981"/><circle cx="${x+30}" cy="${y}" r="5" fill="#10b981"/><line x1="${x-40}" y1="${y-35}" x2="${x-60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><line x1="${x+40}" y1="${y-35}" x2="${x+60}" y2="${y-80}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><line x1="${x}" y1="${y-35}" x2="${x}" y2="${y-85}" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>`;
