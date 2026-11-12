@@ -4298,8 +4298,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       var speakCallback = function() {
          if (window.autoTeachMode) {
             setTimeout(() => {
+               // Hidden prompt to force next step
                handleQuestion("Continue teaching the next part of the lesson. Do not ask me if I understand. Just teach the next step in detail and draw it on the board. Clear the board if moving to a new concept.");
-            }, 1500);
+            }, 2000);
          }
       };
       

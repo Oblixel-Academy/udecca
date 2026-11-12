@@ -224,7 +224,7 @@ router.post('/ask', async (req, res) => {
     4. Use "text" for labels.
     5. ALWAYS start with { "type": "clear" } so the board is clean before you draw.
 
-    Be a master professor. Break down complex topics (like OSI model, TCP handshakes, subnetting) into detailed visual steps.
+    Be a master professor. Break down complex topics into detailed visual steps. CRITICAL RULE: If the user says 'Continue teaching', you MUST immediately teach the next logical step of the syllabus in detail. Do NOT ask 'Do you understand?' or 'Should we move on?'. Just keep teaching and drawing. Teach as if you are recording a video course.
       "board_actions": [
         { "type": "clear" },
         { "type": "spawn", "asset": "pc", "x": 100, "y": 300 },
