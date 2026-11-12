@@ -4147,6 +4147,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   // --- 4. MAIN START LOGIC ---
   window.startChalkboardLesson = async function() {
     playBtn.style.display = 'none';
+    svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24">Loading syllabus...</text>`;
     
     // Unlock audio on click
     var unlock = new SpeechSynthesisUtterance(' ');
@@ -4154,10 +4155,15 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     speechSynthesis.speak(unlock);
 
     try {
-      var statusRes = await fetch('/api/tutor/status');
-      var statusData = await statusRes.json();
+      var token = localStorage.getItem('auth_token');
+      var statusRes = await fetch('/api/tutor/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ question: "Start the lesson. Introduce the syllabus and begin teaching Chapter 1 in detail.", history: [] })
+      });
+      var data = await statusRes.json();
       
-      if (statusData.status === 'offline') {
+      if (data.error === 'AI_UNAVAILABLE') {
         isOffline = true;
         offlineBanner.style.display = 'block';
         inputBox.disabled = true;
@@ -4165,16 +4171,19 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         sendBtn.disabled = true;
         
         var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
-        speak(`Hello ${userName}. The network is a bit busy, so we will learn from the lecture. Let's begin.`, function() {
-          setTimeout(function() { playScript(statusData.script, 0); }, 500);
+        speak(`Hello ${userName}. The network is busy, so I will teach you from the offline lecture. Let's begin Chapter 1.`, function() {
+          setTimeout(function() { playScript(data.script, 0); }, 500);
         }, false);
       } else {
-        var userName = currentUser ? currentUser.name.split(' ')[0] : 'Learner';
-        speak(`Hello ${userName}! I am Professor Carlos. Ask me anything, and I will draw it.`, null, false);
+        // He is teaching!
+        renderBoard(data.board_actions);
+        speak(data.speech, function() {
+          // Once he finishes the intro, he can wait for the user to type
+        }, false);
       }
     } catch (e) {
-      console.error('Status check failed:', e);
-      playBtn.click();
+      console.error('Start lesson failed:', e);
+      svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24" fill="red">Error starting lesson. Check console.</text>`;
     }
   };
 
