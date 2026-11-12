@@ -3977,7 +3977,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     #chalkboardArea { flex: 1; position: relative; overflow: hidden; background: #0d1117; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     
-    .chalk-group { opacity: 0; transition: opacity 0.8s ease; }
+    .chalk-group { opacity: 0; transition: opacity 0.5s ease; }
+    .chalk-group.fade-out { opacity: 0 !important; }
     .chalk-group.visible { opacity: 1; }
     .chalk-text { fill: #e6edf3; font-family: 'Kalam', 'Caveat', 'Comic Sans MS', cursive, sans-serif; font-weight: 700; letter-spacing: 0.5px; }
     .chalk-line { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.5s ease-in-out; }
@@ -4104,6 +4105,24 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   };
 
   // --- 3. AUDIO & ORB LOGIC ---
+  
+  // ORB HELPERS
+  function orbToCenter() {
+    orb.classList.remove('orb-speaking');
+    orb.classList.remove('orb-vibrating');
+    // Fade out all drawings if orb goes to center
+    Array.from(svg.children).forEach(child => {
+      if(child.tagName !== 'defs') child.classList.add('fade-out');
+    });
+  }
+
+  function orbToCorner() {
+    orb.classList.add('orb-speaking');
+    // Fade drawings back in (if they exist)
+    Array.from(svg.children).forEach(child => {
+      child.classList.remove('fade-out');
+    });
+  }
   function speak(text, callback, isLecture) {
     speechSynthesis.cancel();
     
@@ -4223,10 +4242,12 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     
     // Stop current speech if any
     speechSynthesis.cancel();
-    orb.classList.remove('orb-vibrating');
+    
+    // Send orb to center and wipe board
+    orbToCenter();
+    setTimeout(() => { svg.innerHTML = ''; }, 500); // Clear board after fade out
     
     svg.innerHTML = `<text x="500" y="300" class="chalk-text" text-anchor="middle" font-size="24" opacity="1">Thinking...</text>`;
-    orb.classList.add('orb-speaking');
 
     var token = localStorage.getItem('auth_token');
     
@@ -4250,8 +4271,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       conversationHistory.push({ role: 'user', content: text });
       conversationHistory.push({ role: 'assistant', content: JSON.stringify(data) });
       
-      orb.classList.remove('orb-speaking');
-      orb.classList.remove('orb-vibrating');
+      orbToCorner();
       
       renderBoard(data.board_actions);
       speak(data.speech);
