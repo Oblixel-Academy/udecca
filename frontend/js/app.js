@@ -4110,10 +4110,15 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   function orbToCenter() {
     orb.classList.remove('orb-speaking');
     orb.classList.remove('orb-vibrating');
-    // Fade out all drawings if orb goes to center
+    // Fade out all drawings and then wipe them completely
     Array.from(svg.children).forEach(child => {
       if(child.tagName !== 'defs') child.classList.add('fade-out');
     });
+    setTimeout(() => {
+      Array.from(svg.children).forEach(child => {
+        if(child.tagName !== 'defs') child.remove();
+      });
+    }, 500); // Wait for the 0.5s CSS fade-out to finish before deleting
   }
 
   function orbToCorner() {
@@ -4135,9 +4140,13 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
     function speakNext() {
       if (currentSentence >= sentences.length) {
-        // All done
-        if (!isLecture) orb.classList.remove('orb-speaking'); 
+        // All done speaking
         orb.classList.remove('orb-vibrating'); 
+        // ONLY bring orb to center if it's a live Q&A session waiting for user input
+        // Do NOT bring it to center if he is actively lecturing
+        if (!isLecture) {
+           orb.classList.remove('orb-speaking'); 
+        }
         if(callback) callback();
         return;
       }
@@ -4274,7 +4283,30 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       orbToCorner();
       
       renderBoard(data.board_actions);
-      speak(data.speech);
+      speak(data.speech, function() {
+        // When he finishes speaking, check if we should auto-continue
+        if (window.autoTeachMode) {
+           setTimeout(() => {
+             // Send a hidden prompt to keep teaching
+             fetch('/api/tutor/ask', {
+               method: 'POST',
+               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('auth_token') },
+               body: JSON.stringify({ 
+                 question: "Continue teaching the next part of the lesson. Do not ask me if I understand. Just teach the next step in detail.", 
+                 history: conversationHistory 
+               })
+             }).then(res => res.json()).then(nextData => {
+                if (nextData.speech) {
+                  renderBoard(nextData.board_actions);
+                  speak(nextData.speech, function() {
+                    // Loop again if still in autoTeachMode
+                    if (window.autoTeachMode) window.dispatchEvent(new Event('continueTeaching'));
+                  });
+                }
+             });
+           }, 2000); // 2 second pause between lessons
+        }
+      });
       
       if (conversationHistory.length > 10) conversationHistory = conversationHistory.slice(-10);
     })
