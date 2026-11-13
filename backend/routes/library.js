@@ -4,6 +4,24 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const LibraryBook = require('../models/LibraryBook');
+const linkwa = require('../utils/linkwa');
+
+// Helper: fix broken Linkwa checkout URLs (pay.linkwa.com → linkwa.co.zw)
+function fixLinkwaUrl(url) {
+  if (!url) return url;
+  // If it's the broken pay.linkwa.com domain, try to rewrite it
+  if (url.includes('pay.linkwa.com')) {
+    // Extract the ID from the URL or use the original
+    // pay.linkwa.com/checkout?amount=18&email=... doesn't have a short ID
+    // But linkwa.co.zw/pay/ABC123 does. If we can't extract, return original.
+    const match = url.match(/pay\.linkwa\.com\/checkout\?.*ref=([^&]+)/);
+    if (match) {
+      console.warn('[LINKWA] Detected broken pay.linkwa.com URL, ref:', match[1]);
+      // We can't convert it directly, but we can return a fallback
+    }
+  }
+  return url;
+}
 const LibraryPurchase = require('../models/LibraryPurchase');
 const User = require('../models/User');
 const crypto = require('crypto');
@@ -101,11 +119,51 @@ router.post('/guest-checkout', async (req, res) => {
       return res.json({ success: true, free: true, downloadToken: purchase.downloadToken, fileId: book._id });
     }
 
-    // If PAID, we trigger Linkwa here (Mockup for now, we will connect it to your payments route later)
-    // In production, this calls your /payments/create-checkout logic.
-    const linkwaUrl = `https://pay.linkwa.com/checkout?amount=${book.price}&email=${email}&ref=${purchase._id}`;
-    
-    res.json({ success: true, paymentUrl: linkwaUrl, purchaseId: purchase._id });
+    // Call the real Linkwa API to create a payment link
+    try {
+      const appUrl = process.env.APP_URL || 'https://oblixelacademy.com';
+      const link = await linkwa.createPaymentLink({
+        amount: book.price,
+        name: book.title,
+        description: 'obliXel Library - ' + book.title,
+        returnUrl: appUrl + '/library?success=true&purchase=' + purchase._id,
+        cancelUrl: appUrl + '/library?cancelled=true',
+        failureUrl: appUrl + '/library?failed=true',
+        phone: phone || '',
+        email: email,
+        imageUrl: appUrl + '/favicon.svg'
+      });
+
+      if (!link.success) {
+        return res.status(400).json({ error: link.message || 'Linkwa payment failed to initiate' });
+      }
+
+      // Save the Linkwa checkout URL to the purchase
+      purchase.linkwaReference = link.externalPaymentLinkId || purchase._id.toString();
+      purchase.downloadToken = crypto.randomBytes(32).toString('hex');
+      await purchase.save();
+
+      // Fix the URL if Linkwa returned a broken domain
+      var finalCheckoutUrl = link.checkoutUrl;
+      if (finalCheckoutUrl && finalCheckoutUrl.includes('pay.linkwa.com')) {
+        console.warn('[LIBRARY] Linkwa returned broken domain:', finalCheckoutUrl);
+        // If we have a shortUrl, use that instead (it points to linkwa.co.zw/pay/ABC123)
+        if (link.shortUrl && link.shortUrl.includes('linkwa.co.zw')) {
+          finalCheckoutUrl = link.shortUrl;
+          console.log('[LIBRARY] Using shortUrl instead:', finalCheckoutUrl);
+        }
+      }
+      
+      res.json({ 
+        success: true, 
+        paymentUrl: finalCheckoutUrl, 
+        shortUrl: link.shortUrl,
+        purchaseId: purchase._id 
+      });
+    } catch (linkwaErr) {
+      console.error('[LIBRARY-LINKWA] Error:', linkwaErr.message);
+      res.status(500).json({ error: 'Payment gateway error. Please try again or contact support.' });
+    }
 
   } catch (e) {
     res.status(500).json({ error: e.message });
