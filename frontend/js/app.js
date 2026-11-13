@@ -494,7 +494,7 @@ window.__showExamStartScreen = function(courseId, response) {
         throw new Error('No checkout URL');
       } catch (err) {
         btn.disabled = false;
-        btn.innerHTML = '🎯 Pay $' + examFee + ' & Take Exam';
+        btn.innerHTML = 'Pay $' + examFee + ' & Take Exam';
         if (typeof showToast === 'function') showToast(err.message || 'Payment failed', 'error');
       }
     };
@@ -2219,7 +2219,7 @@ function renderCourseCard(cert) {
         <div class="rc-cta-row">
           <button class="rc-btn-enroll ${enrolled ? 'rc-enrolled' : ''}"
                   onclick="event.stopPropagation(); window.handleEnrollClick('${cert.id}')">
-            ${enrolled ? '📖 Continue Learning' : '🎯 Enroll Now'}
+            ${enrolled ? '📖 Continue Learning' : 'Enroll Now'}
           </button>
           <button class="rc-btn-share"
                   onclick="event.stopPropagation(); window.shareCourse('${cert.id}')"
@@ -3553,7 +3553,7 @@ async function renderExams() {
     root.innerHTML = `
       <div class="max-w-4xl mx-auto fade-in">
         <button onclick="window.renderPage('dashboard')" class="text-gray-400 hover:text-white mb-4 text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Dashboard</button>
-        <h1 class="text-2xl font-black mb-6">🎯 Certification Exams</h1>
+        <h1 class="text-2xl font-black mb-6">Certification Exams</h1>
         ${activeExams.length > 0 ? activeExams.map(e => `
           <div class="glass rounded-2xl p-5 mb-4 flex justify-between items-center flex-wrap gap-3">
             <div>
@@ -3849,7 +3849,7 @@ function __renderExamCard(courseId, progress) {
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">All modules complete. Take the exam to earn your certificate.</p>' +
-          '<p class="text-xs text-gray-400 mt-1">📋 40 questions · ⏱ 30 minutes · 🎯 70% to pass</p>' +
+          '<p class="text-xs text-gray-400 mt-1">📋 40 questions · ⏱ 30 minutes · 70% to pass</p>' +
         '</div>' +
         '<button onclick="window.startExamCheck(\'' + courseId + '\')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-4 py-2 rounded-xl font-bold text-sm glow whitespace-nowrap">Start Final Exam</button>' +
       '</div>' +
@@ -4826,7 +4826,7 @@ const overlay = document.createElement('div');
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full my-8">
         <div class="flex items-center justify-between mb-6">
           <span class="text-xs px-3 py-1 ${isPractice ? 'bg-blue-500/20 text-blue-300' : 'bg-purple-500/20 text-purple-300'} rounded-full">
-            ${isPractice ? '📝 Practice' : '🎯 Module Exam'}
+            ${isPractice ? '📝 Practice' : 'Module Exam'}
           </span>
           <div class="flex items-center gap-3">
             <span class="text-sm text-gray-400">${currentIdx + 1} / ${questions.length}</span>
@@ -4985,7 +4985,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
     overlay.innerHTML = `
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full">
         <div class="flex items-center justify-between mb-6">
-          <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? '📝 Practice' : '🎯 Module Exam'}</span>
+          <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? '📝 Practice' : 'Module Exam'}</span>
           <span class="text-sm text-gray-400">${currentIdx + 1} / ${shuffled.length}</span>
         </div>
 
@@ -5717,7 +5717,7 @@ async function renderModulePage(courseId, moduleId) {
             </div>
             ${prog.completed
               ? `<button onclick="window.startExamCheck('${courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow whitespace-nowrap">
-                   🎯 Take Final Exam
+                   Take Final Exam
                  </button>`
               : ''}
           </div>
@@ -5728,7 +5728,7 @@ async function renderModulePage(courseId, moduleId) {
           ${m.moduleId > 1 ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId - 1})" class="glass px-6 py-3 rounded-2xl font-bold text-sm">← Previous</button>` : '<span></span>'}
           <button onclick="window.leaveModule('${courseId}')" class="glass px-6 py-3 rounded-2xl font-bold text-sm">All Modules</button>
           ${m.moduleId === 15 && prog.completed
-            ? `<button onclick="window.startExamCheck('${courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">🎯 Take Final Exam</button>`
+            ? `<button onclick="window.startExamCheck('${courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Take Final Exam</button>`
             : (m.moduleId < 15 ? `${m.moduleId < 15 ? (prog.completed ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId + 1})" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Next →</button>` : `<button onclick="window.__moduleExamGate('${courseId}', ${m.moduleId})" class="bg-white/5 border border-white/10 px-6 py-3 rounded-2xl font-bold text-sm text-gray-400 cursor-not-allowed">🔒 Pass exam to continue</button>`) : '<span></span>'}` : '<span></span>')}
         </div>
       </div>
@@ -10035,7 +10035,7 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
         <i class="fa-solid fa-share-nodes" style="font-size:16px;"></i>
       </div>
       <div style="flex:1;min-width:0;">
-        <div style="opacity:.8;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px;font-weight:700;">🎯 Someone shared this with you</div>
+        <div style="opacity:.8;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px;font-weight:700;">Someone shared this with you</div>
         <div style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${course.name}</div>
         <div style="font-size:11.5px;opacity:.85;margin-top:1px;">From $${price} · Tap to jump</div>
       </div>
@@ -10817,7 +10817,7 @@ window.renderLibraryBooks = renderLibraryBooks;
 
 // GUEST CHECKOUT MODAL
 window.openGuestCheckout = function(fileId) {
-  console.log('🎯 openGuestCheckout called with:', fileId);
+  console.log('openGuestCheckout called with:', fileId);
   var book = (window.libraryBooksData || []).find(function(b) { return b._id === fileId; });
   if (!book) {
     console.error('❌ Book not found in libraryBooksData.');
