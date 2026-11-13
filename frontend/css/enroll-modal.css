@@ -398,3 +398,137 @@
 .enroll-support-link i {
   color: #25D366 !important;
 }
+/* ==================== TEXT VISIBILITY & SCROLL FIX ==================== */
+.enroll-modal {
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  padding-bottom: 24px !important;
+}
+
+/* Force ALL text inside the modal to be dark (since background is now white) */
+.enroll-modal * {
+  color: #111827 !important;
+}
+
+/* But keep specific elements light/inverted where they need to be */
+.enroll-modal .text-purple-400 { color: #6B7280 !important; }
+.enroll-modal .text-gray-300,
+.enroll-modal .text-gray-400 { color: #6B7280 !important; }
+.enroll-modal .text-gray-500 { color: #9CA3AF !important; }
+
+/* The Pay button text must stay white */
+.enroll-modal #enrollPayBtn,
+.enroll-modal #enrollPayBtn * { color: #FFFFFF !important; }
+
+/* The active tab text must stay white */
+.enroll-modal .enroll-tab.active,
+.enroll-modal .enroll-tab.active * { color: #FFFFFF !important; }
+
+/* The payment method pills: make inactive ones grey, active one blue */
+.enroll-modal .enroll-method {
+  color: #4B5563 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  transition: all 0.2s !important;
+}
+.enroll-modal .enroll-method:hover {
+  border-color: #007AFF !important;
+  background: #F0F7FF !important;
+  color: #007AFF !important;
+}
+.enroll-modal .enroll-method.active,
+.enroll-modal .enroll-method.selected {
+  border-color: #007AFF !important;
+  background: #F0F7FF !important;
+  color: #007AFF !important;
+}
+.enroll-modal .enroll-method.active *,
+.enroll-modal .enroll-method.selected * { color: #007AFF !important; }
+
+/* The "Secured by Linkwa" text */
+.enroll-modal .enroll-secure-text,
+.enroll-modal .enroll-footer-text {
+  color: #9CA3AF !important;
+  font-size: 12px !important;
+  text-align: center !important;
+  margin-top: 12px !important;
+}
+
+/* The "Having trouble?" support link */
+.enroll-modal .enroll-support-link {
+  color: #6B7280 !important;
+  font-size: 12px !important;
+  text-align: center !important;
+  display: block !important;
+  margin-top: 12px !important;
+  text-decoration: none !important;
+}
+.enroll-modal .enroll-support-link i {
+  color: #25D366 !important;
+  margin-right: 6px !important;
+}
+.enroll-modal .enroll-support-link:hover {
+  color: #111827 !important;
+  text-decoration: underline !important;
+}
+
+/* The price text inside the plan box */
+.enroll-modal .enroll-plan-price,
+.enroll-modal #enrollPathPrice {
+  color: #111827 !important;
+  font-weight: 800 !important;
+}
+
+/* The "Enroll Now" label above course name */
+.enroll-modal .enroll-modal-header p {
+  color: #6B7280 !important;
+}
+
+/* The course name */
+.enroll-modal #enrollCourseName {
+  color: #111827 !important;
+}
+
+/* The "Pay securely with:" label */
+.enroll-modal p {
+  color: #374151 !important;
+}
+
+/* The voucher tab and its inputs */
+.enroll-modal input,
+.enroll-modal textarea {
+  background: #FFFFFF !important;
+  border: 1px solid #D1D5DB !important;
+  color: #111827 !important;
+}
+.enroll-modal input:focus {
+  border-color: #007AFF !important;
+  outline: none !important;
+}
+
+/* The "Pay $X to Linkwa" span inside button should be white */
+.enroll-modal #enrollPayAmount { color: #FFFFFF !important; }
+
+/* Make the modal look nice with rounded white card */
+.enroll-modal {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 16px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Scrollbar styling for white card */
+.enroll-modal::-webkit-scrollbar {
+  width: 8px;
+}
+.enroll-modal::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 4px;
+}
+.enroll-modal::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 4px;
+}
+.enroll-modal::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
