@@ -10696,7 +10696,7 @@ function renderLibraryBooks(books) {
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + (book.category || 'General') + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + '</div>';
-    h += '<button data-bookid="' + book._id + '" data-pricetag="' + priceTag + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button></div></div>';
   });
@@ -10806,7 +10806,7 @@ document.addEventListener('click', function(e) {
   var target = e.target.closest('[data-lib-id]');
   if (target) {
     e.preventDefault();
-    var fileId = target.getAttribute('data-lib-id');
+    var fileId = target.getAttribute('data-lib-id') || target.getAttribute('data-bookid');
     console.log('🔥 BUY CLICKED. File ID:', fileId);
     
     if (typeof window.openGuestCheckout === 'function') {
