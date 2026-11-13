@@ -461,17 +461,17 @@ window.__showExamStartScreen = function(courseId, response) {
     var courseName = response.courseName || courseId.toUpperCase();
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
-        '<div class="text-6xl mb-4">🎓</div>' +
-        '<h2 class="text-3xl font-black mb-2">Ready for the final exam?</h2>' +
-        '<p class="text-sm text-gray-300 mb-6">You have completed all modules. Now pay the exam fee to unlock your certification exam.</p>' +
-        '<div class="glass rounded-2xl p-5 mb-6 text-left border-2 border-purple-500/40">' +
-          '<p class="text-xs text-gray-400 mb-1">Course</p>' +
-          '<p class="text-lg font-bold mb-3">' + courseName + '</p>' +
-          '<p class="text-xs text-gray-400 mb-1">Exam fee</p>' +
-          '<p class="text-3xl font-black text-cyan-400">$' + examFee + ' USD</p>' +
-          '<p class="text-xs text-gray-500 mt-2">One-time payment · Unlocks final exam + certificate</p>' +
+        '<div style="text-align:center;margin-bottom:20px;">' +
+        '<div style="font-size:48px;margin-bottom:12px;">🎓</div>' +
+        '<h2 style="font-size:24px;font-weight:800;color:#111827;margin:0 0 8px 0;">Ready for the final exam?</h2>' +
+        '<p style="font-size:14px;color:#6B7280;margin:0;">Complete the payment to unlock your certification exam.</p>' +
         '</div>' +
-        '<button id="examFeePayBtn" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-xl font-bold glow mb-3">🎯 Pay $' + examFee + ' & Take Exam</button>' +
+        '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;">' +
+          '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:13px;color:#6B7280;">Course</span><span style="font-size:14px;font-weight:600;color:#111827;">' + courseName + '</span></div>' +
+          '<div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#6B7280;">Exam Fee</span><span style="font-size:18px;font-weight:800;color:#007AFF;">$' + examFee + ' USD</span></div>' +
+          '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment · Unlocks final exam + certificate</div>' +
+        '</div>' +
+        '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
         '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
         '<button onclick="window.renderCourseDashboard(\'' + courseId + '\')" class="w-full glass px-6 py-3 rounded-xl font-bold text-sm">← Back to course</button>' +
       '</div>' +
@@ -569,17 +569,19 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
   modal.className = "fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4";
   modal.style.backdropFilter = "blur(6px)";
   modal.innerHTML =
-    '<div class="glass rounded-3xl p-8 max-w-md w-full text-center fade-in">' +
-      '<div class="text-6xl mb-4">🔁</div>' +
-      '<h2 class="text-2xl font-black mb-2">Retake Fee Required</h2>' +
-      '<p class="text-sm text-gray-300 mb-2">' + courseName + '</p>' +
-      '<p class="text-sm text-gray-400 mb-6">You failed your previous attempt. Pay the retake fee to unlock another attempt.</p>' +
-      '<div class="glass rounded-2xl p-4 mb-6">' +
-        '<p class="text-xs text-gray-400">Retake Fee</p>' +
-        '<p class="text-3xl font-black text-cyan-400">$' + feeAmount + ' USD</p>' +
-        '<p class="text-xs text-gray-500 mt-1">30% of course fee · minimum $15</p>' +
+    '<div style="background:#FFFFFF;border-radius:16px;max-width:420px;width:100%;padding:28px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);">' +
+      '<div style="text-align:center;margin-bottom:20px;">' +
+      '<div style="font-size:48px;margin-bottom:12px;">🔁</div>' +
+      '<h2 style="font-size:24px;font-weight:800;color:#111827;margin:0 0 8px 0;">Retake Fee Required</h2>' +
+      '<p style="font-size:14px;color:#6B7280;margin:0;">' + courseName + '</p>' +
       '</div>' +
-      '<button id="retakePayBtn" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-xl font-bold glow mb-3">Pay $' + feeAmount + ' to Retake</button>' +
+      '<p style="font-size:14px;color:#6B7280;text-align:center;margin-bottom:20px;">You failed your previous attempt. Pay the retake fee to unlock another attempt.</p>' +
+      '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;text-align:center;">' +
+        '<div style="font-size:13px;color:#6B7280;margin-bottom:4px;">Retake Fee</div>' +
+        '<div style="font-size:28px;font-weight:800;color:#007AFF;">$' + feeAmount + ' USD</div>' +
+        '<div style="font-size:12px;color:#9CA3AF;margin-top:4px;">30% of course fee · minimum </div>' +
+      '</div>' +
+      '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
       '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
       '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
       '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm">Cancel</button>' +
@@ -2411,6 +2413,12 @@ window.__stopHeroSlideshow__ = __stopHeroSlideshow__;
     '}' +
     '.course-card-clp > * { position: relative; z-index: 1; }';
   document.head.appendChild(style);
+// Library pay button hover
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '.lib-pay-btn:hover { background: #0062CC !important; }';
+  document.head.appendChild(s);
+})();
 })();
 
 // Hero slideshow CSS
@@ -2466,6 +2474,12 @@ if (document.getElementById('hero-slideshow-css')) return;
     '.hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,11,61,0.78) 0%, rgba(10,46,61,0.62) 50%, rgba(26,11,61,0.72) 100%); z-index: 1; }' +
     '@media (max-width: 640px) { .hero-overlay { background: linear-gradient(135deg, rgba(26,11,61,0.85) 0%, rgba(10,46,61,0.75) 100%); } }';
   document.head.appendChild(style);
+// Library pay button hover
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '.lib-pay-btn:hover { background: #0062CC !important; }';
+  document.head.appendChild(s);
+})();
 })();
 
 // ==================== OBLIXEL LIBRARY (STOREFRONT) ====================
@@ -4005,6 +4019,12 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     }
   `;
   document.head.appendChild(style);
+// Library pay button hover
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '.lib-pay-btn:hover { background: #0062CC !important; }';
+  document.head.appendChild(s);
+})();
 
   // --- 2. HTML INJECTION ---
   var html = `
@@ -9968,6 +9988,12 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
     const style = document.createElement('style');
     style.textContent = '@keyframes dlIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
     document.head.appendChild(style);
+// Library pay button hover
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '.lib-pay-btn:hover { background: #0062CC !important; }';
+  document.head.appendChild(s);
+})();
 
     // Make the whole banner clickable (except close button)
     banner.style.cursor = 'pointer';
