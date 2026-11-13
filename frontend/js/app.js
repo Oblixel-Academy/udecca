@@ -979,7 +979,7 @@ function renderLibraryBooks(books) {
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + (book.category || 'General') + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + '</div>';
-    h += '<button onclick="window.openBookCheckout(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ', ' + String.fromCharCode(39) + priceTag + String.fromCharCode(39) + ')" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<button onclick="window.openGuestCheckout(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
