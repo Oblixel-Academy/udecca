@@ -106,7 +106,7 @@ app.get('/:shortId([a-z0-9\-]{2,20})', async (req, res, next) => {
   const shortId = req.params.shortId;
 
   // Hard-block everything that has a subpath or is a known static file
-  const reserved = ['api', 'verify', 'payment-complete', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'manifest.json'];
+  const reserved = ['api', 'verify', 'payment-complete', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'manifest.json', 'library'];
   if (reserved.includes(shortId)) return next();
 
   // If the URL has any dot (file extension) OR additional slashes, skip
@@ -155,6 +155,10 @@ app.get('/course/:slug/og', async (req, res) => {
 </body></html>`);
   } catch (e) { res.status(500).send('Error'); }
 });
+app.get('/library', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
 app.get('/verify/:certificateId', (req, res) => {
   res.sendFile(path.join(frontendPath, 'verify.html'));
 });

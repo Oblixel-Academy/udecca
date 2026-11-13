@@ -970,6 +970,10 @@ function renderLibraryPage() {
   });
   
   var h = '<div style="max-width:1280px;margin:0 auto;padding:40px 20px 80px;">';
+  // BACK BUTTON
+  h += '<div style="margin-bottom:24px;">';
+  h += '<a onclick="window.renderPage(\'dashboard\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>';
+  h += '</div>';
   
   // Header
   h += '<div style="text-align:center;margin-bottom:40px;">';
@@ -1055,6 +1059,13 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
+  // Update URL for shareable links
+  if (page === 'library') {
+    window.history.pushState({ page: 'library' }, '', '/library');
+  } else if (page === 'landing' || page === 'dashboard') {
+    window.history.pushState({ page: page }, '', '/');
+  }
+  
   if (page !== 'landing' && typeof window.__stopHeroSlideshow__ === 'function') window.__stopHeroSlideshow__();
   // Handle ?page=dashboard&enrolled=xyz from payment redirect
   try {
@@ -9695,7 +9706,12 @@ document.addEventListener('DOMContentLoaded', async function() {
     updateAuthUI();
     updateNavbarStyle();
     if (loader) { loader.style.transition = 'opacity 0.5s ease-out'; loader.style.opacity = '0'; setTimeout(function() { loader.style.display = 'none'; }, 500); }
-    renderPage(currentUser ? 'dashboard' : 'landing');
+    // Check URL path for direct navigation
+if (window.location.pathname === '/library') {
+  renderPage('library');
+} else {
+  renderPage(currentUser ? 'dashboard' : 'landing');
+}
     console.log('✅ obliXel Academy v13.0 fully initialized');
     console.log('🎉 ALL FEATURES READY');
   }, 6000);
