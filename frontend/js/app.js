@@ -10634,7 +10634,7 @@ async function renderLibraryPage() {
   h += '</div>';
 
   // HEADER
-  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Premium guides, business templates, and legal forms. No strings attached.</p></div>';
+  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, business templates, and legal forms. Built for professionals.</p></div>';
   
   // TABS
   h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
@@ -10735,45 +10735,103 @@ window.openGuestCheckout = function(fileId) {
   console.log('🎯 openGuestCheckout called with:', fileId);
   var book = (window.libraryBooksData || []).find(function(b) { return b._id === fileId; });
   if (!book) {
-    console.error('❌ Book not found in libraryBooksData. Books available:', (window.libraryBooksData || []).length);
-    showToast('Book data not loaded. Please refresh.', 'error');
+    console.error('❌ Book not found in libraryBooksData.');
+    if(typeof showToast === 'function') showToast('Book data not loaded. Please refresh.', 'error');
     return;
   }
-  console.log('✅ Book found:', book.title, 'Price:', book.price);
   
-  var isFree = book.price === 0;
-  var m = '<div id="guestCheckoutModal" class="fixed inset-0 bg-black/90 z-[9999] flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">';
-  m += '<div class="glass rounded-3xl w-full max-w-md overflow-hidden relative">';
-  m += '<button onclick="document.getElementById(\'guestCheckoutModal\').remove()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-10"><i class="fa-solid fa-xmark text-xl"></i></button>';
+  var isFree = !book.price || book.price === 0;
+  var price = isFree ? 0 : book.price;
+
+  var m = '<div id="guestCheckoutModal" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);">';
   
-  m += '<div class="p-6">';
-  m += '<div class="text-center mb-6"><h2 class="text-2xl font-bold text-white">' + (isFree ? 'Download File' : 'Quick Checkout') + '</h2>';
-  m += '<p class="text-sm text-gray-400 mt-1">' + book.title + '</p></div>';
+  // THE WHITE CARD
+  m += '<div style="background:#FFFFFF;border-radius:16px;width:100%;max-width:440px;overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;">';
   
-  m += '<div class="flex justify-between items-center bg-white/5 p-3 rounded-xl mb-6 border border-white/10">';
-  m += '<span class="text-sm text-gray-300">Total</span>';
-  m += '<span class="text-xl font-bold text-cyan-400">' + (isFree ? 'FREE' : '$' + book.price.toFixed(2)) + '</span>';
+  // Close button
+  m += '<div style="display:flex;justify-content:flex-end;padding:16px 16px 0 16px;">';
+  m += '<button onclick="document.getElementById(\'guestCheckoutModal\').remove()" style="background:none;border:none;cursor:pointer;color:#9CA3AF;padding:4px;"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>';
   m += '</div>';
+
+  // Product Info
+  m += '<div style="padding:0 24px 20px 24px;">';
+  m += '<div style="font-size:20px;font-weight:700;color:#111827;margin-bottom:4px;">' + (book.title || 'Resource') + '</div>';
+  m += '<div style="font-size:14px;color:#6B7280;">' + (book.fileType || 'Template') + ' • Secure Download</div>';
   
-  m += '<div class="space-y-4">';
-  m += '<div><label class="text-xs font-bold text-gray-400 uppercase">Email Address</label><input type="email" id="guestEmail" placeholder="john@example.com" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"></div>';
-  m += '<div><label class="text-xs font-bold text-gray-400 uppercase">Phone (For EcoCash)</label><input type="text" id="guestPhone" placeholder="+263 77 123 4567" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"></div>';
+  // Divider
+  m += '<div style="height:1px;background:#E5E7EB;margin:20px 0;"></div>';
+
+  // Total
+  m += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">';
+  m += '<span style="font-size:15px;color:#374151;">Total</span>';
+  m += '<span style="font-size:24px;font-weight:800;color:#111827;">' + (isFree ? 'FREE' : '$' + price.toFixed(2)) + '</span>';
   m += '</div>';
-  
-  m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" class="w-full mt-6 py-4 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-90 transition shadow-lg shadow-purple-500/25">';
-  m += isFree ? '📥 Get Free Download' : '🔒 Pay $' + book.price.toFixed(2) + ' via Linkwa';
+
+  // Divider
+  m += '<div style="height:1px;background:#E5E7EB;margin:20px 0;"></div>';
+
+  // Input Field (Email OR Phone)
+  m += '<div style="margin-bottom:24px;">';
+  m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Where should we send your download link?</label>';
+  m += '<input id="guestContactInput" type="text" placeholder="Email address or Phone number" style="width:100%;box-sizing:border-box;padding:12px 16px;border:1px solid #D1D5DB;border-radius:8px;font-size:15px;color:#111827;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor=\'#007AFF\'" onblur="this.style.borderColor=\'#D1D5DB\'">';
+  m += '<div style="font-size:12px;color:#6B7280;margin-top:6px;">e.g., john@example.com or +263771234567</div>';
+  m += '</div>';
+
+  // Payment Methods (Only if not free)
+  if (!isFree) {
+    m += '<div style="margin-bottom:24px;">';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Pay With</label>';
+    m += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
+    
+    var methods = [
+      { id: 'ecocash', label: 'EcoCash', icon: '📱' },
+      { id: 'innbucks', label: 'InnBucks', icon: '🏦' },
+      { id: 'visa', label: 'Visa/MC', icon: '💳' },
+      { id: 'onemoney', label: 'OneMoney', icon: '📱' }
+    ];
+    
+    methods.forEach(function(method, i) {
+      var isActive = i === 0; // Default select EcoCash
+      m += '<div class="pay-method-btn" data-method="' + method.id + '" onclick="window.selectPayMethod(this)" style="padding:10px;border:1px solid ' + (isActive ? '#007AFF' : '#E5E7EB') + ';border-radius:8px;text-align:center;cursor:pointer;transition:all 0.2s;background:' + (isActive ? '#F0F7FF' : '#FFFFFF') + ';">';
+      m += '<div style="font-size:18px;margin-bottom:2px;">' + method.icon + '</div>';
+      m += '<div style="font-size:12px;font-weight:600;color:' + (isActive ? '#007AFF' : '#4B5563') + ';">' + method.label + '</div>';
+      m += '</div>';
+    });
+    
+    m += '</div></div>';
+  }
+
+  // Pay Button
+  var btnText = isFree ? '📥 Get Free Download' : '🔒 PAY $' + price.toFixed(2);
+  m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
+  m += btnText;
   m += '</button>';
-  
-  m += '<p class="text-center text-xs text-gray-500 mt-4"><i class="fa-solid fa-lock mr-1"></i> Secure payment by Linkwa. No account required.</p>';
-  m += '</div></div>';
+
+  // Trust Signals
+  m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">';
+  m += '🛡️ 256-bit SSL Encryption • Powered by Linkwa';
+  m += '</div>';
+
+  m += '</div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
+window.selectPayMethod = function(el) {
+  document.querySelectorAll('.pay-method-btn').forEach(function(btn) {
+    btn.style.borderColor = '#E5E7EB';
+    btn.style.background = '#FFFFFF';
+    btn.querySelector('div:last-child').style.color = '#4B5563';
+  });
+  el.style.borderColor = '#007AFF';
+  el.style.background = '#F0F7FF';
+  el.querySelector('div:last-child').style.color = '#007AFF';
+};
 window.processGuestCheckout = async function(fileId, isFree) {
-  var email = document.getElementById('guestEmail').value.trim();
-  var phone = document.getElementById('guestPhone').value.trim();
-  if (!email || !phone) { showToast('Please enter email and phone', 'warning'); return; }
-  
+  var contact = document.getElementById('guestContactInput').value.trim();
+  if (!contact) { if(typeof showToast==='function') showToast('Please enter your email or phone', 'warning'); return; }
+  var isEmail = contact.includes('@');
+  var email = isEmail ? contact : contact.replace(/[^0-9]/g, '') + '@guest.oblixel.com';
+  var phone = isEmail ? '' : contact;
   var btn = document.getElementById('guestCheckoutBtn');
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
