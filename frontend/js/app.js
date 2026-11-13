@@ -958,52 +958,6 @@ async function loadCourses() {
 
 // ==================== PAGE RENDERING DISPATCHER ====================
 
-// ==================== OBLIXEL LIBRARY PAGE ====================
-function renderLibraryPage() {
-  document.body.classList.remove('landing-mode');
-  const books = libraryBooksData || [];
-  
-  // Get unique categories
-  const cats = ['All'];
-  books.forEach(b => {
-    if (b.category && !cats.includes(b.category)) cats.push(b.category);
-  });
-  
-  var h = '<div style="max-width:1280px;margin:0 auto;padding:40px 20px 80px;">';
-  // BACK BUTTON
-  h += '<div style="margin-bottom:24px;">';
-  h += '<a onclick="window.renderPage(\'dashboard\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>';
-  h += '</div>';
-  
-  // Header
-  h += '<div style="text-align:center;margin-bottom:40px;">';
-  h += '<h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1>';
-  h += '<p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, books, and resources. Free for enrolled students, or buy individually.</p>';
-  h += '</div>';
-  
-  // Search + Filters
-  h += '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px;justify-content:space-between;align-items:center;">';
-  h += '<input id="librarySearch" type="text" placeholder="🔍 Search books..." style="flex:1;min-width:240px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:14px;" oninput="window.filterLibraryBooks()">';
-  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-  cats.forEach((cat, i) => {
-    h += '<button class="lib-cat-btn" data-cat="' + cat + '" onclick="window.filterLibraryByCat(\'' + cat + '\')" style="padding:8px 16px;border-radius:10px;background:' + (i === 0 ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (i === 0 ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:13px;font-weight:600;cursor:pointer;">' + cat + '</button>';
-  });
-  h += '</div>';
-  h += '</div>';
-  
-  // Books grid
-  h += '<div id="libraryGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:24px;">';
-  h += renderLibraryBooks(books);
-  h += '</div>';
-  
-  h += '</div>';
-  
-  var root = document.getElementById('app-root');
-  if (root) {
-    root.innerHTML = h;
-    window.scrollTo(0, 0);
-  }
-}
 
 function renderLibraryBooks(books) {
   if (books.length === 0) {
@@ -10654,8 +10608,22 @@ if (document.readyState === 'loading') {
     console.log('✅ [PATCH] Admin modals patched with _id fallback');
   }, 100);
 })();// ==================== OBLIXEL LIBRARY PAGE ====================
-function renderLibraryPage() {
-  document.body.classList.remove('landing-mode');
+async function renderLibraryPage() {
+    document.body.classList.remove('landing-mode');
+  
+  // If books are empty, fetch them
+  if (!window.libraryBooksData || window.libraryBooksData.length === 0) {
+    const rootEl = document.getElementById('app-root');
+    if (rootEl) rootEl.innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
+    try {
+      const res = await fetch('/api/library');
+      const data = await res.json();
+      window.libraryBooksData = data.books || data || [];
+    } catch (e) {
+      console.error('Failed to load library:', e);
+      window.libraryBooksData = [];
+    }
+  }
   document.body.style.background = ''; // Reset background — CSS will handle it
   const books = window.libraryBooksData || [];
   
