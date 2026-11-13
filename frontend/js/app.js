@@ -979,7 +979,7 @@ function renderLibraryBooks(books) {
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + (book.category || 'General') + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + '</div>';
-    h += '<button onclick="window.openGuestCheckout(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
@@ -2501,7 +2501,7 @@ function renderLibrarySection() {
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + (book.category || 'General') + '</div>';
     h += '<div style="font-size:16px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + '</div>';
-    h += '<button onclick="window.openGuestCheckout(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
@@ -10732,8 +10732,14 @@ window.renderLibraryBooks = renderLibraryBooks;
 
 // GUEST CHECKOUT MODAL
 window.openGuestCheckout = function(fileId) {
-  var book = (window.libraryBooksData || []).find(b => b._id === fileId);
-  if (!book) return;
+  console.log('🎯 openGuestCheckout called with:', fileId);
+  var book = (window.libraryBooksData || []).find(function(b) { return b._id === fileId; });
+  if (!book) {
+    console.error('❌ Book not found in libraryBooksData. Books available:', (window.libraryBooksData || []).length);
+    showToast('Book data not loaded. Please refresh.', 'error');
+    return;
+  }
+  console.log('✅ Book found:', book.title, 'Price:', book.price);
   
   var isFree = book.price === 0;
   var m = '<div id="guestCheckoutModal" class="fixed inset-0 bg-black/90 z-[9999] flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">';
@@ -10795,6 +10801,24 @@ window.processGuestCheckout = async function(fileId, isFree) {
     btn.innerHTML = isFree ? '📥 Get Free Download' : '🔒 Pay via Linkwa';
   }
 };
+// ==================== GLOBAL LIBRARY BUY BUTTON LISTENER ====================
+document.addEventListener('click', function(e) {
+  var target = e.target.closest('[data-lib-id]');
+  if (target) {
+    e.preventDefault();
+    var fileId = target.getAttribute('data-lib-id');
+    console.log('🔥 BUY CLICKED. File ID:', fileId);
+    
+    if (typeof window.openGuestCheckout === 'function') {
+      console.log('✅ openGuestCheckout exists. Triggering...');
+      window.openGuestCheckout(fileId);
+    } else {
+      console.error('❌ openGuestCheckout is NOT a function!');
+      alert('Checkout system is still loading. Please wait a moment and try again.');
+    }
+  }
+});
+
 // ==================== GLOBAL NAV CLICK DELEGATION ====================
 document.addEventListener('click', function(e) {
   var target = e.target.closest('[data-nav]');
