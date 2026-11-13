@@ -333,3 +333,68 @@
 .enroll-voucher-hint a i {
   margin-right: 0.15rem;
 }
+
+/* ==================== WHITE CARD OVERRIDES ==================== */
+.enroll-modal {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  color: #111827 !important;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15) !important;
+}
+
+.enroll-modal-close {
+  color: #9CA3AF !important;
+  background: #F3F4F6 !important;
+  border: 1px solid #E5E7EB !important;
+}
+
+.enroll-modal-close:hover {
+  background: #E5E7EB !important;
+  color: #111827 !important;
+}
+
+.enroll-plan-box {
+  background: #F9FAFB !important;
+  border: 1px solid #E5E7EB !important;
+  color: #111827 !important;
+}
+
+.enroll-tab {
+  color: #6B7280 !important;
+  background: #F3F4F6 !important;
+  border: 1px solid #E5E7EB !important;
+}
+
+.enroll-tab.active {
+  background: #007AFF !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  border-color: #007AFF !important;
+}
+
+.enroll-msg.error {
+  background: #FEE2E2 !important;
+  color: #DC2626 !important;
+  border: 1px solid #FECACA !important;
+}
+
+.enroll-msg.success {
+  background: #D1FAE5 !important;
+  color: #065F46 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+
+.enroll-msg.info {
+  background: #DBEAFE !important;
+  color: #1E40AF !important;
+  border: 1px solid #BFDBFE !important;
+}
+
+.enroll-support-link {
+  color: #9CA3AF !important;
+  font-size: 12px !important;
+}
+
+.enroll-support-link i {
+  color: #25D366 !important;
+}
