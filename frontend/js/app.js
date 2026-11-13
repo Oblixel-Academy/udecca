@@ -10633,7 +10633,7 @@ async function renderLibraryPage() {
   var h = '<div style="max-width:1280px;margin:0 auto;padding:40px 20px 80px;">';
   // BACK BUTTON
   h += '<div style="margin-bottom:24px;">';
-  h += '<a onclick="window.renderPage(\'dashboard\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>';
+  h += '<a onclick="window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
   h += '</div>';
   h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, books, and resources. Free for enrolled students, or buy individually.</p></div>';
   
