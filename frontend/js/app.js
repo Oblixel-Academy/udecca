@@ -10609,12 +10609,10 @@ if (document.readyState === 'loading') {
   }, 100);
 })();// ==================== OBLIXEL LIBRARY PAGE ====================
 async function renderLibraryPage() {
-    document.body.classList.remove('landing-mode');
+  document.body.classList.remove('landing-mode');
   
-  // If books are empty, fetch them
   if (!window.libraryBooksData || window.libraryBooksData.length === 0) {
-    const rootEl = document.getElementById('app-root');
-    if (rootEl) rootEl.innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
+    document.getElementById('app-root').innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
     try {
       const res = await fetch('/api/library');
       const data = await res.json();
@@ -10624,34 +10622,63 @@ async function renderLibraryPage() {
       window.libraryBooksData = [];
     }
   }
-  document.body.style.background = ''; // Reset background — CSS will handle it
+  
   const books = window.libraryBooksData || [];
-  
-  const cats = ['All'];
-  books.forEach(function(b) { if (b.category && cats.indexOf(b.category) === -1) cats.push(b.category); });
-  
+  window._activeLibraryTab = window._activeLibraryTab || 'all';
+
   var h = '<div style="max-width:1280px;margin:0 auto;padding:40px 20px 80px;">';
+  
   // BACK BUTTON
   h += '<div style="margin-bottom:24px;">';
   h += '<a onclick="window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
   h += '</div>';
-  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, books, and resources. Free for enrolled students, or buy individually.</p></div>';
+
+  // HEADER
+  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Premium guides, business templates, and legal forms. No strings attached.</p></div>';
   
-  h += '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px;justify-content:space-between;align-items:center;">';
-  h += '<input id="librarySearch" type="text" placeholder="🔍 Search books..." style="flex:1;min-width:240px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:14px;" oninput="window.filterLibraryBooks()">';
-  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-  cats.forEach(function(cat, i) {
-    h += '<button class="lib-cat-btn" data-cat="' + cat + '" onclick="window.filterLibraryByCat(this.getAttribute(' + String.fromCharCode(39) + 'data-cat' + String.fromCharCode(39) + '))" style="padding:8px 16px;border-radius:10px;background:' + (i === 0 ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (i === 0 ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:13px;font-weight:600;cursor:pointer;">' + cat + '</button>';
+  // TABS
+  h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
+  const tabs = [
+    { id: 'all', label: '📖 All Resources' },
+    { id: 'book', label: '📚 Books & Guides' },
+    { id: 'template', label: '📁 Business Templates' },
+    { id: 'legal', label: '⚖️ Legal Forms' }
+  ];
+  tabs.forEach(t => {
+    var isActive = window._activeLibraryTab === t.id;
+    h += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + t.label + '</button>';
   });
-  h += '</div></div>';
+  h += '</div>';
   
+  // SEARCH
+  h += '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px;justify-content:center;">';
+  h += '<input id="librarySearch" type="text" placeholder="🔍 Search resources..." style="width:100%;max-width:600px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:15px;outline:none;" oninput="window.filterLibraryBooks()">';
+  h += '</div>';
+  
+  // GRID
   h += '<div id="libraryGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:24px;">';
-  h += window.renderLibraryBooks(books);
+  h += window.renderLibraryBooks(window.filterLibraryData());
   h += '</div></div>';
   
   var root = document.getElementById('app-root');
   if (root) { root.innerHTML = h; window.scrollTo(0, 0); }
 }
+
+window.switchLibraryTab = function(tabId) {
+  window._activeLibraryTab = tabId;
+  window.renderLibraryPage();
+};
+
+window.filterLibraryData = function() {
+  var search = (document.getElementById('librarySearch')?.value || '').toLowerCase();
+  var tab = window._activeLibraryTab || 'all';
+  var all = window.libraryBooksData || [];
+  return all.filter(function(b) {
+    var matchTab = (tab === 'all' || (b.fileType || 'book') === tab);
+    var matchSearch = !search || (b.title || '').toLowerCase().includes(search) || (b.description || '').toLowerCase().includes(search);
+    return matchTab && matchSearch;
+  });
+};
 
 function renderLibraryBooks(books) {
   if (books.length === 0) return '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#94a3b8;"><i class="fa-solid fa-book" style="font-size:48px;opacity:0.3;margin-bottom:16px;"></i><p>No books match your search.</p></div>';
@@ -10702,6 +10729,72 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 window.renderLibraryBooks = renderLibraryBooks;
+
+// GUEST CHECKOUT MODAL
+window.openGuestCheckout = function(fileId) {
+  var book = (window.libraryBooksData || []).find(b => b._id === fileId);
+  if (!book) return;
+  
+  var isFree = book.price === 0;
+  var m = '<div id="guestCheckoutModal" class="fixed inset-0 bg-black/90 z-[9999] flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">';
+  m += '<div class="glass rounded-3xl w-full max-w-md overflow-hidden relative">';
+  m += '<button onclick="document.getElementById(\'guestCheckoutModal\').remove()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-10"><i class="fa-solid fa-xmark text-xl"></i></button>';
+  
+  m += '<div class="p-6">';
+  m += '<div class="text-center mb-6"><h2 class="text-2xl font-bold text-white">' + (isFree ? 'Download File' : 'Quick Checkout') + '</h2>';
+  m += '<p class="text-sm text-gray-400 mt-1">' + book.title + '</p></div>';
+  
+  m += '<div class="flex justify-between items-center bg-white/5 p-3 rounded-xl mb-6 border border-white/10">';
+  m += '<span class="text-sm text-gray-300">Total</span>';
+  m += '<span class="text-xl font-bold text-cyan-400">' + (isFree ? 'FREE' : '$' + book.price.toFixed(2)) + '</span>';
+  m += '</div>';
+  
+  m += '<div class="space-y-4">';
+  m += '<div><label class="text-xs font-bold text-gray-400 uppercase">Email Address</label><input type="email" id="guestEmail" placeholder="john@example.com" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"></div>';
+  m += '<div><label class="text-xs font-bold text-gray-400 uppercase">Phone (For EcoCash)</label><input type="text" id="guestPhone" placeholder="+263 77 123 4567" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"></div>';
+  m += '</div>';
+  
+  m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" class="w-full mt-6 py-4 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-90 transition shadow-lg shadow-purple-500/25">';
+  m += isFree ? '📥 Get Free Download' : '🔒 Pay $' + book.price.toFixed(2) + ' via Linkwa';
+  m += '</button>';
+  
+  m += '<p class="text-center text-xs text-gray-500 mt-4"><i class="fa-solid fa-lock mr-1"></i> Secure payment by Linkwa. No account required.</p>';
+  m += '</div></div>';
+  document.body.insertAdjacentHTML('beforeend', m);
+};
+
+window.processGuestCheckout = async function(fileId, isFree) {
+  var email = document.getElementById('guestEmail').value.trim();
+  var phone = document.getElementById('guestPhone').value.trim();
+  if (!email || !phone) { showToast('Please enter email and phone', 'warning'); return; }
+  
+  var btn = document.getElementById('guestCheckoutBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+  
+  try {
+    var res = await fetch('/api/library/guest-checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fileId, email, phone, name: email.split('@')[0] })
+    });
+    var data = await res.json();
+    
+    if (data.error) throw new Error(data.error);
+    
+    if (data.free) {
+      window.location.href = '/api/library/download/' + fileId + '?token=' + data.downloadToken;
+      document.getElementById('guestCheckoutModal').remove();
+      showToast('Download starting!', 'success');
+    } else if (data.paymentUrl) {
+      window.location.href = data.paymentUrl; // Redirect to Linkwa
+    }
+  } catch (e) {
+    showToast(e.message, 'error');
+    btn.disabled = false;
+    btn.innerHTML = isFree ? '📥 Get Free Download' : '🔒 Pay via Linkwa';
+  }
+};
 // ==================== GLOBAL NAV CLICK DELEGATION ====================
 document.addEventListener('click', function(e) {
   var target = e.target.closest('[data-nav]');

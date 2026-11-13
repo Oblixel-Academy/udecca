@@ -4,6 +4,9 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const LibraryBook = require('../models/LibraryBook');
+const LibraryPurchase = require('../models/LibraryPurchase');
+const User = require('../models/User');
+const crypto = require('crypto');
 const authenticate = require('../middleware/auth');
 
 // Ensure upload dirs exist
@@ -60,6 +63,96 @@ router.get('/:id', async (req, res) => {
     if (!book) return res.status(404).json({ error: 'Book not found' });
     res.json({ book });
   } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// --- GUEST CHECKOUT (NO LOGIN REQUIRED) ---
+router.post('/guest-checkout', async (req, res) => {
+  try {
+    const { fileId, email, name, phone } = req.body;
+    const book = await LibraryBook.findById(fileId);
+    if (!book) return res.status(404).json({ error: 'File not found' });
+
+    // Check if a user with this email exists
+    let user = await User.findOne({ email });
+    if (!user) {
+      // Create a Ghost Account
+      const randomPassword = crypto.randomBytes(16).toString('hex');
+      user = await User.create({
+        name: name || 'Guest Buyer',
+        email: email,
+        phone: phone,
+        password: randomPassword, // Will be hashed by mongoose pre-save hook
+        role: 'student',
+        isGuest: true
+      });
+    }
+
+    // Create a pending purchase
+    const purchase = await LibraryPurchase.create({
+      userId: user._id,
+      fileId: book._id,
+      amountPaid: book.price || 0,
+      status: book.price === 0 ? 'paid' : 'pending',
+      downloadToken: crypto.randomBytes(32).toString('hex')
+    });
+
+    // If FREE, return success directly
+    if (book.price === 0) {
+      return res.json({ success: true, free: true, downloadToken: purchase.downloadToken, fileId: book._id });
+    }
+
+    // If PAID, we trigger Linkwa here (Mockup for now, we will connect it to your payments route later)
+    // In production, this calls your /payments/create-checkout logic.
+    const linkwaUrl = `https://pay.linkwa.com/checkout?amount=${book.price}&email=${email}&ref=${purchase._id}`;
+    
+    res.json({ success: true, paymentUrl: linkwaUrl, purchaseId: purchase._id });
+
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// --- SECURE DOWNLOAD (Token or Logged-in) ---
+router.get('/download/:fileId', async (req, res) => {
+  try {
+    const { token } = req.query;
+    let purchase = null;
+
+    if (token) {
+      // Guest download via email token
+      purchase = await LibraryPurchase.findOne({ downloadToken: token, fileId: req.params.fileId, status: 'paid' });
+    } else {
+      // Logged in user download (We will add auth middleware here later, for now checking headers)
+      const authHeader = req.headers.authorization;
+      if (authHeader && authHeader.startsWith('Bearer ')) {
+        const jwt = require('jsonwebtoken');
+        const decoded = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET || 'secret');
+        purchase = await LibraryPurchase.findOne({ userId: decoded.id, fileId: req.params.fileId, status: 'paid' });
+      }
+    }
+
+    if (!purchase) {
+      return res.status(403).json({ error: 'Payment required or invalid link.' });
+    }
+
+    const book = await LibraryBook.findById(req.params.fileId);
+    if (!book || !book.pdfUrl) {
+      return res.status(404).json({ error: 'File not found on server.' });
+    }
+
+    // Secure Download - NEVER expose the real path
+    const filePath = path.join(__dirname, '..', book.pdfUrl);
+    const fileName = book.title.replace(/[^a-z0-9]/gi, '_') + path.extname(book.pdfUrl);
+    
+    res.download(filePath, fileName, (err) => {
+      if (err && !res.headersSent) {
+        res.status(500).json({ error: 'Download failed.' });
+      }
+    });
+
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
 });
 
 module.exports = router;
