@@ -6275,81 +6275,140 @@ window.openCheckout = async (courseId) => {
   if (!course) { showToast('Course not found', 'error'); return; }
   const coursePrice = course.price || course.examPrice || 0;
   const root = document.getElementById('app-root');
+  
   root.innerHTML = `
-    <div class="max-w-4xl mx-auto p-4 fade-in">
-      <button onclick="window.renderPage('courses')" class="text-gray-400 hover:text-white mb-4 text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Courses</button>
-      <div class="glass rounded-3xl p-6">
-        <h1 class="text-2xl font-bold mb-6">Checkout</h1>
-        <div class="glass rounded-2xl p-5 mb-6">
-          <h2 class="text-xl font-bold mb-4">Order Summary</h2>
-          <div class="space-y-3">
-            <div class="flex justify-between py-3 border-b"><span class="text-lg font-semibold">${escapeHtml(course.name)}</span><span class="text-lg font-bold text-cyan-400">$${coursePrice}</span></div>
-            <div class="flex justify-between py-3 border-b"><span>Discount</span><span id="discountAmount">$0.00</span></div>
-            <div class="flex justify-between py-3 text-xl font-bold"><span>Total</span><span id="totalAmount">$${coursePrice}</span></div>
-            <div class="mt-6">
-              <label class="text-sm text-gray-400">🎟️ Voucher Code (instant enrollment):</label>
-              <div class="flex gap-2 mt-2">
-                <input id="voucherInput" placeholder="Enter voucher code" class="voucher-input flex-1 bg-transparent border border-white/20 rounded-xl px-4 py-2 text-sm uppercase focus:border-cyan-400 transition" autocomplete="off">
-                <button id="applyVoucherBtn" class="glass px-4 py-2 rounded-xl text-sm">Apply</button>
-              </div>
-              <div id="voucherMessage" class="text-xs mt-2"></div>
+    <div style="max-width:600px;margin:40px auto;padding:0 16px;">
+      <button onclick="window.renderPage('courses')" style="background:none;border:none;color:#6B7280;font-size:14px;cursor:pointer;margin-bottom:20px;display:flex;align-items:center;gap:6px;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+        Back to Courses
+      </button>
+      
+      <div style="background:#FFFFFF;border-radius:16px;padding:32px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.1);">
+        <h1 style="font-size:24px;font-weight:800;color:#111827;margin:0 0 24px 0;">Checkout</h1>
+        
+        <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:20px;margin-bottom:24px;">
+          <div style="font-size:13px;font-weight:700;color:#6B7280;text-transform:uppercase;margin-bottom:16px;">Order Summary</div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:15px;color:#374151;">${escapeHtml(course.name)}</span>
+            <span style="font-size:15px;font-weight:700;color:#111827;">$${coursePrice}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:15px;color:#374151;">Discount</span>
+            <span id="discountAmount" style="font-size:15px;color:#10B981;">$0.00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid #E5E7EB;">
+            <span style="font-size:16px;font-weight:700;color:#111827;">Total</span>
+            <span id="totalAmount" style="font-size:20px;font-weight:800;color:#007AFF;">$${coursePrice}</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:24px;">
+          <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">🎟️ Have a voucher code?</label>
+          <div style="display:flex;gap:8px;">
+            <input id="voucherInput" placeholder="Enter voucher code" style="flex:1;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;outline:none;text-transform:uppercase;">
+            <button id="applyVoucherBtn" style="padding:10px 20px;background:#F3F4F6;border:1px solid #E5E7EB;border-radius:8px;font-size:14px;font-weight:600;color:#374151;cursor:pointer;">Apply</button>
+          </div>
+          <div id="voucherMessage" style="font-size:12px;color:#EF4444;margin-top:8px;"></div>
+        </div>
+
+        <div style="margin-bottom:24px;">
+          <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">💳 Pay With</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="pay-method-btn" data-method="ecocash" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #007AFF;border-radius:8px;text-align:center;cursor:pointer;background:#F0F7FF;">
+              <div style="font-size:18px;">📱</div><div style="font-size:12px;font-weight:600;color:#007AFF;">EcoCash</div>
+            </div>
+            <div class="pay-method-btn" data-method="innbucks" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
+              <div style="font-size:18px;">🏦</div><div style="font-size:12px;font-weight:600;color:#4B5563;">InnBucks</div>
+            </div>
+            <div class="pay-method-btn" data-method="visa" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
+              <div style="font-size:18px;">💳</div><div style="font-size:12px;font-weight:600;color:#4B5563;">Visa/MC</div>
+            </div>
+            <div class="pay-method-btn" data-method="onemoney" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
+              <div style="font-size:18px;">📱</div><div style="font-size:12px;font-weight:600;color:#4B5563;">OneMoney</div>
             </div>
           </div>
         </div>
-        <div class="glass rounded-2xl p-5">
-          <h2 class="text-xl font-bold mb-4">💳 Payment Methods (Coming Soon)</h2>
-          <div class="space-y-2 mb-4">
-            <label class="flex items-center gap-3 glass p-3 rounded-xl cursor-not-allowed opacity-60"><input type="radio" disabled><span>💳 Credit Card <span class="text-xs text-yellow-400 ml-2">Coming Soon</span></span></label>
-            <label class="flex items-center gap-3 glass p-3 rounded-xl cursor-not-allowed opacity-60"><input type="radio" disabled><span>🅿️ PayPal <span class="text-xs text-yellow-400 ml-2">Coming Soon</span></span></label>
-            <label class="flex items-center gap-3 glass p-3 rounded-xl cursor-not-allowed opacity-60"><input type="radio" disabled><span>📱 EcoCash <span class="text-xs text-yellow-400 ml-2">Coming Soon</span></span></label>
-          </div>
-          <div class="p-3 bg-yellow-500/10 rounded-xl text-xs text-yellow-400 mb-4"><i class="fa-solid fa-circle-info mr-1"></i> <strong>Vouchers = instant enrollment!</strong></div>
-          <div id="autoEnrollStatus" class="hidden text-center p-4 bg-green-500/10 rounded-xl">
-            <p class="text-green-400 font-bold text-lg">🎉 Enrolled Successfully!</p>
-            <p class="text-sm text-gray-300 mt-1">Redirecting to legal name form...</p>
-            <div class="thinking-dots mt-2"><span></span><span></span><span></span></div>
-          </div>
+
+        <button id="enrollPayBtn" style="width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $${coursePrice.toFixed(2)} Securely</button>
+
+        <div id="autoEnrollStatus" class="hidden" style="margin-top:16px;padding:16px;background:#ECFDF5;border-radius:8px;text-align:center;">
+          <p style="color:#10B981;font-weight:700;margin:0;">🎉 Enrolled Successfully!</p>
+          <p style="font-size:14px;color:#6B7280;margin:4px 0 0 0;">Redirecting to legal name form...</p>
+        </div>
+
+        <div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">
+          🛡️ 256-bit SSL Encryption • Powered by Linkwa
         </div>
       </div>
     </div>
   `;
+
+  // Wire up voucher logic
   document.getElementById('applyVoucherBtn')?.addEventListener('click', async () => {
     const code = document.getElementById('voucherInput').value.trim();
     if (!code) { showToast('Please enter a voucher code', 'warning'); return; }
     const voucherMessage = document.getElementById('voucherMessage');
-    voucherMessage.innerHTML = '<span class="text-cyan-400">Validating voucher...</span>';
+    voucherMessage.innerHTML = '<span style="color:#3B82F6;">Validating...</span>';
     try {
       const validationResult = await validateVoucher(code, courseId);
-      if (!validationResult.valid) { voucherMessage.innerHTML = '<span class="text-red-400">❌ ' + validationResult.message + '</span>'; return; }
-      const checkoutResult = await createCheckout(courseId, 'exam_only', code, { firstName: currentUser.name?.split(' ')[0] || 'Student', lastName: currentUser.name?.split(' ')[1] || '', email: currentUser.email, phone: '', country: 'Zimbabwe' });
+      if (!validationResult.valid) { voucherMessage.innerHTML = '❌ ' + validationResult.message; return; }
+      
+      const checkoutResult = await createCheckout(courseId, 'exam_only', code, { 
+        firstName: currentUser.name?.split(' ')[0] || 'Student', 
+        lastName: currentUser.name?.split(' ')[1] || '', 
+        email: currentUser.email, 
+        phone: '', 
+        country: 'Zimbabwe' 
+      });
+      
       if (checkoutResult.autoEnrolled) {
-        voucherMessage.innerHTML = '<span class="text-green-400">✅ ' + validationResult.message + '</span>';
+        voucherMessage.innerHTML = '✅ Voucher applied!';
         document.getElementById('discountAmount').innerText = '-$' + formatMoney(checkoutResult.discount || 0);
         document.getElementById('totalAmount').innerHTML = '<strong>$' + formatMoney(checkoutResult.amount || 0) + '</strong>';
         document.getElementById('voucherInput').disabled = true;
         document.getElementById('applyVoucherBtn').disabled = true;
-        document.getElementById('applyVoucherBtn').classList.add('opacity-50');
         document.getElementById('autoEnrollStatus')?.classList.remove('hidden');
         try { const enrollmentData = await getMyEnrollments(); userEnrollmentsCache = enrollmentData.enrollments || []; } catch (e) {}
         showToast('🎉 Enrolled successfully!', 'success');
         setTimeout(() => {
-          if (!currentUser.hasProvidedLegalName) {
-            window.showLegalNameModal();
-            const observer = new MutationObserver(() => {
-              const modal = document.getElementById('legalNameModal');
-              if (!modal) { observer.disconnect(); renderCourseDashboard(courseId); }
-            });
-            observer.observe(document.body, { childList: true, subtree: true });
-            setTimeout(() => { observer.disconnect(); renderCourseDashboard(courseId); }, 120000);
-          } else {
-            renderCourseDashboard(courseId);
-          }
+          if (!currentUser.hasProvidedLegalName) { window.showLegalNameModal(); } else { renderCourseDashboard(courseId); }
         }, 1500);
-      } else if (checkoutResult.error) {
-        voucherMessage.innerHTML = '<span class="text-red-400">❌ ' + checkoutResult.error + '</span>';
       }
     } catch (error) {
-      voucherMessage.innerHTML = '<span class="text-red-400">❌ ' + (error.message || 'Failed') + '</span>';
+      voucherMessage.innerHTML = '❌ ' + (error.message || 'Failed');
+    }
+  });
+
+  // Wire up payment button
+  document.getElementById('enrollPayBtn')?.addEventListener('click', async () => {
+    const btn = document.getElementById('enrollPayBtn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'Processing...';
+    try {
+      const selectedMethod = document.querySelector('.pay-method-btn[style*="#007AFF"]');
+      const method = selectedMethod ? selectedMethod.getAttribute('data-method') : 'ecocash';
+      
+      const checkoutResult = await createCheckout(courseId, 'full_course', null, {
+        firstName: currentUser.name?.split(' ')[0] || 'Student',
+        lastName: currentUser.name?.split(' ')[1] || '',
+        email: currentUser.email,
+        phone: '',
+        country: 'Zimbabwe',
+        paymentMethod: method
+      });
+      
+      if (checkoutResult.paymentUrl || checkoutResult.checkoutUrl) {
+        window.location.href = checkoutResult.paymentUrl || checkoutResult.checkoutUrl;
+      } else if (checkoutResult.error) {
+        throw new Error(checkoutResult.error);
+      } else {
+        showToast('Payment initiated. Check your phone.', 'info');
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+      showToast(err.message || 'Payment failed', 'error');
     }
   });
 };
