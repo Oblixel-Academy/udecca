@@ -7839,17 +7839,21 @@ window.showAdminLibraryUploadModal = function(editId) {
     m += '<textarea id="libDescription" rows="3" style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;margin-bottom:14px;outline:none;resize:vertical;">' + (b.description || '') + '</textarea>';
 
     // Files
+    // Thumbnail section (ALWAYS renders the file input)
     m += '<div style="border-top:1px solid #E5E7EB;padding-top:14px;margin-bottom:14px;">';
     m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">📸 Thumbnail Image (optional)</label>';
     if (b.thumbnail || b.coverImage) {
       var thumbUrl = b.thumbnail || b.coverImage;
       m += '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;margin-bottom:8px;">';
       m += '<div style="width:60px;height:60px;border-radius:6px;background-image:url(' + String.fromCharCode(39) + thumbUrl + String.fromCharCode(39) + ');background-size:cover;background-position:center;border:1px solid #E5E7EB;flex-shrink:0;"></div>';
-      m += '<div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#111827;">Current thumbnail</div><div style="font-size:11px;color:#6B7280;">Upload a new file to replace it</div></div>';
+      m += '<div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#111827;">Current thumbnail</div>';
+      m += '<div style="font-size:11px;color:#6B7280;">Upload a new file to replace it</div></div>';
       m += '</div>';
     }
+    m += '<input type="file" id="libThumbnail" accept="image/*" style="width:100%;padding:8px;border:1px dashed #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;box-sizing:border-box;">';
     m += '</div>';
 
+    // Resource file section (ALWAYS renders the file input)
     m += '<div style="margin-bottom:18px;">';
     m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">📄 Resource File * (PDF, DOCX, XLSX, PPTX — Max 50MB)</label>';
     if (b.pdfUrl) {
@@ -7859,9 +7863,9 @@ window.showAdminLibraryUploadModal = function(editId) {
       m += '<a href="' + b.pdfUrl + '" target="_blank" style="font-size:11px;color:#007AFF;text-decoration:underline;">View / download current file</a></div>';
       m += '</div>';
     }
+    m += '<input type="file" id="libResourceFile" accept=".pdf,.docx,.xlsx,.pptx,.doc,.xls,.ppt" style="width:100%;padding:8px;border:1px dashed #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;box-sizing:border-box;">';
+    m += '<div style="font-size:11px;color:#9CA3AF;margin-top:4px;">' + (b.pdfUrl ? 'Leave empty to keep current file' : 'A file is required') + '</div>';
     m += '</div>';
-
-    // Submit
     m += '<button id="libSubmitBtn" onclick="window.submitAdminLibraryResource(' + (isEdit ? '\'' + editId + '\'' : 'null') + ')" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">' + (isEdit ? '💾 Save Changes' : '💾 Save & Publish') + '</button>';
     m += '<div style="text-align:center;margin-top:12px;font-size:12px;color:#9CA3AF;">🛡️ ' + (isEdit ? 'Changes take effect immediately' : 'This resource will be immediately visible in the Library') + '</div>';
     m += '</div></div>';
