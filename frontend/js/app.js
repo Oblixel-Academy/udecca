@@ -3022,6 +3022,8 @@ function renderAdminMobileNav(activeTab) {
     { id: 'courses',     icon: 'fa-book',      label: 'Courses' },
     { id: 'vouchers',    icon: 'fa-ticket',    label: 'Vouchers' },
     { id: 'certificates',icon: 'fa-certificate', label: 'Certs' },
+    { id: 'library',     icon: 'fa-book',      label: 'Library' },
+    { id: 'library',     icon: 'fa-book',      label: 'Library' },
     { id: 'analytics',   icon: 'fa-chart-line', label: 'Analytics' },
     { id: 'settings',    icon: 'fa-gear',      label: 'Settings' }
   ];
@@ -7506,6 +7508,11 @@ function renderAdminShell() {
   // Certificates tab
   html += '<div class="admin-tab' + (_adminState.activeTab === 'certificates' ? ' active' : '') + '" data-admin-tab="certificates">';
   html += renderAdminCertificatesTab();
+  html += '</div>';
+
+  // Library Vault tab
+  html += '<div class="admin-tab' + (_adminState.activeTab === 'library' ? ' active' : '') + '" data-admin-tab="library">';
+  html += renderAdminLibraryTab();
   html += '</div>';
 
   // Analytics tab
