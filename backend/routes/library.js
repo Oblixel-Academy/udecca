@@ -94,6 +94,15 @@ router.get('/admin/list', authenticate, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== GET SINGLE BOOK BY ID ====================
+router.get('/:id', async (req, res) => {
+  try {
+    const book = await LibraryBook.findById(req.params.id);
+    if (!book) return res.status(404).json({ error: 'Book not found' });
+    res.json({ book });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'resourceFile', maxCount: 1 }]), async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
