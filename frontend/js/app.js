@@ -7817,7 +7817,7 @@ window.showAdminLibraryUploadModal = function(editId) {
     ];
     types.forEach(t => {
       const isActive = (b.fileType || 'book') === t.id;
-      m += '<div class="lib-type-pill" data-type="' + t.id + '" onclick="window.selectLibType(this)" style="padding:10px 6px;border:1px solid ' + (isActive ? '#007AFF' : '#E5E7EB') + ';border-radius:8px;text-align:center;cursor:pointer;background:' + (isActive ? '#F0F7FF' : '#FFFFFF') + ';">';
+      m += '<div class="lib-type-pill" data-type="' + t.id + '" data-active="' + (isActive ? 'true' : 'false') + '" onclick="window.selectLibType(this)" style="padding:10px 6px;border:1px solid ' + (isActive ? '#007AFF' : '#E5E7EB') + ';border-radius:8px;text-align:center;cursor:pointer;background:' + (isActive ? '#F0F7FF' : '#FFFFFF') + ';">';
       m += '<div style="font-size:18px;">' + t.icon + '</div>';
       m += '<div style="font-size:11px;font-weight:600;color:' + (isActive ? '#007AFF' : '#4B5563') + ';margin-top:2px;">' + t.label + '</div>';
       m += '</div>';
@@ -7873,11 +7873,13 @@ window.showAdminLibraryUploadModal = function(editId) {
 };
 
 window.selectLibType = function(el) {
-  document.querySelectorAll('.lib-type-pill').forEach(p => {
+  document.querySelectorAll('.lib-type-pill').forEach(function(p) {
+    p.setAttribute('data-active', 'false');
     p.style.borderColor = '#E5E7EB';
     p.style.background = '#FFFFFF';
     p.querySelector('div:last-child').style.color = '#4B5563';
   });
+  el.setAttribute('data-active', 'true');
   el.style.borderColor = '#007AFF';
   el.style.background = '#F0F7FF';
   el.querySelector('div:last-child').style.color = '#007AFF';
@@ -7887,7 +7889,7 @@ window.submitAdminLibraryResource = async function(editId) {
   const title = document.getElementById('libTitle').value.trim();
   if (!title) { showToast('Title is required', 'warning'); return; }
 
-  const activeType = document.querySelector('.lib-type-pill[style*="#007AFF"]');
+  const activeType = document.querySelector('.lib-type-pill[data-active="true"]');
   const fileType = activeType ? activeType.getAttribute('data-type') : 'book';
 
   const formData = new FormData();
