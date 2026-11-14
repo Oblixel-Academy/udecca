@@ -9,19 +9,28 @@ const linkwa = require('../utils/linkwa');
 const crypto = require('crypto');
 const authenticate = require('../middleware/auth');
 
-function getBucket() {
+async function getBucket() {
+  if (mongoose.connection.readyState !== 1) {
+    await new Promise((resolve) => {
+      const t = setTimeout(resolve, 5000);
+      mongoose.connection.once('open', () => { clearTimeout(t); resolve(); });
+    });
+  }
   return new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: 'libraryFiles' });
 }
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 16 * 1024 * 1024 } });
 
 async function uploadToGridFS(buffer, filename, contentType) {
+  const bucket = await getBucket();
   return new Promise((resolve, reject) => {
-    const bucket = getBucket();
     const uploadStream = bucket.openUploadStream(filename, { contentType });
     uploadStream.end(buffer);
-    uploadStream.on('finish', () => resolve(uploadStream.id.toString()));
-    uploadStream.on('error', reject);
+    uploadStream.on('finish', () => {
+      console.log('[GridFS] Uploaded:', filename, 'size:', buffer.length, 'id:', uploadStream.id.toString());
+      resolve(uploadStream.id.toString());
+    });
+    uploadStream.on('error', (err) => { console.error('[GridFS] Upload error:', err); reject(err); });
   });
 }
 
@@ -42,8 +51,8 @@ router.get('/file/:fileId', async (req, res) => {
   try {
     const fileId = req.params.fileId;
     if (!fileId || fileId === 'null' || fileId === 'undefined') return res.status(404).send('File not found');
+    const bucket = await getBucket();
     const _id = new mongoose.Types.ObjectId(fileId);
-    const bucket = getBucket();
     const files = await bucket.find({ _id }).toArray();
     if (!files.length) return res.status(404).send('File not found');
     const file = files[0];
@@ -72,15 +81,15 @@ router.get('/download/:fileId', async (req, res) => {
     if (!purchase) return res.status(403).json({ error: 'Payment required.' });
     const book = await LibraryBook.findById(req.params.fileId);
     if (!book || !book.resourceFileId) return res.status(404).json({ error: 'File not found.' });
-    const fileId = new mongoose.Types.ObjectId(book.resourceFileId);
-    const bucket = getBucket();
-    const files = await bucket.find({ _id: fileId }).toArray();
+    const bucket = await getBucket();
+    const _id = new mongoose.Types.ObjectId(book.resourceFileId);
+    const files = await bucket.find({ _id }).toArray();
     if (!files.length) return res.status(404).json({ error: 'Missing.' });
     const file = files[0];
     const filename = (book.title || 'resource').replace(/[^a-z0-9]/gi, '_') + (file.filename ? '.' + file.filename.split('.').pop() : '');
     res.set('Content-Type', file.contentType || 'application/octet-stream');
     res.set('Content-Disposition', 'attachment; filename="' + filename + '"');
-    const readStream = bucket.openDownloadStream(fileId);
+    const readStream = bucket.openDownloadStream(_id);
     readStream.on('error', () => res.status(500).json({ error: 'Download failed.' }));
     readStream.pipe(res);
   } catch (e) { res.status(500).json({ error: e.message }); }
@@ -94,7 +103,6 @@ router.get('/admin/list', authenticate, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ==================== GET SINGLE BOOK BY ID ====================
 router.get('/:id', async (req, res) => {
   try {
     const book = await LibraryBook.findById(req.params.id);
@@ -107,12 +115,14 @@ router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
     const { title, author, category, description, price, fileType } = req.body;
+    console.log('[Upload] Received:', title, '| fileType:', fileType, '| thumbnail:', !!req.files['thumbnail'], '| resource:', !!req.files['resourceFile']);
+    
     let thumbnailFileId = null, resourceFileId = null, fileSize = '';
-    if (req.files['thumbnail']) {
+    if (req.files && req.files['thumbnail']) {
       const tf = req.files['thumbnail'][0];
       thumbnailFileId = await uploadToGridFS(tf.buffer, tf.originalname, tf.mimetype);
     }
-    if (req.files['resourceFile']) {
+    if (req.files && req.files['resourceFile']) {
       const rf = req.files['resourceFile'][0];
       resourceFileId = await uploadToGridFS(rf.buffer, rf.originalname, rf.mimetype);
       fileSize = formatBytes(rf.size);
@@ -124,7 +134,7 @@ router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount
       fileSize, thumbnailFileId, resourceFileId
     });
     res.json({ success: true, book });
-  } catch (e) { console.error('[Upload]', e); res.status(500).json({ error: e.message }); }
+  } catch (e) { console.error('[Upload error]', e); res.status(500).json({ error: e.message }); }
 });
 
 router.put('/admin/:id', authenticate, upload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'resourceFile', maxCount: 1 }]), async (req, res) => {
@@ -132,28 +142,39 @@ router.put('/admin/:id', authenticate, upload.fields([{ name: 'thumbnail', maxCo
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
     const book = await LibraryBook.findById(req.params.id);
     if (!book) return res.status(404).json({ error: 'Not found' });
+    
     const { title, author, category, description, price, fileType } = req.body;
+    console.log('[Edit] Book:', book.title, '| thumbnail:', !!req.files['thumbnail'], '| resource:', !!req.files['resourceFile']);
+    
     if (title) book.title = title;
     if (author) book.author = author;
     if (category) book.category = category;
     if (description !== undefined) book.description = description;
     if (price !== undefined) book.price = parseFloat(price) || 0;
     if (fileType) book.fileType = fileType;
-    const bucket = getBucket();
-    if (req.files['thumbnail']) {
+    
+    const bucket = await getBucket();
+    if (req.files && req.files['thumbnail']) {
       const tf = req.files['thumbnail'][0];
-      if (book.thumbnailFileId) { try { await bucket.delete(new mongoose.Types.ObjectId(book.thumbnailFileId)); } catch (e) {} }
+      console.log('[Edit] Uploading thumbnail:', tf.originalname, 'size:', tf.size);
+      if (book.thumbnailFileId) {
+        try { await bucket.delete(new mongoose.Types.ObjectId(book.thumbnailFileId)); } catch (e) { console.warn('Could not delete old thumb:', e.message); }
+      }
       book.thumbnailFileId = await uploadToGridFS(tf.buffer, tf.originalname, tf.mimetype);
+      console.log('[Edit] New thumbnailFileId:', book.thumbnailFileId);
     }
-    if (req.files['resourceFile']) {
+    if (req.files && req.files['resourceFile']) {
       const rf = req.files['resourceFile'][0];
-      if (book.resourceFileId) { try { await bucket.delete(new mongoose.Types.ObjectId(book.resourceFileId)); } catch (e) {} }
+      if (book.resourceFileId) {
+        try { await bucket.delete(new mongoose.Types.ObjectId(book.resourceFileId)); } catch (e) {}
+      }
       book.resourceFileId = await uploadToGridFS(rf.buffer, rf.originalname, rf.mimetype);
       book.fileSize = formatBytes(rf.size);
     }
     await book.save();
+    console.log('[Edit] Saved. thumbnailFileId:', book.thumbnailFileId);
     res.json({ success: true, book });
-  } catch (e) { console.error('[Edit]', e); res.status(500).json({ error: e.message }); }
+  } catch (e) { console.error('[Edit error]', e); res.status(500).json({ error: e.message }); }
 });
 
 router.delete('/admin/:id', authenticate, async (req, res) => {
@@ -161,7 +182,7 @@ router.delete('/admin/:id', authenticate, async (req, res) => {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
     const book = await LibraryBook.findById(req.params.id);
     if (!book) return res.status(404).json({ error: 'Not found' });
-    const bucket = getBucket();
+    const bucket = await getBucket();
     if (book.thumbnailFileId) { try { await bucket.delete(new mongoose.Types.ObjectId(book.thumbnailFileId)); } catch (e) {} }
     if (book.resourceFileId) { try { await bucket.delete(new mongoose.Types.ObjectId(book.resourceFileId)); } catch (e) {} }
     await LibraryBook.findByIdAndDelete(req.params.id);
