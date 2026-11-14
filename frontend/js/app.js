@@ -1533,7 +1533,7 @@ function renderCategoryPage(tileId, levelFilter) {
   }).length;
 
   var h = '<div style="max-width:1280px;margin:0 auto;padding:24px 20px 60px;">';
-  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
+  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#F3F4F6;border:1px solid #E5E7EB;color:#111827;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
 
   // Category banner image — unique per tile
   var bannerImgs = {
@@ -1560,7 +1560,7 @@ function renderCategoryPage(tileId, levelFilter) {
   levels.forEach(function(lvl) {
     var isActive = (!levelFilter && lvl === 'all') || (levelFilter === lvl);
     var label = lvl === 'all' ? 'All Levels' : lvl;
-    h += '<button onclick="window.renderCategoryPage(\'' + tileId + '\', \'' + lvl + '\')" style="padding:8px 16px;border-radius:10px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.04)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.08)') + ';color:' + (isActive ? '#fff' : '#cbd5e1') + ';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + label + '</button>';
+    h += '<button onclick="window.renderCategoryPage(\'' + tileId + '\', \'' + lvl + '\')" style="padding:8px 16px;border-radius:10px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.08)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.15)') + ';color:' + (isActive ? '#fff' : '#e2e8f0') + ';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + label + '</button>';
   });
   h += '</div>';
 
@@ -3457,7 +3457,7 @@ async function renderCourses() {
 
     // Header
     h += '<div style="margin-bottom:20px;">';
-    h += '<div style="margin-bottom:20px;"><a onclick="window.renderPage(' + String.fromCharCode(39) + 'landing' + String.fromCharCode(39) + ')" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>';
+    h += '<div style="margin-bottom:20px;"><a onclick="window.renderPage(' + String.fromCharCode(39) + 'landing' + String.fromCharCode(39) + ')" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:#F3F4F6;border:1px solid #E5E7EB;color:#111827;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>';
     h += '<div class="u-hero-stats"><span class="u-hero-stat"><i class="fa-solid fa-book"></i> ' + coursesData.length + ' certifications available</span></div>';
     h += '</div>';
 
