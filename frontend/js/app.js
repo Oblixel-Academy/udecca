@@ -7444,6 +7444,7 @@ function renderAdminShell() {
     { id: 'courses',     icon: 'fa-book-open',        label: 'Courses' },
     { id: 'vouchers',    icon: 'fa-ticket',           label: 'Vouchers' },
     { id: 'certificates',icon: 'fa-certificate',      label: 'Certificates' },
+    { id: 'library',     icon: 'fa-book',             label: 'Library Vault' },
     { id: 'analytics',   icon: 'fa-chart-line',       label: 'Analytics' },
     { id: 'settings',    icon: 'fa-gear',             label: 'Settings' },
   ];
