@@ -971,16 +971,16 @@ function renderLibraryBooks(books) {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
     var priceColor = isFree ? '#10b981' : '#a855f7';
-    var cover = book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
+    var cover = book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
     
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + (book.category || 'General') + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
@@ -2505,16 +2505,16 @@ function renderLibrarySection() {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
     var priceColor = isFree ? '#10b981' : '#a855f7';
-    var cover = book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
+    var cover = book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
 
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:280px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:16px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + (book.category || 'General') + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:16px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
@@ -3022,7 +3022,6 @@ function renderAdminMobileNav(activeTab) {
     { id: 'courses',     icon: 'fa-book',      label: 'Courses' },
     { id: 'vouchers',    icon: 'fa-ticket',    label: 'Vouchers' },
     { id: 'certificates',icon: 'fa-certificate', label: 'Certs' },
-    { id: 'library',     icon: 'fa-book',      label: 'Library' },
     { id: 'library',     icon: 'fa-book',      label: 'Library' },
     { id: 'analytics',   icon: 'fa-chart-line', label: 'Analytics' },
     { id: 'settings',    icon: 'fa-gear',      label: 'Settings' }
@@ -7726,7 +7725,7 @@ async function loadAdminLibraryTable() {
       const type = b.fileType || 'book';
       html += '<tr>';
       html += '<td data-label="Resource"><div style="display:flex;align-items:center;gap:10px;">';
-      html += '<div style="font-size:22px;">' + (icons[type] || '📄') + '</div>';
+      html += '<div style="width:40px;height:40px;border-radius:8px;background-image:url(' + (b.thumbnail || b.coverImage || '') + ');background-size:cover;background-position:center;font-size:22px;display:flex;align-items:center;justify-content:center;">' + (!(b.thumbnail || b.coverImage) ? (icons[type] || '📄') : '') + '</div>';
       html += '<div><div style="font-weight:700;color:var(--a-text);">' + escapeHtml(b.title || 'Untitled') + '</div>';
       html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b.author || 'obliXel') + ' · ' + (b.fileSize || '—') + '</div></div>';
       html += '</div></td>';
@@ -11024,15 +11023,15 @@ function renderLibraryBooks(books) {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
     var priceColor = isFree ? '#10b981' : '#a855f7';
-    var cover = book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
+    var cover = book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
     
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div></div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + (book.category || 'General') + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button></div></div>';
