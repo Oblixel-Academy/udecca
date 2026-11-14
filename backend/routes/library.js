@@ -51,23 +51,38 @@ router.get('/', async (req, res) => {
 });
 
 // --- ADMIN: UPLOAD NEW BOOK ---
-router.post('/admin', authenticate, upload.fields([{ name: 'coverImage', maxCount: 1 }, { name: 'pdfFile', maxCount: 1 }]), async (req, res) => {
+router.post('/admin', authenticate, upload.fields([
+  { name: 'coverImage', maxCount: 1 },
+  { name: 'thumbnail', maxCount: 1 },
+  { name: 'resourceFile', maxCount: 1 }
+]), async (req, res) => {
   try {
-    // Basic admin check (adjust based on your middleware)
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) {
       return res.status(403).json({ error: 'Admin access required' });
     }
 
-    const { title, author, category, description, price, requiredCourseId } = req.body;
+    const { title, author, category, description, price, fileType, fileSize } = req.body;
     
     const coverImage = req.files['coverImage'] ? '/uploads/library/' + req.files['coverImage'][0].filename : '';
-    const pdfUrl = req.files['pdfFile'] ? '/uploads/library/' + req.files['pdfFile'][0].filename : '';
+    const thumbnail = req.files['thumbnail'] ? '/uploads/library/' + req.files['thumbnail'][0].filename : '';
+    const resourceFile = req.files['resourceFile'] ? req.files['resourceFile'][0] : null;
+    const pdfUrl = resourceFile ? '/uploads/library/' + resourceFile.filename : '';
+
+    // Auto-detect file size
+    let autoFileSize = fileSize || '';
+    if (resourceFile && !autoFileSize) {
+      const bytes = resourceFile.size || 0;
+      if (bytes > 1024 * 1024) autoFileSize = (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      else if (bytes > 1024) autoFileSize = (bytes / 1024).toFixed(0) + ' KB';
+      else autoFileSize = bytes + ' B';
+    }
 
     const book = await LibraryBook.create({
       title, author, category, description,
       price: parseFloat(price) || 0,
-      requiredCourseId: requiredCourseId || null,
-      coverImage, pdfUrl
+      fileType: fileType || 'book',
+      fileSize: autoFileSize,
+      coverImage, thumbnail, pdfUrl
     });
 
     res.json({ success: true, book });
@@ -211,6 +226,80 @@ router.get('/download/:fileId', async (req, res) => {
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
+});
+
+// ==================== ADMIN: LIST ALL RESOURCES ====================
+router.get('/admin/list', authenticate, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin' && !req.user.isMainAdmin) {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+    const books = await LibraryBook.find().sort({ createdAt: -1 });
+    res.json({ books });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ==================== ADMIN: EDIT RESOURCE ====================
+router.put('/admin/:id', authenticate, upload.fields([
+  { name: 'coverImage', maxCount: 1 },
+  { name: 'thumbnail', maxCount: 1 },
+  { name: 'resourceFile', maxCount: 1 }
+]), async (req, res) => {
+  try {
+    if (req.user.role !== 'admin' && !req.user.isMainAdmin) {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+    const book = await LibraryBook.findById(req.params.id);
+    if (!book) return res.status(404).json({ error: 'Resource not found' });
+
+    const { title, author, category, description, price, fileType, fileSize } = req.body;
+    if (title) book.title = title;
+    if (author) book.author = author;
+    if (category) book.category = category;
+    if (description !== undefined) book.description = description;
+    if (price !== undefined) book.price = parseFloat(price) || 0;
+    if (fileType) book.fileType = fileType;
+    if (fileSize) book.fileSize = fileSize;
+
+    if (req.files['coverImage']) book.coverImage = '/uploads/library/' + req.files['coverImage'][0].filename;
+    if (req.files['thumbnail']) book.thumbnail = '/uploads/library/' + req.files['thumbnail'][0].filename;
+    if (req.files['resourceFile']) {
+      book.pdfUrl = '/uploads/library/' + req.files['resourceFile'][0].filename;
+      if (!fileSize) {
+        const bytes = req.files['resourceFile'][0].size || 0;
+        if (bytes > 1024 * 1024) book.fileSize = (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        else if (bytes > 1024) book.fileSize = (bytes / 1024).toFixed(0) + ' KB';
+        else book.fileSize = bytes + ' B';
+      }
+    }
+
+    await book.save();
+    res.json({ success: true, book });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ==================== ADMIN: DELETE RESOURCE ====================
+router.delete('/admin/:id', authenticate, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin' && !req.user.isMainAdmin) {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+    const book = await LibraryBook.findById(req.params.id);
+    if (!book) return res.status(404).json({ error: 'Resource not found' });
+
+    // Try to delete the physical files
+    const fs = require('fs');
+    const path = require('path');
+    [book.pdfUrl, book.coverImage, book.thumbnail].forEach(p => {
+      if (p && p.startsWith('/uploads/')) {
+        const fullPath = path.join(__dirname, '..', p);
+        try { if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath); } catch (e) {}
+      }
+    });
+
+    await LibraryBook.findByIdAndDelete(req.params.id);
+    res.json({ success: true, message: 'Resource deleted' });
+  } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 module.exports = router;

@@ -7664,6 +7664,250 @@ function renderAdminCertificatesTab() {
   return h;
 }
 
+function renderAdminLibraryTab() {
+  let h = '';
+  h += '<div class="admin-panel">';
+  h += '<div class="admin-toolbar" style="justify-content:space-between;">';
+  h += '<div class="admin-panel-title" style="margin:0"><i class="fa-solid fa-book"></i> Library Vault</div>';
+  h += '<button class="admin-btn" id="adminAddLibraryBtn" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;"><i class="fa-solid fa-plus"></i> Upload New Resource</button>';
+  h += '</div>';
+
+  h += '<div class="admin-kpi-grid" style="margin-bottom:16px;">';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Total Resources</div><div class="admin-kpi-value" id="adminLibTotal">—</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Books</div><div class="admin-kpi-value" id="adminLibBooks">—</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Templates</div><div class="admin-kpi-value" id="adminLibTemplates">—</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Legal Forms</div><div class="admin-kpi-value" id="adminLibLegal">—</div></div>';
+  h += '</div>';
+
+  h += '<div id="adminLibTableWrap"><p style="color:var(--a-muted);padding:20px;text-align:center;">Loading resources...</p></div>';
+  h += '</div>';
+
+  setTimeout(() => {
+    loadAdminLibraryTable();
+    const btn = document.getElementById('adminAddLibraryBtn');
+    if (btn) btn.addEventListener('click', function() { if (typeof showAdminLibraryUploadModal === 'function') showAdminLibraryUploadModal(); });
+  }, 100);
+
+  return h;
+}
+
+async function loadAdminLibraryTable() {
+  try {
+    const token = localStorage.getItem('auth_token');
+    const res = await fetch('/api/library/admin/list', { headers: { Authorization: 'Bearer ' + token } });
+    const data = await res.json();
+    const books = data.books || [];
+    const wrap = document.getElementById('adminLibTableWrap');
+    if (!wrap) return;
+
+    document.getElementById('adminLibTotal').textContent = books.length;
+    document.getElementById('adminLibBooks').textContent = books.filter(b => (b.fileType || 'book') === 'book').length;
+    document.getElementById('adminLibTemplates').textContent = books.filter(b => b.fileType === 'template').length;
+    document.getElementById('adminLibLegal').textContent = books.filter(b => b.fileType === 'legal').length;
+
+    if (!books.length) {
+      wrap.innerHTML = '<p style="color:var(--a-muted);padding:20px;text-align:center;">No resources yet. Click "Upload New Resource" to add your first book or template.</p>';
+      return;
+    }
+
+    const icons = { book: '📚', template: '📁', legal: '⚖️', pdf: '📄' };
+    const labels = { book: 'Book', template: 'Template', legal: 'Legal', pdf: 'PDF' };
+
+    let html = '<table class="admin-table-pro"><thead><tr><th>Resource</th><th>Type</th><th>Price</th><th>Sales</th><th>Actions</th></tr></thead><tbody>';
+    for (const b of books) {
+      const type = b.fileType || 'book';
+      html += '<tr>';
+      html += '<td data-label="Resource"><div style="display:flex;align-items:center;gap:10px;">';
+      html += '<div style="font-size:22px;">' + (icons[type] || '📄') + '</div>';
+      html += '<div><div style="font-weight:700;color:var(--a-text);">' + escapeHtml(b.title || 'Untitled') + '</div>';
+      html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b.author || 'obliXel') + ' · ' + (b.fileSize || '—') + '</div></div>';
+      html += '</div></td>';
+      html += '<td data-label="Type"><span style="padding:2px 8px;border-radius:6px;background:rgba(139,92,246,0.15);color:#a78bfa;font-size:11px;font-weight:700;">' + (labels[type] || 'File') + '</span></td>';
+      html += '<td data-label="Price">' + (b.price === 0 ? '<span style="color:#10b981;font-weight:700;">FREE</span>' : '<span style="color:#007AFF;font-weight:700;">$' + b.price.toFixed(2) + '</span>') + '</td>';
+      html += '<td data-label="Sales">' + (b.salesCount || 0) + '</td>';
+      html += '<td data-label="Actions"><div style="display:flex;gap:6px;">';
+      html += '<button class="admin-icon-btn" onclick="editAdminLibraryItem(\'' + b._id + '\')" title="Edit"><i class="fa-solid fa-pen"></i></button>';
+      html += '<button class="admin-icon-btn" onclick="deleteAdminLibraryItem(\'' + b._id + '\', \'' + escapeHtml(b.title || 'Untitled').replace(/'/g, "\\'") + '\')" title="Delete" style="color:#ef4444;"><i class="fa-solid fa-trash"></i></button>';
+      html += '</div></td>';
+      html += '</tr>';
+    }
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  } catch (e) {
+    const wrap = document.getElementById('adminLibTableWrap');
+    if (wrap) wrap.innerHTML = '<p style="color:#ef4444;padding:20px;text-align:center;">Failed to load: ' + e.message + '</p>';
+  }
+}
+
+window.deleteAdminLibraryItem = function(id, title) {
+  const modal = document.createElement('div');
+  modal.id = 'deleteLibModal';
+  modal.className = 'fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4';
+  modal.style.backdropFilter = 'blur(4px)';
+  modal.innerHTML = '<div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">🗑️ Delete Resource</h2><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + title + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This removes the file permanently.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteLibConfirm" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteLibraryItem(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div>';
+  document.body.appendChild(modal);
+};
+
+window.confirmDeleteLibraryItem = async function(id) {
+  const input = document.getElementById('deleteLibConfirm').value;
+  if (input !== 'DELETE') { showToast('Type DELETE to confirm', 'error'); return; }
+  try {
+    const token = localStorage.getItem('auth_token');
+    const res = await fetch('/api/library/admin/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed');
+    document.getElementById('deleteLibModal').remove();
+    showToast('Resource deleted', 'success');
+    loadAdminLibraryTable();
+  } catch (e) { showToast('Failed: ' + e.message, 'error'); }
+};
+
+window.editAdminLibraryItem = function(id) {
+  if (typeof showAdminLibraryUploadModal === 'function') showAdminLibraryUploadModal(id);
+};
+
+window.showAdminLibraryUploadModal = function(editId) {
+  const isEdit = !!editId;
+  const fetchAndShow = async () => {
+    let existing = null;
+    if (isEdit) {
+      try {
+        const token = localStorage.getItem('auth_token');
+        const res = await fetch('/api/library/' + editId);
+        const data = await res.json();
+        existing = data.book;
+      } catch (e) {}
+    }
+    const b = existing || {};
+    const modal = document.createElement('div');
+    modal.id = 'adminLibUploadModal';
+    modal.className = 'fixed inset-0 bg-black/70 z-[1300] flex items-center justify-center p-4';
+    modal.style.backdropFilter = 'blur(6px)';
+    modal.style.overflowY = 'auto';
+
+    let m = '<div style="background:#FFFFFF;border-radius:16px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 40px -10px rgba(0,0,0,0.2);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;">';
+    // Header
+    m += '<div style="padding:24px 24px 16px 24px;border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">';
+    m += '<div><h2 style="font-size:20px;font-weight:800;color:#111827;margin:0;">' + (isEdit ? '✏️ Edit Resource' : '📚 Upload New Resource') + '</h2>';
+    m += '<p style="font-size:13px;color:#6B7280;margin:4px 0 0 0;">' + (isEdit ? 'Update details or files' : 'Add to the Library Vault') + '</p></div>';
+    m += '<button onclick="document.getElementById(\'adminLibUploadModal\').remove()" style="background:#F3F4F6;border:1px solid #E5E7EB;width:36px;height:36px;border-radius:8px;cursor:pointer;color:#6B7280;font-size:16px;">✕</button>';
+    m += '</div>';
+
+    m += '<div style="padding:20px 24px;">';
+
+    // Title
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Title *</label>';
+    m += '<input id="libTitle" value="' + (b.title || '') + '" placeholder="Investor Pitch Deck" style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;margin-bottom:14px;outline:none;">';
+
+    // Type pills
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Resource Type *</label>';
+    m += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">';
+    const types = [
+      { id: 'book', icon: '📚', label: 'Book' },
+      { id: 'template', icon: '📁', label: 'Template' },
+      { id: 'legal', icon: '⚖️', label: 'Legal' },
+      { id: 'pdf', icon: '📄', label: 'PDF' }
+    ];
+    types.forEach(t => {
+      const isActive = (b.fileType || 'book') === t.id;
+      m += '<div class="lib-type-pill" data-type="' + t.id + '" onclick="window.selectLibType(this)" style="padding:10px 6px;border:1px solid ' + (isActive ? '#007AFF' : '#E5E7EB') + ';border-radius:8px;text-align:center;cursor:pointer;background:' + (isActive ? '#F0F7FF' : '#FFFFFF') + ';">';
+      m += '<div style="font-size:18px;">' + t.icon + '</div>';
+      m += '<div style="font-size:11px;font-weight:600;color:' + (isActive ? '#007AFF' : '#4B5563') + ';margin-top:2px;">' + t.label + '</div>';
+      m += '</div>';
+    });
+    m += '</div>';
+
+    // Author / Category
+    m += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">';
+    m += '<div><label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Author</label><input id="libAuthor" value="' + (b.author || 'obliXel Faculty') + '" style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;outline:none;"></div>';
+    m += '<div><label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Category</label><input id="libCategory" value="' + (b.category || 'General') + '" style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;outline:none;"></div>';
+    m += '</div>';
+
+    // Price
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Price ($) — 0 for free</label>';
+    m += '<input id="libPrice" type="number" step="0.01" value="' + (b.price || 0) + '" style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;margin-bottom:14px;outline:none;">';
+
+    // Description
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Description</label>';
+    m += '<textarea id="libDescription" rows="3" style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;margin-bottom:14px;outline:none;resize:vertical;">' + (b.description || '') + '</textarea>';
+
+    // Files
+    m += '<div style="border-top:1px solid #E5E7EB;padding-top:14px;margin-bottom:14px;">';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">📸 Thumbnail Image (optional)</label>';
+    m += '<input type="file" id="libThumbnail" accept="image/*" style="width:100%;padding:8px;border:1px dashed #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;">';
+    m += '</div>';
+
+    m += '<div style="margin-bottom:18px;">';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">📄 Resource File * (PDF, DOCX, XLSX, PPTX — Max 50MB)</label>';
+    m += '<input type="file" id="libResourceFile" accept=".pdf,.docx,.xlsx,.pptx,.doc,.xls,.ppt" style="width:100%;padding:8px;border:1px dashed #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;">';
+    m += '</div>';
+
+    // Submit
+    m += '<button id="libSubmitBtn" onclick="window.submitAdminLibraryResource(' + (isEdit ? '\'' + editId + '\'' : 'null') + ')" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">' + (isEdit ? '💾 Save Changes' : '💾 Save & Publish') + '</button>';
+    m += '<div style="text-align:center;margin-top:12px;font-size:12px;color:#9CA3AF;">🛡️ ' + (isEdit ? 'Changes take effect immediately' : 'This resource will be immediately visible in the Library') + '</div>';
+    m += '</div></div>';
+
+    modal.innerHTML = m;
+    document.body.appendChild(modal);
+  };
+  fetchAndShow();
+};
+
+window.selectLibType = function(el) {
+  document.querySelectorAll('.lib-type-pill').forEach(p => {
+    p.style.borderColor = '#E5E7EB';
+    p.style.background = '#FFFFFF';
+    p.querySelector('div:last-child').style.color = '#4B5563';
+  });
+  el.style.borderColor = '#007AFF';
+  el.style.background = '#F0F7FF';
+  el.querySelector('div:last-child').style.color = '#007AFF';
+};
+
+window.submitAdminLibraryResource = async function(editId) {
+  const title = document.getElementById('libTitle').value.trim();
+  if (!title) { showToast('Title is required', 'warning'); return; }
+
+  const activeType = document.querySelector('.lib-type-pill[style*="#007AFF"]');
+  const fileType = activeType ? activeType.getAttribute('data-type') : 'book';
+
+  const formData = new FormData();
+  formData.append('title', title);
+  formData.append('author', document.getElementById('libAuthor').value);
+  formData.append('category', document.getElementById('libCategory').value);
+  formData.append('price', document.getElementById('libPrice').value);
+  formData.append('description', document.getElementById('libDescription').value);
+  formData.append('fileType', fileType);
+
+  const thumb = document.getElementById('libThumbnail').files[0];
+  if (thumb) formData.append('thumbnail', thumb);
+
+  const resource = document.getElementById('libResourceFile').files[0];
+  if (resource) formData.append('resourceFile', resource);
+  else if (!editId) { showToast('Resource file is required', 'warning'); return; }
+
+  const btn = document.getElementById('libSubmitBtn');
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Uploading...';
+
+  try {
+    const token = localStorage.getItem('auth_token');
+    const url = editId ? '/api/library/admin/' + editId : '/api/library/admin';
+    const method = editId ? 'PUT' : 'POST';
+    const res = await fetch(url, { method, headers: { Authorization: 'Bearer ' + token }, body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+    document.getElementById('adminLibUploadModal').remove();
+    showToast(editId ? '✅ Resource updated' : '✅ Resource published', 'success');
+    loadAdminLibraryTable();
+  } catch (e) {
+    showToast('Failed: ' + e.message, 'error');
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+};
+
 function renderAdminAnalyticsTab() {
   let h = '';
   h += '<div class="admin-toolbar">';
