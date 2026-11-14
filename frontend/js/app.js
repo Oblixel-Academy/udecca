@@ -11161,87 +11161,73 @@ window.renderLibraryPage = renderLibraryPage;
 window.renderLibraryBooks = renderLibraryBooks;
 
 // GUEST CHECKOUT MODAL
-window.openGuestCheckout = function(fileId) {
-  console.log('openGuestCheckout called with:', fileId);
+window.openGuestCheckout = async function(fileId) {
+  console.log('🎯 openGuestCheckout called:', fileId);
   var book = (window.libraryBooksData || []).find(function(b) { return b._id === fileId; });
+  
+  // If not in cache, fetch from backend
   if (!book) {
-    console.error('❌ Book not found in libraryBooksData.');
-    if(typeof showToast === 'function') showToast('Book data not loaded. Please refresh.', 'error');
-    return;
+    console.log('Book not in cache, fetching from /api/library/' + fileId);
+    try {
+      var res = await fetch('/api/library/' + fileId);
+      var data = await res.json();
+      if (data.book) {
+        book = data.book;
+        console.log('✅ Fetched book:', book.title);
+      } else {
+        throw new Error('Book not found');
+      }
+    } catch (err) {
+      console.error('❌ Fetch failed:', err.message);
+      if (typeof showToast === 'function') showToast('Could not load book. Try again.', 'error');
+      return;
+    }
   }
   
   var isFree = !book.price || book.price === 0;
   var price = isFree ? 0 : book.price;
 
   var m = '<div id="guestCheckoutModal" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);">';
-  
-  // THE WHITE CARD
-  m += '<div style="background:#FFFFFF;border-radius:16px;width:100%;max-width:440px;overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;">';
-  
-  // Close button
+  m += '<div style="background:#FFFFFF;border-radius:16px;width:100%;max-width:440px;overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;">';
   m += '<div style="display:flex;justify-content:flex-end;padding:16px 16px 0 16px;">';
   m += '<button onclick="document.getElementById(\'guestCheckoutModal\').remove()" style="background:none;border:none;cursor:pointer;color:#9CA3AF;padding:4px;"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>';
   m += '</div>';
-
-  // Product Info
   m += '<div style="padding:0 24px 20px 24px;">';
   m += '<div style="font-size:20px;font-weight:700;color:#111827;margin-bottom:4px;">' + (book.title || 'Resource') + '</div>';
   m += '<div style="font-size:14px;color:#6B7280;">' + (book.fileType || 'Template') + ' • Secure Download</div>';
-  
-  // Divider
   m += '<div style="height:1px;background:#E5E7EB;margin:20px 0;"></div>';
-
-  // Total
   m += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">';
   m += '<span style="font-size:15px;color:#374151;">Total</span>';
   m += '<span style="font-size:24px;font-weight:800;color:#111827;">' + (isFree ? 'FREE' : '$' + price.toFixed(2)) + '</span>';
   m += '</div>';
-
-  // Divider
   m += '<div style="height:1px;background:#E5E7EB;margin:20px 0;"></div>';
-
-  // Input Field (Email OR Phone)
   m += '<div style="margin-bottom:24px;">';
   m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Where should we send your download link?</label>';
-  m += '<input id="guestContactInput" type="text" placeholder="Email address or Phone number" style="width:100%;box-sizing:border-box;padding:12px 16px;border:1px solid #D1D5DB;border-radius:8px;font-size:15px;color:#111827;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor=\'#007AFF\'" onblur="this.style.borderColor=\'#D1D5DB\'">';
+  m += '<input id="guestContactInput" type="text" placeholder="Email address or Phone number" style="width:100%;box-sizing:border-box;padding:12px 16px;border:1px solid #D1D5DB;border-radius:8px;font-size:15px;color:#111827;outline:none;" onfocus="this.style.borderColor=\'#007AFF\'" onblur="this.style.borderColor=\'#D1D5DB\'">';
   m += '<div style="font-size:12px;color:#6B7280;margin-top:6px;">e.g., john@example.com or +263771234567</div>';
   m += '</div>';
-
-  // Payment Methods (Only if not free)
   if (!isFree) {
     m += '<div style="margin-bottom:24px;">';
     m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Pay With</label>';
     m += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
-    
     var methods = [
       { id: 'ecocash', label: 'EcoCash', icon: '📱' },
       { id: 'innbucks', label: 'InnBucks', icon: '🏦' },
       { id: 'visa', label: 'Visa/MC', icon: '💳' },
       { id: 'onemoney', label: 'OneMoney', icon: '📱' }
     ];
-    
     methods.forEach(function(method, i) {
-      var isActive = i === 0; // Default select EcoCash
-      m += '<div class="pay-method-btn" data-method="' + method.id + '" onclick="window.selectPayMethod(this)" style="padding:10px;border:1px solid ' + (isActive ? '#007AFF' : '#E5E7EB') + ';border-radius:8px;text-align:center;cursor:pointer;transition:all 0.2s;background:' + (isActive ? '#F0F7FF' : '#FFFFFF') + ';">';
+      var isActive = i === 0;
+      m += '<div class="pay-method-btn" data-method="' + method.id + '" onclick="window.selectPayMethod(this)" style="padding:10px;border:1px solid ' + (isActive ? '#007AFF' : '#E5E7EB') + ';border-radius:8px;text-align:center;cursor:pointer;background:' + (isActive ? '#F0F7FF' : '#FFFFFF') + ';">';
       m += '<div style="font-size:18px;margin-bottom:2px;">' + method.icon + '</div>';
       m += '<div style="font-size:12px;font-weight:600;color:' + (isActive ? '#007AFF' : '#4B5563') + ';">' + method.label + '</div>';
       m += '</div>';
     });
-    
     m += '</div></div>';
   }
-
-  // Pay Button
   var btnText = isFree ? '📥 Get Free Download' : '🔒 PAY $' + price.toFixed(2);
-  m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
-  m += btnText;
-  m += '</button>';
-
-  // Trust Signals
-  m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">';
-  m += '🛡️ 256-bit SSL Encryption • Powered by Linkwa';
-  m += '</div>';
-
+  m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">' + btnText + '</button>';
+  m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">🛡️ 256-bit SSL Encryption • Powered by Linkwa</div>';
   m += '</div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
