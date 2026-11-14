@@ -7,9 +7,11 @@ const libraryBookSchema = new mongoose.Schema({
   description: { type: String, default: '' },
   price: { type: Number, default: 0, min: 0 },
   requiredCourseId: { type: String, default: null }, // If set, enrolled students get it free
-  coverImage: { type: String, default: '' }, // URL to uploaded image
-  thumbnail: { type: String, default: '' },  // Optional separate thumbnail for file cards
-  pdfUrl: { type: String, default: '' },     // URL to uploaded file (PDF, DOCX, XLSX, PPTX, etc.)
+  coverImage: { type: String, default: '' }, // URL (legacy)
+  thumbnail: { type: String, default: '' },  // URL (legacy)
+  pdfUrl: { type: String, default: '' },     // URL (legacy)
+  thumbnailFileId: { type: String, default: null },  // GridFS file ID
+  resourceFileId: { type: String, default: null },   // GridFS file ID
   fileType: { type: String, default: 'book', enum: ['book', 'template', 'legal', 'pdf'] },
   fileSize: { type: String, default: '' },   // e.g. "2.4 MB" — auto-detected on upload
   downloadCount: { type: Number, default: 0 },

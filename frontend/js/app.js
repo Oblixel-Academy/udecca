@@ -971,7 +971,7 @@ function renderLibraryBooks(books) {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
     var priceColor = isFree ? '#10b981' : '#a855f7';
-    var cover = book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
+    var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
     
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
@@ -2505,7 +2505,7 @@ function renderLibrarySection() {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
     var priceColor = isFree ? '#10b981' : '#a855f7';
-    var cover = book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
+    var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
 
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:280px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
@@ -11043,7 +11043,7 @@ function renderLibraryBooks(books) {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
     var priceColor = isFree ? '#10b981' : '#a855f7';
-    var cover = book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop';
+    var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
     
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
