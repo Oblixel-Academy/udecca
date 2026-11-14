@@ -7891,6 +7891,8 @@ window.submitAdminLibraryResource = async function(editId) {
 
   const activeType = document.querySelector('.lib-type-pill[data-active="true"]');
   const fileType = activeType ? activeType.getAttribute('data-type') : 'book';
+  console.log('[SUBMIT] Active pill found:', !!activeType, '| File type:', fileType);
+  console.log('[SUBMIT] All pills:', Array.from(document.querySelectorAll('.lib-type-pill')).map(function(p) { return { type: p.getAttribute('data-type'), active: p.getAttribute('data-active') }; }));
 
   const formData = new FormData();
   formData.append('title', title);
