@@ -982,7 +982,8 @@ function renderLibraryBooks(books) {
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
-    if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
+    var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
+    if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
   });
@@ -2516,7 +2517,8 @@ function renderLibrarySection() {
     h += '<div style="font-size:16px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
-    if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
+    var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
+    if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
   });
@@ -10964,10 +10966,81 @@ if (document.readyState === 'loading') {
     console.log('✅ [PATCH] Admin modals patched with _id fallback');
   }, 100);
 })();// ==================== OBLIXEL LIBRARY PAGE ====================
+async function showLibrarySuccessScreen(purchaseId) {
+  var root = document.getElementById('app-root');
+  root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><p>Loading your purchase...</p></div>';
+
+  try {
+    var res = await fetch('/api/library/purchase/' + purchaseId);
+    if (!res.ok) throw new Error('Purchase not found');
+    var data = await res.json();
+
+    var book = data.book;
+    var purchase = data.purchase;
+    var fileIcon = book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚';
+
+    var h = '<div style="max-width:560px;margin:60px auto;padding:0 20px;">';
+
+    // Success header
+    h += '<div style="text-align:center;margin-bottom:32px;">';
+    h += '<div style="font-size:64px;margin-bottom:16px;">✅</div>';
+    h += '<h1 style="font-size:32px;font-weight:800;color:#10b981;margin:0 0 8px 0;">Payment Successful!</h1>';
+    h += '<p style="font-size:15px;color:#94a3b8;margin:0;">Your purchase of <strong style="color:#fff;">' + (book.title || 'Resource') + '</strong> is complete.</p>';
+    h += '</div>';
+
+    // Product card (white)
+    h += '<div style="background:#FFFFFF;border-radius:16px;padding:28px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.15);margin-bottom:24px;">';
+    h += '<div style="display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #E5E7EB;margin-bottom:20px;">';
+    h += '<div style="width:56px;height:56px;border-radius:12px;background:#F0F7FF;display:flex;align-items:center;justify-content:center;font-size:28px;">' + fileIcon + '</div>';
+    h += '<div style="flex:1;"><div style="font-size:18px;font-weight:800;color:#111827;margin-bottom:2px;">' + (book.title || 'Resource') + '</div>';
+    h += '<div style="font-size:13px;color:#6B7280;">' + (book.fileType_label || 'Book') + ' • ' + (book.fileSize || 'N/A') + '</div></div>';
+    h += '</div>';
+
+    // Download button
+    var downloadUrl = '/api/library/download/' + book._id + '?token=' + purchase.downloadToken;
+    h += '<a href="' + downloadUrl + '" style="display:block;width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border-radius:8px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
+    h += '⬇️ Download Now';
+    h += '</a>';
+
+    h += '<div style="margin-top:16px;padding-top:16px;border-top:1px solid #E5E7EB;">';
+    h += '<div style="font-size:12px;color:#9CA3AF;text-align:center;">📌 Saved to your Dashboard → My Files</div>';
+    h += '</div>';
+    h += '</div>';
+
+    // Secondary actions
+    h += '<div style="display:flex;gap:12px;">';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:8px;text-align:center;text-decoration:none;cursor:pointer;font-size:14px;font-weight:600;">← Back to Library</a>';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:8px;text-align:center;text-decoration:none;cursor:pointer;font-size:14px;font-weight:600;">Go to Dashboard →</a>';
+    h += '</div>';
+
+    h += '</div>';
+    root.innerHTML = h;
+    window.scrollTo(0, 0);
+  } catch (e) {
+    document.getElementById('app-root').innerHTML = '<div style="text-align:center;padding:80px 20px;color:#ef4444;"><h2>Purchase not found</h2><p>Please contact support if you paid but can\'t access your file.</p><a href="/library" style="color:#007AFF;">← Back to Library</a></div>';
+  }
+}
+
 async function renderLibraryPage() {
+  // === HANDLE POST-PAYMENT SUCCESS REDIRECT ===
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('success') === 'true' && urlParams.get('purchase')) {
+    await showLibrarySuccessScreen(urlParams.get('purchase'));
+    return;
+  }
   document.body.classList.remove('landing-mode');
   
-  if (!window.libraryBooksData || window.libraryBooksData.length === 0) {
+  // Fetch user's purchases (if logged in)
+if (currentUser && !window._userLibraryPurchases) {
+  try {
+    const token = localStorage.getItem('auth_token');
+    const pRes = await fetch('/api/library/my-purchases', { headers: { Authorization: 'Bearer ' + token } });
+    const pData = await pRes.json();
+    window._userLibraryPurchases = pData.fileIds || [];
+  } catch (e) { window._userLibraryPurchases = []; }
+}
+
+if (!window.libraryBooksData || window.libraryBooksData.length === 0) {
     document.getElementById('app-root').innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
     try {
       const res = await fetch('/api/library');
@@ -11053,7 +11126,8 @@ function renderLibraryBooks(books) {
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
-    if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
+    var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
+    if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button></div></div>';
   });
   return h;

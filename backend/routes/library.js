@@ -221,4 +221,40 @@ router.post('/guest-checkout', async (req, res) => {
   } catch (e) { console.error('[Guest]', e); res.status(500).json({ error: 'Payment error' }); }
 });
 
+// ==================== GET PURCHASE DETAILS ====================
+router.get('/purchase/:purchaseId', async (req, res) => {
+  try {
+    const purchase = await LibraryPurchase.findById(req.params.purchaseId);
+    if (!purchase) return res.status(404).json({ error: 'Purchase not found' });
+    const book = await LibraryBook.findById(purchase.fileId);
+    if (!book) return res.status(404).json({ error: 'Book not found' });
+    res.json({
+      purchase: {
+        _id: purchase._id,
+        status: purchase.status,
+        amountPaid: purchase.amountPaid,
+        downloadToken: purchase.downloadToken,
+        createdAt: purchase.createdAt
+      },
+      book: {
+        _id: book._id,
+        title: book.title,
+        author: book.author,
+        fileType: book.fileType,
+        fileSize: book.fileSize,
+        fileType_label: (book.fileType || 'book').charAt(0).toUpperCase() + (book.fileType || 'book').slice(1)
+      }
+    });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ==================== MY PURCHASES (logged-in user) ====================
+router.get('/my-purchases', authenticate, async (req, res) => {
+  try {
+    const purchases = await LibraryPurchase.find({ userId: req.user._id, status: 'paid' });
+    const fileIds = purchases.map(p => p.fileId.toString());
+    res.json({ fileIds });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 module.exports = router;
