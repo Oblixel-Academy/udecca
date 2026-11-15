@@ -213,7 +213,10 @@ router.post('/guest-checkout', async (req, res) => {
       failureUrl: appUrl + '/library?failed=true',
       phone: phone || '', email: email, imageUrl: appUrl + '/favicon.svg'
     });
-    if (!link.success) return res.status(400).json({ error: link.message || 'Payment failed' });
+    if (!link.success) {
+      console.error('[GUEST-CHECKOUT] Linkwa failed:', link);
+      return res.status(400).json({ error: link.message || 'Payment failed', raw: link.raw });
+    }
     purchase.linkwaReference = link.externalPaymentLinkId || purchase._id.toString();
     purchase.downloadToken = crypto.randomBytes(32).toString('hex');
     await purchase.save();
