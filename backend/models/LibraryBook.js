@@ -17,6 +17,10 @@ const libraryBookSchema = new mongoose.Schema({
   downloadCount: { type: Number, default: 0 },
   salesCount: { type: Number, default: 0 },
   isActive: { type: Boolean, default: true },
+  order: { type: Number, default: 0 },
+  featured: { type: Boolean, default: false },
+  hidden: { type: Boolean, default: false },
+  pinned: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now }
 });
 

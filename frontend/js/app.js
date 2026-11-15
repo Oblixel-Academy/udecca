@@ -7722,32 +7722,87 @@ async function loadAdminLibraryTable() {
     const icons = { book: '📚', template: '📁', legal: '⚖️', pdf: '📄' };
     const labels = { book: 'Book', template: 'Template', legal: 'Legal', pdf: 'PDF' };
 
-    let html = '<table class="admin-table-pro"><thead><tr><th>Resource</th><th>Type</th><th>Price</th><th>Sales</th><th>Actions</th></tr></thead><tbody>';
+    let html = '<div style="padding:10px 12px;background:rgba(139,92,246,0.08);border-radius:8px;margin-bottom:12px;font-size:13px;color:var(--a-meta);"><i class="fa-solid fa-grip-vertical" style="margin-right:6px;"></i>Drag the ⋮⋮ handle to reorder. Changes save automatically.</div>';
+    html += '<div id="adminLibSortable" style="display:flex;flex-direction:column;gap:8px;">';
+
     for (const b of books) {
       const type = b.fileType || 'book';
-      html += '<tr>';
-      html += '<td data-label="Resource"><div style="display:flex;align-items:center;gap:10px;">';
-      html += '<div style="width:40px;height:40px;border-radius:8px;background-image:url(' + (b.thumbnail || b.coverImage || '') + ');background-size:cover;background-position:center;font-size:22px;display:flex;align-items:center;justify-content:center;">' + (!(b.thumbnail || b.coverImage) ? (icons[type] || '📄') : '') + '</div>';
-      html += '<div><div style="font-weight:700;color:var(--a-text);">' + escapeHtml(b.title || 'Untitled') + '</div>';
-      html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b.author || 'obliXel') + ' · ' + (b.fileSize || '—') + '</div></div>';
-      html += '</div></td>';
-      html += '<td data-label="Type"><span style="padding:2px 8px;border-radius:6px;background:rgba(139,92,246,0.15);color:#a78bfa;font-size:11px;font-weight:700;">' + (labels[type] || 'File') + '</span></td>';
-      html += '<td data-label="Price">' + (b.price === 0 ? '<span style="color:#10b981;font-weight:700;">FREE</span>' : '<span style="color:#007AFF;font-weight:700;">$' + b.price.toFixed(2) + '</span>') + '</td>';
-      html += '<td data-label="Sales">' + (b.salesCount || 0) + '</td>';
-      html += '<td data-label="Actions"><div style="display:flex;gap:6px;">';
+      const isFeatured = b.featured === true;
+      const isHidden = b.hidden === true;
+      const isPinned = b.pinned === true;
+
+      html += '<div class="lib-sort-row" data-id="' + b._id + '" style="display:flex;align-items:center;gap:10px;padding:12px;background:' + (isHidden ? 'rgba(239,68,68,0.05)' : 'rgba(255,255,255,0.03)') + ';border:1px solid ' + (isPinned ? 'rgba(251,191,36,0.4)' : 'rgba(255,255,255,0.08)') + ';border-radius:10px;cursor:move;">';
+      html += '<div class="drag-handle" style="cursor:grab;color:var(--a-muted);font-size:16px;user-select:none;">⋮⋮</div>';
+      html += '<div style="font-size:24px;">' + (icons[type] || '📄') + '</div>';
+      html += '<div style="flex:1;min-width:0;">';
+      html += '<div style="font-weight:700;color:var(--a-text);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(b.title || 'Untitled') + (isPinned ? ' <span style="color:#fbbf24;font-size:11px;">📌 PINNED</span>' : '') + '</div>';
+      html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b.author || 'obliXel') + ' · ' + (b.fileSize || '—') + ' · ' + (labels[type] || 'File') + '</div>';
+      html += '</div>';
+      html += '<div style="font-weight:700;color:' + (b.price === 0 ? '#10b981' : '#007AFF') + ';font-size:13px;min-width:60px;text-align:right;">' + (b.price === 0 ? 'FREE' : '$' + b.price.toFixed(2)) + '</div>';
+      html += '<div style="display:flex;gap:4px;">';
+      html += '<button class="admin-icon-btn" onclick="window.toggleLibFlag(\'' + b._id + '\', \'featured\')" title="Featured" style="color:' + (isFeatured ? '#10b981' : 'var(--a-muted)') + ';"><i class="fa-solid fa-star"></i></button>';
+      html += '<button class="admin-icon-btn" onclick="window.toggleLibFlag(\'' + b._id + '\', \'pinned\')" title="Pin to top" style="color:' + (isPinned ? '#fbbf24' : 'var(--a-muted)') + ';"><i class="fa-solid fa-thumbtack"></i></button>';
+      html += '<button class="admin-icon-btn" onclick="window.toggleLibFlag(\'' + b._id + '\', \'hidden\')" title="' + (isHidden ? 'Show' : 'Hide') + '" style="color:' + (isHidden ? '#ef4444' : 'var(--a-muted)') + ';"><i class="fa-solid fa-' + (isHidden ? 'eye-slash' : 'eye') + '"></i></button>';
       html += '<button class="admin-icon-btn" onclick="editAdminLibraryItem(\'' + b._id + '\')" title="Edit"><i class="fa-solid fa-pen"></i></button>';
       html += '<button class="admin-icon-btn" onclick="deleteAdminLibraryItem(\'' + b._id + '\', \'' + escapeHtml(b.title || 'Untitled').replace(/'/g, "\\'") + '\')" title="Delete" style="color:#ef4444;"><i class="fa-solid fa-trash"></i></button>';
-      html += '</div></td>';
-      html += '</tr>';
+      html += '</div>';
+      html += '</div>';
     }
-    html += '</tbody></table>';
+    html += '</div>';
     wrap.innerHTML = html;
+
+    // Initialize Sortable
+    if (window.Sortable) {
+      new Sortable(document.getElementById('adminLibSortable'), {
+        handle: '.drag-handle',
+        animation: 150,
+        ghostClass: 'sortable-ghost',
+        onEnd: async function() {
+          const rows = document.querySelectorAll('#adminLibSortable .lib-sort-row');
+          const orders = Array.from(rows).map((row, idx) => ({
+            id: row.getAttribute('data-id'),
+            order: idx
+          }));
+          try {
+            const res = await fetch('/api/library/admin/reorder', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+              body: JSON.stringify({ orders })
+            });
+            if (res.ok) {
+              showToast('✅ Order saved', 'success');
+            } else {
+              showToast('Failed to save order', 'error');
+            }
+          } catch (e) {
+            showToast('Failed to save order', 'error');
+          }
+        }
+      });
+    }
+
   } catch (e) {
     const wrap = document.getElementById('adminLibTableWrap');
     if (wrap) wrap.innerHTML = '<p style="color:#ef4444;padding:20px;text-align:center;">Failed to load: ' + e.message + '</p>';
   }
 }
 
+window.toggleLibFlag = async function(id, field) {
+  try {
+    const token = localStorage.getItem('auth_token');
+    const res = await fetch('/api/library/admin/' + id + '/toggle', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ field: field })
+    });
+    if (res.ok) {
+      showToast(field.charAt(0).toUpperCase() + field.slice(1) + ' updated', 'success');
+      loadAdminLibraryTable();
+    } else {
+      showToast('Failed to toggle', 'error');
+    }
+  } catch (e) { showToast('Failed: ' + e.message, 'error'); }
+};
 window.deleteAdminLibraryItem = function(id, title) {
   const modal = document.createElement('div');
   modal.id = 'deleteLibModal';

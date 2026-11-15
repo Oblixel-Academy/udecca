@@ -42,7 +42,9 @@ function formatBytes(bytes) {
 
 router.get('/', async (req, res) => {
   try {
-    const books = await LibraryBook.find({ isActive: true }).sort({ createdAt: -1 });
+    // Hide hidden items from students. Sort: pinned first, then order, then createdAt
+    const books = await LibraryBook.find({ isActive: true, hidden: { $ne: true } })
+      .sort({ pinned: -1, order: 1, createdAt: -1 });
     res.json({ books });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
@@ -98,8 +100,43 @@ router.get('/download/:fileId', async (req, res) => {
 router.get('/admin/list', authenticate, async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
-    const books = await LibraryBook.find().sort({ createdAt: -1 });
+    // Sort same as public: pinned first, then order
+    const books = await LibraryBook.find().sort({ pinned: -1, order: 1, createdAt: -1 });
     res.json({ books });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ==================== ADMIN: REORDER ====================
+router.post('/admin/reorder', authenticate, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
+    const { orders } = req.body; // [{ id, order }, ...]
+    if (!Array.isArray(orders)) return res.status(400).json({ error: 'orders array required' });
+
+    await Promise.all(orders.map(item => 
+      LibraryBook.findByIdAndUpdate(item.id, { order: item.order })
+    ));
+
+    res.json({ success: true, count: orders.length });
+  } catch (e) { 
+    console.error('[Reorder]', e); 
+    res.status(500).json({ error: e.message }); 
+  }
+});
+
+// ==================== ADMIN: TOGGLE FLAGS ====================
+router.post('/admin/:id/toggle', authenticate, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
+    const { field } = req.body; // 'featured' | 'hidden' | 'pinned'
+    if (!['featured', 'hidden', 'pinned'].includes(field)) {
+      return res.status(400).json({ error: 'Invalid field' });
+    }
+    const book = await LibraryBook.findById(req.params.id);
+    if (!book) return res.status(404).json({ error: 'Not found' });
+    book[field] = !book[field];
+    await book.save();
+    res.json({ success: true, book });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
@@ -114,7 +151,7 @@ router.get('/:id', async (req, res) => {
 router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'resourceFile', maxCount: 1 }]), async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
-    const { title, author, category, description, price, fileType } = req.body;
+    const { title, author, category, description, price, fileType, featured, hidden, pinned } = req.body;
     console.log('[Upload] Received:', title, '| fileType:', fileType, '| thumbnail:', !!req.files['thumbnail'], '| resource:', !!req.files['resourceFile']);
     
     let thumbnailFileId = null, resourceFileId = null, fileSize = '';
@@ -127,11 +164,19 @@ router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount
       resourceFileId = await uploadToGridFS(rf.buffer, rf.originalname, rf.mimetype);
       fileSize = formatBytes(rf.size);
     }
+    // Get highest order for new book
+    const maxOrderBook = await LibraryBook.findOne().sort({ order: -1 });
+    const nextOrder = (maxOrderBook && maxOrderBook.order) ? maxOrderBook.order + 1 : 0;
+
     const book = await LibraryBook.create({
       title, author, category, description,
       price: parseFloat(price) || 0,
       fileType: fileType || 'book',
-      fileSize, thumbnailFileId, resourceFileId
+      fileSize, thumbnailFileId, resourceFileId,
+      order: nextOrder,
+      featured: featured === 'true' || featured === true,
+      hidden: hidden === 'true' || hidden === true,
+      pinned: pinned === 'true' || pinned === true
     });
     res.json({ success: true, book });
   } catch (e) { console.error('[Upload error]', e); res.status(500).json({ error: e.message }); }
@@ -143,7 +188,7 @@ router.put('/admin/:id', authenticate, upload.fields([{ name: 'thumbnail', maxCo
     const book = await LibraryBook.findById(req.params.id);
     if (!book) return res.status(404).json({ error: 'Not found' });
     
-    const { title, author, category, description, price, fileType } = req.body;
+    const { title, author, category, description, price, fileType, featured, hidden, pinned } = req.body;
     console.log('[Edit] Book:', book.title, '| thumbnail:', !!req.files['thumbnail'], '| resource:', !!req.files['resourceFile']);
     
     if (title) book.title = title;
@@ -152,6 +197,9 @@ router.put('/admin/:id', authenticate, upload.fields([{ name: 'thumbnail', maxCo
     if (description !== undefined) book.description = description;
     if (price !== undefined) book.price = parseFloat(price) || 0;
     if (fileType) book.fileType = fileType;
+    if (featured !== undefined) book.featured = featured === 'true' || featured === true;
+    if (hidden !== undefined) book.hidden = hidden === 'true' || hidden === true;
+    if (pinned !== undefined) book.pinned = pinned === 'true' || pinned === true;
     
     const bucket = await getBucket();
     if (req.files && req.files['thumbnail']) {
