@@ -2416,6 +2416,12 @@ window.__stopHeroSlideshow__ = __stopHeroSlideshow__;
     '}' +
     '.course-card-clp > * { position: relative; z-index: 1; }';
   document.head.appendChild(style);
+// Loading spinner for success screen
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(s);
+})();
 // Library pay button hover
 (function(){
   var s = document.createElement('style');
@@ -2477,6 +2483,12 @@ if (document.getElementById('hero-slideshow-css')) return;
     '.hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,11,61,0.78) 0%, rgba(10,46,61,0.62) 50%, rgba(26,11,61,0.72) 100%); z-index: 1; }' +
     '@media (max-width: 640px) { .hero-overlay { background: linear-gradient(135deg, rgba(26,11,61,0.85) 0%, rgba(10,46,61,0.75) 100%); } }';
   document.head.appendChild(style);
+// Loading spinner for success screen
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(s);
+})();
 // Library pay button hover
 (function(){
   var s = document.createElement('style');
@@ -4024,6 +4036,12 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     }
   `;
   document.head.appendChild(style);
+// Loading spinner for success screen
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(s);
+})();
 // Library pay button hover
 (function(){
   var s = document.createElement('style');
@@ -10377,6 +10395,12 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
     const style = document.createElement('style');
     style.textContent = '@keyframes dlIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
     document.head.appendChild(style);
+// Loading spinner for success screen
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(s);
+})();
 // Library pay button hover
 (function(){
   var s = document.createElement('style');
@@ -11025,7 +11049,7 @@ if (document.readyState === 'loading') {
 })();// ==================== OBLIXEL LIBRARY PAGE ====================
 async function showLibrarySuccessScreen(purchaseId) {
   var root = document.getElementById('app-root');
-  root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><p>Loading your purchase...</p></div>';
+  root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><div style="display:inline-block;width:40px;height:40px;border:3px solid #007AFF;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div><p style="margin-top:16px;">Loading your purchase...</p></div>';
 
   try {
     var res = await fetch('/api/library/purchase/' + purchaseId);
@@ -11034,50 +11058,92 @@ async function showLibrarySuccessScreen(purchaseId) {
 
     var book = data.book;
     var purchase = data.purchase;
-    var fileIcon = book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚';
-
-    var h = '<div style="max-width:560px;margin:60px auto;padding:0 20px;">';
-
-    // Success header
-    h += '<div style="text-align:center;margin-bottom:32px;">';
-    h += '<div style="font-size:64px;margin-bottom:16px;">✅</div>';
-    h += '<h1 style="font-size:32px;font-weight:800;color:#10b981;margin:0 0 8px 0;">Payment Successful!</h1>';
-    h += '<p style="font-size:15px;color:#94a3b8;margin:0;">Your purchase of <strong style="color:#fff;">' + (book.title || 'Resource') + '</strong> is complete.</p>';
-    h += '</div>';
-
-    // Product card (white)
-    h += '<div style="background:#FFFFFF;border-radius:16px;padding:28px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.15);margin-bottom:24px;">';
-    h += '<div style="display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #E5E7EB;margin-bottom:20px;">';
-    h += '<div style="width:56px;height:56px;border-radius:12px;background:#F0F7FF;display:flex;align-items:center;justify-content:center;font-size:28px;">' + fileIcon + '</div>';
-    h += '<div style="flex:1;"><div style="font-size:18px;font-weight:800;color:#111827;margin-bottom:2px;">' + (book.title || 'Resource') + '</div>';
-    h += '<div style="font-size:13px;color:#6B7280;">' + (book.fileType_label || 'Book') + ' • ' + (book.fileSize || 'N/A') + '</div></div>';
-    h += '</div>';
-
-    // Download button
+    
+    // Determine icon based on fileType
+    var icons = { book: '📚', template: '📁', legal: '⚖️', pdf: '📄' };
+    var typeLabels = { book: 'Book', template: 'Template', legal: 'Legal Form', pdf: 'PDF' };
+    var fileIcon = icons[book.fileType] || '📄';
+    var typeLabel = typeLabels[book.fileType] || 'File';
+    
+    // Get file extension from fileType or fallback
+    var fileExt = 'PDF';
+    if (book.fileType === 'template') fileExt = 'Template';
+    else if (book.fileType === 'legal') fileExt = 'PDF';
+    else if (book.fileSize) {
+      // Try to guess from size context
+      fileExt = 'File';
+    }
+    
+    var fileInfo = typeLabel + ' • ' + (book.fileSize || 'Ready to download');
+    
+    // Format purchase date
+    var purchaseDate = new Date(purchase.createdAt);
+    var dateStr = purchaseDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    
+    // Download URL
     var downloadUrl = '/api/library/download/' + book._id + '?token=' + purchase.downloadToken;
-    h += '<a href="' + downloadUrl + '" style="display:block;width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border-radius:8px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
-    h += '⬇️ Download Now';
+
+    var h = '<div style="min-height:100vh;background:#050816;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;">';
+    h += '<div style="max-width:560px;width:100%;">';
+
+    // SUCCESS ICON + HEADER
+    h += '<div style="text-align:center;margin-bottom:32px;">';
+    h += '<div style="width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,#10b981,#059669);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(16,185,129,0.4);">';
+    h += '<svg width="40" height="40" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>';
+    h += '</div>';
+    h += '<h1 style="font-size:28px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;letter-spacing:-0.02em;">Payment Successful!</h1>';
+    h += '<p style="font-size:15px;color:#94a3b8;margin:0;line-height:1.5;">Your purchase is complete and ready to download.</p>';
+    h += '</div>';
+
+    // PRODUCT CARD (WHITE)
+    h += '<div style="background:#FFFFFF;border-radius:16px;padding:28px;box-shadow:0 20px 40px -10px rgba(0,0,0,0.4);margin-bottom:20px;">';
+    
+    // Product header
+    h += '<div style="display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #E5E7EB;margin-bottom:20px;">';
+    h += '<div style="width:64px;height:64px;border-radius:12px;background:#F0F7FF;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">' + fileIcon + '</div>';
+    h += '<div style="flex:1;min-width:0;">';
+    h += '<div style="font-size:18px;font-weight:800;color:#111827;margin-bottom:4px;line-height:1.3;">' + (book.title || 'Resource') + '</div>';
+    h += '<div style="font-size:13px;color:#6B7280;margin-bottom:2px;">' + fileInfo + '</div>';
+    h += '<div style="font-size:11px;color:#9CA3AF;">Purchased ' + dateStr + '</div>';
+    h += '</div>';
+    h += '</div>';
+
+    // DOWNLOAD BUTTON
+    h += '<a href="' + downloadUrl + '" style="display:block;width:100%;padding:18px;background:#007AFF;color:#FFFFFF;border-radius:10px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box;transition:background 0.2s;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
+    h += '<span style="font-size:20px;margin-right:8px;">⬇️</span> Download Now';
     h += '</a>';
 
-    h += '<div style="margin-top:16px;padding-top:16px;border-top:1px solid #E5E7EB;">';
-    h += '<div style="font-size:12px;color:#9CA3AF;text-align:center;">📌 Saved to your Dashboard → My Files</div>';
-    h += '</div>';
-    h += '</div>';
-
-    // Secondary actions
-    h += '<div style="display:flex;gap:12px;">';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:8px;text-align:center;text-decoration:none;cursor:pointer;font-size:14px;font-weight:600;">← Back to Library</a>';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:8px;text-align:center;text-decoration:none;cursor:pointer;font-size:14px;font-weight:600;">Go to Dashboard →</a>';
-    h += '</div>';
+    // Trust signal
+    h += '<div style="text-align:center;margin-top:16px;font-size:11px;color:#9CA3AF;">🛡️ Secure download • 256-bit SSL encryption</div>';
 
     h += '</div>';
+
+    // SAVED HINT
+    h += '<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;">';
+    h += '<span style="font-size:18px;">📌</span>';
+    h += '<span style="font-size:13px;color:#6ee7b7;font-weight:600;">Saved to your Dashboard → My Files</span>';
+    h += '</div>';
+
+    // CTAs
+    h += '<div style="display:flex;gap:12px;margin-bottom:20px;">';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">← Back to Library</a>';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">Dashboard →</a>';
+    h += '</div>';
+
+    // SUPPORT LINK
+    h += '<div style="text-align:center;font-size:12px;color:#6B7280;padding-top:16px;">';
+    h += 'Need help? <a href="https://wa.me/263714587259" target="_blank" style="color:#25D366;text-decoration:none;font-weight:600;">Contact support on WhatsApp</a>';
+    h += '</div>';
+
+    h += '</div></div>';
+    
     root.innerHTML = h;
     window.scrollTo(0, 0);
   } catch (e) {
-    document.getElementById('app-root').innerHTML = '<div style="text-align:center;padding:80px 20px;color:#ef4444;"><h2>Purchase not found</h2><p>Please contact support if you paid but can\'t access your file.</p><a href="/library" style="color:#007AFF;">← Back to Library</a></div>';
+    console.error('[Success screen error]', e);
+    document.getElementById('app-root').innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;box-shadow:0 20px 40px -10px rgba(0,0,0,0.4);"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Purchase Not Found</h2><p style="color:#6B7280;font-size:14px;line-height:1.5;">We couldn\'t load your purchase details. If you paid, please contact support.</p><div style="margin-top:20px;"><a href="/library" style="display:inline-block;padding:12px 24px;background:#007AFF;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">← Back to Library</a></div></div>';
   }
 }
-
 async function renderLibraryPage() {
   // Check for success redirect FIRST, before rendering anything
   var _urlParams = new URLSearchParams(window.location.search);
