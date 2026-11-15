@@ -6,6 +6,8 @@ const libraryPurchaseSchema = new mongoose.Schema({
   amountPaid: { type: Number, required: true },
   paymentMethod: { type: String },
   linkwaReference: { type: String },
+  linkwaShortUrl: { type: String, default: null },
+  linkwaPaymentReference: { type: String, default: null },
   status: { type: String, enum: ['pending', 'paid', 'failed'], default: 'pending' },
   downloadToken: { type: String }, // For guest email links
   createdAt: { type: Date, default: Date.now }

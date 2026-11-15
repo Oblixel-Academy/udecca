@@ -11052,12 +11052,19 @@ async function showLibrarySuccessScreen(purchaseId) {
   root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><div style="display:inline-block;width:40px;height:40px;border:3px solid #007AFF;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div><p style="margin-top:16px;">Loading your purchase...</p></div>';
 
   try {
-    var res = await fetch('/api/library/purchase/' + purchaseId);
+    var res = await fetch('/api/library/purchase/' + purchaseId + '/verify');
     if (!res.ok) throw new Error('Purchase not found');
     var data = await res.json();
 
     var book = data.book;
     var purchase = data.purchase;
+
+    // If payment is still pending, show a verifying message
+    if (!data.paid) {
+      var root2 = document.getElementById('app-root');
+      root2.innerHTML = '<div style="min-height:100vh;background:#050816;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;"><div style="max-width:560px;width:100%;text-align:center;"><div style="width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(245,158,11,0.4);font-size:40px;">⏳</div><h1 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Payment Processing</h1><p style="font-size:15px;color:#94a3b8;margin:0 0 24px 0;line-height:1.5;">' + (data.message || 'We are waiting for confirmation from the payment provider. This usually takes 30 seconds.') + '</p><button onclick="window.location.reload()" style="padding:14px 32px;background:#007AFF;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">🔄 Refresh to Check</button><div style="margin-top:20px;"><a href="/library" style="color:#94a3b8;font-size:13px;text-decoration:none;">← Back to Library</a></div></div></div>';
+      return;
+    }
     
     // Determine icon based on fileType
     var icons = { book: '📚', template: '📁', legal: '⚖️', pdf: '📄' };

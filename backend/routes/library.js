@@ -266,6 +266,8 @@ router.post('/guest-checkout', async (req, res) => {
       return res.status(400).json({ error: link.message || 'Payment failed', raw: link.raw });
     }
     purchase.linkwaReference = link.externalPaymentLinkId || purchase._id.toString();
+    purchase.linkwaShortUrl = link.shortUrl || null;
+    purchase.linkwaPaymentReference = null;
     purchase.downloadToken = crypto.randomBytes(32).toString('hex');
     await purchase.save();
     res.json({ success: true, paymentUrl: link.checkoutUrl, shortUrl: link.shortUrl, purchaseId: purchase._id });
@@ -306,6 +308,115 @@ router.get('/my-purchases', authenticate, async (req, res) => {
     const fileIds = purchases.map(p => p.fileId.toString());
     res.json({ fileIds });
   } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ==================== VERIFY PURCHASE (Post-payment redirect) ====================
+router.get('/purchase/:purchaseId/verify', async (req, res) => {
+  try {
+    const purchase = await LibraryPurchase.findById(req.params.purchaseId);
+    if (!purchase) return res.status(404).json({ error: 'Purchase not found' });
+
+    // Already paid — return immediately
+    if (purchase.status === 'paid') {
+      const book = await LibraryBook.findById(purchase.fileId);
+      return res.json({
+        paid: true,
+        status: 'paid',
+        purchase: {
+          _id: purchase._id,
+          status: purchase.status,
+          amountPaid: purchase.amountPaid,
+          downloadToken: purchase.downloadToken,
+          createdAt: purchase.createdAt
+        },
+        book: book ? {
+          _id: book._id,
+          title: book.title,
+          author: book.author,
+          fileType: book.fileType,
+          fileSize: book.fileSize
+        } : null
+      });
+    }
+
+    // Check Linkwa status if pending
+    if (purchase.status === 'pending' && purchase.linkwaReference) {
+      try {
+        const linkwaPayment = await LibraryPurchase.findOne({ _id: purchase._id });
+        // We need the shortUrl and payment_reference from Linkwa
+        // These are stored when the payment was created
+        // If not, we can still check via externalPaymentLinkId
+        
+        // Try to verify via stored reference
+        // (The purchase stores linkwaReference from createPaymentLink)
+        console.log('[Verify] Checking Linkwa for purchase:', purchase._id.toString());
+        
+        // If we stored a shortUrl during guest-checkout, we can query it
+        // Otherwise we mark as pending and let the webhook handle it
+        const linkwaStatus = await LibraryPurchase.findById(purchase._id);
+        
+        // If the DB has linkwaShortUrl and linkwaPaymentReference, query Linkwa
+        // Otherwise, return pending
+        if (purchase.linkwaShortUrl && purchase.linkwaPaymentReference) {
+          const result = await linkwa.getPaymentStatus(purchase.linkwaShortUrl, purchase.linkwaPaymentReference);
+          
+          if (result.success && (result.status === 'PAID' || result.status === 'paid')) {
+            purchase.status = 'paid';
+            purchase.paidAt = new Date();
+            purchase.completedAt = new Date();
+            await purchase.save();
+            
+            const book = await LibraryBook.findById(purchase.fileId);
+            return res.json({
+              paid: true,
+              status: 'paid',
+              verified: true,
+              purchase: {
+                _id: purchase._id,
+                status: purchase.status,
+                amountPaid: purchase.amountPaid,
+                downloadToken: purchase.downloadToken,
+                createdAt: purchase.createdAt
+              },
+              book: book ? {
+                _id: book._id,
+                title: book.title,
+                author: book.author,
+                fileType: book.fileType,
+                fileSize: book.fileSize
+              } : null
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('[Verify] Linkwa check failed:', e.message);
+      }
+    }
+
+    // Still pending — return with message
+    const book = await LibraryBook.findById(purchase.fileId);
+    return res.json({
+      paid: false,
+      status: purchase.status,
+      message: 'Payment is still processing. Please wait a moment and refresh this page.',
+      purchase: {
+        _id: purchase._id,
+        status: purchase.status,
+        downloadToken: purchase.downloadToken
+      },
+      book: book ? {
+        _id: book._id,
+        title: book.title,
+        author: book.author,
+        fileType: book.fileType,
+        fileSize: book.fileSize
+      } : null
+    });
+
+  } catch (e) {
+    console.error('[Verify]', e);
+    res.status(500).json({ error: e.message });
+  }
 });
 
 module.exports = router;
