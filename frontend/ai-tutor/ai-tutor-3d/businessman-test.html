@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Businessman Test</title>
+  <style>
+    body { margin:0; overflow:hidden; background: radial-gradient(circle, #1e1b4b, #0a0a1a); font-family:sans-serif; }
+    #info { position:absolute; top:20px; left:20px; color:white; z-index:10; background:rgba(0,0,0,0.6); padding:10px 14px; border-radius:8px; font-size:13px; }
+    #controls { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:90vw; z-index:10; }
+    button { padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(15,23,42,0.9); color:white; font-weight:600; cursor:pointer; font-size:13px; transition:all 0.2s; }
+    button:hover { background:linear-gradient(135deg, #8b5cf6, #06b6d4); border-color:transparent; }
+  </style>
+</head>
+<body>
+  <div id="info">Loading businessman.glb (15MB)... wait ~10s on first load.</div>
+  <div id="controls"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0a1a);
+    
+    const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 100);
+    camera.position.set(0, 1.5, 3.5);
+    
+    const renderer = new THREE.WebGLRenderer({ antialias:true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.body.appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    dirLight.position.set(3, 5, 3);
+    scene.add(dirLight);
+    
+    const backLight = new THREE.DirectionalLight(0x8b5cf6, 1.5);
+    backLight.position.set(-3, 2, -3);
+    scene.add(backLight);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1, 0);
+
+    let mixer;
+    let actions = {};
+
+    const loader = new GLTFLoader();
+    loader.load('businessman.glb', (gltf) => {
+      const model = gltf.scene;
+      
+      // Auto-fit model
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      
+      // Center horizontally, place on floor
+      model.position.x = -center.x;
+      model.position.z = -center.z;
+      model.position.y = -box.min.y;
+      
+      // Auto-scale if too small/large (aim for ~1.8m tall)
+      const scale = 1.8 / size.y;
+      if (scale < 0.9 || scale > 1.1) {
+        model.scale.setScalar(scale);
+        console.log('Auto-scaled to:', scale);
+      }
+      
+      model.traverse(n => { 
+        if (n.isMesh) { 
+          n.castShadow = true; 
+          n.receiveShadow = true;
+        } 
+      });
+      scene.add(model);
+      
+      const anims = gltf.animations || [];
+      document.getElementById('info').textContent = '✅ Loaded! Height: ' + size.y.toFixed(2) + 'm · Animations: ' + anims.length;
+      
+      if (anims.length > 0) {
+        mixer = new THREE.AnimationMixer(model);
+        anims.forEach(clip => {
+          actions[clip.name] = mixer.clipAction(clip);
+        });
+        
+        const btnContainer = document.getElementById('controls');
+        anims.forEach(clip => {
+          const btn = document.createElement('button');
+          btn.textContent = clip.name;
+          btn.onclick = () => {
+            Object.values(actions).forEach(a => a.stop());
+            actions[clip.name].play();
+          };
+          btnContainer.appendChild(btn);
+        });
+        
+        if (anims[0]) actions[anims[0].name].play();
+      } else {
+        const btnContainer = document.getElementById('controls');
+        const msg = document.createElement('div');
+        msg.style.color = '#fbbf24';
+        msg.style.padding = '10px';
+        msg.textContent = '⚠️ No animations in file — rig it on Mixamo to add them.';
+        btnContainer.appendChild(msg);
+      }
+    }, 
+    (progress) => {
+      const pct = Math.round((progress.loaded / progress.total) * 100);
+      document.getElementById('info').textContent = 'Loading... ' + pct + '%';
+    }, 
+    (err) => {
+      document.getElementById('info').textContent = '❌ Failed: ' + err.message;
+      document.getElementById('info').style.color = '#ef4444';
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      if (mixer) mixer.update(clock.getDelta());
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth/innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>

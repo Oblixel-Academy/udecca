@@ -101,7 +101,7 @@ app.get('/course/:slug', (req, res) => {
 app.use('/js', express.static(require('path').join(__dirname, '../frontend/js')));
 app.use('/css', express.static(require('path').join(__dirname, '../frontend/css')));
 app.use('/images', express.static(require('path').join(__dirname, '../frontend/images')));
-app.use('/uploads', express.static(require('path').join(__dirname, '../frontend/uploads')));
+app.use('/uploads', express.static(require('path').join(__dirname, 'uploads')));
 app.get('/:shortId([a-z0-9\-]{2,20})', async (req, res, next) => {
   const shortId = req.params.shortId;
 

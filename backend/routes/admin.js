@@ -1573,4 +1573,32 @@ router.post('/users/:userId/force-pass', isMainAdmin, async (req, res) => {
     res.status(500).json({ error: e.message });
   }
 });
+
+// ==================== UPDATE CERTIFICATE STATUS ====================
+router.post('/certificates/:certificateId/status', isMainAdmin, async (req, res) => {
+  try {
+    const { status, reason } = req.body;
+    const Certificate = require('../models/Certificate');
+    
+    if (!['active', 'suspended', 'revoked', 'expired'].includes(status)) {
+      return res.status(400).json({ error: 'Invalid status' });
+    }
+
+    const cert = await Certificate.findOne({ certificateId: req.params.certificateId });
+    if (!cert) return res.status(404).json({ error: 'Certificate not found' });
+
+    cert.status = status;
+    cert.statusReason = reason || 'Updated by admin';
+    cert.statusUpdatedBy = req.user.email;
+    cert.statusUpdatedAt = new Date();
+    await cert.save();
+
+    console.log(`[ADMIN] Certificate ${cert.certificateId} status changed to ${status} by ${req.user.email}`);
+    res.json({ success: true, message: `Certificate marked as ${status}` });
+  } catch (e) {
+    console.error('[ADMIN/CERT-STATUS]', e.message);
+    res.status(500).json({ error: e.message });
+  }
+});
+
 module.exports = router;
