@@ -1017,12 +1017,14 @@ window.filterLibraryBooks = function() {
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
   // Update URL for shareable links
-  if (page === 'library') {
-    window.history.pushState({ page: 'library' }, '', '/library');
-  } else if (page === 'landing' || page === 'dashboard') {
-    window.history.pushState({ page: page }, '', '/');
+  // Update URL for shareable links — but DON'T overwrite if there are query params
+  if (!window.location.search) {
+    if (page === 'library') {
+      window.history.pushState({ page: 'library' }, '', '/library');
+    } else if (page === 'landing' || page === 'dashboard') {
+      window.history.pushState({ page: page }, '', '/');
+    }
   }
-  
   if (page !== 'landing' && typeof window.__stopHeroSlideshow__ === 'function') window.__stopHeroSlideshow__();
   // Handle ?page=dashboard&enrolled=xyz from payment redirect
   try {
