@@ -11077,6 +11077,12 @@ async function showLibrarySuccessScreen(purchaseId) {
 }
 
 async function renderLibraryPage() {
+  // Check for success redirect FIRST, before rendering anything
+  var _urlParams = new URLSearchParams(window.location.search);
+  if (_urlParams.get('success') === 'true' && _urlParams.get('purchase')) {
+    await showLibrarySuccessScreen(_urlParams.get('purchase'));
+    return;
+  }
   // === HANDLE POST-PAYMENT SUCCESS REDIRECT ===
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('success') === 'true' && urlParams.get('purchase')) {
