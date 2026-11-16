@@ -11680,3 +11680,80 @@ window.manageCertStatus = async function(certificateId, currentStatus) {
     }
   });
 };
+// ==================== FINAL SEARCH FIX (overrides all previous) ====================
+window.filterLibraryBooks = function() {
+  var searchEl = document.getElementById('librarySearch');
+  var rawSearch = searchEl ? searchEl.value : '';
+  var search = rawSearch.trim().toLowerCase();
+  var tab = window._activeLibraryTab || 'all';
+  var all = window.libraryBooksData || [];
+  
+  console.log('[Search] query:', search, '| tab:', tab, '| total books:', all.length);
+  
+  var filtered = all.filter(function(b) {
+    var fileType = (b.fileType || 'book').toLowerCase();
+    var matchTab = (tab === 'all' || fileType === tab);
+    
+    if (!search) return matchTab;
+    
+    var title = (b.title || '').toLowerCase();
+    var author = (b.author || '').toLowerCase();
+    var desc = (b.description || '').toLowerCase();
+    var category = (b.category || '').toLowerCase();
+    
+    var matchSearch = title.indexOf(search) !== -1 || 
+                     author.indexOf(search) !== -1 ||
+                     desc.indexOf(search) !== -1 ||
+                     category.indexOf(search) !== -1;
+    
+    return matchTab && matchSearch;
+  });
+  
+  console.log('[Search] matched:', filtered.length, 'books');
+  
+  var grid = document.getElementById('libraryGrid');
+  if (!grid) {
+    console.error('[Search] libraryGrid not found in DOM');
+    return;
+  }
+  
+  // Try both renderers
+  if (typeof window.buildLibraryCards === 'function') {
+    grid.innerHTML = window.buildLibraryCards(filtered);
+  } else if (typeof renderLibraryBooks === 'function') {
+    grid.innerHTML = renderLibraryBooks(filtered);
+  } else if (typeof window.renderLibraryBooks === 'function') {
+    grid.innerHTML = window.renderLibraryBooks(filtered);
+  } else {
+    console.error('[Search] No card renderer found');
+  }
+};
+// ==================== FINAL TAB FIX ====================
+window.switchLibraryTab = function(tabId) {
+  console.log('[Tab] Switching to:', tabId);
+  window._activeLibraryTab = tabId;
+  
+  var all = window.libraryBooksData || [];
+  var filtered = all.filter(function(b) {
+    var fileType = (b.fileType || 'book').toLowerCase();
+    return tabId === 'all' || fileType === tabId;
+  });
+  
+  console.log('[Tab] Filtered:', filtered.length, 'books for tab:', tabId);
+  
+  // Update active pill styling
+  document.querySelectorAll('[onclick*="switchLibraryTab"]').forEach(function(btn) {
+    var isActive = btn.getAttribute('onclick').includes("'" + tabId + "'");
+    btn.style.background = isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)';
+    btn.style.borderColor = isActive ? 'transparent' : 'rgba(255,255,255,0.1)';
+  });
+  
+  var grid = document.getElementById('libraryGrid');
+  if (grid) {
+    if (typeof window.buildLibraryCards === 'function') {
+      grid.innerHTML = window.buildLibraryCards(filtered);
+    } else if (typeof renderLibraryBooks === 'function') {
+      grid.innerHTML = renderLibraryBooks(filtered);
+    }
+  }
+};
