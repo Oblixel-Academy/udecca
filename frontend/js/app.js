@@ -1061,15 +1061,6 @@ function renderPage(page) {
   
 
   debugLog(`Rendering page: ${page}`);
-  // Show skeleton IMMEDIATELY (Udemy-style)
-  var rootEl = document.getElementById('app-root');
-  if (rootEl && (page === 'landing' || page === 'library')) {
-    if (page === 'landing') {
-      rootEl.innerHTML = '<div style="max-width:1280px;margin:0 auto;padding:24px 20px;"><div class="skeleton-hero"></div><div class="skeleton-grid">' + Array(6).fill('<div class="skeleton-card"><div class="skeleton-card-img"></div><div class="skeleton-card-body"><div class="skeleton skeleton-text lg"></div><div class="skeleton skeleton-text sm"></div></div></div>').join('') + '</div></div>';
-    } else {
-      rootEl.innerHTML = '<div style="max-width:1280px;margin:0 auto;padding:24px 20px;"><div class="skeleton skeleton-text lg" style="max-width:400px;margin:0 auto 32px;"></div><div class="skeleton-grid">' + Array(8).fill('<div class="skeleton-card"><div class="skeleton-card-img"></div><div class="skeleton-card-body"><div class="skeleton skeleton-text lg"></div><div class="skeleton skeleton-text sm"></div></div></div>').join('') + '</div></div>';
-    }
-  }
 
   if (page === 'landing') renderLandingPage();
   else if (page === 'dashboard') renderDashboard();
