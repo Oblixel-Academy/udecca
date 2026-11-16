@@ -11152,93 +11152,79 @@ async function showLibrarySuccessScreen(purchaseId) {
   }
 }
 async function renderLibraryPage() {
-  // Check for success redirect FIRST, before rendering anything
-  var _urlParams = new URLSearchParams(window.location.search);
-  if (_urlParams.get('success') === 'true' && _urlParams.get('purchase')) {
-    await showLibrarySuccessScreen(_urlParams.get('purchase'));
+  // Check for success redirect FIRST
+  var _p = new URLSearchParams(window.location.search);
+  if (_p.get('success') === 'true' && _p.get('purchase')) {
+    await showLibrarySuccessScreen(_p.get('purchase'));
     return;
   }
-  // === HANDLE POST-PAYMENT SUCCESS REDIRECT ===
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get('success') === 'true' && urlParams.get('purchase')) {
-    await showLibrarySuccessScreen(urlParams.get('purchase'));
-    return;
-  }
-  document.body.classList.remove('landing-mode');
-  
-  // Fetch user's purchases (if logged in)
-if (currentUser && !window._userLibraryPurchases) {
-  try {
-    const token = localStorage.getItem('auth_token');
-    const pRes = await fetch('/api/library/my-purchases', { headers: { Authorization: 'Bearer ' + token } });
-    const pData = await pRes.json();
-    window._userLibraryPurchases = pData.fileIds || [];
-  } catch (e) { window._userLibraryPurchases = []; }
-}
 
-  // ALWAYS fetch fresh from API with visible errors
-  var rootEl = document.getElementById('app-root');
-  if (rootEl) rootEl.innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
-  
+  var root = document.getElementById('app-root');
+  root.innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
+
+  var books = [];
   try {
-    console.log('[Library] Fetching /api/library...');
-    const res = await fetch('/api/library?t=' + Date.now());
-    console.log('[Library] Response status:', res.status);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    console.log('[Library] Got data:', data);
-    window.libraryBooksData = (data.books || data || []).filter(function(b) { return b.isActive !== false && b.hidden !== true; });
-    console.log('[Library] After filter:', window.libraryBooksData.length, 'books');
-    if (window.libraryBooksData.length === 0) {
-      throw new Error('API returned 0 books after filtering');
-    }
+    var res = await fetch('/api/library?t=' + Date.now());
+    var data = await res.json();
+    books = (data.books || data || []).filter(function(b) { return b.isActive !== false && b.hidden !== true; });
+    window.libraryBooksData = books;
+    console.log('[Library] Loaded ' + books.length + ' books');
   } catch (e) {
-    console.error('[Library] FETCH FAILED:', e);
-    if (rootEl) rootEl.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Failed to Load Library</h2><p style="color:#6B7280;font-size:14px;">' + e.message + '</p><button onclick="location.reload() " style="margin-top:20px;padding:12px 24px;background:#007AFF;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">🔄 Retry</button></div>';
-    return;
+    console.error('[Library] Fetch error:', e);
   }
 
-  const books = window.libraryBooksData || [];
-  window._activeLibraryTab = window._activeLibraryTab || 'all';
+  var activeTab = window._activeLibraryTab || 'all';
 
+  // Build the page
   var h = '<div style="max-width:1280px;margin:0 auto;padding:40px 20px 80px;">';
-  
-  // BACK BUTTON
-  h += '<div style="margin-bottom:24px;">';
-  h += '<a onclick="window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
-  h += '</div>';
-
-  // HEADER
+  h += '<div style="margin-bottom:24px;"><a onclick="window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a></div>';
   h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, business templates, and legal forms. Built for professionals.</p></div>';
-  
-  // TABS
-  h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
-  const tabs = [
+
+  // Tabs
+  var tabs = [
     { id: 'all', label: '📖 All Resources' },
     { id: 'book', label: '📚 Books & Guides' },
     { id: 'template', label: '📁 Business Templates' },
     { id: 'legal', label: '⚖️ Legal Forms' }
   ];
-  tabs.forEach(t => {
-    var isActive = window._activeLibraryTab === t.id;
-    h += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + t.label + '</button>';
+  h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
+  tabs.forEach(function(t) {
+    var isActive = activeTab === t.id;
+    h += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:14px;font-weight:600;cursor:pointer;">' + t.label + '</button>';
   });
   h += '</div>';
-  
-  // SEARCH
+
+  // Search
   h += '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px;justify-content:center;">';
   h += '<input id="librarySearch" type="text" placeholder="🔍 Search resources..." style="width:100%;max-width:600px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:15px;outline:none;" oninput="window.filterLibraryBooks()">';
   h += '</div>';
-  
-  // GRID
+
+  // Grid
   h += '<div id="libraryGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:24px;">';
-  h += window.renderLibraryBooks(window.filterLibraryData());
+  h += renderLibraryBooks(books);
   h += '</div></div>';
-  
-  var root = document.getElementById('app-root');
-  if (root) { root.innerHTML = h; window.scrollTo(0, 0); }
+
+  root.innerHTML = h;
+  window.scrollTo(0, 0);
 }
 
+window.switchLibraryTab = function(tabId) {
+  window._activeLibraryTab = tabId;
+  window.renderLibraryPage();
+};
+
+window.filterLibraryBooks = function() {
+  var search = (document.getElementById('librarySearch')?.value || '').toLowerCase();
+  var tab = window._activeLibraryTab || 'all';
+  var all = window.libraryBooksData || [];
+  var filtered = all.filter(function(b) {
+    var matchTab = (tab === 'all' || (b.fileType || 'book') === tab);
+    var matchSearch = !search || (b.title || '').toLowerCase().includes(search) || (b.description || '').toLowerCase().includes(search);
+    return matchTab && matchSearch;
+  });
+  var grid = document.getElementById('libraryGrid');
+  if (grid) grid.innerHTML = renderLibraryBooks(filtered);
+};
 window.switchLibraryTab = function(tabId) {
   window._activeLibraryTab = tabId;
   window.renderLibraryPage();
