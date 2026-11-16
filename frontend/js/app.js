@@ -11176,16 +11176,26 @@ if (currentUser && !window._userLibraryPurchases) {
   } catch (e) { window._userLibraryPurchases = []; }
 }
 
-  // ALWAYS fetch fresh from API — no stale cache
-  document.getElementById('app-root').innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
+  // ALWAYS fetch fresh from API with visible errors
+  var rootEl = document.getElementById('app-root');
+  if (rootEl) rootEl.innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
+  
   try {
+    console.log('[Library] Fetching /api/library...');
     const res = await fetch('/api/library?t=' + Date.now());
+    console.log('[Library] Response status:', res.status);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
+    console.log('[Library] Got data:', data);
     window.libraryBooksData = (data.books || data || []).filter(function(b) { return b.isActive !== false && b.hidden !== true; });
-    console.log('[Library] Loaded ' + window.libraryBooksData.length + ' books');
+    console.log('[Library] After filter:', window.libraryBooksData.length, 'books');
+    if (window.libraryBooksData.length === 0) {
+      throw new Error('API returned 0 books after filtering');
+    }
   } catch (e) {
-    console.error('Failed to load library:', e);
-    window.libraryBooksData = [];
+    console.error('[Library] FETCH FAILED:', e);
+    if (rootEl) rootEl.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Failed to Load Library</h2><p style="color:#6B7280;font-size:14px;">' + e.message + '</p><button onclick="location.reload() " style="margin-top:20px;padding:12px 24px;background:#007AFF;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">🔄 Retry</button></div>';
+    return;
   }
 
   const books = window.libraryBooksData || [];
