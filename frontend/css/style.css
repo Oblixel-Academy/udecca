@@ -2907,3 +2907,25 @@ button.disabled {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ==================== FORCE DARK BODY (no white flash) ==================== */
+html,
+body {
+  background: #050816 !important;
+  color: #FFFFFF !important;
+  min-height: 100vh;
+}
+
+/* Static skeleton on dark background */
+#initialSkeleton .skeleton,
+#initialSkeleton .skeleton-hero,
+#initialSkeleton .skeleton-card-img {
+  background: linear-gradient(90deg, #1a1f2e 25%, #2a3142 50%, #1a1f2e 75%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmer 1.5s infinite !important;
+}
+
+#initialSkeleton .skeleton-card {
+  background: #0f172a !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+}
