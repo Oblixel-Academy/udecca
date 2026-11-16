@@ -11176,18 +11176,18 @@ if (currentUser && !window._userLibraryPurchases) {
   } catch (e) { window._userLibraryPurchases = []; }
 }
 
-if (!window.libraryBooksData || window.libraryBooksData.length === 0) {
-    document.getElementById('app-root').innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
-    try {
-      const res = await fetch('/api/library');
-      const data = await res.json();
-      window.libraryBooksData = data.books || data || [];
-    } catch (e) {
-      console.error('Failed to load library:', e);
-      window.libraryBooksData = [];
-    }
+  // ALWAYS fetch fresh from API — no stale cache
+  document.getElementById('app-root').innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
+  try {
+    const res = await fetch('/api/library?t=' + Date.now());
+    const data = await res.json();
+    window.libraryBooksData = (data.books || data || []).filter(function(b) { return b.isActive !== false && b.hidden !== true; });
+    console.log('[Library] Loaded ' + window.libraryBooksData.length + ' books');
+  } catch (e) {
+    console.error('Failed to load library:', e);
+    window.libraryBooksData = [];
   }
-  
+
   const books = window.libraryBooksData || [];
   window._activeLibraryTab = window._activeLibraryTab || 'all';
 
