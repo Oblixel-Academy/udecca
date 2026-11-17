@@ -11179,7 +11179,7 @@ if (currentUser && !window._userLibraryPurchases) {
 
   // ALWAYS fetch fresh from API with visible errors
   var rootEl = document.getElementById('app-root');
-  if (rootEl) rootEl.innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><p>Loading library...</p></div>';
+    rootEl.innerHTML = '<div style="max-width:1280px;margin:0 auto;padding:40px 20px;"><div style="text-align:center;margin-bottom:40px;"><div class="skeleton skeleton-text lg" style="width:400px;max-width:100%;margin:0 auto 12px;"></div><div class="skeleton skeleton-text sm" style="margin:0 auto;"></div></div><div class="skeleton-grid">' + Array(8).fill('<div class="skeleton-card"><div class="skeleton-card-img"></div><div class="skeleton-card-body"><div class="skeleton skeleton-text lg"></div><div class="skeleton skeleton-text sm"></div><div class="skeleton skeleton-text" style="width:40%;margin-top:16px;"></div></div></div>').join('') + '</div></div>';
   
   try {
     console.log('[Library] Fetching /api/library...');
