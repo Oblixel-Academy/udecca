@@ -2561,6 +2561,8 @@ window.openBookCheckout = function(bookId, priceTag) {
 
 function renderLandingPage() {
   document.body.classList.add('landing-mode');
+  document.body.style.background = '';
+  document.documentElement.style.background = '';
   var nav = document.getElementById('mobileBottomNav');
   if (nav) nav.remove();
   var __nav = document.getElementById('mobileBottomNav'); if (__nav) __nav.remove();
@@ -11153,6 +11155,17 @@ async function showLibrarySuccessScreen(purchaseId) {
   }
 }
 async function renderLibraryPage() {
+  // FORCE dark theme — remove landing-mode and force dark colors
+  document.body.classList.remove('landing-mode');
+  document.body.style.background = '#050816';
+  document.body.style.color = '#FFFFFF';
+  document.documentElement.style.background = '#050816';
+  document.documentElement.style.background = '#050816';
+  if (document.getElementById('app-root')) {
+    document.getElementById('app-root').style.background = '#050816';
+    document.getElementById('app-root').style.minHeight = '100vh';
+  }
+
   // Check for success redirect FIRST, before rendering anything
   var _urlParams = new URLSearchParams(window.location.search);
   if (_urlParams.get('success') === 'true' && _urlParams.get('purchase')) {

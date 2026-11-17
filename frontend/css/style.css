@@ -3021,3 +3021,27 @@ body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ==================== LIBRARY PAGE DARK THEME SAFETY ==================== */
+/* When landing-mode is NOT active, force everything dark */
+body:not(.landing-mode),
+body:not(.landing-mode) html,
+body:not(.landing-mode) #app-root,
+body:not(.landing-mode) main {
+  background: #050816 !important;
+  background-color: #050816 !important;
+  color: #FFFFFF !important;
+}
+
+body:not(.landing-mode) .skeleton,
+body:not(.landing-mode) .skeleton-hero,
+body:not(.landing-mode) .skeleton-card-img {
+  background: linear-gradient(90deg, #1a1f2e 25%, #2a3142 50%, #1a1f2e 75%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmer 1.5s infinite !important;
+}
+
+body:not(.landing-mode) .skeleton-card {
+  background: #0f172a !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+}
