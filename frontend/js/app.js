@@ -2561,7 +2561,14 @@ window.openBookCheckout = function(bookId, priceTag) {
 
 function renderLandingPage() {
   document.body.classList.add('landing-mode');
-  document.body.style.removeProperty('background');
+  document.body.style.setProperty('background', '#FFFFFF', 'important');
+  document.body.style.setProperty('color', '#1C1D1F', 'important');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+  var _rootForWhite = document.getElementById('app-root');
+  if (_rootForWhite) {
+    _rootForWhite.style.setProperty('background', '#FFFFFF', 'important');
+    _rootForWhite.style.setProperty('color', '#1C1D1F', 'important');
+  }
   document.documentElement.style.background = '';
   var nav = document.getElementById('mobileBottomNav');
   if (nav) nav.remove();
@@ -11157,6 +11164,14 @@ async function showLibrarySuccessScreen(purchaseId) {
 async function renderLibraryPage() {
   // FORCE dark theme — remove landing-mode and force dark colors
   document.body.classList.remove('landing-mode');
+  document.body.style.setProperty('background', '#050816', 'important');
+  document.body.style.setProperty('color', '#FFFFFF', 'important');
+  document.documentElement.style.setProperty('background', '#050816', 'important');
+  var _rootForDark = document.getElementById('app-root');
+  if (_rootForDark) {
+    _rootForDark.style.setProperty('background', '#050816', 'important');
+    _rootForDark.style.removeProperty('color');
+  }
   document.body.style.removeProperty('background');
   document.body.style.color = '#FFFFFF';
   document.documentElement.style.background = '#050816';
