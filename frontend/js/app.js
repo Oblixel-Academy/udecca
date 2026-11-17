@@ -2561,7 +2561,7 @@ window.openBookCheckout = function(bookId, priceTag) {
 
 function renderLandingPage() {
   document.body.classList.add('landing-mode');
-  document.body.style.background = '';
+  document.body.style.removeProperty('background');
   document.documentElement.style.background = '';
   var nav = document.getElementById('mobileBottomNav');
   if (nav) nav.remove();
@@ -11157,7 +11157,7 @@ async function showLibrarySuccessScreen(purchaseId) {
 async function renderLibraryPage() {
   // FORCE dark theme — remove landing-mode and force dark colors
   document.body.classList.remove('landing-mode');
-  document.body.style.background = '#050816';
+  document.body.style.removeProperty('background');
   document.body.style.color = '#FFFFFF';
   document.documentElement.style.background = '#050816';
   document.documentElement.style.background = '#050816';
