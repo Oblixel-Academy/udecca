@@ -11,10 +11,6 @@ function authHeaders() {
   };
 }
 
-/**
- * Create a Linkwa payment link.
- * Supports cancelUrl + failureUrl so buyer returns to us on failure/used-link.
- */
 async function createPaymentLink({
   amount, name, description,
   returnUrl, cancelUrl, failureUrl,
@@ -29,22 +25,18 @@ async function createPaymentLink({
       return_url: returnUrl,
       stock: 1,
     };
-
     if (cancelUrl)  body.cancel_url  = cancelUrl;
     if (failureUrl) body.failure_url = failureUrl;
     if (imageUrl)   body.image_url   = imageUrl;
-
     if (phone || email) {
       body.autofill_contact_details = {};
       if (phone) body.autofill_contact_details.phone_number = phone;
       if (email) body.autofill_contact_details.email = email;
     }
-
     const res = await axios.post(`${BASE_URL}/payment-links`, body, {
       headers: authHeaders(),
       timeout: 20000,
     });
-
     const product = res.data?.product || res.data?.payment_link || res.data || {};
     return {
       success: true,
@@ -67,6 +59,21 @@ async function getPaymentStatus(shortUrl, paymentReference) {
       { headers: authHeaders(), timeout: 20000 }
     );
     return { success: true, ...res.data };
+  } catch (error) {
+    const body = error?.response?.data || {};
+    return { success: false, message: body.message || error.message, raw: body };
+  }
+}
+
+async function getPaymentLinkStatus(shortUrl) {
+  try {
+    const url = BASE_URL + '/payment-links/' + shortUrl;
+    const res = await axios.get(url, {
+      headers: authHeaders(),
+      timeout: 20000,
+    });
+    const product = res.data?.product || res.data?.payment_link || res.data || {};
+    return { success: true, status: product.status, raw: res.data };
   } catch (error) {
     const body = error?.response?.data || {};
     return { success: false, message: body.message || error.message, raw: body };
@@ -106,12 +113,10 @@ function verifySignature(rawBody, signature) {
     return true;
   }
   if (!signature) return false;
-
   const expected = crypto
     .createHmac('sha256', secret)
     .update(rawBody)
     .digest('hex');
-
   const a = Buffer.from(expected);
   const b = Buffer.from(String(signature));
   if (a.length !== b.length) return false;
@@ -121,6 +126,7 @@ function verifySignature(rawBody, signature) {
 module.exports = {
   createPaymentLink,
   getPaymentStatus,
+  getPaymentLinkStatus,
   getBalance,
   getStatement,
   verifySignature,

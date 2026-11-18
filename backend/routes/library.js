@@ -40,6 +40,7 @@ function formatBytes(bytes) {
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 16 * 1024 * 1024 } });
 
+// ==================== PUBLIC: LIST ALL ====================
 router.get('/', async (req, res) => {
   try {
     const books = await LibraryBook.find({ isActive: true, hidden: { $ne: true } })
@@ -48,6 +49,7 @@ router.get('/', async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== SERVE FILE FROM GRIDFS ====================
 router.get('/file/:fileId', async (req, res) => {
   try {
     const fileId = req.params.fileId;
@@ -65,6 +67,7 @@ router.get('/file/:fileId', async (req, res) => {
   } catch (e) { console.error('[GridFS]', e.message); res.status(500).send('Server error'); }
 });
 
+// ==================== SECURE DOWNLOAD ====================
 router.get('/download/:bookId', async (req, res) => {
   try {
     const { token, auth, fileIndex } = req.query;
@@ -110,6 +113,7 @@ router.get('/download/:bookId', async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== GET SINGLE BOOK ====================
 router.get('/:id', async (req, res) => {
   try {
     const book = await LibraryBook.findById(req.params.id);
@@ -118,14 +122,32 @@ router.get('/:id', async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== PURCHASE VERIFY ====================
 router.get('/purchase/:purchaseId/verify', async (req, res) => {
   try {
     const purchase = await LibraryPurchase.findById(req.params.purchaseId);
     if (!purchase) return res.status(404).json({ error: 'Purchase not found' });
+
     if (purchase.status === 'paid') {
       const book = await LibraryBook.findById(purchase.fileId);
-      return res.json({ paid: true, status: 'paid', purchase: { _id: purchase._id, status: purchase.status, amountPaid: purchase.amountPaid, downloadToken: purchase.downloadToken, createdAt: purchase.createdAt }, book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize, resourceFileId: book.resourceFileId, resourceFiles: book.resourceFiles || [], totalFiles: book.totalFiles || 0, totalSize: book.totalSize || '' } : null });
+      return res.json({
+        paid: true, status: 'paid',
+        purchase: { _id: purchase._id, status: purchase.status, amountPaid: purchase.amountPaid, downloadToken: purchase.downloadToken, createdAt: purchase.createdAt },
+        book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize, resourceFileId: book.resourceFileId, resourceFiles: book.resourceFiles || [], totalFiles: book.totalFiles || 0, totalSize: book.totalSize || '' } : null
+      });
     }
+
+    if (purchase.status === 'pending' && purchase.linkwaShortUrl) {
+      try {
+        const result = await linkwa.getPaymentLinkStatus(purchase.linkwaShortUrl);
+        if (result.success && (result.status === 'PAID' || result.status === 'paid')) {
+          purchase.status = 'paid'; purchase.paidAt = new Date(); purchase.completedAt = new Date(); await purchase.save();
+          const book = await LibraryBook.findById(purchase.fileId);
+          return res.json({ paid: true, status: 'paid', verified: true, purchase: { _id: purchase._id, status: 'paid', amountPaid: purchase.amountPaid, downloadToken: purchase.downloadToken, createdAt: purchase.createdAt }, book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize, resourceFileId: book.resourceFileId, resourceFiles: book.resourceFiles || [], totalFiles: book.totalFiles || 0, totalSize: book.totalSize || '' } : null });
+        }
+      } catch (e) { console.warn('[Verify] Linkwa link-status poll failed:', e.message); }
+    }
+
     if (purchase.status === 'pending' && purchase.linkwaShortUrl && purchase.linkwaPaymentReference) {
       try {
         const result = await linkwa.getPaymentStatus(purchase.linkwaShortUrl, purchase.linkwaPaymentReference);
@@ -134,13 +156,15 @@ router.get('/purchase/:purchaseId/verify', async (req, res) => {
           const book = await LibraryBook.findById(purchase.fileId);
           return res.json({ paid: true, status: 'paid', verified: true, purchase: { _id: purchase._id, status: 'paid', amountPaid: purchase.amountPaid, downloadToken: purchase.downloadToken, createdAt: purchase.createdAt }, book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize, resourceFileId: book.resourceFileId, resourceFiles: book.resourceFiles || [], totalFiles: book.totalFiles || 0, totalSize: book.totalSize || '' } : null });
         }
-      } catch (e) { console.warn('[Verify] Linkwa check failed:', e.message); }
+      } catch (e) { console.warn('[Verify] Linkwa payment-status poll failed:', e.message); }
     }
+
     const book = await LibraryBook.findById(purchase.fileId);
     return res.json({ paid: false, status: purchase.status, message: 'Payment still processing. Refresh in a moment.', purchase: { _id: purchase._id, status: purchase.status, downloadToken: purchase.downloadToken }, book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize } : null });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== ADMIN: LIST ====================
 router.get('/admin/list', authenticate, async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
@@ -149,6 +173,7 @@ router.get('/admin/list', authenticate, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== ADMIN: UPLOAD NEW ====================
 router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'resourceFile', maxCount: 1 }, { name: 'resourceFiles', maxCount: 20 }]), async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
@@ -165,6 +190,7 @@ router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount
   } catch (e) { console.error('[Upload error]', e); res.status(500).json({ error: e.message }); }
 });
 
+// ==================== ADMIN: EDIT ====================
 router.put('/admin/:id', authenticate, upload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'resourceFile', maxCount: 1 }, { name: 'resourceFiles', maxCount: 20 }]), async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
@@ -194,6 +220,7 @@ router.put('/admin/:id', authenticate, upload.fields([{ name: 'thumbnail', maxCo
   } catch (e) { console.error('[Edit]', e); res.status(500).json({ error: e.message }); }
 });
 
+// ==================== ADMIN: DELETE ====================
 router.delete('/admin/:id', authenticate, async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
@@ -207,6 +234,7 @@ router.delete('/admin/:id', authenticate, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== ADMIN: TOGGLE FLAGS ====================
 router.post('/admin/:id/toggle', authenticate, async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
@@ -218,6 +246,7 @@ router.post('/admin/:id/toggle', authenticate, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== ADMIN: REORDER ====================
 router.post('/admin/reorder', authenticate, async (req, res) => {
   try {
     if (req.user.role !== 'admin' && !req.user.isMainAdmin) return res.status(403).json({ error: 'Admin only' });
@@ -228,6 +257,7 @@ router.post('/admin/reorder', authenticate, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== MY PURCHASES ====================
 router.get('/my-purchases', authenticate, async (req, res) => {
   try {
     const purchases = await LibraryPurchase.find({ userId: req.user._id, status: 'paid' });
@@ -235,6 +265,7 @@ router.get('/my-purchases', authenticate, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ==================== GUEST CHECKOUT ====================
 router.post('/guest-checkout', async (req, res) => {
   try {
     const { fileId, email, name, phone } = req.body;
