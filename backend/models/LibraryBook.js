@@ -6,21 +6,35 @@ const libraryBookSchema = new mongoose.Schema({
   category: { type: String, default: 'General' },
   description: { type: String, default: '' },
   price: { type: Number, default: 0, min: 0 },
-  requiredCourseId: { type: String, default: null }, // If set, enrolled students get it free
-  coverImage: { type: String, default: '' }, // URL (legacy)
-  thumbnail: { type: String, default: '' },  // URL (legacy)
-  pdfUrl: { type: String, default: '' },     // URL (legacy)
-  thumbnailFileId: { type: String, default: null },  // GridFS file ID
-  resourceFileId: { type: String, default: null },   // GridFS file ID
+  requiredCourseId: { type: String, default: null },
+  
+  coverImage: { type: String, default: '' },
+  thumbnail: { type: String, default: '' },
+  thumbnailFileId: { type: String, default: null },
+  
+  pdfUrl: { type: String, default: '' },
+  resourceFileId: { type: String, default: null },
+  
+  resourceFiles: [{
+    fileId: { type: String, required: true },
+    filename: { type: String, required: true },
+    size: { type: String, default: '' },
+    uploadedAt: { type: Date, default: Date.now }
+  }],
+  
   fileType: { type: String, default: 'book', enum: ['book', 'template', 'legal', 'pdf'] },
-  fileSize: { type: String, default: '' },   // e.g. "2.4 MB" — auto-detected on upload
-  downloadCount: { type: Number, default: 0 },
-  salesCount: { type: Number, default: 0 },
-  isActive: { type: Boolean, default: true },
+  fileSize: { type: String, default: '' },
+  totalFiles: { type: Number, default: 0 },
+  totalSize: { type: String, default: '' },
+  
   order: { type: Number, default: 0 },
   featured: { type: Boolean, default: false },
   hidden: { type: Boolean, default: false },
   pinned: { type: Boolean, default: false },
+  isActive: { type: Boolean, default: true },
+  
+  downloadCount: { type: Number, default: 0 },
+  salesCount: { type: Number, default: 0 },
   createdAt: { type: Date, default: Date.now }
 });
 
