@@ -11062,7 +11062,17 @@ async function showLibrarySuccessScreen(purchaseId) {
   root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><div style="display:inline-block;width:40px;height:40px;border:3px solid #007AFF;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div><p style="margin-top:16px;">Loading your purchase...</p></div>';
 
   try {
-    var res = await fetch('/api/library/purchase/' + purchaseId + '/verify');
+    var _su = new URLSearchParams(window.location.search);
+    var _shortUrl = _su.get('short_url') || '';
+    var _payRef = _su.get('payment_reference') || '';
+    var _verifyUrl = '/api/library/purchase/' + purchaseId + '/verify';
+    if (_shortUrl || _payRef) {
+      var _q = [];
+      if (_shortUrl) _q.push('short_url=' + encodeURIComponent(_shortUrl));
+      if (_payRef) _q.push('payment_reference=' + encodeURIComponent(_payRef));
+      _verifyUrl += '?' + _q.join('&');
+    }
+    var res = await fetch(_verifyUrl);
     if (!res.ok) throw new Error('Purchase not found');
     var data = await res.json();
 
