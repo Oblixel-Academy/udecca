@@ -11960,3 +11960,45 @@ window.switchLibraryTab = function(tabId) {
   document.head.appendChild(style);
 })();
 // ====================================================================
+
+// ==================== FINAL CLEAN UDEMY THEME ====================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'clean-udemy-theme';
+  style.textContent = 
+    /* 1. GLOBAL PAGE */
+    'body.landing-mode { background: #FFFFFF !important; color: #1C1D1F !important; }' +
+    'body.landing-mode #app-root, body.landing-mode main { background: #FFFFFF !important; }' +
+
+    /* 2. HERO SECTION (Dark overlay so text pops) */
+    'body.landing-mode .hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(15, 25, 45, 0.75) 100%) !important; }' +
+    'body.landing-mode .hero-slideshow h1, body.landing-mode .hero-slideshow h2, body.landing-mode .hero-slideshow p, body.landing-mode .hero-slideshow span, body.landing-mode .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 20px rgba(0,0,0,1) !important; }' +
+
+    /* 3. AI SECTION (Reimagine your career) - Light Gray Box */
+    'body.landing-mode .whyus-panel { background: #F7F9FA !important; border: 1px solid #E5E7EB !important; border-radius: 16px !important; padding: 40px !important; }' +
+    'body.landing-mode .whyus-title { color: #1C1D1F !important; }' +
+    'body.landing-mode .whyus-sub { color: #6A6F73 !important; }' +
+    'body.landing-mode .whyus-item { color: #1C1D1F !important; }' +
+    'body.landing-mode .whyus-check { background: #E0F2FE !important; color: #0284C7 !important; }' +
+    'body.landing-mode .whyus-cta { color: #7c3aed !important; font-weight: 700 !important; }' +
+    'body.landing-mode .whyus-price { color: #6A6F73 !important; }' +
+
+    /* 4. LIBRARY CARDS & COURSE CARDS */
+    'body.landing-mode .rc-card, body.landing-mode .library-card, body.landing-mode [class*="course-card"] { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; border-radius: 12px !important; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1) !important; }' +
+    'body.landing-mode .rc-card *, body.landing-mode .library-card *, body.landing-mode [class*="course-card"] * { color: #1C1D1F !important; }' +
+    'body.landing-mode .rc-card .text-gray-500, body.landing-mode .rc-card .text-gray-400 { color: #6A6F73 !important; }' +
+
+    /* 5. SIGN IN CARD (Single clean white card) */
+    'body.landing-mode .auth-wrap { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }' +
+    'body.landing-mode .auth-card { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1) !important; border-radius: 16px !important; padding: 40px 30px !important; }' +
+    'body.landing-mode .auth-title, body.landing-mode .auth-sub, body.landing-mode .auth-label { color: #1C1D1F !important; }' +
+    'body.landing-mode .auth-input { background: #F7F9FA !important; border: 1px solid #D1D5DB !important; color: #1C1D1F !important; }' +
+    'body.landing-mode .auth-input:focus { border-color: #7c3aed !important; background: #FFFFFF !important; }' +
+
+    /* 6. AI CHAT MODAL (Dark mode, so it looks premium) */
+    'body.landing-mode #aiChatWidget, body.landing-mode .ai-chat-widget { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
+    'body.landing-mode #aiChatWidget *, body.landing-mode .ai-chat-widget * { color: #f3f4f6 !important; }';
+    
+  document.head.appendChild(style);
+})();
+// =================================================================
