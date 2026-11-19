@@ -365,6 +365,8 @@ function logout() {
   updateNavbarStyle();
   document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+  document.body.classList.add('landing-mode');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
   var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
   showToast('Logged out successfully', 'success');
@@ -1013,11 +1015,11 @@ function renderPage(page) {
   // Ensure only landing page has white theme
   if (page !== 'landing') {
     document.body.classList.remove('landing-mode');
-    document.body.style.setProperty('background', '#050816', 'important');
-    document.body.style.setProperty('color', '#FFFFFF', 'important');
+    
+    
     document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
     if (document.getElementById('app-root')) {
-      document.getElementById('app-root').style.setProperty('background', '#050816', 'important');
+      
     }
   } else {
     document.body.classList.add('landing-mode');
@@ -1538,6 +1540,8 @@ function __countCoursesInCategory__(tileId) {
 function renderCategoryPage(tileId, levelFilter) {
   var tile = __categoryTileMap__[tileId];
   if (!tile) { document.body.classList.add('landing-mode');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+  document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
   var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove(); return; }
@@ -3001,6 +3005,8 @@ function renderLogin() {
       if (__ret && __ret.action === 'enroll' && __ret.courseId) {
         console.log('[RETURN-TO] resuming enroll for', __ret.courseId);
         document.body.classList.add('landing-mode');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+  document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
   var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
@@ -11218,8 +11224,8 @@ async function showLibrarySuccessScreen(purchaseId) {
 async function renderLibraryPage() {
   // FORCE dark theme — remove landing-mode and force dark colors
   document.body.classList.remove('landing-mode');
-  document.body.style.setProperty('background', '#050816', 'important');
-  document.body.style.setProperty('color', '#FFFFFF', 'important');
+  
+  
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   var _rootForDark = document.getElementById('app-root');
   if (_rootForDark) {
