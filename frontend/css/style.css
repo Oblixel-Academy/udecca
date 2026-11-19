@@ -3553,3 +3553,118 @@ html[data-theme="dark"] #initialSkeleton {
   background: rgba(0,0,0,0.3) !important;
   color: #ffffff !important;
 }
+
+/* ========================================================= */
+/* ============ THE MASTER VISIBILITY FIX ================== */
+/* ========================================================= */
+
+/* 1. HERO SECTION: Darken the image background & pop the text */
+.hero-slideshow .hero-overlay {
+  background: linear-gradient(135deg, rgba(5, 10, 20, 0.88) 0%, rgba(15, 25, 45, 0.78) 50%, rgba(5, 10, 20, 0.88) 100%) !important;
+}
+.hero-slideshow h1,
+.hero-slideshow h2,
+.hero-slideshow p,
+.hero-slideshow span,
+.hero-slideshow .text-gray-200,
+.hero-slideshow .text-gray-300 {
+  color: #ffffff !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95) !important;
+}
+.hero-slideshow .text-cyan-400 {
+  color: #22d3ee !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 1) !important;
+}
+.hero-slideshow .gradient-text {
+  background: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 1)) !important;
+}
+
+/* 2. AI SECTION ("Reimagine your career"): Force dark glass panel */
+.whyus-panel,
+.ls-section .whyus-panel {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 40px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.whyus-title {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+}
+.whyus-sub,
+.whyus-item,
+.whyus-check {
+  color: #e2e8f0 !important;
+}
+.whyus-check {
+  background: rgba(34, 211, 238, 0.2) !important;
+  color: #22d3ee !important;
+}
+.ls-section {
+  background: transparent !important;
+}
+
+/* 3. SIGN IN CARD: Force dark glass card with visible borders */
+.auth-card,
+.login-card,
+form:has(input[type="password"]) {
+  background: rgba(15, 23, 42, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+  padding: 40px !important;
+}
+.auth-card .auth-title,
+.auth-card .auth-sub,
+.auth-card .auth-label,
+.login-card .auth-title,
+.login-card .auth-sub,
+.login-card .auth-label {
+  color: #ffffff !important;
+}
+.auth-input,
+.auth-card input,
+.login-card input {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+.auth-input::placeholder,
+.auth-card input::placeholder {
+  color: #94a3b8 !important;
+}
+.auth-input:focus,
+.auth-card input:focus {
+  border-color: #22d3ee !important;
+  outline: none !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+.auth-card a,
+.login-card a {
+  color: #22d3ee !important;
+}
+
+/* 4. AI CHAT MODAL: Force dark mode */
+#aiChatWidget,
+.ai-chat-widget,
+[class*="ai-chat"],
+[class*="chat-widget"] {
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+#aiChatWidget .message,
+#aiChatWidget [class*="message"],
+.ai-chat-widget .message {
+  background: rgba(30, 41, 59, 0.95) !important;
+  color: #f3f4f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
