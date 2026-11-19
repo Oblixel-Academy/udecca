@@ -3361,3 +3361,54 @@ html[data-theme="dark"] #initialSkeleton {
 .hidden {
   display: none !important;
 }
+
+/* ==================== AI MODAL MESSAGE BUBBLE FIX ==================== */
+/* Force the AI chat message bubbles to be dark with white text */
+
+#aiChatModal .ai-chat-container > div:not(.bg-gradient-to-r),
+#aiChatModal [class*="ai-chat"] > div:not(.bg-gradient-to-r),
+#aiChatModal .ai-chat-messages > div,
+#aiChatModal .chat-messages > div {
+  background: transparent !important;
+}
+
+/* Individual message bubbles */
+#aiChatModal [class*="message"],
+#aiChatModal [class*="bubble"],
+#aiChatModal .ai-message,
+#aiChatModal .chat-message {
+  background: rgba(255,255,255,0.08) !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+}
+
+/* The specific white box in the screenshot — target any white-background div inside the modal */
+#aiChatModal .ai-chat-container div[style*="background:#FFFFFF"],
+#aiChatModal .ai-chat-container div[style*="background: #FFFFFF"],
+#aiChatModal .ai-chat-container div[style*="background:#fff"],
+#aiChatModal .ai-chat-container div[style*="background:white"],
+#aiChatModal .ai-chat-container div[style*="background: white"] {
+  background: rgba(255,255,255,0.08) !important;
+  color: #FFFFFF !important;
+}
+
+/* All text inside modal should be white (except specific gray classes) */
+#aiChatModal .ai-chat-container,
+#aiChatModal .ai-chat-container * {
+  color: #FFFFFF !important;
+}
+
+#aiChatModal .ai-chat-container .text-gray-300,
+#aiChatModal .ai-chat-container .text-gray-400,
+#aiChatModal .ai-chat-container .text-gray-500,
+#aiChatModal .ai-chat-container .text-slate-400,
+#aiChatModal .ai-chat-container .text-slate-500 {
+  color: #94A3B8 !important;
+}
+
+/* User messages (blue/purple) keep their gradient */
+#aiChatModal .ai-chat-container [class*="user"],
+#aiChatModal .ai-chat-container [class*="sender-user"],
+#aiChatModal .ai-chat-container .bg-gradient-to-br {
+  color: #FFFFFF !important;
+}
