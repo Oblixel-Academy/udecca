@@ -11852,3 +11852,42 @@ window.switchLibraryTab = function(tabId) {
   document.head.appendChild(style);
 })();
 // ====================================================================
+
+// ==================== THE NUCLEAR VISIBILITY FIX ====================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'nuclear-visibility-fix';
+  style.textContent = 
+    /* 1. GLOBAL TEXT FIX - Force white text everywhere on the landing page */
+    'body.landing-mode, body.landing-mode * { text-shadow: none !important; }' +
+    'body.landing-mode h1, body.landing-mode h2, body.landing-mode h3, body.landing-mode h4, body.landing-mode h5, body.landing-mode p, body.landing-mode span, body.landing-mode div, body.landing-mode a { color: #f8fafc !important; }' +
+    
+    /* Keep cyan and gradient text bright */
+    'body.landing-mode .text-cyan-400 { color: #22d3ee !important; }' +
+    'body.landing-mode .gradient-text { background: linear-gradient(135deg, #22d3ee, #a855f7) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }' +
+
+    /* 2. HERO SECTION - Darken overlay so text is readable */
+    '.hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(5, 10, 20, 0.95) 0%, rgba(15, 25, 45, 0.85) 100%) !important; }' +
+    '.hero-slideshow h1, .hero-slideshow p, .hero-slideshow span, .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 15px rgba(0, 0, 0, 1) !important; }' +
+
+    /* 3. AI SECTION ("Reimagine your career") */
+    '.whyus-panel { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 24px !important; padding: 40px !important; }' +
+    '.whyus-title, .whyus-sub, .whyus-item, .whyus-list { color: #ffffff !important; }' +
+
+    /* 4. LIBRARY CARDS (The book items you just mentioned) */
+    '.rc-card, .library-card, .lib-card, [class*="book-card"] { background: rgba(30, 41, 59, 0.85) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; border-radius: 16px !important; }' +
+    '.rc-card *, .library-card *, .lib-card *, [class*="book-card"] * { color: #f8fafc !important; }' +
+    '.rc-card .text-gray-500, .library-card .text-gray-500, .lib-card .text-gray-500 { color: #94a3b8 !important; }' +
+
+    /* 5. SIGN IN CARD */
+    '.auth-wrap, .auth-card { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 16px !important; padding: 40px 30px !important; }' +
+    '.auth-title, .auth-sub, .auth-label { color: #ffffff !important; }' +
+    '.auth-input { background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; color: #ffffff !important; }' +
+
+    /* 6. AI CHAT MODAL */
+    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; }' +
+    '#aiChatWidget *, .ai-chat-widget *, [class*="ai-chat"] * { color: #f3f4f6 !important; }';
+
+  document.head.appendChild(style);
+})();
+// ====================================================================
