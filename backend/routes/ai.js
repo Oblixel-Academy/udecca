@@ -1,48 +1,62 @@
 const express = require('express');
 const router = express.Router();
-const authenticate = require('../middleware/auth');
+const axios = require('axios');
+
+const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
+const DEEPSEEK_API_URL = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/chat/completions';
+const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
 
 function formatAIResponse(text) {
   if (!text) return '';
   let formatted = text;
-  formatted = formatted.replace(/\n([A-Z][A-Za-z\s]{2,40})\n/g, '\n\n$1 \n');
-  formatted = formatted.replace(/^[-*]\s/gm, '- ');
-  formatted = formatted.replace(/^(\d+)\.\s/gm, '$1. ');
-  formatted = formatted.replace(/([.!?])\s+(?=[A-Z])/g, '$1\n\n');
-  formatted = formatted.replace(/\*\*/g, '');
-  formatted = formatted.replace(/^###\s/gm, '');
-  formatted = formatted.replace(/^##\s/gm, '');
-  formatted = formatted.replace(/^#\s/gm, '');
-  formatted = formatted.replace(/\n{3,}/g, '\n\n');
+  formatted = formatted.replace(/^[-*m]]+\s/gm, '- '); // Convert bullets to dashes
+  formatted = formatted.replace(/^#+\s/gm, ''); // Remove headings if any
+  formatted = formatted.replace(/\*\s*\*/g, ''); // Remove bold markrs if any
   return formatted.trim();
 }
 
 router.post('/chat', async (req, res) => {
   try {
-    const { message } = req.body;
-    const cleanMessage = message ? message.trim().toLowerCase() : '';
-    let response = '';
-
-    if (cleanMessage.includes('hello') || cleanMessage.includes('hi') || cleanMessage.includes('hey')) {
-      response = 'Hello! I am your obliXel AI study assistant. How can I help you today?';
-    } else if (cleanMessage.includes('help')) {
-      response = 'I can help you with:\n- Course information (NCP, CCP)\n- Exam preparation\n- Voucher codes\n- Certificate claiming\n\nWhat would you like to know?';
-    } else if (cleanMessage.includes('ncp') || cleanMessage.includes('network')) {
-      response = 'Network Certified Professional (NCP):\n- 8 comprehensive modules\n- Networking certification\n- $379 Exam Only / $599 Learning Path\n- Covers OSI model, routing, switching, security';
-    } else if (cleanMessage.includes('ccp') || cleanMessage.includes('computer')) {
-      response = 'Computer Certified Professional (CCP):\n- 8 comprehensive modules\n- Computing certification\n- $429 Exam Only / $679 Learning Path\n- Covers hardware, OS, programming, databases';
-    } else if (cleanMessage.includes('voucher')) {
-      response = 'About Vouchers:\n- Vouchers provide instant enrollment\n- Each voucher code works ONCE\n- Enter your code at checkout\n- Some vouchers give FREE enrollment\n\nContact support if your voucher is not working.';
-    } else {
-      response = 'Welcome to OBliXel Academy!\n\nHere is what I can help with:\n- Course information (NCP, CCP, and more)\n- Exam preparation and requirements\n- Voucher codes and enrollment\n- Certificate codes and claiming\n- Technical support\n\nWhat would you like to know about?';
+    const { message, history } = req.body;
+    if (!DEEPSEEK_API_KEY) {
+        return res.status(500).json({ response: 'System Error: DEEPSEEK_API_KEY is missing in the environment variables.' });
     }
 
-    const formattedResponse = formatAIResponse(response);
-    res.json({ success: true, response: formattedResponse });
+    // Build the message array for DeepSeek
+    const messages = [
+      { role: 'system', content: 'You are the OBliXel Academy AI study assistant. Your goal is to help students with courses, exams, vouchers, and technical support. Be polite, professional, and knowledgeable.\n\nCourses available:\n- Network Certified Professional (NCP): $379 Exam, $599 Path. 8 modules.\n- Computer Certified Professional (CCP): $429 Exam, $679 Path. 8 modules.\n\nRules:\n- Use dashes (-) for bullet points, not asterisks.\n- Keep responses clean and readable.' }
+    ];
+
+    if (history && Array.isArray(history)) {
+      history.forEach(msg => {
+        if (msg.role === 'user' || msg.role === 'assistant') {
+          messages.push({ role: msg.role, content: msg.content });
+        }
+      });
+    } else {
+      messages.push({ role: 'user', content: message });
+    }
+
+    const response = await axios.post(DEEPSEEK_API_URL, {
+      model: DEEPSEEK_MODEL,
+      messages: messages,
+      temperature: 0.7,
+      max_tokens: 800
+    }, {
+      headers: {
+        'Authorization': `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    const aiReply = response.data.choices[0].message.content;
+    const formattedReply = formatAIResponse(aiReply);
+
+    res.json({ success: true, response: formattedReply });
 
   } catch (error) {
-    console.error('[AI CHAT ERROR]', error);
-    res.status(500).json({ success: false, response: 'An error occurred while processing your request.' });
+    console.error('[AI CHAT ERROR]', error.response ? error.response.data : error.message);
+    res.status(500).json({ success: false, response: 'I am having trouble connecting to my brain right now. Please try again later.' });
   }
 });
 
