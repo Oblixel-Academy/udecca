@@ -3752,3 +3752,43 @@ body:not(.landing-mode):not(.auth-mode) #logout-btn:hover {
 #mobileLogoutBtn:hover {
   background: rgba(239,68,68,0.1) !important;
 }
+
+/* ==================== AI CHAT GLASS BUBBLES ==================== */
+/* Make the AI reply bubbles look like frosted glass */
+
+#aiChatModal #chatMessages > div > div:not([class*="bg-gradient"]) {
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  
+  /* Soft glowing border */
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  
+  /* Rounded corners and shadow */
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+  
+  /* Text */
+  color: #FFFFFF !important;
+  
+  /* Smooth transition on hover */
+  transition: all 0.2s ease !important;
+}
+
+/* Slight highlight on hover */
+#aiChatModal #chatMessages > div > div:not([class*="bg-gradient"]):hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Ensure the text inside is readable */
+#aiChatModal #chatMessages > div > div:not([class*="bg-gradient"]) * {
+  color: #FFFFFF !important;
+}
+
+/* Keep the user's gradient bubble looking good (no glass override) */
+#aiChatModal #chatMessages > div > div[class*="bg-gradient"] {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4) !important;
+}
