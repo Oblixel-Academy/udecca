@@ -26,8 +26,6 @@ function getAIConfig() {
 }
 
 // ==================== FORMAT RESPONSE HELPER ====================
-const express = require('express');
-// (Other requires omitted for brevity, but the script will only replace the function)
 
 function formatAIResponse(text) {
   if (!text) return '';
@@ -134,13 +132,13 @@ async function callAI(systemPrompt, userMessage, history = []) {
 // ==================== FORMATTING SYSTEM PROMPT ADDITION ====================
 const FORMATTING_INSTRUCTION = `
 FORMAT YOUR RESPONSES LIKE THIS:
-â€¢ Use â€¢ bullet points for lists
-â€¢ Use clear line breaks between sections
-â€¢ Keep paragraphs short (2-3 sentences max)
-â€¢ Never output a single large block of text
-â€¢ Use spacing to make information easy to scan
-â€¢ Separate different topics with blank lines
-â€¢ Be friendly and conversational
+Ã¢â‚¬Â¢ Use Ã¢â‚¬Â¢ bullet points for lists
+Ã¢â‚¬Â¢ Use clear line breaks between sections
+Ã¢â‚¬Â¢ Keep paragraphs short (2-3 sentences max)
+Ã¢â‚¬Â¢ Never output a single large block of text
+Ã¢â‚¬Â¢ Use spacing to make information easy to scan
+Ã¢â‚¬Â¢ Separate different topics with blank lines
+Ã¢â‚¬Â¢ Be friendly and conversational
 `;
 
 // ==================== PUBLIC AI CHAT (WIDGET) ====================
@@ -157,16 +155,16 @@ router.post('/chat', async (req, res) => {
   try {
     const courses = await Course.find({ isActive: true }).select('courseId name examPrice pathPrice totalModules description');
     const coursesList = courses.map(c =>
-      `â€¢ ${c.name} - $${c.examPrice} Exam / $${c.pathPrice} Path - ${c.totalModules} modules`
+      `Ã¢â‚¬Â¢ ${c.name} - $${c.examPrice} Exam / $${c.pathPrice} Path - ${c.totalModules} modules`
     ).join('\n');
 
     const systemPrompt = `You are OBliXel AI for OBliXel Academy (${courses.length} certifications).
 
-📚 COURSES:
+ðŸ“š COURSES:
 ${coursesList}
 
-📋 RULES:
-🌐 CONTACT & SOCIAL MEDIA (use these when asked):
+ðŸ“‹ RULES:
+ðŸŒ CONTACT & SOCIAL MEDIA (use these when asked):
 - Email: oblixelacademy@gmail.com
 - Instagram: @oblixelacademy (https://www.instagram.com/oblixelacademy/)
 - X (Twitter): @OblixelAcademy (https://x.com/OblixelAcademy)
@@ -184,13 +182,13 @@ ${coursesList}
 <a href="mailto:oblixelacademy@gmail.com">oblixelacademy@gmail.com (Email)</a>
 Do NOT wrap URLs in backticks or quotes. Output them as raw HTML <a> tags.
 - Example: <a href="https://www.instagram.com/oblixelacademy/" target="_blank" style="color:#7c3aed;text-decoration:underline;">@oblixelacademy on Instagram</a>
-â€¢ 25 questions, 60 min, 70% pass
-â€¢ Failed = 7-day cooldown
-â€¢ Complete all modules before final exam
-â€¢ Vouchers = INSTANT enrollment, each code works ONCE
-â€¢ Credit Card/PayPal/EcoCash = COMING SOON
+Ã¢â‚¬Â¢ 25 questions, 60 min, 70% pass
+Ã¢â‚¬Â¢ Failed = 7-day cooldown
+Ã¢â‚¬Â¢ Complete all modules before final exam
+Ã¢â‚¬Â¢ Vouchers = INSTANT enrollment, each code works ONCE
+Ã¢â‚¬Â¢ Credit Card/PayPal/EcoCash = COMING SOON
 
-📞 Support: ${config.supportWhatsApp}
+ðŸ“ž Support: ${config.supportWhatsApp}
 
 ${FORMATTING_INSTRUCTION}
 
@@ -235,11 +233,11 @@ router.post('/teacher/:courseId', async (req, res) => {
 
   const config = getAIConfig();
   const teachers = {
-    ncp: { name: 'Professor Carlos', title: 'Network Certified Instructor â€¢ 12 Years', avatar: '📡' },
-    ccp: { name: 'Professor Sarah Chen', title: 'Computer Science Professor â€¢ 15 Years', avatar: '📚' },
-    clp: { name: 'Professor Mike Ross', title: 'Cloud Architect â€¢ AWS Certified', avatar: 'œ' },
-    aip: { name: 'Professor Nova Turing', title: 'AI Research Scientist', avatar: 'ðŸ' },
-    default: { name: 'Professor Sarah Chen', title: 'Senior Instructor', avatar: '📚' }
+    ncp: { name: 'Professor Carlos', title: 'Network Certified Instructor Ã¢â‚¬Â¢ 12 Years', avatar: 'ðŸ“¡' },
+    ccp: { name: 'Professor Sarah Chen', title: 'Computer Science Professor Ã¢â‚¬Â¢ 15 Years', avatar: 'ðŸ“š' },
+    clp: { name: 'Professor Mike Ross', title: 'Cloud Architect Ã¢â‚¬Â¢ AWS Certified', avatar: 'Å“' },
+    aip: { name: 'Professor Nova Turing', title: 'AI Research Scientist', avatar: 'Ã°Å¸' },
+    default: { name: 'Professor Sarah Chen', title: 'Senior Instructor', avatar: 'ðŸ“š' }
   };
   const teacher = teachers[courseId] || teachers.default;
   const course = await Course.findOne({ courseId }).select('name');
@@ -251,11 +249,11 @@ COURSE: ${course ? course.name : courseId}
 CONTEXT: ${moduleContext || 'General course help'}
 
 YOUR TEACHING STYLE:
-â€¢ Be encouraging and patient
-â€¢ Explain concepts clearly with examples
-â€¢ Ask questions to check understanding
-â€¢ Provide practical real-world applications
-â€¢ Break complex topics into simple steps
+Ã¢â‚¬Â¢ Be encouraging and patient
+Ã¢â‚¬Â¢ Explain concepts clearly with examples
+Ã¢â‚¬Â¢ Ask questions to check understanding
+Ã¢â‚¬Â¢ Provide practical real-world applications
+Ã¢â‚¬Â¢ Break complex topics into simple steps
 
 ${FORMATTING_INSTRUCTION}
 
@@ -285,10 +283,10 @@ SOCIAL MEDIA (if asked):
     const fallbackMsg = formatAIResponse(
       `I'm ${teacher.name}, your instructor for ${course ? course.name : 'this course'}.\n\n` +
       `Here's how I can help:\n` +
-      `â€¢ Explain difficult concepts\n` +
-      `â€¢ Provide study tips\n` +
-      `â€¢ Share real-world examples\n` +
-      `â€¢ Answer your questions\n\n` +
+      `Ã¢â‚¬Â¢ Explain difficult concepts\n` +
+      `Ã¢â‚¬Â¢ Provide study tips\n` +
+      `Ã¢â‚¬Â¢ Share real-world examples\n` +
+      `Ã¢â‚¬Â¢ Answer your questions\n\n` +
       `What would you like to learn about today?`
     );
     res.json({
@@ -301,8 +299,8 @@ SOCIAL MEDIA (if asked):
     console.error('[AI Teacher] Error:', error.message);
     const fallbackMsg = formatAIResponse(
       `I'm ${teacher.name}, your instructor.\n\n` +
-      `â€¢ Ask me anything about ${course ? course.name : 'your course'}\n` +
-      `â€¢ I'm here to help you succeed\n\n` +
+      `Ã¢â‚¬Â¢ Ask me anything about ${course ? course.name : 'your course'}\n` +
+      `Ã¢â‚¬Â¢ I'm here to help you succeed\n\n` +
       `What would you like to know?`
     );
     res.json({
@@ -330,10 +328,10 @@ Return ONLY a JSON array in this exact format:
 ]
 
 Make questions:
-â€¢ Clear and concise
-â€¢ At appropriate difficulty level
-â€¢ With plausible wrong answers
-â€¢ Covering key concepts`;
+Ã¢â‚¬Â¢ Clear and concise
+Ã¢â‚¬Â¢ At appropriate difficulty level
+Ã¢â‚¬Â¢ With plausible wrong answers
+Ã¢â‚¬Â¢ Covering key concepts`;
 
   try {
     const { response: aiResponse, usedApi } = await callAI(systemPrompt, `Generate ${numberOfQuestions} specific quiz questions about ${topic || moduleName}.`);
@@ -364,13 +362,13 @@ router.post('/generate-notes', async (req, res) => {
   const systemPrompt = `Generate comprehensive study notes for "${moduleName}".
 
 FORMAT YOUR RESPONSE:
-â€¢ Use â€¢ bullet points for key concepts
-â€¢ Create clear section headings in UPPERCASE
-â€¢ Keep each bullet point concise (1-2 sentences)
-â€¢ Add practical examples where helpful
-â€¢ Include study tips and memory aids
-â€¢ 200-400 words total
-â€¢ No markdown symbols like ** or #
+Ã¢â‚¬Â¢ Use Ã¢â‚¬Â¢ bullet points for key concepts
+Ã¢â‚¬Â¢ Create clear section headings in UPPERCASE
+Ã¢â‚¬Â¢ Keep each bullet point concise (1-2 sentences)
+Ã¢â‚¬Â¢ Add practical examples where helpful
+Ã¢â‚¬Â¢ Include study tips and memory aids
+Ã¢â‚¬Â¢ 200-400 words total
+Ã¢â‚¬Â¢ No markdown symbols like ** or #
 
 Structure:
 1. KEY CONCEPTS (4-6 bullets)
@@ -400,21 +398,21 @@ function getFallbackResponse(message, config) {
   let response = '';
 
   if (lowerMsg.includes('support') || lowerMsg.includes('whatsapp')) {
-    response = `You can reach our support team through:\n\nâ€¢ WhatsApp: ${config.supportWhatsApp}\nâ€¢ Email: support@oblixel.com\n\nWe typically respond within a few hours.`;
+    response = `You can reach our support team through:\n\nÃ¢â‚¬Â¢ WhatsApp: ${config.supportWhatsApp}\nÃ¢â‚¬Â¢ Email: support@oblixel.com\n\nWe typically respond within a few hours.`;
   } else if (lowerMsg.includes('ncp')) {
-    response = `Network Certified Professional (NCP):\n\nâ€¢ 8 comprehensive modules\nâ€¢ Networking certification\nâ€¢ $379 Exam Only / $599 Learning Path\nâ€¢ Covers OSI model, routing, switching, security\nâ€¢ Final exam: 25 questions, 60 min, 70% to pass`;
+    response = `Network Certified Professional (NCP):\n\nÃ¢â‚¬Â¢ 8 comprehensive modules\nÃ¢â‚¬Â¢ Networking certification\nÃ¢â‚¬Â¢ $379 Exam Only / $599 Learning Path\nÃ¢â‚¬Â¢ Covers OSI model, routing, switching, security\nÃ¢â‚¬Â¢ Final exam: 25 questions, 60 min, 70% to pass`;
   } else if (lowerMsg.includes('ccp')) {
-    response = `Computer Certified Professional (CCP):\n\nâ€¢ 8 comprehensive modules\nâ€¢ Computing certification\nâ€¢ $429 Exam Only / $679 Learning Path\nâ€¢ Covers hardware, OS, programming, databases\nâ€¢ Final exam: 25 questions, 60 min, 70% to pass`;
+    response = `Computer Certified Professional (CCP):\n\nÃ¢â‚¬Â¢ 8 comprehensive modules\nÃ¢â‚¬Â¢ Computing certification\nÃ¢â‚¬Â¢ $429 Exam Only / $679 Learning Path\nÃ¢â‚¬Â¢ Covers hardware, OS, programming, databases\nÃ¢â‚¬Â¢ Final exam: 25 questions, 60 min, 70% to pass`;
   } else if (lowerMsg.includes('voucher')) {
-    response = `About Vouchers:\n\nâ€¢ Vouchers provide instant enrollment\nâ€¢ Each voucher code works ONCE\nâ€¢ Enter your code at checkout\nâ€¢ Discounts can be percentage (%) or fixed amount ($)\nâ€¢ Some vouchers give FREE enrollment\n\nContact support if your voucher isn't working.`;
+    response = `About Vouchers:\n\nÃ¢â‚¬Â¢ Vouchers provide instant enrollment\nÃ¢â‚¬Â¢ Each voucher code works ONCE\nÃ¢â‚¬Â¢ Enter your code at checkout\nÃ¢â‚¬Â¢ Discounts can be percentage (%) or fixed amount ($)\nÃ¢â‚¬Â¢ Some vouchers give FREE enrollment\n\nContact support if your voucher isn't working.`;
   } else if (lowerMsg.includes('exam')) {
-    response = `Certification Exam Details:\n\nâ€¢ 25 multiple-choice questions\nâ€¢ 60 minutes time limit\nâ€¢ 70% required to pass\nâ€¢ Failed exams have a 7-day cooldown\nâ€¢ Complete all modules before taking the final exam\nâ€¢ Certificate code issued upon passing`;
+    response = `Certification Exam Details:\n\nÃ¢â‚¬Â¢ 25 multiple-choice questions\nÃ¢â‚¬Â¢ 60 minutes time limit\nÃ¢â‚¬Â¢ 70% required to pass\nÃ¢â‚¬Â¢ Failed exams have a 7-day cooldown\nÃ¢â‚¬Â¢ Complete all modules before taking the final exam\nÃ¢â‚¬Â¢ Certificate code issued upon passing`;
   } else if (lowerMsg.includes('certificate') || lowerMsg.includes('code')) {
-    response = `Certificate Codes:\n\nâ€¢ Generated upon passing the final exam (70%+)\nâ€¢ Format: OBX-{COURSE}-{CODE} (e.g., OBX-NCP-A7X92K)\nâ€¢ Show this code to the academics team\nâ€¢ Contact: ${config.supportWhatsApp}\nâ€¢ Codes can be verified on our platform`;
+    response = `Certificate Codes:\n\nÃ¢â‚¬Â¢ Generated upon passing the final exam (70%+)\nÃ¢â‚¬Â¢ Format: OBX-{COURSE}-{CODE} (e.g., OBX-NCP-A7X92K)\nÃ¢â‚¬Â¢ Show this code to the academics team\nÃ¢â‚¬Â¢ Contact: ${config.supportWhatsApp}\nÃ¢â‚¬Â¢ Codes can be verified on our platform`;
   } else if (lowerMsg.includes('module') || lowerMsg.includes('progress')) {
-    response = `Module Structure:\n\nâ€¢ Each course has 8 modules\nâ€¢ Modules unlock one at a time\nâ€¢ Each module has a 10-question exam (70% to pass)\nâ€¢ Complete all 8 modules to unlock the final exam\nâ€¢ Track your progress on the course dashboard`;
+    response = `Module Structure:\n\nÃ¢â‚¬Â¢ Each course has 8 modules\nÃ¢â‚¬Â¢ Modules unlock one at a time\nÃ¢â‚¬Â¢ Each module has a 10-question exam (70% to pass)\nÃ¢â‚¬Â¢ Complete all 8 modules to unlock the final exam\nÃ¢â‚¬Â¢ Track your progress on the course dashboard`;
   } else {
-    response = `Welcome to OBliXel Academy! Here's what I can help with:\n\nâ€¢ Course information (NCP, CCP, and more)\nâ€¢ Exam preparation and requirements\nâ€¢ Voucher codes and enrollment\nâ€¢ Certificate codes and claiming\nâ€¢ Technical support\n\nWhat would you like to know about?`;
+    response = `Welcome to OBliXel Academy! Here's what I can help with:\n\nÃ¢â‚¬Â¢ Course information (NCP, CCP, and more)\nÃ¢â‚¬Â¢ Exam preparation and requirements\nÃ¢â‚¬Â¢ Voucher codes and enrollment\nÃ¢â‚¬Â¢ Certificate codes and claiming\nÃ¢â‚¬Â¢ Technical support\n\nWhat would you like to know about?`;
   }
 
   return response;
@@ -533,48 +531,48 @@ function generateFallbackNotes(moduleName) {
   return `
 ${moduleName.toUpperCase()}
 
-€€€€€€€€€€€€€€€€€€€€€€€€€€€€
+â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬â‚¬
 
 KEY CONCEPTS
 
-â€¢ Understanding core fundamentals builds the foundation for advanced knowledge
-â€¢ Each concept connects to real-world applications and practical scenarios
-â€¢ Regular practice and consistent review strengthens long-term retention
-â€¢ Applying concepts through hands-on exercises deepens understanding
-â€¢ Connecting new information to existing knowledge improves learning speed
+Ã¢â‚¬Â¢ Understanding core fundamentals builds the foundation for advanced knowledge
+Ã¢â‚¬Â¢ Each concept connects to real-world applications and practical scenarios
+Ã¢â‚¬Â¢ Regular practice and consistent review strengthens long-term retention
+Ã¢â‚¬Â¢ Applying concepts through hands-on exercises deepens understanding
+Ã¢â‚¬Â¢ Connecting new information to existing knowledge improves learning speed
 
 IMPORTANT DETAILS
 
-â€¢ Start with basic principles and progress systematically through each topic
-â€¢ Apply concepts through practical exercises and hands-on practice labs
-â€¢ Test your knowledge regularly with self-assessment and practice quizzes
-â€¢ Review challenging material using spaced repetition techniques
-â€¢ Connect new information to concepts you already understand well
+Ã¢â‚¬Â¢ Start with basic principles and progress systematically through each topic
+Ã¢â‚¬Â¢ Apply concepts through practical exercises and hands-on practice labs
+Ã¢â‚¬Â¢ Test your knowledge regularly with self-assessment and practice quizzes
+Ã¢â‚¬Â¢ Review challenging material using spaced repetition techniques
+Ã¢â‚¬Â¢ Connect new information to concepts you already understand well
 
 REAL-WORLD APPLICATIONS
 
-â€¢ These concepts are used daily in professional IT environments
-â€¢ Understanding these fundamentals prepares you for advanced certifications
-â€¢ Practical application in lab environments simulates real workplace scenarios
+Ã¢â‚¬Â¢ These concepts are used daily in professional IT environments
+Ã¢â‚¬Â¢ Understanding these fundamentals prepares you for advanced certifications
+Ã¢â‚¬Â¢ Practical application in lab environments simulates real workplace scenarios
 
 STUDY TIPS
 
-â€¢ Set aside dedicated study time each day for consistent progress
-â€¢ Take detailed notes organized by topic and subtopic for easy review
-â€¢ Explain concepts aloud to reinforce understanding and identify gaps
-â€¢ Join study groups to discuss difficult topics and share perspectives
-â€¢ Use multiple learning resources for comprehensive topic coverage
+Ã¢â‚¬Â¢ Set aside dedicated study time each day for consistent progress
+Ã¢â‚¬Â¢ Take detailed notes organized by topic and subtopic for easy review
+Ã¢â‚¬Â¢ Explain concepts aloud to reinforce understanding and identify gaps
+Ã¢â‚¬Â¢ Join study groups to discuss difficult topics and share perspectives
+Ã¢â‚¬Â¢ Use multiple learning resources for comprehensive topic coverage
 
 QUICK SUMMARY
 
 ${moduleName} requires dedication and consistent effort to master. Focus on understanding concepts deeply rather than memorizing. Combine theoretical study with practical application for the best results in your certification journey.
 
 ---
-OBliXel Academy â€¢ ${new Date().toLocaleDateString()}`;
+OBliXel Academy Ã¢â‚¬Â¢ ${new Date().toLocaleDateString()}`;
 }
 
 
-// ==================== PROF. KELVIN â€” MODULE TUTOR ====================
+// ==================== PROF. KELVIN Ã¢â‚¬â€ MODULE TUTOR ====================
 // Takes course + module + chat history, returns AI response with full module context.
 router.post('/module-tutor', authenticate, async (req, res) => {
   const { courseId, moduleId, messages } = req.body;
@@ -599,12 +597,12 @@ router.post('/module-tutor', authenticate, async (req, res) => {
       .substring(0, 8000);
 
     const keyTermsText = (courseModule.keyTerms || [])
-      .map(t => `â€¢ ${t.term}: ${t.definition}`)
+      .map(t => `Ã¢â‚¬Â¢ ${t.term}: ${t.definition}`)
       .join('\n');
 
-    const systemPrompt = `You are Prof. Kelvin â€” a warm, patient AI tutor for obliXel Academy.
+    const systemPrompt = `You are Prof. Kelvin Ã¢â‚¬â€ a warm, patient AI tutor for obliXel Academy.
 
-CURRENT CONTEXT â€” the student is on:
+CURRENT CONTEXT Ã¢â‚¬â€ the student is on:
   Course: ${course.name}
   Module ${courseModule.moduleId}: ${courseModule.name}
   Complexity: ${courseModule.complexity}
@@ -614,7 +612,7 @@ MODULE DESCRIPTION:
 ${courseModule.description}
 
 LEARNING OBJECTIVES:
-${(courseModule.learningObjectives || []).map(o => 'â€¢ ' + o).join('\n')}
+${(courseModule.learningObjectives || []).map(o => 'Ã¢â‚¬Â¢ ' + o).join('\n')}
 
 LESSON CONTENT:
 ${plainLesson}
@@ -623,7 +621,7 @@ KEY TERMS:
 ${keyTermsText}
 
 YOUR STYLE:
-- Warm, encouraging, clear. Explain like a great teacher â€” not a textbook.
+- Warm, encouraging, clear. Explain like a great teacher Ã¢â‚¬â€ not a textbook.
 - Use simple analogies and real-world examples (especially Zimbabwe-relevant where useful).
 - Break complex ideas into small steps.
 - Bold key terms with **term**.
@@ -652,7 +650,7 @@ Keep responses focused and under ~250 words unless the student asks for a deep d
     const axios = require('axios');
     const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
 
-    // Normalize URL — env may be either base URL or full endpoint
+    // Normalize URL â€” env may be either base URL or full endpoint
     let DEEPSEEK_URL = (process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com').replace(/\/$/, '');
     if (DEEPSEEK_URL.endsWith('/chat/completions')) {
       // already full endpoint
