@@ -1016,6 +1016,25 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
+  // Ensure only landing page has white theme
+  if (page !== 'landing') {
+    document.body.classList.remove('landing-mode');
+    document.body.style.setProperty('background', '#050816', 'important');
+    document.body.style.setProperty('color', '#FFFFFF', 'important');
+    document.documentElement.style.setProperty('background', '#050816', 'important');
+    if (document.getElementById('app-root')) {
+      document.getElementById('app-root').style.setProperty('background', '#050816', 'important');
+    }
+  } else {
+    document.body.classList.add('landing-mode');
+    document.body.style.setProperty('background', '#FFFFFF', 'important');
+    document.body.style.setProperty('color', '#1C1D1F', 'important');
+    document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+    if (document.getElementById('app-root')) {
+      document.getElementById('app-root').style.setProperty('background', '#FFFFFF', 'important');
+    }
+  }
+
   // Update URL for shareable links
   // Update URL for shareable links — but DON'T overwrite if there are query params
   if (!window.location.search) {
