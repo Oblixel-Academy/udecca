@@ -9976,7 +9976,18 @@ async function sendAIChatMessage() {
   try {
     var result = await sendAIMessage(message);
     if (dots) dots.remove();
-    rd.innerHTML = '<div class="text-sm whitespace-pre-wrap">' + result.response + '</div><div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2"><button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition"><i class="fa-regular fa-copy"></i></button><button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition"><i class="fa-regular fa-thumbs-up"></i></button><button class="ai-dislike-btn text-xs text-gray-400 hover:text-red-400 transition"><i class="fa-regular fa-thumbs-down"></i></button><button class="ai-regenerate-btn text-xs text-gray-400 hover:text-yellow-400 transition"><i class="fa-solid fa-rotate"></i></button></div>';
+    var finalResponse = result.response;
+    // Auto-linkify
+    finalResponse = finalResponse.replace(/(https?:\/\/[^\s<>"]+)/g, function(url) {
+      if (finalResponse.indexOf('<a href="' + url) !== -1) return url;
+      return '<a href="' + url + '" target="_blank" style="color:#7c3aed;text-decoration:underline;">' + url + '</a>';
+    });
+    finalResponse = finalResponse.replace(/([a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, function(email) {
+      if (finalResponse.indexOf('mailto:' + email) !== -1) return email;
+      return '<a href="mailto:' + email + '" style="color:#7c3aed;text-decoration:underline;">' + email + '</a>';
+    });
+    
+    rd.innerHTML = '<div class="text-sm whitespace-pre-wrap">' + finalResponse + '</div><div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2"><button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition"><i class="fa-regular fa-copy"></i></button><button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition"><i class="fa-regular fa-thumbs-up"></i></button><button class="ai-dislike-btn text-xs text-gray-400 hover:text-red-400 transition"><i class="fa-regular fa-thumbs-down"></i></button><button class="ai-regenerate-btn text-xs text-gray-400 hover:text-yellow-400 transition"><i class="fa-solid fa-rotate"></i></button></div>';
     var cb4 = rd.querySelector('.ai-copy-btn');
     if (cb4) cb4.addEventListener('click', function() { navigator.clipboard.writeText(result.response); showToast('Copied!', 'success'); });
     var lb4 = rd.querySelector('.ai-like-btn');

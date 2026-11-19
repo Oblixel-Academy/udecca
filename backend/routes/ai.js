@@ -178,14 +178,24 @@ router.post('/chat', async (req, res) => {
 ${coursesList}
 
 📋 RULES:
-🌐 SOCIAL MEDIA (use these when asked):
+🌐 CONTACT & SOCIAL MEDIA (use these when asked):
+- Email: oblixelacademy@gmail.com
 - Instagram: @oblixelacademy (https://www.instagram.com/oblixelacademy/)
 - X (Twitter): @OblixelAcademy (https://x.com/OblixelAcademy)
 - TikTok: @oblixelacademy (https://www.tiktok.com/@oblixelacademy)
 - Facebook: @obliXel (https://www.facebook.com/obliXel)
 - YouTube: @oblixelacademy
 - WhatsApp: +263714587259
-- If a user asks for our social media, provide these exact links.
+- CRITICAL: When mentioning social media or contact info, you MUST output actual HTML `<a>` tags (NOT plain text URLs). Format them EXACTLY like this:
+<a href="https://www.instagram.com/oblixelacademy/" target="_blank">@oblixelacademy (Instagram)</a>
+<a href="https://x.com/OblixelAcademy" target="_blank">@OblixelAcademy (X)</a>
+<a href="https://www.tiktok.com/@oblixelacademy" target="_blank">@oblixelacademy (TikTok)</a>
+<a href="https://www.facebook.com/obliXel" target="_blank">@obliXel (Facebook)</a>
+<a href="https://www.youtube.com/@oblixelacademy" target="_blank">@oblixelacademy (YouTube)</a>
+<a href="https://wa.me/263714587259" target="_blank">+263714587259 (WhatsApp)</a>
+<a href="mailto:oblixelacademy@gmail.com">oblixelacademy@gmail.com (Email)</a>
+Do NOT wrap URLs in backticks or quotes. Output them as raw HTML <a> tags.
+- Example: <a href="https://www.instagram.com/oblixelacademy/" target="_blank" style="color:#7c3aed;text-decoration:underline;">@oblixelacademy on Instagram</a>
 â€¢ 25 questions, 60 min, 70% pass
 â€¢ Failed = 7-day cooldown
 â€¢ Complete all modules before final exam
