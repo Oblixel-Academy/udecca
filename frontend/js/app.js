@@ -1039,6 +1039,19 @@ function renderPage(page) {
     }
   } catch (e) {}
 
+  // Force theme based on page type
+  if (page === 'login' || page === 'register') {
+    document.body.classList.add('auth-mode');
+    document.body.classList.remove('landing-mode');
+    document.body.style.setProperty('background', '#FFFFFF', 'important');
+    document.body.style.setProperty('color', '#1C1D1F', 'important');
+    if (document.getElementById('app-root')) {
+      document.getElementById('app-root').style.setProperty('background', '#FFFFFF', 'important');
+    }
+  } else {
+    document.body.classList.remove('auth-mode');
+  }
+
   if (currentUser && page === 'landing') { page = 'dashboard'; }
       currentPage = page;
   
