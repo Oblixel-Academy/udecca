@@ -11922,3 +11922,41 @@ window.switchLibraryTab = function(tabId) {
   document.head.appendChild(style);
 })();
 // ====================================================================
+
+// ==================== UDEMY THEME PERFECTION ====================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'udemy-theme-perfection';
+  style.textContent = 
+    /* 1. AI SECTION (Reimagine your career) - Udemy Light Gray Box */
+    '.whyus-panel { background: #F7F9FA !important; border: 1px solid #E5E7EB !important; border-radius: 16px !important; padding: 40px !important; }' +
+    '.whyus-title { color: #1C1D1F !important; }' +
+    '.whyus-sub { color: #6A6F73 !important; }' +
+    '.whyus-item { color: #1C1D1F !important; }' +
+    '.whyus-check { background: #E0F2FE !important; color: #0284C7 !important; }' +
+    
+    /* 2. EXPLORE CERTIFICATIONS TEXT */
+    '.whyus-cta { color: #7c3aed !important; font-weight: 700 !important; text-decoration: none !important; }' +
+    '.whyus-price { color: #6A6F73 !important; }' +
+
+    /* 3. SIGN IN CARD (Single clean white card) */
+    '.auth-wrap { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }' +
+    '.auth-card { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important; border-radius: 16px !important; padding: 40px 30px !important; }' +
+    '.auth-title, .auth-sub, .auth-label { color: #1C1D1F !important; }' +
+    '.auth-input { background: #F7F9FA !important; border: 1px solid #D1D5DB !important; color: #1C1D1F !important; }' +
+    '.auth-input::placeholder { color: #9CA3AF !important; }' +
+    '.auth-input:focus { border-color: #7c3aed !important; background: #FFFFFF !important; outline: none !important; }' +
+    '.auth-back { color: #6A6F73 !important; }' +
+
+    /* 4. LIBRARY / COURSE CARDS */
+    '.rc-card, .library-card, [class*="course-card"] { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; color: #1C1D1F !important; border-radius: 12px !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important; }' +
+    '.rc-card *, .library-card *, [class*="course-card"] * { color: #1C1D1F !important; }' +
+    '.rc-card .text-gray-500, .rc-card .text-gray-400 { color: #6A6F73 !important; }' +
+    
+    /* 5. FORCE DARK BACKGROUNDS OFF (Clean up leftovers) */
+    '.hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(15,25,45,0.75) 100%) !important; }' +
+    'body.landing-mode .hero-slideshow h1, body.landing-mode .hero-slideshow p, body.landing-mode .hero-slideshow span, body.landing-mode .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 20px rgba(0,0,0,1) !important; }';
+    
+  document.head.appendChild(style);
+})();
+// ====================================================================
