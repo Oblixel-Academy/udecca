@@ -3221,3 +3221,111 @@ html[data-theme="dark"] #initialSkeleton {
 html[data-theme="light"] #initialSkeleton {
   display: block !important;
 }
+
+/* ==================== TEXT CONTRAST FIX ==================== */
+/* Force white text on dark backgrounds for course cards, dashboard, library */
+
+/* Course cards — force white text (unless landing mode active) */
+body:not(.landing-mode) .course-card,
+body:not(.landing-mode) [class*="course-card"],
+body:not(.landing-mode) .u-course-card,
+body:not(.landing-mode) [class*="u-course"] {
+  color: #FFFFFF !important;
+}
+
+body:not(.landing-mode) .course-card h1,
+body:not(.landing-mode) .course-card h2,
+body:not(.landing-mode) .course-card h3,
+body:not(.landing-mode) .course-card h4,
+body:not(.landing-mode) .course-card .title,
+body:not(.landing-mode) .u-course-card h1,
+body:not(.landing-mode) .u-course-card h2,
+body:not(.landing-mode) .u-course-card h3,
+body:not(.landing-mode) .u-course-card h4,
+body:not(.landing-mode) .u-course-card .u-course-title {
+  color: #FFFFFF !important;
+}
+
+body:not(.landing-mode) .course-card p,
+body:not(.landing-mode) .course-card span,
+body:not(.landing-mode) .u-course-card p,
+body:not(.landing-mode) .u-course-card span,
+body:not(.landing-mode) .u-course-card .u-course-meta {
+  color: #94A3B8 !important;
+}
+
+/* Progress percentages and stats — white */
+body:not(.landing-mode) .u-course-progress,
+body:not(.landing-mode) [class*="progress-text"],
+body:not(.landing-mode) [class*="percentage"] {
+  color: #FFFFFF !important;
+}
+
+/* AI MODAL — force dark background + white text */
+#aiChatModal .ai-chat-container,
+body.landing-mode #aiChatModal .ai-chat-container,
+body.auth-mode #aiChatModal .ai-chat-container {
+  background: #0d1117 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+#aiChatModal .ai-chat-container *,
+body.landing-mode #aiChatModal .ai-chat-container * {
+  color: #FFFFFF;
+}
+
+#aiChatModal .ai-chat-container .text-gray-300,
+#aiChatModal .ai-chat-container .text-gray-400,
+#aiChatModal .ai-chat-container .text-gray-500 {
+  color: #94A3B8 !important;
+}
+
+/* AI header keeps gradient */
+#aiChatModal .bg-gradient-to-r,
+body.landing-mode #aiChatModal .bg-gradient-to-r {
+  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+}
+
+#aiChatModal .bg-gradient-to-r *,
+body.landing-mode #aiChatModal .bg-gradient-to-r * {
+  color: #FFFFFF !important;
+}
+
+/* AI chat bubbles */
+#aiChatModal .chat-bubble,
+#aiChatModal [class*="message"] {
+  color: #FFFFFF !important;
+}
+
+/* AI input field */
+#aiChatModal input,
+#aiChatModal textarea,
+#aiChatModal .chat-input {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  color: #FFFFFF !important;
+}
+
+#aiChatModal input::placeholder,
+#aiChatModal textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Dashboard page — force white text on dark */
+body:not(.landing-mode):not(.auth-mode) #app-root {
+  color: #FFFFFF;
+}
+
+body:not(.landing-mode):not(.auth-mode) #app-root h1,
+body:not(.landing-mode):not(.auth-mode) #app-root h2,
+body:not(.landing-mode):not(.auth-mode) #app-root h3,
+body:not(.landing-mode):not(.auth-mode) #app-root h4 {
+  color: #FFFFFF !important;
+}
+
+body:not(.landing-mode):not(.auth-mode) #app-root p,
+body:not(.landing-mode):not(.auth-mode) #app-root .text-gray-300,
+body:not(.landing-mode):not(.auth-mode) #app-root .text-gray-400 {
+  color: #94A3B8 !important;
+}
