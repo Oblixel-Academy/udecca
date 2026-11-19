@@ -12002,3 +12002,27 @@ window.switchLibraryTab = function(tabId) {
   document.head.appendChild(style);
 })();
 // =================================================================
+
+// ==================== VISIBILITY FIX FOR AI CHAT, CTA, AND AUTH ====================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'visibility-fix-2';
+  style.textContent = 
+    /* 1. AI CHAT WIDGET (Force white text on dark background) */
+    '#aiChatWidget, .ai-chat-widget { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
+    '#aiChatWidget *, .ai-chat-widget * { color: #f3f4f6 !important; text-shadow: none !important; }' +
+    '#aiChatWidget .message, .ai-chat-widget .message { background: rgba(30, 41, 59, 0.9) !important; color: #ffffff !important; }' +
+    
+    /* 2. "TRY OBLIXEL FOR BUSINESS" CTA (Force dark text) */
+    '.business-cta, [class*="business"] { color: #1C1D1F !important; }' +
+    '.business-cta h2, [class*="business"] h2 { color: #1C1D1F !important; }' +
+    '.business-cta p, [class*="business"] p { color: #6A6F73 !important; }' +
+
+    /* 3. SIGN IN / SIGN UP CARD (Add subtle background and strong border) */
+    'body.landing-mode .auth-card { background: #F9FAFB !important; border: 2px solid #E5E7EB !important; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important; }' +
+    'body.landing-mode .auth-card * { color: #1C1D1F !important; }' +
+    'body.landing-mode .auth-input { background: #FFFFFF !important; border: 1px solid #D1D5DB !important; }';
+    
+  document.head.appendChild(style);
+})();
+// ====================================================================
