@@ -11080,7 +11080,16 @@ async function __obliXelBoot__() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', __obliXelBoot__);
+  // ==================== INITIAL WHITE SKELETON ====================
+document.addEventListener('DOMContentLoaded', function() {
+  var root = document.getElementById('app-root');
+  if (root && root.innerHTML.trim() === '') {
+    root.innerHTML = '<div style="background:#FFFFFF; min-height:100vh; padding: 40px 20px;" id="initialWhiteSkeleton"><div style="max-width: 1200px; margin: 0 auto;"><div class="skeleton-white skeleton-white-hero" style="height:400px; margin-bottom:32px;"></div><div class="skeleton-white skeleton-white-text lg" style="width:40%; margin-bottom:16px;"></div><div class="skeleton-white skeleton-white-text sm" style="width:20%; margin-bottom:32px;"></div><div class="skeleton-white-grid"><div class="skeleton-white-card"><div class="skeleton-white-card-img"></div><div class="skeleton-white-card-body"><div class="skeleton-white-text lg"></div><div class="skeleton-white-text sm"></div></div></div><div class="skeleton-white-card"><div class="skeleton-white-card-img"></div><div class="skeleton-white-card-body"><div class="skeleton-white-text lg"></div><div class="skeleton-white-text sm"></div></div></div><div class="skeleton-white-card"><div class="skeleton-white-card-img"></div><div class="skeleton-white-card-body"><div class="skeleton-white-text lg"></div><div class="skeleton-white-text sm"></div></div></div></div></div></div>';
+  }
+});
+// ===============================================================
+
+document.addEventListener('DOMContentLoaded', __obliXelBoot__);
 } else {
   // DOM already ready — run immediately
   __obliXelBoot__();
