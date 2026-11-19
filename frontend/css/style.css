@@ -3143,3 +3143,64 @@ body.auth-mode [class*="bg-gradient"],
 body.auth-mode button[type="submit"] {
   color: #FFFFFF !important;
 }
+
+/* ==================== AI CHAT MODAL FIX ==================== */
+/* Force dark background on AI modal regardless of landing-mode */
+#aiChatModal .ai-chat-container,
+body.landing-mode #aiChatModal .ai-chat-container {
+  background: #0d1117 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #FFFFFF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6) !important;
+}
+
+/* Ensure padding from edges — don't bleed on mobile */
+#aiChatModal {
+  padding: 16px !important;
+}
+
+#aiChatModal .ai-chat-container {
+  max-width: 480px !important;
+  max-height: 85vh !important;
+  width: 100% !important;
+}
+
+/* Chat messages readable on dark bg */
+#aiChatModal .ai-chat-messages,
+#aiChatModal .chat-messages,
+#aiChatModal .ai-messages {
+  background: #0d1117 !important;
+  color: #FFFFFF !important;
+}
+
+/* User bubbles */
+#aiChatModal .chat-bubble-user,
+#aiChatModal [class*="user-message"] {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4) !important;
+  color: #FFFFFF !important;
+}
+
+/* AI bubbles */
+#aiChatModal .chat-bubble-ai,
+#aiChatModal .chat-bubble-assistant,
+#aiChatModal [class*="assistant-message"],
+#aiChatModal [class*="ai-message"] {
+  background: rgba(255,255,255,0.08) !important;
+  color: #FFFFFF !important;
+}
+
+/* Text inputs at bottom of AI chat */
+#aiChatModal input,
+#aiChatModal textarea {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  color: #FFFFFF !important;
+}
+
+#aiChatModal input::placeholder,
+#aiChatModal textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Header keeps its gradient — no override needed */
