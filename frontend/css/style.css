@@ -3329,3 +3329,35 @@ body:not(.landing-mode):not(.auth-mode) #app-root .text-gray-300,
 body:not(.landing-mode):not(.auth-mode) #app-root .text-gray-400 {
   color: #94A3B8 !important;
 }
+
+/* ==================== FINAL: No dark flash, clean skeleton ==================== */
+/* Default white for light theme */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background: #FFFFFF !important;
+  color: #1C1D1F !important;
+}
+
+/* Dark for dark pages */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #050816 !important;
+  color: #FFFFFF !important;
+}
+
+/* Static skeleton — white shimmer on white bg */
+html[data-theme="light"] #initialSkeleton .skeleton {
+  background: linear-gradient(90deg, #F7F9FA 25%, #E5E7EB 50%, #F7F9FA 75%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmer 1.5s infinite !important;
+}
+
+/* Hide skeleton on dark pages (JS removes it quickly anyway) */
+html[data-theme="dark"] #initialSkeleton {
+  display: none !important;
+}
+
+/* Ensure hidden class works reliably */
+.hidden {
+  display: none !important;
+}
