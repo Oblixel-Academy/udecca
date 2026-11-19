@@ -871,6 +871,11 @@ function updateAuthUI() {
   if (currentUser) {
     if (authDiv) authDiv.classList.add('hidden');
     if (userControls) userControls.classList.remove('hidden');
+    
+    // Show Dashboard/Courses/Exams/Community/Profile/Admin links when logged in
+    document.querySelectorAll('[data-nav="dashboard"], [data-nav="courses"], [data-nav="exams"], [data-nav="community"], [data-nav="profile"]').forEach(function(el) {
+      el.classList.remove('hidden');
+    });
     // SAFETY: always hide admin links first, then show if admin
     const _a1 = document.getElementById('admin-nav-link');
     const _a2 = document.getElementById('admin-nav-link-mobile');
@@ -999,6 +1004,9 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
+  // Remove static skeleton (if present) before rendering
+  var staticSkeleton = document.getElementById('initialSkeleton');
+  if (staticSkeleton) staticSkeleton.remove();
   // Ensure only landing page has white theme
   if (page !== 'landing') {
     document.body.classList.remove('landing-mode');

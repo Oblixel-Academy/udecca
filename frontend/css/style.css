@@ -3204,3 +3204,20 @@ body.landing-mode #aiChatModal .ai-chat-container {
 }
 
 /* Header keeps its gradient — no override needed */
+
+/* ==================== STATIC SKELETON (white, for initial load) ==================== */
+#initialSkeleton .skeleton {
+  background: linear-gradient(90deg, #F7F9FA 25%, #E5E7EB 50%, #F7F9FA 75%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmer 1.5s infinite !important;
+}
+
+/* Dark skeleton for logged-in users (when dark theme active) */
+html[data-theme="dark"] #initialSkeleton {
+  display: none !important;
+}
+
+/* White skeleton visible by default (light theme) */
+html[data-theme="light"] #initialSkeleton {
+  display: block !important;
+}
