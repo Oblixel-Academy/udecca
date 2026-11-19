@@ -3668,3 +3668,39 @@ form:has(input[type="password"]) {
   color: #f3f4f6 !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
+
+/* ==================== AI CHAT BUBBLE FIX (Final) ==================== */
+/* The greeting bubble "Hi! I'm ObliXel AI..." is white by default. Force it dark. */
+
+/* Target the specific AI message bubble container */
+#aiChatModal #chatMessages > div,
+#aiChatModal #chatMessages > div > div,
+#aiChatModal .ai-chat-container #chatMessages > div {
+  background: transparent !important;
+}
+
+/* Force the AI bubble to dark gray with white text */
+#aiChatModal #chatMessages .bg-white,
+#aiChatModal #chatMessages .bg-gray-100,
+#aiChatModal #chatMessages .bg-slate-100,
+#aiChatModal #chatMessages [style*="background:#fff"],
+#aiChatModal #chatMessages [style*="background: #fff"],
+#aiChatModal #chatMessages [style*="background:#FFFFFF"],
+#aiChatModal #chatMessages [style*="background: #FFFFFF"],
+#aiChatModal #chatMessages [style*="background:white"],
+#aiChatModal #chatMessages [style*="background: white"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Ensure ALL text inside chat messages is readable */
+#aiChatModal #chatMessages * {
+  color: #FFFFFF !important;
+}
+
+/* Keep the user message (gradient) text white */
+#aiChatModal #chatMessages .bg-gradient-to-br *,
+#aiChatModal #chatMessages .bg-gradient-to-r * {
+  color: #FFFFFF !important;
+}
