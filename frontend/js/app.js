@@ -11820,282 +11820,48 @@ window.switchLibraryTab = function(tabId) {
     }
   }
 };
-// ==================== THE ULTIMATE VISIBILITY FIX ====================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ==================== FINAL AI CHAT FIX ====================
 (function() {
   var style = document.createElement('style');
-  style.id = 'ultimate-visibility-fix';
+  style.id = 'final-ai-chat-fix';
   style.textContent = 
-    '/* --- 1. HERO SECTION --- */' +
-    '.hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(10, 15, 30, 0.85) 100%) !important; }' +
-    '.hero-slideshow h1, .hero-slideshow h2, .hero-slideshow p, .hero-slideshow span, .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 15px rgba(0, 0, 0, 1) !important; }' +
-    '.hero-slideshow .text-cyan-400 { color: #22d3ee !important; }' +
-    '.hero-slideshow .gradient-text { background: linear-gradient(135deg, #22d3ee, #a855f7) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }' +
-
-    '/* --- 2. AI SECTION --- */' +
-    '.whyus-panel { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 24px !important; padding: 40px !important; }' +
-    '.whyus-title, .whyus-sub, .whyus-item, .whyus-list { color: #ffffff !important; }' +
-    '.whyus-check { background: rgba(34, 211, 238, 0.2) !important; color: #22d3ee !important; }' +
-
-    '/* --- 3. SIGN IN CARD --- */' +
-    '.auth-wrap, .auth-card { background: rgba(15, 23, 42, 0.92) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 16px !important; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8) !important; padding: 40px 30px !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; }' +
-    '.auth-title, .auth-sub, .auth-label { color: #ffffff !important; }' +
-    '.auth-input { background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; color: #ffffff !important; }' +
-    '.auth-input::placeholder { color: #94a3b8 !important; }' +
-    '.auth-input:focus { border-color: #22d3ee !important; outline: none !important; background: rgba(0,0,0,0.7) !important; }' +
-    '.auth-back { color: #22d3ee !important; }' +
-
-    '/* --- 4. AI CHAT MODAL --- */' +
-    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"], [class*="chat-modal"], [class*="chat-widget"] { background: #1e293b !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; }' +
-    '#aiChatWidget *, .ai-chat-widget * { color: #f3f4f6 !important; text-shadow: none !important; }' +
-    '#aiChatWidget .message, .ai-chat-widget .message, [class*="message"] { background: rgba(30, 41, 59, 0.9) !important; color: #ffffff !important; }';
+    /* Force the AI chat widget background */
+    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
     
-  document.head.appendChild(style);
-})();
-// ====================================================================
-
-// ==================== THE NUCLEAR VISIBILITY FIX ====================
-(function() {
-  var style = document.createElement('style');
-  style.id = 'nuclear-visibility-fix';
-  style.textContent = 
-    /* 1. GLOBAL TEXT FIX - Force white text everywhere on the landing page */
-    'body.landing-mode, body.landing-mode * { text-shadow: none !important; }' +
-    'body.landing-mode h1, body.landing-mode h2, body.landing-mode h3, body.landing-mode h4, body.landing-mode h5, body.landing-mode p, body.landing-mode span, body.landing-mode div, body.landing-mode a { color: #f8fafc !important; }' +
+    /* Force ALL text to be white by default (for the header, input, etc.) */
+    '#aiChatWidget *, .ai-chat-widget *, [class*="ai-chat"] * { color: #f3f4f6 !important; text-shadow: none !important; }' +
     
-    /* Keep cyan and gradient text bright */
-    'body.landing-mode .text-cyan-400 { color: #22d3ee !important; }' +
-    'body.landing-mode .gradient-text { background: linear-gradient(135deg, #22d3ee, #a855f7) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }' +
-
-    /* 2. HERO SECTION - Darken overlay so text is readable */
-    '.hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(5, 10, 20, 0.95) 0%, rgba(15, 25, 45, 0.85) 100%) !important; }' +
-    '.hero-slideshow h1, .hero-slideshow p, .hero-slideshow span, .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 15px rgba(0, 0, 0, 1) !important; }' +
-
-    /* 3. AI SECTION ("Reimagine your career") */
-    '.whyus-panel { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 24px !important; padding: 40px !important; }' +
-    '.whyus-title, .whyus-sub, .whyus-item, .whyus-list { color: #ffffff !important; }' +
-
-    /* 4. LIBRARY CARDS (The book items you just mentioned) */
-    '.rc-card, .library-card, .lib-card, [class*="book-card"] { background: rgba(30, 41, 59, 0.85) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; border-radius: 16px !important; }' +
-    '.rc-card *, .library-card *, .lib-card *, [class*="book-card"] * { color: #f8fafc !important; }' +
-    '.rc-card .text-gray-500, .library-card .text-gray-500, .lib-card .text-gray-500 { color: #94a3b8 !important; }' +
-
-    /* 5. SIGN IN CARD */
-    '.auth-wrap, .auth-card { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 16px !important; padding: 40px 30px !important; }' +
-    '.auth-title, .auth-sub, .auth-label { color: #ffffff !important; }' +
-    '.auth-input { background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; color: #ffffff !important; }' +
-
-    /* 6. AI CHAT MODAL */
-    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; }' +
-    '#aiChatWidget *, .ai-chat-widget *, [class*="ai-chat"] * { color: #f3f4f6 !important; }';
-
-  document.head.appendChild(style);
-})();
-// ====================================================================
-
-// ==================== TARGETED FIX FOR AI SECTION & AUTH ====================
-(function() {
-  var style = document.createElement('style');
-  style.id = 'targeted-fix-ai-auth';
-  style.textContent = 
-    /* --- 1. AI SECTION (Whyus Panel) --- */
-    '.whyus-panel { background: rgba(30, 41, 59, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; border-radius: 16px !important; padding: 40px !important; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important; }' +
-    '.whyus-title { color: #ffffff !important; }' +
-    '.whyus-sub { color: #cbd5e1 !important; }' +
-    '.whyus-item { color: #f8fafc !important; }' +
-    '.whyus-check { background: rgba(34, 211, 238, 0.2) !important; color: #22d3ee !important; }' +
-    '.whyus-cta { color: #22d3ee !important; font-weight: 700 !important; display: inline-block !important; margin-top: 15px !important; }' +
-    '.whyus-price { color: #94a3b8 !important; font-size: 0.9em !important; margin-top: 5px !important; }' +
-
-    /* --- 2. EXPLORE CERTIFICATIONS (Specific target) --- */
-    '.whyus-cta, .whyus-price { color: #ffffff !important; text-shadow: 0 2px 10px rgba(0,0,0,0.5) !important; }' +
-    '.whyus-cta { color: #22d3ee !important; }' +
-
-    /* --- 3. SIGN IN CARD (Single Card Fix) --- */
-    '.auth-wrap { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }' +
-    '.auth-card { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 16px !important; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8) !important; padding: 40px 30px !important; }' +
-    '.auth-title, .auth-sub, .auth-label { color: #ffffff !important; }' +
-    '.auth-input { background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; color: #ffffff !important; }' +
-    '.auth-input::placeholder { color: #94a3b8 !important; }' +
-    '.auth-input:focus { border-color: #22d3ee !important; outline: none !important; background: rgba(0,0,0,0.7) !important; }' +
-    '.auth-back { color: #22d3ee !important; }';
-    
-  document.head.appendChild(style);
-})();
-// ====================================================================
-
-// ==================== UDEMY THEME PERFECTION ====================
-(function() {
-  var style = document.createElement('style');
-  style.id = 'udemy-theme-perfection';
-  style.textContent = 
-    /* 1. AI SECTION (Reimagine your career) - Udemy Light Gray Box */
-    '.whyus-panel { background: #F7F9FA !important; border: 1px solid #E5E7EB !important; border-radius: 16px !important; padding: 40px !important; }' +
-    '.whyus-title { color: #1C1D1F !important; }' +
-    '.whyus-sub { color: #6A6F73 !important; }' +
-    '.whyus-item { color: #1C1D1F !important; }' +
-    '.whyus-check { background: #E0F2FE !important; color: #0284C7 !important; }' +
-    
-    /* 2. EXPLORE CERTIFICATIONS TEXT */
-    '.whyus-cta { color: #7c3aed !important; font-weight: 700 !important; text-decoration: none !important; }' +
-    '.whyus-price { color: #6A6F73 !important; }' +
-
-    /* 3. SIGN IN CARD (Single clean white card) */
-    '.auth-wrap { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }' +
-    '.auth-card { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important; border-radius: 16px !important; padding: 40px 30px !important; }' +
-    '.auth-title, .auth-sub, .auth-label { color: #1C1D1F !important; }' +
-    '.auth-input { background: #F7F9FA !important; border: 1px solid #D1D5DB !important; color: #1C1D1F !important; }' +
-    '.auth-input::placeholder { color: #9CA3AF !important; }' +
-    '.auth-input:focus { border-color: #7c3aed !important; background: #FFFFFF !important; outline: none !important; }' +
-    '.auth-back { color: #6A6F73 !important; }' +
-
-    /* 4. LIBRARY / COURSE CARDS */
-    '.rc-card, .library-card, [class*="course-card"] { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; color: #1C1D1F !important; border-radius: 12px !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important; }' +
-    '.rc-card *, .library-card *, [class*="course-card"] * { color: #1C1D1F !important; }' +
-    '.rc-card .text-gray-500, .rc-card .text-gray-400 { color: #6A6F73 !important; }' +
-    
-    /* 5. FORCE DARK BACKGROUNDS OFF (Clean up leftovers) */
-    '.hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(15,25,45,0.75) 100%) !important; }' +
-    'body.landing-mode .hero-slideshow h1, body.landing-mode .hero-slideshow p, body.landing-mode .hero-slideshow span, body.landing-mode .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 20px rgba(0,0,0,1) !important; }';
-    
-  document.head.appendChild(style);
-})();
-// ====================================================================
-
-// ==================== FINAL CLEAN UDEMY THEME ====================
-(function() {
-  var style = document.createElement('style');
-  style.id = 'clean-udemy-theme';
-  style.textContent = 
-    /* 1. GLOBAL PAGE */
-    'body.landing-mode { background: #FFFFFF !important; color: #1C1D1F !important; }' +
-    'body.landing-mode #app-root, body.landing-mode main { background: #FFFFFF !important; }' +
-
-    /* 2. HERO SECTION (Dark overlay so text pops) */
-    'body.landing-mode .hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(15, 25, 45, 0.75) 100%) !important; }' +
-    'body.landing-mode .hero-slideshow h1, body.landing-mode .hero-slideshow h2, body.landing-mode .hero-slideshow p, body.landing-mode .hero-slideshow span, body.landing-mode .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 20px rgba(0,0,0,1) !important; }' +
-
-    /* 3. AI SECTION (Reimagine your career) - Light Gray Box */
-    'body.landing-mode .whyus-panel { background: #F7F9FA !important; border: 1px solid #E5E7EB !important; border-radius: 16px !important; padding: 40px !important; }' +
-    'body.landing-mode .whyus-title { color: #1C1D1F !important; }' +
-    'body.landing-mode .whyus-sub { color: #6A6F73 !important; }' +
-    'body.landing-mode .whyus-item { color: #1C1D1F !important; }' +
-    'body.landing-mode .whyus-check { background: #E0F2FE !important; color: #0284C7 !important; }' +
-    'body.landing-mode .whyus-cta { color: #7c3aed !important; font-weight: 700 !important; }' +
-    'body.landing-mode .whyus-price { color: #6A6F73 !important; }' +
-
-    /* 4. LIBRARY CARDS & COURSE CARDS */
-    'body.landing-mode .rc-card, body.landing-mode .library-card, body.landing-mode [class*="course-card"] { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; border-radius: 12px !important; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1) !important; }' +
-    'body.landing-mode .rc-card *, body.landing-mode .library-card *, body.landing-mode [class*="course-card"] * { color: #1C1D1F !important; }' +
-    'body.landing-mode .rc-card .text-gray-500, body.landing-mode .rc-card .text-gray-400 { color: #6A6F73 !important; }' +
-
-    /* 5. SIGN IN CARD (Single clean white card) */
-    'body.landing-mode .auth-wrap { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }' +
-    'body.landing-mode .auth-card { background: #FFFFFF !important; border: 1px solid #E5E7EB !important; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1) !important; border-radius: 16px !important; padding: 40px 30px !important; }' +
-    'body.landing-mode .auth-title, body.landing-mode .auth-sub, body.landing-mode .auth-label { color: #1C1D1F !important; }' +
-    'body.landing-mode .auth-input { background: #F7F9FA !important; border: 1px solid #D1D5DB !important; color: #1C1D1F !important; }' +
-    'body.landing-mode .auth-input:focus { border-color: #7c3aed !important; background: #FFFFFF !important; }' +
-
-    /* 6. AI CHAT MODAL (Dark mode, so it looks premium) */
-    'body.landing-mode #aiChatWidget, body.landing-mode .ai-chat-widget { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
-    'body.landing-mode #aiChatWidget *, body.landing-mode .ai-chat-widget * { color: #f3f4f6 !important; }';
-    
-  document.head.appendChild(style);
-})();
-// =================================================================
-
-// ==================== VISIBILITY FIX FOR AI CHAT, CTA, AND AUTH ====================
-(function() {
-  var style = document.createElement('style');
-  style.id = 'visibility-fix-2';
-  style.textContent = 
-    /* 1. AI CHAT WIDGET (Force white text on dark background) */
-    '#aiChatWidget, .ai-chat-widget { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
-    '#aiChatWidget *, .ai-chat-widget * { color: #f3f4f6 !important; text-shadow: none !important; }' +
-    '#aiChatWidget .message, .ai-chat-widget .message { background: rgba(30, 41, 59, 0.9) !important; color: #ffffff !important; }' +
-    
-    /* 2. "TRY OBLIXEL FOR BUSINESS" CTA (Force dark text) */
-    '.business-cta, [class*="business"] { color: #1C1D1F !important; }' +
-    '.business-cta h2, [class*="business"] h2 { color: #1C1D1F !important; }' +
-    '.business-cta p, [class*="business"] p { color: #6A6F73 !important; }' +
-
-    /* 3. SIGN IN / SIGN UP CARD (Add subtle background and strong border) */
-    'body.landing-mode .auth-card { background: #F9FAFB !important; border: 2px solid #E5E7EB !important; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important; }' +
-    'body.landing-mode .auth-card * { color: #1C1D1F !important; }' +
-    'body.landing-mode .auth-input { background: #FFFFFF !important; border: 1px solid #D1D5DB !important; }';
-    
-  document.head.appendChild(style);
-})();
-// ====================================================================
-
-// ==================== AI CHAT BUBBLE FORCE FIX ====================
-(function() {
-  var style = document.createElement('style');
-  style.id = 'ai-bubble-force-fix';
-  style.textContent = 
-    /* Target the specific AI chat bubble classes */
-    '#aiChatWidget .message, #aiChatWidget .message-content, #aiChatWidget .bg-white, #aiChatWidget .bg-gray-100, #aiChatWidget [class*="message"] {' +
+    /* BUT force message bubbles (the white boxes) to have black text */
+    '#aiChatWidget .message, #aiChatWidget [class*="message"], #aiChatWidget .message-content, #aiChatWidget .bg-white, #aiChatWidget .bg-gray-100, #aiChatWidget .prose, #aiChatWidget .ai-response, #aiChatWidget .bot-message, #aiChatWidget .assistant-message {' +
     '  background-color: #FFFFFF !important;' +
     '  color: #1C1D1F !important;' +
     '  border: 1px solid #E5E7EB !important;' +
     '  border-radius: 12px !important;' +
     '}' +
-    /* Force all children inside the bubble to be black */
-    '#aiChatWidget .message *, #aiChatWidget .message-content *, #aiChatWidget .bg-white *, #aiChatWidget .bg-gray-100 *, #aiChatWidget [class*="message"] * {' +
+    
+    /* Force ALL children inside the message bubble to be black */
+    '#aiChatWidget .message *, #aiChatWidget [class*="message"] *, #aiChatWidget .message-content *, #aiChatWidget .bg-white *, #aiChatWidget .bg-gray-100 *, #aiChatWidget .prose *, #aiChatWidget .ai-response *, #aiChatWidget .bot-message *, #aiChatWidget .assistant-message * {' +
     '  color: #1C1D1F !important;' +
     '  text-shadow: none !important;' +
-    '  font-weight: 500 !important;' +
-    '}';
-    
-  document.head.appendChild(style);
-  
-  // Also add an event listener to force it whenever the chat opens
-  document.addEventListener('click', function(e) {
-    if (e.target.closest('#aiChatButton') || e.target.closest('.ai-chat-pill')) {
-      setTimeout(function() {
-        var chat = document.getElementById('aiChatWidget');
-        if (chat) {
-          var bubbles = chat.querySelectorAll('.message, .message-content, .bg-white, .bg-gray-100, [class*="message"]');
-          bubbles.forEach(function(bubble) {
-            bubble.style.setProperty('background-color', '#FFFFFF', 'important');
-            bubble.style.setProperty('color', '#1C1D1F', 'important');
-            bubble.querySelectorAll('*').forEach(function(child) {
-              child.style.setProperty('color', '#1C1D1F', 'important');
-            });
-          });
-        }
-      }, 100); // Wait 100ms for the bubble to render
-    }
-  });
-})();
-// ====================================================================
-
-// ==================== AI CHAT AI-REPLY FIX ====================
-(function() {
-  var style = document.createElement('style');
-  style.id = 'ai-reply-fix';
-  style.textContent = 
-    /* 1. Force the entire chat body to be dark so AI replies are visible */
-    '#aiChatWidget .chat-body, #aiChatWidget .messages-container, #aiChatWidget .chat-messages, #aiChatWidget #aiChatMessages {' +
-    '  background-color: #0f172a !important;' +
     '}' +
     
-    /* 2. Force AI message bubbles to be dark with white text */
-    '#aiChatWidget .ai-message, #aiChatWidget .bot-message, #aiChatWidget .assistant-message, #aiChatWidget .message.ai, #aiChatWidget .message.bot, #aiChatWidget .ai-response {' +
-    '  background-color: #1e293b !important;' +
-    '  color: #ffffff !important;' +
-    '  border: 1px solid rgba(255, 255, 255, 0.1) !important;' +
-    '  border-radius: 12px !important;' +
-    '  padding: 12px 16px !important;' +
-    '  margin-bottom: 8px !important;' +
-    '}' +
-    
-    /* 3. Force all text inside the AI reply to be white */
-    '#aiChatWidget .ai-message *, #aiChatWidget .bot-message *, #aiChatWidget .assistant-message *, #aiChatWidget .message.ai *, #aiChatWidget .message.bot *, #aiChatWidget .ai-response * {' +
-    '  color: #ffffff !important;' +
-    '  text-shadow: none !important;' +
-    '}' +
-    
-    /* 4. Ensure the user message stays purple (or distinct) */
+    /* Force USER messages to be purple with white text */
     '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
     '  background-color: #7c3aed !important;' +
     '  color: #ffffff !important;' +
@@ -12106,4 +11872,42 @@ window.switchLibraryTab = function(tabId) {
     
   document.head.appendChild(style);
 })();
-// ====================================================================
+// ===========================================================
+
+// ==================== FINAL AI CHAT FIX ====================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'final-ai-chat-fix';
+  style.textContent = 
+    /* Force the AI chat widget background */
+    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
+    
+    /* Force ALL text to be white by default (for the header, input, etc.) */
+    '#aiChatWidget *, .ai-chat-widget *, [class*="ai-chat"] * { color: #f3f4f6 !important; text-shadow: none !important; }' +
+    
+    /* BUT force message bubbles (the white boxes) to have black text */
+    '#aiChatWidget .message, #aiChatWidget [class*="message"], #aiChatWidget .message-content, #aiChatWidget .bg-white, #aiChatWidget .bg-gray-100, #aiChatWidget .prose, #aiChatWidget .ai-response, #aiChatWidget .bot-message, #aiChatWidget .assistant-message {' +
+    '  background-color: #FFFFFF !important;' +
+    '  color: #1C1D1F !important;' +
+    '  border: 1px solid #E5E7EB !important;' +
+    '  border-radius: 12px !important;' +
+    '}' +
+    
+    /* Force ALL children inside the message bubble to be black */
+    '#aiChatWidget .message *, #aiChatWidget [class*="message"] *, #aiChatWidget .message-content *, #aiChatWidget .bg-white *, #aiChatWidget .bg-gray-100 *, #aiChatWidget .prose *, #aiChatWidget .ai-response *, #aiChatWidget .bot-message *, #aiChatWidget .assistant-message * {' +
+    '  color: #1C1D1F !important;' +
+    '  text-shadow: none !important;' +
+    '}' +
+    
+    /* Force USER messages to be purple with white text */
+    '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
+    '  background-color: #7c3aed !important;' +
+    '  color: #ffffff !important;' +
+    '}' +
+    '#aiChatWidget .user-message *, #aiChatWidget .sent-message *, #aiChatWidget .message.user * {' +
+    '  color: #ffffff !important;' +
+    '}';
+    
+  document.head.appendChild(style);
+})();
+// ===========================================================
