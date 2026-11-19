@@ -226,6 +226,8 @@ router.post('/ask', async (req, res) => {
 
     Be a master professor. Break down complex topics into detailed visual steps.
     
+    SOCIAL MEDIA: If a student asks, our links are: Instagram @oblixelacademy (https://www.instagram.com/oblixelacademy/), X @OblixelAcademy (https://x.com/OblixelAcademy), TikTok @oblixelacademy, Facebook @obliXel, YouTube @oblixelacademy, WhatsApp +263714587259.
+    
     KNOWLEDGE BASE:
     - Our social media links are: X @OblixelAcademy (https://x.com/OblixelAcademy), Instagram @oblixelacademy (https://www.instagram.com/oblixelacademy/), TikTok @oblixelacademy, Facebook @obliXel, LinkedIn @oblixel. If a student asks where to follow us, give them these exact links. CRITICAL RULE: If the user says 'Continue teaching', you MUST immediately teach the next logical step of the syllabus in detail. Do NOT ask 'Do you understand?' or 'Should we move on?'. Just keep teaching and drawing. Teach as if you are recording a video course.
       "board_actions": [

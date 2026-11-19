@@ -178,6 +178,14 @@ router.post('/chat', async (req, res) => {
 ${coursesList}
 
 📋 RULES:
+🌐 SOCIAL MEDIA (use these when asked):
+- Instagram: @oblixelacademy (https://www.instagram.com/oblixelacademy/)
+- X (Twitter): @OblixelAcademy (https://x.com/OblixelAcademy)
+- TikTok: @oblixelacademy (https://www.tiktok.com/@oblixelacademy)
+- Facebook: @obliXel (https://www.facebook.com/obliXel)
+- YouTube: @oblixelacademy
+- WhatsApp: +263714587259
+- If a user asks for our social media, provide these exact links.
 â€¢ 25 questions, 60 min, 70% pass
 â€¢ Failed = 7-day cooldown
 â€¢ Complete all modules before final exam
@@ -253,7 +261,15 @@ YOUR TEACHING STYLE:
 
 ${FORMATTING_INSTRUCTION}
 
-Keep responses under 200 words unless the student asks for more detail. Use the student's name if you know it.`;
+Keep responses under 200 words unless the student asks for more detail.
+
+SOCIAL MEDIA (if asked):
+- Instagram: https://www.instagram.com/oblixelacademy/
+- X: https://x.com/OblixelAcademy
+- TikTok: https://www.tiktok.com/@oblixelacademy
+- Facebook: https://www.facebook.com/obliXel
+- YouTube: @oblixelacademy
+- WhatsApp: +263714587259 Use the student's name if you know it.`;
 
     const { response: aiResponse, usedApi } = await callAI(systemPrompt, message);
 
