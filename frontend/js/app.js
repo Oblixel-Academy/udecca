@@ -1,4 +1,4 @@
-﻿// ==================== GLOBAL CLICK LOGGER ====================
+// ==================== GLOBAL CLICK LOGGER ====================
 document.addEventListener('click', function(e) {
   var el = e.target;
   var tag = el.tagName;
@@ -12062,3 +12062,34 @@ window.switchLibraryTab = function(tabId) {
   };
 })();
 // ==================== END DEBUG ====================
+
+// ======================== FINAL AI CHAT CSS ========================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'final-ai-chat-css';
+  style.textContent = 
+    /* Force ALL AI messages to have a dark background and white text */
+    '.flex.gap-2.mb-3 > div, [class*="ai-message"], [class*="bot-message"] {' +
+    '  background-color: #1e293b !important;' +
+    '  color: #ffffff !important;' +
+    '  padding: 12px 16px !important;' +
+    '  border-radius: 12px !important;' +
+    '  border: 1px solid rgba(255,255,255,0.1) !important;' +
+    '}' +
+    '.flex.gap-2.mb-3 > div *, [class*="ai-message"] *, [class*="bot-message"] * {' +
+    '  color: #ffffff !important;' +
+    '}' +
+    /* Force ALL user messages to be purple with white text */
+    '.flex.justify-end.mb-3 > div, [class*="user-message"], [class*="sent-message"] {' +
+    '  background-color: #7c3aed !important;' +
+    '  color: #ffffff !important;' +
+    '  padding: 12px 16px !important;' +
+    '  border-radius: 12px !important;' +
+    '}' +
+    '.flex.justify-end.mb-3 > div *, [class*="user-message"] *, [class*="sent-message"] * {' +
+    '  color: #ffffff !important;' +
+    '}';
+  document.head.appendChild(style);
+})();
+// ===================================================
+
