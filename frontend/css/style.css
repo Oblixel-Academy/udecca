@@ -3704,3 +3704,51 @@ form:has(input[type="password"]) {
 #aiChatModal #chatMessages .bg-gradient-to-r * {
   color: #FFFFFF !important;
 }
+
+/* ==================== LOGOUT BUTTON VISIBILITY ==================== */
+/* Make logout button visible on both white and dark backgrounds */
+
+/* On white theme (landing, login, register) — dark text */
+body.landing-mode #logout-btn,
+body.auth-mode #logout-btn {
+  color: #DC2626 !important;
+  background: #FEE2E2 !important;
+  border: 1px solid #FECACA !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+body.landing-mode #logout-btn:hover,
+body.auth-mode #logout-btn:hover {
+  background: #FECACA !important;
+  color: #991B1B !important;
+}
+
+/* On dark theme (dashboard, library, admin) — red text on subtle bg */
+body:not(.landing-mode):not(.auth-mode) #logout-btn {
+  color: #F87171 !important;
+  background: rgba(239,68,68,0.1) !important;
+  border: 1px solid rgba(239,68,68,0.3) !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+body:not(.landing-mode):not(.auth-mode) #logout-btn:hover {
+  background: rgba(239,68,68,0.2) !important;
+  color: #FCA5A5 !important;
+}
+
+/* Mobile logout — ensure visible */
+#mobileLogoutBtn {
+  color: #F87171 !important;
+}
+
+#mobileLogoutBtn:hover {
+  background: rgba(239,68,68,0.1) !important;
+}
