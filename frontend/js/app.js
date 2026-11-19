@@ -33,25 +33,8 @@ console.log('%c✅ Click Logger Attached', 'color: lime; font-weight: bold;');
   var bannerEl = null;
 
   function showOfflineBanner() {
-    if (bannerEl) return;
-    bannerEl = document.createElement('div');
-    bannerEl.id = 'offlineBanner';
-    bannerEl.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#ef4444;color:#fff;padding:12px;text-align:center;font-weight:700;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:opacity 0.3s;';
-    bannerEl.innerHTML = '<i class="fa-solid fa-wifi" style="margin-right:8px;"></i> No internet connection. Checking...';
-    document.body.appendChild(bannerEl);
-    
-    // Aggressive polling every 2 seconds
-    if (!pingInterval) {
-      pingInterval = setInterval(function() {
-        fetch('/favicon.ico?_=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
-          .then(function(res) {
-            if (res.ok || res.status === 200) {
-              hideOfflineBanner();
-            }
-          })
-          .catch(function() {});
-      }, 2000);
-    }
+    // DISABLED: offline banner removed per user request
+    return;
   }
 
   function hideOfflineBanner() {
@@ -65,7 +48,7 @@ console.log('%c✅ Click Logger Attached', 'color: lime; font-weight: bold;');
       clearInterval(pingInterval);
       pingInterval = null;
     }
-    if (typeof showToast === 'function') showToast('✅ Back online', 'success');
+    // Back online toast removed
   }
 
   window.addEventListener('offline', showOfflineBanner);
