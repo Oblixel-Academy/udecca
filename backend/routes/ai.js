@@ -17,7 +17,7 @@ function formatAIResponse(text) {
   return formatted.trim();
 }
 
-router.post('/chat', authenticate, async (req, res) => {
+router.post('/chat', async (req, res) => {
   try {
     const { message } = req.body;
     const cleanMessage = message ? message.trim().toLowerCase() : '';
