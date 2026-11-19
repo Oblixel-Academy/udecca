@@ -1,65 +1,59 @@
-﻿/* ==================== LANDING PAGE WHITE THEME (Udemy-style) ==================== */
-/* Only applies when body has .landing-mode class */
+﻿/* ========================================================= */
+/* ================= UDEMY-STYLE WHITE THEME =============== */
+/* ========================================================= */
 
-body.landing-mode {
-  background: #FFFFFF !important;
-  color: #1C1D1F !important;
-}
-
-body.landing-mode #app-root {
-  background: #FFFFFF !important;
-  color: #1C1D1F !important;
-}
-
+/* 1. Global Background */
+body.landing-mode, 
+body.landing-mode #app-root, 
 body.landing-mode main {
   background: #FFFFFF !important;
+  color: #1C1D1F !important;
 }
 
-/* NAVBAR */
-body.landing-mode nav,
-body.landing-mode header,
-body.landing-mode #navbar {
+/* 2. HERO SECTION (Keep it dark so white text pops) */
+body.landing-mode .hero-slideshow .hero-overlay {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(15, 25, 45, 0.75) 100%) !important;
+}
+body.landing-mode .hero-slideshow h1,
+body.landing-mode .hero-slideshow h2,
+body.landing-mode .hero-slideshow p,
+body.landing-mode .hero-slideshow span,
+body.landing-mode .hero-slideshow div {
+  color: #FFFFFF !important;
+  text-shadow: 0 4px 20px rgba(0,0,0,1) !important;
+}
+body.landing-mode .hero-slideshow .text-cyan-400 { color: #22d3ee !important; }
+body.landing-mode .hero-slideshow .gradient-text {
+  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* 3. NAVBAR */
+body.landing-mode nav, 
+body.landing-mode header {
   background: #FFFFFF !important;
   border-bottom: 1px solid #E5E7EB !important;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
 }
-
-body.landing-mode nav a,
+body.landing-mode nav a, 
 body.landing-mode nav span,
 body.landing-mode header a,
 body.landing-mode header span,
 body.landing-mode #navbarLogo,
 body.landing-mode #navbarLogo * {
   color: #1C1D1F !important;
-  fill: #1C1D1F !important;
 }
-
-body.landing-mode nav button,
-body.landing-mode header button {
+body.landing-mode nav i {
   color: #1C1D1F !important;
 }
 
-body.landing-mode nav i,
-body.landing-mode header i {
-  color: #1C1D1F !important;
-}
-
-/* HEADINGS */
+/* 4. HEADINGS & BODY TEXT */
 body.landing-mode h1,
 body.landing-mode h2,
 body.landing-mode h3,
-body.landing-mode h4,
-body.landing-mode h5 {
+body.landing-mode h4 {
   color: #1C1D1F !important;
 }
-
-body.landing-mode h1 span,
-body.landing-mode h2 span,
-body.landing-mode h3 span {
-  color: inherit !important;
-}
-
-/* BODY TEXT */
 body.landing-mode p,
 body.landing-mode .text-gray-300,
 body.landing-mode .text-gray-400,
@@ -67,174 +61,93 @@ body.landing-mode .text-gray-500 {
   color: #6A6F73 !important;
 }
 
-/* Gradient text — keep purple/cyan */
-body.landing-mode .gradient-text,
-body.landing-mode .gradient-text * {
-  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  background-clip: text !important;
-}
-
-/* GLASS CARDS → WHITE CARDS */
-body.landing-mode .glass {
-  background: #FFFFFF !important;
-  border: 1px solid #E5E7EB !important;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
-  color: #1C1D1F !important;
-}
-
-body.landing-mode .glass * {
-  color: #1C1D1F !important;
-}
-
-/* COURSE CARDS */
-body.landing-mode .course-card,
+/* 5. LIBRARY / COURSE CARDS (Udemy Style) */
+body.landing-mode .glass,
+body.landing-mode .rc-card,
 body.landing-mode [class*="course-card"] {
   background: #FFFFFF !important;
   border: 1px solid #E5E7EB !important;
-  color: #1C1D1F !important;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
-}
-
-body.landing-mode .course-card:hover {
-  border-color: #7c3aed !important;
-  box-shadow: 0 8px 24px rgba(124,58,237,0.15) !important;
-}
-
-body.landing-mode .course-card h3,
-body.landing-mode .course-card h2,
-body.landing-mode .course-card p,
-body.landing-mode .course-card span,
-body.landing-mode .course-card div {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  border-radius: 12px !important;
   color: #1C1D1F !important;
 }
-
-body.landing-mode .course-card .text-gray-400,
-body.landing-mode .course-card .text-gray-500 {
+body.landing-mode .glass *,
+body.landing-mode .rc-card *,
+body.landing-mode [class*="course-card"] * {
+  color: #1C1D1F !important;
+}
+body.landing-mode .rc-card .text-gray-400,
+body.landing-mode .rc-card .text-gray-500 {
   color: #6A6F73 !important;
 }
 
-/* HERO SECTION */
-body.landing-mode .hero,
-body.landing-mode [class*="hero-section"] {
-  background: #FFFFFF !important;
-}
-
-body.landing-mode .hero-overlay {
-  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.7) 100%) !important;
-}
-
-body.landing-mode .hero h1,
-body.landing-mode .hero h2,
-body.landing-mode .hero .hero-title {
-  color: #1C1D1F !important;
-  text-shadow: 0 2px 16px rgba(255,255,255,0.9) !important;
-}
-
-body.landing-mode .hero p {
-  color: #6A6F73 !important;
-  text-shadow: 0 1px 8px rgba(255,255,255,0.9) !important;
-}
-
-body.landing-mode .hero-stat-number,
-body.landing-mode .hero-stat-label,
-body.landing-mode [class*="stat"] {
-  color: #1C1D1F !important;
-}
-
-/* LIBRARY SECTION ON LANDING */
-body.landing-mode #obliXelLibrary {
-  background: #FFFFFF !important;
-  border-top: 1px solid #E5E7EB !important;
-  border-bottom: 1px solid #E5E7EB !important;
-}
-
-body.landing-mode #obliXelLibrary h2 {
-  color: #1C1D1F !important;
-}
-
-body.landing-mode #obliXelLibrary p {
-  color: #6A6F73 !important;
-}
-
-body.landing-mode #obliXelLibrary > div > div > div {
-  background: #FFFFFF !important;
-  border: 1px solid #E5E7EB !important;
-}
-
-/* MARQUEE */
-body.landing-mode .marquee {
+/* 6. AI SECTION ("Reimagine your career") */
+body.landing-mode .whyus-panel {
   background: #F7F9FA !important;
   border: 1px solid #E5E7EB !important;
+  border-radius: 16px !important;
 }
-
-body.landing-mode .marquee span,
-body.landing-mode .marquee div {
+body.landing-mode .whyus-title,
+body.landing-mode .whyus-sub,
+body.landing-mode .whyus-item {
   color: #1C1D1F !important;
 }
-
-/* FOOTER */
-body.landing-mode footer {
-  background: #F7F9FA !important;
-  border-top: 1px solid #E5E7EB !important;
+body.landing-mode .whyus-check {
+  background: #E0F2FE !important;
+  color: #0284C7 !important;
 }
 
-body.landing-mode footer * {
-  color: #6A6F73 !important;
-}
-
-body.landing-mode footer a:hover {
-  color: #7c3aed !important;
-}
-
-/* BUTTONS */
-body.landing-mode button.glass {
+/* 7. AUTH CARD (Sign In) */
+body.landing-mode .auth-wrap,
+body.landing-mode .auth-card {
   background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 16px !important;
+}
+body.landing-mode .auth-title,
+body.landing-mode .auth-sub,
+body.landing-mode .auth-label {
+  color: #1C1D1F !important;
+}
+body.landing-mode .auth-input {
+  background: #F7F9FA !important;
   border: 1px solid #D1D5DB !important;
   color: #1C1D1F !important;
 }
+body.landing-mode .auth-input::placeholder {
+  color: #9CA3AF !important;
+}
+body.landing-mode .auth-input:focus {
+  border-color: #7c3aed !important;
+  background: #FFFFFF !important;
+  outline: none !important;
+}
 
-body.landing-mode button.glass * {
+/* 8. AI CHAT MODAL */
+body.landing-mode #aiChatWidget,
+body.landing-mode .ai-chat-widget,
+body.landing-mode [class*="chat-widget"] {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+body.landing-mode #aiChatWidget *,
+body.landing-mode .ai-chat-widget * {
   color: #1C1D1F !important;
 }
-
-body.landing-mode button.glass:hover {
+body.landing-mode #aiChatWidget .message,
+body.landing-mode .ai-chat-widget .message {
   background: #F7F9FA !important;
-  border-color: #7c3aed !important;
-}
-
-/* Keep gradient buttons colored */
-body.landing-mode [class*="bg-gradient"],
-body.landing-mode [class*="bg-gradient"] * {
-  color: #FFFFFF !important;
-}
-
-/* SKELETON ON LANDING */
-body.landing-mode .skeleton,
-body.landing-mode .skeleton-hero,
-body.landing-mode .skeleton-card-img {
-  background: linear-gradient(90deg, #F7F9FA 25%, #E5E7EB 50%, #F7F9FA 75%) !important;
-  background-size: 200% 100% !important;
-  animation: shimmer 1.5s infinite !important;
-}
-
-body.landing-mode .skeleton-card {
-  background: #FFFFFF !important;
   border: 1px solid #E5E7EB !important;
 }
 
-/* Smooth transition */
-body {
-  transition: background 0.15s ease, color 0.15s ease;
+/* 9. FOOTER */
+body.landing-mode footer {
+  background: #F7F9FA !important;
+  border-top: 1px solid #E5E7EB !important;
+  color: #6A6F73 !important;
 }
-/* ==================== DARK HERO OVERRIDE ==================== */
-.hero-slideshow .hero-overlay {
-  background: linear-gradient(135deg, rgba(5, 10, 20, 0.85) 0%, rgba(15, 25, 45, 0.75) 50%, rgba(5, 10, 20, 0.85) 100%) !important;
-}
-.hero-slideshow h1,
-.hero-slideshow h2,
-.hero-slideshow p {
-  color: #ffffff !important;
-  text-shadow: 0 2px 15px rgba(0,0,0,0.9) !important;
+body.landing-mode footer * {
+  color: #6A6F73 !important;
 }
