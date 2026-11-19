@@ -179,6 +179,19 @@
       } catch (e) {}
     })();
   </script>
+<style>
+  html, body { background-color: #FFFFFF !important; color: #1C1D1F !important; }
+  #app-root { background-color: #FFFFFF !important; min-height: 100vh; }
+</style>
+<script>
+  // Force white immediately to stop the black flash
+  document.documentElement.style.background = '#FFFFFF';
+  document.documentElement.style.color = '#1C1D1F';
+  
+  // Preload the first hero image so it's instant
+  var heroPreload = new Image();
+  heroPreload.src = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80'; // Replace with your actual first hero image URL
+</script>
 </head>
 <body style="background:#FFFFFF !important; color:#1C1D1F !important; margin:0;">
 

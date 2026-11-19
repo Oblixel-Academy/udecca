@@ -1,3 +1,12 @@
+// Fade out the initial skeleton
+function fadeOutSkeleton() {
+  var skel = document.getElementById('initialWhiteSkeleton');
+  if (skel) {
+    skel.style.transition = 'opacity 0.4s ease';
+    skel.style.opacity = '0';
+    setTimeout(function() { skel.remove(); }, 400);
+  }
+}
 // ==================== GLOBAL CLICK LOGGER ====================
 document.addEventListener('click', function(e) {
   var el = e.target;
@@ -368,7 +377,7 @@ function logout() {
   document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
-  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
+  if (typeof fadeOutSkeleton === 'function') fadeOutSkeleton();
   showToast('Logged out successfully', 'success');
 }
 
@@ -1544,7 +1553,7 @@ function renderCategoryPage(tileId, levelFilter) {
   document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
-  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove(); return; }
+  if (typeof fadeOutSkeleton === 'function') fadeOutSkeleton(); return; }
 
   try { if (typeof window.__stopHeroSlideshow__ === 'function') window.__stopHeroSlideshow(); } catch(e) {}
 
@@ -3009,7 +3018,7 @@ function renderLogin() {
   document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
-  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
+  if (typeof fadeOutSkeleton === 'function') fadeOutSkeleton();
         setTimeout(() => {
           if (typeof window.handleEnrollClick === 'function') window.handleEnrollClick(__ret.courseId);
         }, 250);
