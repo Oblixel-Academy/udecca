@@ -363,7 +363,10 @@ function logout() {
   aiWidgetActive = false;
   updateAuthUI();
   updateNavbarStyle();
+  document.body.classList.add('landing-mode');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
+  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
   showToast('Logged out successfully', 'success');
 }
 
@@ -1012,7 +1015,7 @@ function renderPage(page) {
     document.body.classList.remove('landing-mode');
     document.body.style.setProperty('background', '#050816', 'important');
     document.body.style.setProperty('color', '#FFFFFF', 'important');
-    document.documentElement.style.setProperty('background', '#050816', 'important');
+    document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
     if (document.getElementById('app-root')) {
       document.getElementById('app-root').style.setProperty('background', '#050816', 'important');
     }
@@ -1534,7 +1537,10 @@ function __countCoursesInCategory__(tileId) {
 
 function renderCategoryPage(tileId, levelFilter) {
   var tile = __categoryTileMap__[tileId];
-  if (!tile) { renderPage('landing'); return; }
+  if (!tile) { document.body.classList.add('landing-mode');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+  renderPage('landing');
+  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove(); return; }
 
   try { if (typeof window.__stopHeroSlideshow__ === 'function') window.__stopHeroSlideshow(); } catch(e) {}
 
@@ -2994,7 +3000,10 @@ function renderLogin() {
       const __ret = __consumeReturnTo__();
       if (__ret && __ret.action === 'enroll' && __ret.courseId) {
         console.log('[RETURN-TO] resuming enroll for', __ret.courseId);
-        renderPage('landing');
+        document.body.classList.add('landing-mode');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+  renderPage('landing');
+  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
         setTimeout(() => {
           if (typeof window.handleEnrollClick === 'function') window.handleEnrollClick(__ret.courseId);
         }, 250);
@@ -11211,7 +11220,7 @@ async function renderLibraryPage() {
   document.body.classList.remove('landing-mode');
   document.body.style.setProperty('background', '#050816', 'important');
   document.body.style.setProperty('color', '#FFFFFF', 'important');
-  document.documentElement.style.setProperty('background', '#050816', 'important');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   var _rootForDark = document.getElementById('app-root');
   if (_rootForDark) {
     _rootForDark.style.setProperty('background', '#050816', 'important');

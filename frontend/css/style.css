@@ -3792,3 +3792,49 @@ body:not(.landing-mode):not(.auth-mode) #logout-btn:hover {
   border-radius: 16px !important;
   box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4) !important;
 }
+
+/* ==================== WHITE SKELETON LOADERS ==================== */
+@keyframes shimmerWhite {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-white {
+  background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+  background-size: 200% 100%;
+  animation: shimmerWhite 1.5s infinite;
+  border-radius: 8px;
+}
+
+.skeleton-white-text { height: 16px; margin-bottom: 8px; border-radius: 4px; }
+.skeleton-white-text.lg { height: 32px; margin-bottom: 12px; }
+.skeleton-white-text.sm { height: 12px; width: 60%; }
+
+.skeleton-white-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.skeleton-white-card-img {
+  height: 200px;
+  background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+  background-size: 200% 100%;
+  animation: shimmerWhite 1.5s infinite;
+}
+.skeleton-white-card-body { padding: 16px; }
+
+.skeleton-white-hero {
+  height: 400px;
+  border-radius: 24px;
+  margin-bottom: 32px;
+  background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+  background-size: 200% 100%;
+  animation: shimmerWhite 1.5s infinite;
+}
+
+.skeleton-white-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
