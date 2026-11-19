@@ -3045,3 +3045,31 @@ body:not(.landing-mode) .skeleton-card {
   background: #0f172a !important;
   border: 1px solid rgba(255,255,255,0.08) !important;
 }
+
+/* ==================== HERO FULL-BLEED (no side gaps) ==================== */
+body.landing-mode .hero-slideshow {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(-50vw + 50%) !important;
+  margin-right: calc(-50vw + 50%) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* Also make sure the parent containers don't constrain it */
+body.landing-mode #app-root > div,
+body.landing-mode #app-root > div > div {
+  max-width: 100vw !important;
+}
+
+/* Remove horizontal padding on app-root in landing mode ONLY */
+body.landing-mode #app-root {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* But keep padding for non-hero sections inside landing */
+body.landing-mode #app-root .hero-slideshow ~ section {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
