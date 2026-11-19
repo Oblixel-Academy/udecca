@@ -11820,3 +11820,35 @@ window.switchLibraryTab = function(tabId) {
     }
   }
 };
+// ==================== THE ULTIMATE VISIBILITY FIX ====================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'ultimate-visibility-fix';
+  style.textContent = 
+    '/* --- 1. HERO SECTION --- */' +
+    '.hero-slideshow .hero-overlay { background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(10, 15, 30, 0.85) 100%) !important; }' +
+    '.hero-slideshow h1, .hero-slideshow h2, .hero-slideshow p, .hero-slideshow span, .hero-slideshow div { color: #ffffff !important; text-shadow: 0 4px 15px rgba(0, 0, 0, 1) !important; }' +
+    '.hero-slideshow .text-cyan-400 { color: #22d3ee !important; }' +
+    '.hero-slideshow .gradient-text { background: linear-gradient(135deg, #22d3ee, #a855f7) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }' +
+
+    '/* --- 2. AI SECTION --- */' +
+    '.whyus-panel { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 24px !important; padding: 40px !important; }' +
+    '.whyus-title, .whyus-sub, .whyus-item, .whyus-list { color: #ffffff !important; }' +
+    '.whyus-check { background: rgba(34, 211, 238, 0.2) !important; color: #22d3ee !important; }' +
+
+    '/* --- 3. SIGN IN CARD --- */' +
+    '.auth-wrap, .auth-card { background: rgba(15, 23, 42, 0.92) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 16px !important; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8) !important; padding: 40px 30px !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; }' +
+    '.auth-title, .auth-sub, .auth-label { color: #ffffff !important; }' +
+    '.auth-input { background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; color: #ffffff !important; }' +
+    '.auth-input::placeholder { color: #94a3b8 !important; }' +
+    '.auth-input:focus { border-color: #22d3ee !important; outline: none !important; background: rgba(0,0,0,0.7) !important; }' +
+    '.auth-back { color: #22d3ee !important; }' +
+
+    '/* --- 4. AI CHAT MODAL --- */' +
+    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"], [class*="chat-modal"], [class*="chat-widget"] { background: #1e293b !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; }' +
+    '#aiChatWidget *, .ai-chat-widget * { color: #f3f4f6 !important; text-shadow: none !important; }' +
+    '#aiChatWidget .message, .ai-chat-widget .message, [class*="message"] { background: rgba(30, 41, 59, 0.9) !important; color: #ffffff !important; }';
+    
+  document.head.appendChild(style);
+})();
+// ====================================================================
