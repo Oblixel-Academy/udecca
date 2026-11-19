@@ -228,3 +228,13 @@ body.landing-mode .skeleton-card {
 body {
   transition: background 0.15s ease, color 0.15s ease;
 }
+/* ==================== DARK HERO OVERRIDE ==================== */
+.hero-slideshow .hero-overlay {
+  background: linear-gradient(135deg, rgba(5, 10, 20, 0.85) 0%, rgba(15, 25, 45, 0.75) 50%, rgba(5, 10, 20, 0.85) 100%) !important;
+}
+.hero-slideshow h1,
+.hero-slideshow h2,
+.hero-slideshow p {
+  color: #ffffff !important;
+  text-shadow: 0 2px 15px rgba(0,0,0,0.9) !important;
+}
