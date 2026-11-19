@@ -26,36 +26,24 @@ function getAIConfig() {
 }
 
 // ==================== FORMAT RESPONSE HELPER ====================
+const express = require('express');
+// (Other requires omitted for brevity, but the script will only replace the function)
+
 function formatAIResponse(text) {
-  if (!text) return text;
-
+  if (!text) return '';
   let formatted = text;
-
-  // Ensure double newlines before headings (lines that look like titles)
   formatted = formatted.replace(/\n([A-Z][A-Za-z\s]{2,40})\n/g, '\n\n$1\n');
-
-  // Convert markdown bullets to â€¢ if not already
-  formatted = formatted.replace(/^[-*]\s/gm, 'â€¢ ');
+  formatted = formatted.replace(/^[-*]\s/gm, '- ');
   formatted = formatted.replace(/^(\d+)\.\s/gm, '$1. ');
-
-  // Ensure line breaks between sections
   formatted = formatted.replace(/([.!?])\s+(?=[A-Z])/g, '$1\n\n');
-
-  // Remove any markdown symbols
   formatted = formatted.replace(/\*\*/g, '');
   formatted = formatted.replace(/^###\s/gm, '');
   formatted = formatted.replace(/^##\s/gm, '');
   formatted = formatted.replace(/^#\s/gm, '');
-
-  // Ensure bullets have proper spacing
-  formatted = formatted.replace(/â€¢/g, '\nâ€¢');
-  formatted = formatted.replace(/^\nâ€¢/, 'â€¢'); // Remove leading newline before first bullet
-
-  // Clean up excessive newlines
   formatted = formatted.replace(/\n{3,}/g, '\n\n');
-
   return formatted.trim();
 }
+
 
 // ==================== CALL AI WITH DUAL PROVIDER ====================
 async function callAI(systemPrompt, userMessage, history = []) {
