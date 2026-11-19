@@ -11891,3 +11891,34 @@ window.switchLibraryTab = function(tabId) {
   document.head.appendChild(style);
 })();
 // ====================================================================
+
+// ==================== TARGETED FIX FOR AI SECTION & AUTH ====================
+(function() {
+  var style = document.createElement('style');
+  style.id = 'targeted-fix-ai-auth';
+  style.textContent = 
+    /* --- 1. AI SECTION (Whyus Panel) --- */
+    '.whyus-panel { background: rgba(30, 41, 59, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; border-radius: 16px !important; padding: 40px !important; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important; }' +
+    '.whyus-title { color: #ffffff !important; }' +
+    '.whyus-sub { color: #cbd5e1 !important; }' +
+    '.whyus-item { color: #f8fafc !important; }' +
+    '.whyus-check { background: rgba(34, 211, 238, 0.2) !important; color: #22d3ee !important; }' +
+    '.whyus-cta { color: #22d3ee !important; font-weight: 700 !important; display: inline-block !important; margin-top: 15px !important; }' +
+    '.whyus-price { color: #94a3b8 !important; font-size: 0.9em !important; margin-top: 5px !important; }' +
+
+    /* --- 2. EXPLORE CERTIFICATIONS (Specific target) --- */
+    '.whyus-cta, .whyus-price { color: #ffffff !important; text-shadow: 0 2px 10px rgba(0,0,0,0.5) !important; }' +
+    '.whyus-cta { color: #22d3ee !important; }' +
+
+    /* --- 3. SIGN IN CARD (Single Card Fix) --- */
+    '.auth-wrap { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }' +
+    '.auth-card { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 16px !important; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8) !important; padding: 40px 30px !important; }' +
+    '.auth-title, .auth-sub, .auth-label { color: #ffffff !important; }' +
+    '.auth-input { background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; color: #ffffff !important; }' +
+    '.auth-input::placeholder { color: #94a3b8 !important; }' +
+    '.auth-input:focus { border-color: #22d3ee !important; outline: none !important; background: rgba(0,0,0,0.7) !important; }' +
+    '.auth-back { color: #22d3ee !important; }';
+    
+  document.head.appendChild(style);
+})();
+// ====================================================================
