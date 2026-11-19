@@ -2502,7 +2502,7 @@ if (document.getElementById('hero-slideshow-css')) return;
 function renderLibrarySection() {
   const allBooks = libraryBooksData || [];
   if (allBooks.length === 0) return '';
-  const books = allBooks.slice(0, 5); // Show only 5 on landing
+  const books = allBooks.slice(0, 8); // Show 8 on landing
 
   // Dark background wrapper
   var h = '<section id="obliXelLibrary" style="padding:60px 0;">';
