@@ -3892,3 +3892,16 @@ body {
   from { transform: translateY(100px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* ==================== HERO TOP SPACING ==================== */
+/* Push hero section down from the navbar */
+body.landing-mode .hero-slideshow {
+  margin-top: 60px !important;
+}
+
+/* On mobile, use smaller gap (navbar is shorter) */
+@media (max-width: 768px) {
+  body.landing-mode .hero-slideshow {
+    margin-top: 40px !important;
+  }
+}
