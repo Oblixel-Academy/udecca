@@ -67,6 +67,7 @@ app.use('/api/certificates', require('./routes/certificates'));
 app.use('/api/ai', require('./routes/ai'));
 app.use('/api/tutor', require('./routes/tutor'));
 app.use('/api/user', require('./routes/user'));
+app.use('/api/python-course', require('./routes/python-course'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/community', require('./routes/community'));
 app.use('/api', require('./routes/verify'));
