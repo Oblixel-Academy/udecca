@@ -3838,3 +3838,57 @@ body:not(.landing-mode):not(.auth-mode) #logout-btn:hover {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 24px;
 }
+
+/* ==================== FORCE PURE WHITE BACKGROUND ==================== */
+html, body, #app-root {
+  background-color: #FFFFFF !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  overflow-x: hidden !important;
+}
+/* Remove dark theme defaults */
+body {
+  color: #1C1D1F !important;
+}
+
+/* ==================== TOAST VISIBILITY FIX ==================== */
+/* Force white text on dark toast background */
+.toast-msg {
+  background: #1e293b !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4) !important;
+  padding: 14px 20px !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.toast-msg * {
+  color: #FFFFFF !important;
+}
+
+/* Icon colors */
+.toast-msg .text-green-400,
+.toast-msg .text-green-500 { color: #10b981 !important; }
+.toast-msg .text-red-400,
+.toast-msg .text-red-500 { color: #ef4444 !important; }
+.toast-msg .text-yellow-400,
+.toast-msg .text-yellow-500 { color: #fbbf24 !important; }
+.toast-msg .text-cyan-400,
+.toast-msg .text-cyan-500 { color: #06b6d4 !important; }
+
+/* Animation */
+.toast-msg {
+  animation: toastSlideIn 0.3s ease-out !important;
+}
+
+@keyframes toastSlideIn {
+  from { transform: translateY(100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
