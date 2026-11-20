@@ -1,12 +1,3 @@
-// Fade out the initial skeleton
-function fadeOutSkeleton() {
-  var skel = document.getElementById('initialWhiteSkeleton');
-  if (skel) {
-    skel.style.transition = 'opacity 0.4s ease';
-    skel.style.opacity = '0';
-    setTimeout(function() { skel.remove(); }, 400);
-  }
-}
 // ==================== GLOBAL CLICK LOGGER ====================
 document.addEventListener('click', function(e) {
   var el = e.target;
@@ -377,7 +368,7 @@ function logout() {
   document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
-  if (typeof fadeOutSkeleton === 'function') fadeOutSkeleton();
+  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
   showToast('Logged out successfully', 'success');
 }
 
@@ -1553,7 +1544,7 @@ function renderCategoryPage(tileId, levelFilter) {
   document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
-  if (typeof fadeOutSkeleton === 'function') fadeOutSkeleton(); return; }
+  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove(); return; }
 
   try { if (typeof window.__stopHeroSlideshow__ === 'function') window.__stopHeroSlideshow(); } catch(e) {}
 
@@ -3018,7 +3009,7 @@ function renderLogin() {
   document.body.classList.add('landing-mode');
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
   renderPage('landing');
-  if (typeof fadeOutSkeleton === 'function') fadeOutSkeleton();
+  var skel = document.getElementById('initialWhiteSkeleton'); if (skel) skel.remove();
         setTimeout(() => {
           if (typeof window.handleEnrollClick === 'function') window.handleEnrollClick(__ret.courseId);
         }, 250);
@@ -11089,14 +11080,15 @@ async function __obliXelBoot__() {
 }
 
 if (document.readyState === 'loading') {
-  // ==================== INITIAL WHITE SKELETON ====================
+  
+// ==================== SAFE WHITE SKELETON ====================
 document.addEventListener('DOMContentLoaded', function() {
   var root = document.getElementById('app-root');
   if (root && root.innerHTML.trim() === '') {
-    root.innerHTML = '<div style="background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0;" id="initialWhiteSkeleton"><div class="skeleton-white skeleton-white-hero" style="width:100vw; height:60vh; min-height:400px; border-radius:0; margin:0;"></div><div style="padding: 40px 20px; max-width:1200px; margin:0 auto;"><div class="skeleton-white skeleton-white-text lg" style="width:40%; margin-bottom:16px;"></div><div class="skeleton-white skeleton-white-text sm" style="width:20%; margin-bottom:32px;"></div><div class="skeleton-white-grid"><div class="skeleton-white-card"><div class="skeleton-white-card-img"></div><div class="skeleton-white-card-body"><div class="skeleton-white-text lg"></div><div class="skeleton-white-text sm"></div></div></div><div class="skeleton-white-card"><div class="skeleton-white-card-img"></div><div class="skeleton-white-card-body"><div class="skeleton-white-text lg"></div><div class="skeleton-white-text sm"></div></div></div><div class="skeleton-white-card"><div class="skeleton-white-card-img"></div><div class="skeleton-white-card-body"><div class="skeleton-white-text lg"></div><div class="skeleton-white-text sm"></div></div></div></div></div></div>';
+    root.innerHTML = "\u003cdiv style=\"background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0; overflow-x:hidden;\" id=\"initialWhiteSkeleton\"\u003e\n  \u003cstyle\u003e\n    #mainNavbar { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; }\n    #mainNavbar *, #mainNavbar a, #mainNavbar span, #mainNavbar button { color: #1C1D1F !important; }\n    #navbarLogo { display: flex !important; }\n  \u003c/style\u003e\n  \u003cdiv style=\"width:100vw; min-height:80vh; background:#F3F4F6; display:flex; align-items:center; padding-top: 80px;\"\u003e\n    \u003cdiv style=\"max-width:1280px; margin:0 auto; width:100%; padding:0 24px;\"\u003e\n      \u003cdiv class=\"skeleton-white\" style=\"height:16px; width:250px; margin-bottom:24px; border-radius:4px;\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"skeleton-white\" style=\"height:64px; width:60%; margin-bottom:16px; border-radius:8px;\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"skeleton-white\" style=\"height:64px; width:45%; margin-bottom:24px; border-radius:8px;\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"skeleton-white\" style=\"height:20px; width:70%; margin-bottom:12px; border-radius:4px;\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"skeleton-white\" style=\"height:20px; width:50%; margin-bottom:40px; border-radius:4px;\"\u003e\u003c/div\u003e\n      \u003cdiv style=\"display:flex; gap:16px; margin-bottom:48px;\"\u003e\n        \u003cdiv class=\"skeleton-white\" style=\"height:48px; width:160px; border-radius:12px;\"\u003e\u003c/div\u003e\n        \u003cdiv class=\"skeleton-white\" style=\"height:48px; width:120px; border-radius:12px;\"\u003e\u003c/div\u003e\n      \u003c/div\u003e\n      \u003cdiv style=\"display:grid; grid-template-columns: repeat(4, 1fr); gap:32px; max-width:600px;\"\u003e\n        \u003cdiv\u003e\u003cdiv class=\"skeleton-white\" style=\"height:32px; width:80%; margin-bottom:8px; border-radius:4px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white\" style=\"height:14px; width:50%; border-radius:4px;\"\u003e\u003c/div\u003e\u003c/div\u003e\n        \u003cdiv\u003e\u003cdiv class=\"skeleton-white\" style=\"height:32px; width:80%; margin-bottom:8px; border-radius:4px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white\" style=\"height:14px; width:50%; border-radius:4px;\"\u003e\u003c/div\u003e\u003c/div\u003e\n        \u003cdiv\u003e\u003cdiv class=\"skeleton-white\" style=\"height:32px; width:80%; margin-bottom:8px; border-radius:4px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white\" style=\"height:14px; width:50%; border-radius:4px;\"\u003e\u003c/div\u003e\u003c/div\u003e\n        \u003cdiv\u003e\u003cdiv class=\"skeleton-white\" style=\"height:32px; width:80%; margin-bottom:8px; border-radius:4px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white\" style=\"height:14px; width:50%; border-radius:4px;\"\u003e\u003c/div\u003e\u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv style=\"max-width:1280px; margin:0 auto; padding: 64px 24px;\"\u003e\n    \u003cdiv style=\"text-align:center; margin-bottom:48px;\"\u003e\n      \u003cdiv class=\"skeleton-white\" style=\"height:40px; width:400px; margin:0 auto 16px; border-radius:8px;\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"skeleton-white\" style=\"height:20px; width:300px; margin:0 auto; border-radius:4px;\"\u003e\u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:32px;\"\u003e\n      \u003cdiv class=\"skeleton-white-card\"\u003e\u003cdiv class=\"skeleton-white-card-img\" style=\"height:200px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white-card-body\" style=\"padding:24px;\"\u003e\u003cdiv class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\n      \u003cdiv class=\"skeleton-white-card\"\u003e\u003cdiv class=\"skeleton-white-card-img\" style=\"height:200px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white-card-body\" style=\"padding:24px;\"\u003e\u003cdiv class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\n      \u003cdiv class=\"skeleton-white-card\"\u003e\u003cdiv class=\"skeleton-white-card-img\" style=\"height:200px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white-card-body\" style=\"padding:24px;\"\u003e\u003cdiv class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"\u003e\u003c/div\u003e\u003cdiv class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n\u003c/div\u003e";
   }
 });
-// ===============================================================
+// ============================================================
 
 document.addEventListener('DOMContentLoaded', __obliXelBoot__);
 } else {
