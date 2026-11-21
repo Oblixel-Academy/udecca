@@ -3540,7 +3540,8 @@ async function renderCourses() {
     h += '</div>';
     h += '<div class="u-filter-row" id="courseFilterRow" style="display:flex;flex-wrap:wrap;gap:8px;">';
     categories.forEach(cat => {
-      var isActive = cat === 'all';
+      var currentFilter = (window.__adminUserCourseState && window.__adminUserCourseState.filter) || 'all';
+      var isActive = cat === currentFilter;
       h += '<button class="u-pill' + (isActive ? ' active' : '') + '" data-course-filter="' + escapeHtml(cat) + '" style="padding:8px 16px;border-radius:999px;background:' + (isActive ? '#1C1D1F' : '#F9FAFB') + ';color:' + (isActive ? '#FFFFFF' : '#6A6F73') + ';border:1px solid ' + (isActive ? '#1C1D1F' : '#E5E7EB') + ';font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + escapeHtml(cat === 'all' ? 'All' : cat) + '</button>';
     });
     h += '</div>';
@@ -12136,3 +12137,30 @@ window.switchLibraryTab = function(tabId) {
 })();
 // ===================================================
 
+
+if (!window.__courseFilterDelegated) {
+  window.__courseFilterDelegated = true;
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('[data-course-filter]') : null;
+    if (!btn || !btn.closest('#courseFilterRow')) return;
+    var filter = btn.getAttribute('data-course-filter');
+    if (!window.__adminUserCourseState) window.__adminUserCourseState = {};
+    window.__adminUserCourseState.filter = filter;
+    document.querySelectorAll('#courseFilterRow [data-course-filter]').forEach(function(b) {
+      var active = b === btn;
+      b.classList.toggle('active', active);
+      b.style.background = active ? '#1C1D1F' : '#F9FAFB';
+      b.style.color = active ? '#FFFFFF' : '#6A6F73';
+      b.style.borderColor = active ? '#1C1D1F' : '#E5E7EB';
+    });
+    if (typeof renderCoursesGrid === 'function') renderCoursesGrid();
+  });
+  // Search input also delegated - survives re-render
+  document.addEventListener('input', function(e) {
+    if (e.target && e.target.id === 'courseSearchInput') {
+      if (!window.__adminUserCourseState) window.__adminUserCourseState = {};
+      window.__adminUserCourseState.search = e.target.value;
+      if (typeof renderCoursesGrid === 'function') renderCoursesGrid();
+    }
+  });
+}
