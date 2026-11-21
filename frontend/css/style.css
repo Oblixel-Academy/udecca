@@ -3905,3 +3905,74 @@ body.landing-mode .hero-slideshow {
     margin-top: 40px !important;
   }
 }
+
+/* ==================== CATEGORY TILES GRID FIX ==================== */
+.cat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+  gap: 24px !important;
+  margin-top: 32px !important;
+}
+
+.cat-tile {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 24px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 16px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+
+.cat-tile:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1) !important;
+  border-color: #7c3aed !important;
+}
+
+.cat-tile .cat-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  background: #F3F4F6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 24px !important;
+  margin-bottom: 16px !important;
+  z-index: 10 !important;
+}
+
+.cat-tile .cat-name {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #1C1D1F !important;
+  margin-bottom: 4px !important;
+  z-index: 10 !important;
+}
+
+.cat-tile p {
+  font-size: 14px !important;
+  color: #6A6F73 !important;
+  z-index: 10 !important;
+  margin: 0 !important;
+}
+
+.cat-tile .cat-explore {
+  margin-top: 16px !important;
+  color: #7c3aed !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  z-index: 10 !important;
+}
+
+/* ==================== NAVBAR OVERLAP FIX ==================== */
+/* Push content down on inner pages (courses, library, dashboard) but NOT on landing */
+body:not(.landing-mode) #app-root {
+  padding-top: 85px !important; /* Adjust this to match your navbar height */
+}
