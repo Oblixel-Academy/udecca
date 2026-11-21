@@ -1301,7 +1301,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
   var s = document.createElement('style');
   s.id = 'landing-sections-css';
   s.textContent = `
-    /&#9733; Section wrappers with subtle contrast ★/
+    /* Section wrappers with subtle contrast */
     .ls-section { position: relative; padding: 60px 0; }
     .ls-section-tight { padding: 32px 0; }
     .ls-section-alt {
@@ -1310,7 +1310,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       border-bottom: 1px solid rgba(255,255,255,0.04);
     }
 
-    /&#9733; ===== Category tiles ===== ★/
+    /* ===== Category tiles ===== */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -1356,7 +1356,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     }
     .cat-tile:hover .cat-explore { opacity: 1; gap: 8px; }
 
-    /&#9733; ===== Dark Why-Us panel ===== ★/
+    /* ===== Dark Why-Us panel ===== */
     .whyus-panel {
       background: linear-gradient(135deg, #0f172a 0%, #1a0b3d 100%);
       border: 1px solid rgba(168,85,247,0.2);
@@ -1403,7 +1403,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     .whyus-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.2); }
     .whyus-price { font-size: 13px; color: #94a3b8; margin-top: 16px; }
 
-    /&#9733; ===== Testimonials ===== ★/
+    /* ===== Testimonials ===== */
     .testi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1430,7 +1430,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     .testi-name { font-size: 14px; font-weight: 700; color: #fff; }
     .testi-role { font-size: 12px; color: #94a3b8; }
 
-    /&#9733; ===== Career paths ===== ★/
+    /* ===== Career paths ===== */
     .career-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1462,7 +1462,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     .career-meta span { display: inline-flex; align-items: center; gap: 4px; }
     .career-rating { color: #f59e0b; font-weight: 700; }
 
-    /&#9733; ===== Final CTA ===== ★/
+    /* ===== Final CTA ===== */
     .final-cta {
       background: linear-gradient(135deg, #1a0b3d 0%, #0a2e3d 100%);
       border: 1px solid rgba(168,85,247,0.25);
@@ -1501,7 +1501,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     }
     .final-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(124,58,237,0.4); }
 
-    /&#9733; ===== Section headers (shared) ===== ★/
+    /* ===== Section headers (shared) ===== */
     .ls-header { text-align: center; margin-bottom: 8px; }
     .ls-header h2 {
       font-size: 30px; font-weight: 900; color: #fff;
@@ -1509,7 +1509,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     }
     .ls-header p { font-size: 14px; color: #94a3b8; }
 
-    /&#9733; Responsive ★/
+    /* Responsive */
     @media (max-width: 640px) {
       .whyus-panel, .final-cta { padding: 32px 20px; }
       .whyus-title, .final-cta-title { font-size: 22px; }
@@ -1821,7 +1821,7 @@ window.renderTrustedBy = renderTrustedBy;
   var s = document.createElement('style');
   s.id = 'white-theme-test';
   s.textContent = `
-    /&#9733; ===== WHITE THEME — ONLY applies when body.landing-mode ===== ★/
+    /* ===== WHITE THEME — ONLY applies when body.landing-mode ===== */
     body.landing-mode {
       background: #ffffff !important;
       color: #1e293b !important;
@@ -1843,7 +1843,7 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode .ls-section,
     body.landing-mode section[style★='background:#0a0a1a'] { background:#0a0a1a !important; }
     body.landing-mode #obliXelLibrary { background: #0a0a1a !important; border-top: 1px solid rgba(255,255,255,0.05) !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; }
-        /&#9733; Fix Ask AI Button on Landing Page ★/
+        /* Fix Ask AI Button on Landing Page */
     body.landing-mode #aiToggleBtn,
     body.landing-mode #aiWidgetButton,
     body.landing-mode .ai-fab,
@@ -1862,22 +1862,22 @@ window.renderTrustedBy = renderTrustedBy;
 
     body.landing-mode .ls-header h2 { color: #0f172a !important; }
     body.landing-mode .ls-header p { color: #64748b !important; }
-    /&#9733; Specific override for category tiles header ★/
+    /* Specific override for category tiles header */
     body.landing-mode .ls-section[style★='#ffffff'] .ls-header h2 { color: #0f172a !important; }
     body.landing-mode .ls-section[style★='#ffffff'] .ls-header p { color: #64748b !important; }
-    /&#9733; Ensure the icon chip is dark purple on light bg ★/
+    /* Ensure the icon chip is dark purple on light bg */
     .cat-icon {
       background: rgba(0,0,0,0.4) !important;
       color: #fff !important;
       border: none !important;
     }
 
-    /&#9733; Hero text — keep readable on photos ★/
+    /* Hero text — keep readable on photos */
     body.landing-mode .hero-slideshow h1,
     body.landing-mode .hero-slideshow h2 { color: #ffffff !important; }
     body.landing-mode .hero-slideshow p { color: #e2e8f0 !important; }
 
-    /&#9733; Course cards ★/
+    /* Course cards */
     body.landing-mode .rc-card {
       background: #ffffff !important;
       border: 1px solid #e2e8f0 !important;
@@ -1894,7 +1894,7 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode .rc-rating { color: #475569 !important; }
     body.landing-mode .rc-meta { color: #64748b !important; }
 
-    /&#9733; Category tiles ★/
+    /* Category tiles */
     body.landing-mode .cat-tile { border: 1px solid #e2e8f0 !important; }
     body.landing-mode .cat-name { color: #0f172a !important; }
     body.landing-mode .cat-desc { color: #64748b !important; }
@@ -1904,7 +1904,7 @@ window.renderTrustedBy = renderTrustedBy;
       color: #7c3aed !important;
     }
 
-    /&#9733; Testimonials ★/
+    /* Testimonials */
     body.landing-mode .testi-card {
       background: #f8fafc !important;
       border: 1px solid #e2e8f0 !important;
@@ -1913,7 +1913,7 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode .testi-name { color: #0f172a !important; }
     body.landing-mode .testi-role { color: #64748b !important; }
 
-    /&#9733; Career cards ★/
+    /* Career cards */
     body.landing-mode .career-card {
       border: 1px solid #e2e8f0 !important;
       background: #ffffff !important;
@@ -1921,19 +1921,19 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode .career-name { color: #0f172a !important; }
     body.landing-mode .career-meta { color: #64748b !important; }
 
-    /&#9733; Marquee ★/
+    /* Marquee */
     body.landing-mode .marquee {
       background: #f8fafc !important;
       border: 1px solid #e2e8f0 !important;
     }
 
-    /&#9733; Existing glass becomes light on white ★/
+    /* Existing glass becomes light on white */
     body.landing-mode .glass {
       background: #f8fafc !important;
       border: 1px solid #e2e8f0 !important;
     }
 
-    /&#9733; Footer ★/
+    /* Footer */
     body.landing-mode footer {
       background: #ffffff !important;
       border-top: 1px solid #e2e8f0 !important;
@@ -1943,7 +1943,7 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode footer a { color: #475569 !important; }
     body.landing-mode footer a:hover { color: #7c3aed !important; }
 
-    /&#9733; Featured cert header ★/
+    /* Featured cert header */
     body.landing-mode #certifications h2 { color: #0f172a !important; }
     body.landing-mode #certifications p { color: #64748b !important; }
     body.landing-mode .glass.rounded-2xl h3 { color: #0f172a !important; }
@@ -2479,7 +2479,7 @@ window.__stopHeroSlideshow__ = __stopHeroSlideshow__;
   var s = document.createElement('style');
   s.id = 'hero-fullbleed-css';
   s.textContent = `
-    /&#9733; Make hero full-bleed: escape any parent max-width container ★/
+    /* Make hero full-bleed: escape any parent max-width container */
     .hero-slideshow {
       position: relative !important;
       width: 100vw !important;
@@ -2492,16 +2492,16 @@ window.__stopHeroSlideshow__ = __stopHeroSlideshow__;
       box-sizing: border-box !important;
     }
 
-    /&#9733; Slides fill 100% of hero ★/
+    /* Slides fill 100% of hero */
     .hero-slide {
       background-size: cover !important;
       background-position: center center !important;
       background-repeat: no-repeat !important;
     }
 
-    /&#9733; Kill parent max-width padding bleed for the hero's siblings ★/
+    /* Kill parent max-width padding bleed for the hero's siblings */
     .hero-slideshow ~ * {
-      /&#9733; preserve layout of next siblings ★/
+      /* preserve layout of next siblings */
     }
 
     @media (max-width: 768px) {
@@ -4037,11 +4037,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     .chalk-line { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.5s ease-in-out; }
     .chalk-line.draw { stroke-dashoffset: 0; }
     
-    /&#9733; REAL IMAGE SUPPORT ★/
+    /* REAL IMAGE SUPPORT */
     .chalk-image { opacity: 0; transition: opacity 1s ease; border: 4px solid #fff; border-radius: 12px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
     .chalk-image.visible { opacity: 1; }
 
-    /&#9733; THE VIBRATING SIRI ORB ★/
+    /* THE VIBRATING SIRI ORB */
     #siriOrbContainer { 
       position: absolute; width: 140px; height: 140px; border-radius: 50%; 
       overflow: hidden; box-shadow: 0 0 50px rgba(124,58,237,0.5); 
@@ -5165,7 +5165,7 @@ window.openLessonDrawer = function () {
     var _cid = _drawer.dataset.course;
     var _mid = parseInt(_drawer.dataset.module, 10);
     var _mname = (_drawer.querySelector('.lesson-drawer-header h2') || {}).textContent || 'Module';
-    window.kelvinMount(_cid, _mid, _mname.replace(/^Template:–s★/, ''));
+    window.kelvinMount(_cid, _mid, _mname.replace(/^Template:–s*/, ''));
   }
   const backdrop = document.getElementById('lessonDrawerBackdrop');
   const drawer = document.getElementById('lessonDrawer');
@@ -5226,7 +5226,7 @@ function handleDrawerScroll() {
 async function markLessonAsRead(courseId, moduleId) {
   try {
     await apiRequest(`/courses/${courseId}/modules/${moduleId}/read`, { method: 'POST' });
-  } catch (e) { /&#9733; ignore ★/ }
+  } catch (e) { /* ignore */ }
 }
 
 document.addEventListener('keydown', (e) => {
@@ -5324,7 +5324,7 @@ window.kelvinRender = function () {
     const avatar = msg.role === 'user' ? '' : '<div class="avatar-sm">‘¨★-«</div>';
     const content = msg.role === 'user'
       ? escapeHtml(msg.content)
-      : escapeHtml(msg.content).replace(/\★\★(.+?)\★\★/g, '<strong>$1</strong>');
+      : escapeHtml(msg.content).replace(/\★\★(.+?)\★\*/g, '<strong>$1</strong>');
     return `<div class="kelvin-msg ${cls}">${avatar}<div class="bubble">${content}</div></div>`;
   }).join('');
 
@@ -5456,7 +5456,7 @@ function hideVideoIfBroken() {
         console.warn('[Video] YouTube error', data.info, '- hiding section');
         section.style.display = 'none';
       }
-    } catch (e) { /&#9733; ignore non-JSON messages ★/ }
+    } catch (e) { /* ignore non-JSON messages */ }
   };
 
   window.addEventListener('message', handler);
@@ -5470,7 +5470,7 @@ function hideVideoIfBroken() {
       if (iframe.contentWindow && iframe.contentWindow.location.href && iframe.contentWindow.location.href.includes('/watch')) {
         section.style.display = 'none';
       }
-    } catch (e) { /&#9733; cross-origin — ignore ★/ }
+    } catch (e) { /* cross-origin — ignore */ }
   }, 3000);
 }
 
@@ -11893,13 +11893,13 @@ window.switchLibraryTab = function(tabId) {
   var style = document.createElement('style');
   style.id = 'final-ai-chat-fix';
   style.textContent = 
-    /&#9733; Force the AI chat widget background ★/
+    /* Force the AI chat widget background */
     '#aiChatWidget, .ai-chat-widget, [class★="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
     
-    /&#9733; Force ALL text to be white by default (for the header, input, etc.) ★/
+    /* Force ALL text to be white by default (for the header, input, etc.) */
     '#aiChatWidget ★, .ai-chat-widget ★, [class★="ai-chat"] * { color: #f3f4f6 !important; text-shadow: none !important; }' +
     
-    /&#9733; BUT force message bubbles (the white boxes) to have black text ★/
+    /* BUT force message bubbles (the white boxes) to have black text */
     '#aiChatWidget .message, #aiChatWidget [class★="message"], #aiChatWidget .message-content, #aiChatWidget .bg-white, #aiChatWidget .bg-gray-100, #aiChatWidget .prose, #aiChatWidget .ai-response, #aiChatWidget .bot-message, #aiChatWidget .assistant-message {' +
     '  background-color: #FFFFFF !important;' +
     '  color: #1C1D1F !important;' +
@@ -11907,13 +11907,13 @@ window.switchLibraryTab = function(tabId) {
     '  border-radius: 12px !important;' +
     '}' +
     
-    /&#9733; Force ALL children inside the message bubble to be black ★/
+    /* Force ALL children inside the message bubble to be black */
     '#aiChatWidget .message ★, #aiChatWidget [class★="message"] ★, #aiChatWidget .message-content ★, #aiChatWidget .bg-white ★, #aiChatWidget .bg-gray-100 ★, #aiChatWidget .prose ★, #aiChatWidget .ai-response ★, #aiChatWidget .bot-message ★, #aiChatWidget .assistant-message * {' +
     '  color: #1C1D1F !important;' +
     '  text-shadow: none !important;' +
     '}' +
     
-    /&#9733; Force USER messages to be purple with white text ★/
+    /* Force USER messages to be purple with white text */
     '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
     '  background-color: #7c3aed !important;' +
     '  color: #ffffff !important;' +
@@ -11931,13 +11931,13 @@ window.switchLibraryTab = function(tabId) {
   var style = document.createElement('style');
   style.id = 'final-ai-chat-fix';
   style.textContent = 
-    /&#9733; Force the AI chat widget background ★/
+    /* Force the AI chat widget background */
     '#aiChatWidget, .ai-chat-widget, [class★="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
     
-    /&#9733; Force ALL text to be white by default (for the header, input, etc.) ★/
+    /* Force ALL text to be white by default (for the header, input, etc.) */
     '#aiChatWidget ★, .ai-chat-widget ★, [class★="ai-chat"] * { color: #f3f4f6 !important; text-shadow: none !important; }' +
     
-    /&#9733; BUT force message bubbles (the white boxes) to have black text ★/
+    /* BUT force message bubbles (the white boxes) to have black text */
     '#aiChatWidget .message, #aiChatWidget [class★="message"], #aiChatWidget .message-content, #aiChatWidget .bg-white, #aiChatWidget .bg-gray-100, #aiChatWidget .prose, #aiChatWidget .ai-response, #aiChatWidget .bot-message, #aiChatWidget .assistant-message {' +
     '  background-color: #FFFFFF !important;' +
     '  color: #1C1D1F !important;' +
@@ -11945,13 +11945,13 @@ window.switchLibraryTab = function(tabId) {
     '  border-radius: 12px !important;' +
     '}' +
     
-    /&#9733; Force ALL children inside the message bubble to be black ★/
+    /* Force ALL children inside the message bubble to be black */
     '#aiChatWidget .message ★, #aiChatWidget [class★="message"] ★, #aiChatWidget .message-content ★, #aiChatWidget .bg-white ★, #aiChatWidget .bg-gray-100 ★, #aiChatWidget .prose ★, #aiChatWidget .ai-response ★, #aiChatWidget .bot-message ★, #aiChatWidget .assistant-message * {' +
     '  color: #1C1D1F !important;' +
     '  text-shadow: none !important;' +
     '}' +
     
-    /&#9733; Force USER messages to be purple with white text ★/
+    /* Force USER messages to be purple with white text */
     '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
     '  background-color: #7c3aed !important;' +
     '  color: #ffffff !important;' +
@@ -12109,7 +12109,7 @@ window.switchLibraryTab = function(tabId) {
   var style = document.createElement('style');
   style.id = 'final-ai-chat-css';
   style.textContent = 
-    /&#9733; Force ALL AI messages to have a dark background and white text ★/
+    /* Force ALL AI messages to have a dark background and white text */
     '.flex.gap-2.mb-3 > div, [class★="ai-message"], [class★="bot-message"] {' +
     '  background-color: #1e293b !important;' +
     '  color: #ffffff !important;' +
@@ -12120,7 +12120,7 @@ window.switchLibraryTab = function(tabId) {
     '.flex.gap-2.mb-3 > div ★, [class★="ai-message"] ★, [class★="bot-message"] * {' +
     '  color: #ffffff !important;' +
     '}' +
-    /&#9733; Force ALL user messages to be purple with white text ★/
+    /* Force ALL user messages to be purple with white text */
     '.flex.justify-end.mb-3 > div, [class★="user-message"], [class★="sent-message"] {' +
     '  background-color: #7c3aed !important;' +
     '  color: #ffffff !important;' +
