@@ -4268,3 +4268,41 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
     font-size: 15px !important;
   }
 }
+
+/* ==================== AUTH CARD VISIBILITY ==================== */
+.auth-card {
+  background: #FFFFFF !important; 
+  border: 2px solid #E5E7EB !important; /* Thicker, visible border */
+  border-radius: 24px !important;
+  
+  /* The magic shadow: a dark, sharp shadow close to the card, and a soft one further away */
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    
+  position: relative !important;
+  z-index: 10 !important; /* Ensure it sits above any background blurs */
+}
+
+/* Add a subtle hover effect so it feels interactive */
+.auth-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+    0 20px 25px -5px rgba(0, 0, 0, 0.15),
+    0 30px 60px -15px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.3s ease;
+}
+
+/* Ensure the input fields have a slight tint so they are visible on the white card */
+.auth-input {
+  background: #F9FAFB !important;
+  border: 1px solid #D1D5DB !important;
+}
+.auth-input:focus {
+  background: #FFFFFF !important;
+  border-color: #7c3aed !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1) !important;
+}
