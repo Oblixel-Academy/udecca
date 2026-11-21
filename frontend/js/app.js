@@ -1568,8 +1568,8 @@ function renderCategoryPage(tileId, levelFilter) {
     return tile.cats.indexOf(c.category) !== -1;
   }).length;
 
-  var h = '<div style="max-width:1280px;margin:0 auto;padding:24px 20px 60px;">';
-  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#F3F4F6;border:1px solid #E5E7EB;color:#111827;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
+  var h = '<div style="max-width:1280px;margin:0 auto;padding:100px 20px 60px;">';
+  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
 
   // Category banner image — unique per tile
   var bannerImgs = {
