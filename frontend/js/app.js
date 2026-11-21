@@ -1009,11 +1009,7 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
-  var skel = document.getElementById('initialSkeleton');
-  if (skel) skel.remove();
-  // Remove static skeleton (if present) before rendering
-  var staticSkeleton = document.getElementById('initialSkeleton');
-  if (staticSkeleton) staticSkeleton.remove();
+  // DO NOT remove skeleton here — let the page renderer remove it AFTER content loads
   // Ensure only landing page has white theme
   if (page !== 'landing') {
     document.body.classList.remove('landing-mode');
@@ -2661,6 +2657,8 @@ function renderLandingPage() {
       <footer class="border-t border-white/10 py-6 sm:py-12 mt-6 sm:mt-10"><div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-3 sm:mb-6 text-xl sm:text-2xl"><a href="https://www.facebook.com/obliXel" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a><a href="https://www.instagram.com/oblixelacademy/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/company/oblixel" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://www.youtube.com/@oblixelacademy" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a><a href="https://www.tiktok.com/@oblixelacademy" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a><a href="https://x.com/OblixelAcademy" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a><a href="https://wa.me/263714587259" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a></div><p class="text-center text-gray-500 text-xs sm:text-sm">© 2026 obliXel Academy — The future of professional certification</p></footer>
     </div>
   `;
+  var skel = document.getElementById('initialSkeleton');
+  if (skel) skel.remove();
   document.getElementById('landingStartBtn')?.addEventListener('click', () => currentUser ? renderPage('dashboard') : renderPage('login'));
   document.getElementById('landingExploreBtn')?.addEventListener('click', () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }));
   document.getElementById('seeAllCoursesBtn')?.addEventListener('click', () => renderPage('courses'));
@@ -3179,6 +3177,8 @@ async function renderDashboard() {
     const enrolledIds = enrollmentsData.map(e => e.courseId);
     const recommended = (coursesData || []).filter(c => !enrolledIds.includes(c.id)).slice(0, 3);
 
+    var skel = document.getElementById('initialSkeleton');
+    if (skel) skel.remove();
     let h = '<div class="user-shell">';
     h += renderUserSidebar('dashboard');
     h += '<main style="min-width:0"><div class="user-content">';
@@ -3516,6 +3516,8 @@ async function renderCourses() {
       categories
     };
 
+    var skel = document.getElementById('initialSkeleton');
+    if (skel) skel.remove();
     let h = '<div class="user-shell">';
     h += renderUserSidebar('courses');
     h += '<main style="min-width:0"><div class="user-content">';
@@ -3663,6 +3665,8 @@ async function renderCertificates() {
 
     const inProgress = userEnrollments.filter(e => e.status === 'enrolled' || e.status === 'failed');
 
+    var skel = document.getElementById('initialSkeleton');
+    if (skel) skel.remove();
     let h = '<div class="user-shell">';
     h += renderUserSidebar('certificates');
     h += '<main style="min-width:0"><div class="user-content">';
@@ -3759,6 +3763,8 @@ async function renderProfile() {
     const stats = profileData.stats || {};
     const initial = (user.name || user.email || '?').trim().charAt(0).toUpperCase();
 
+    var skel = document.getElementById('initialSkeleton');
+    if (skel) skel.remove();
     let h = '<div class="user-shell">';
     h += renderUserSidebar('profile');
     h += '<main style="min-width:0"><div class="user-content">';
