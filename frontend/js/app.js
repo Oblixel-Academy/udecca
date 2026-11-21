@@ -3513,6 +3513,7 @@ async function renderCourses() {
     });
 
     // Keep this for the filter logic
+    window.renderCoursesGrid = renderCoursesGrid;
     window.__adminUserCourseState = {
       filter: 'all',
       search: '',
@@ -3570,6 +3571,57 @@ async function renderCourses() {
     document.getElementById('app-root').innerHTML = '<div class="glass rounded-3xl p-12 text-center"><p class="text-red-400">Failed to load courses. Please try again.</p></div>';
   }
 }
+
+
+function renderCoursesGrid() {
+  const gridEl = document.getElementById('coursesGrid');
+  if (!gridEl) return;
+
+  const state = window.__adminUserCourseState || { filter: 'all', search: '', categories: [] };
+  const search = state.search || '';
+  const filter = state.filter || 'all';
+
+  // Filter the courses
+  let filtered = (coursesData || []).filter(function(c) {
+    // 1. Search filter
+    const searchMatch = !search || 
+      (c.name || '').toLowerCase().includes(search) || 
+      (c.id || '').toLowerCase().includes(search) || 
+      (c.category || '').toLowerCase().includes(search);
+
+    // 2. Category filter
+    const catMatch = filter === 'all' || (c.category || '').trim() === filter;
+
+    return searchMatch && catMatch;
+  });
+
+  // Sort Bestsellers first
+  filtered.sort(function(a, b) {
+    const aBest = (a.enrolledCount || 0) >= 2000 ? 1 : 0;
+    const bBest = (b.enrolledCount || 0) >= 2000 ? 1 : 0;
+    if (aBest !== bBest) return bBest - aBest;
+    return (b.enrolledCount || 0) - (a.enrolledCount || 0);
+  });
+
+  // Render the cards
+  if (filtered.length === 0) {
+    gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#6A6F73;"><i class="fa-solid fa-inbox" style="font-size:48px;margin-bottom:16px;display:block;color:#D1D5DB;"></i><h3 style="font-size:20px;color:#1C1D1F;margin-bottom:8px;">No courses found</h3><p>Try a different search or category filter.</p></div>';
+    return;
+  }
+
+  var html = '';
+  filtered.forEach(function(c) {
+    // Use the real renderCourseCard function if available, otherwise fallback
+    if (typeof renderCourseCard === 'function') {
+      html += renderCourseCard(c);
+    } else {
+      html += '<div class="glass" style="padding:20px;border-radius:16px;background:#FFF;border:1px solid #E5E7EB;"><h3 style="color:#1C1D1F;">' + c.name + '</h3></div>';
+    }
+  });
+
+  gridEl.innerHTML = html;
+}
+
 
 async function renderExams() {
   hideAIWidget();
