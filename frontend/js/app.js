@@ -3487,11 +3487,16 @@ window.startExamCheck = async function(courseId) {
 
 // ==================== COURSES PAGE ====================
 // ==================== COURSES v15 (Shell + Filters) ====================
+
 async function renderCourses() {
+  document.body.classList.add('landing-mode');
+  document.body.style.setProperty('background', '#FFFFFF', 'important');
+  document.body.style.setProperty('color', '#1C1D1F', 'important');
+  document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+  
+  if (typeof hideAIWidget === 'function') hideAIWidget();
   if (typeof renderMobileBottomNav === 'function') renderMobileBottomNav('courses');
-  document.body.classList.remove('landing-mode');
-  // Anonymous browsing allowed — enroll will gate when needed
-  hideAIWidget();
+  
   const root = document.getElementById('app-root');
   root.innerHTML = '<div class="text-center py-20"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading courses...</p></div>';
 
@@ -3500,18 +3505,6 @@ async function renderCourses() {
       await loadCourses();
     }
 
-    let userEnrollments = [];
-    if (currentUser) {
-      try {
-        const profileData = await getUserProfile();
-        userEnrollments = profileData.enrollments || [];
-      } catch (e) { console.warn('Profile fetch failed:', e.message); }
-    }
-
-    const enrolledIds = userEnrollments.map(e => e.courseId);
-    const enrolledMap = new Map(userEnrollments.map(e => [e.courseId, e]));
-
-    // Build category list
     const categories = ['all'];
     const seenCats = new Set();
     (coursesData || []).forEach(c => {
@@ -3519,47 +3512,45 @@ async function renderCourses() {
       if (!seenCats.has(cat)) { seenCats.add(cat); categories.push(cat); }
     });
 
+    // Keep this for the filter logic
     window.__adminUserCourseState = {
       filter: 'all',
       search: '',
-      enrolledIds,
-      enrolledMap,
       categories
     };
 
     var skel = document.getElementById('initialSkeleton');
     if (skel) skel.remove();
-    let h = '<div class="user-shell">';
-    h += renderUserSidebar('courses');
-    h += '<main style="min-width:0"><div class="user-content">';
 
-    // Header
+    // NO USER SHELL OR SIDEBAR!
+    let h = '<div style="max-width:1280px;margin:0 auto;padding:100px 20px 60px;">';
+    
+    // Clean Back Button
+    h += '<a onclick="window.renderPage(\'landing\')" class="back-to-home-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
+    
     h += '<div style="margin-bottom:20px;">';
-    h += '<div style="margin-bottom:20px;"><a onclick="window.renderPage(' + String.fromCharCode(39) + 'landing' + String.fromCharCode(39) + ')" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>';
     h += '<div class="u-hero-stats"><span class="u-hero-stat"><i class="fa-solid fa-book"></i> ' + coursesData.length + ' certifications available</span></div>';
     h += '</div>';
 
     // Search + filters
-    h += '<div class="u-panel" style="margin-bottom:16px;padding:14px 16px;">';
+    h += '<div class="u-panel" style="margin-bottom:16px;padding:14px 16px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;">';
     h += '<div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">';
-    h += '<input type="text" id="courseSearchInput" placeholder="Search courses..." class="u-btn-ghost u-btn" style="flex:1;min-width:180px;height:38px;padding:0 14px;background:var(--u-elevated);border:1px solid var(--u-border);border-radius:10px;color:var(--u-text);font-size:13px;font-family:inherit;">';
+    h += '<input type="text" id="courseSearchInput" placeholder="Search courses..." style="flex:1;min-width:180px;height:38px;padding:0 14px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;color:#1C1D1F;font-size:13px;font-family:inherit;outline:none;">';
     h += '</div>';
-    h += '<div class="u-filter-row" id="courseFilterRow">';
+    h += '<div class="u-filter-row" id="courseFilterRow" style="display:flex;flex-wrap:wrap;gap:8px;">';
     categories.forEach(cat => {
-      h += '<button class="u-pill' + (cat === 'all' ? ' active' : '') + '" data-course-filter="' + escapeHtml(cat) + '">' + escapeHtml(cat === 'all' ? 'All' : cat) + '</button>';
+      var isActive = cat === 'all';
+      h += '<button class="u-pill' + (isActive ? ' active' : '') + '" data-course-filter="' + escapeHtml(cat) + '" style="padding:8px 16px;border-radius:999px;background:' + (isActive ? '#1C1D1F' : '#F9FAFB') + ';color:' + (isActive ? '#FFFFFF' : '#6A6F73') + ';border:1px solid ' + (isActive ? '#1C1D1F' : '#E5E7EB') + ';font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + escapeHtml(cat === 'all' ? 'All' : cat) + '</button>';
     });
     h += '</div>';
     h += '</div>';
 
     // Grid
-    h += '<div id="coursesGrid"></div>';
+    h += '<div id="coursesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;"></div>';
 
-    h += '</div></main>';
     h += '</div>';
-    h += renderUserMobileTabs('courses');
 
     root.innerHTML = h;
-    wireUserNav();
 
     // Wire search + filters
     const searchEl = document.getElementById('courseSearchInput');
@@ -3569,61 +3560,17 @@ async function renderCourses() {
         renderCoursesGrid();
       });
     }
-    document.querySelectorAll('[data-course-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-course-filter]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        window.__adminUserCourseState.filter = btn.getAttribute('data-course-filter');
-        renderCoursesGrid();
-      });
-    });
+    
+    // Add the initial render
+    if (typeof renderCoursesGrid === 'function') renderCoursesGrid();
+    if (typeof window.renderCoursesGrid === 'function') window.renderCoursesGrid();
 
-    renderCoursesGrid();
   } catch (error) {
-    console.error('Courses error:', error);
-    root.innerHTML = '<div class="u-panel" style="margin:40px auto;max-width:480px;text-align:center;padding:40px;"><p style="color:var(--u-danger);">Failed to load courses: ' + error.message + '</p></div>';
+    console.error('Failed to render courses:', error);
+    document.getElementById('app-root').innerHTML = '<div class="glass rounded-3xl p-12 text-center"><p class="text-red-400">Failed to load courses. Please try again.</p></div>';
   }
 }
 
-function renderCoursesGrid() {
-  const grid = document.getElementById('coursesGrid');
-  if (!grid) return;
-  const state = window.__adminUserCourseState;
-  let list = (coursesData || []).slice();
-
-  if (state.filter !== 'all') {
-    list = list.filter(c => (c.category || 'Certification') === state.filter);
-  }
-  if (state.search) {
-    list = list.filter(c => (c.name || '').toLowerCase().includes(state.search) || (c.description || '').toLowerCase().includes(state.search));
-  }
-
-  // Sort: Bestsellers first, then enrolled, then by enrolledCount
-  list.sort((a, b) => {
-    const aBest = (a.enrolledCount || 0) >= 2000 ? 1 : 0;
-    const bBest = (b.enrolledCount || 0) >= 2000 ? 1 : 0;
-    if (aBest !== bBest) return bBest - aBest;
-    return (b.enrolledCount || 0) - (a.enrolledCount || 0);
-  });
-
-  if (list.length === 0) {
-    grid.innerHTML = '<div class="u-empty" style="padding:40px;text-align:center;color:#94a3b8;"><i class="fa-solid fa-magnifying-glass" style="font-size:32px;margin-bottom:10px;"></i><p>No courses match your filter.</p></div>';
-    return;
-  }
-
-  // Use the same beautiful card from the landing page
-  let h = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;">';
-  list.forEach(c => {
-    if (typeof renderCourseCard === 'function') {
-      h += renderCourseCard(c);
-    } else {
-      h += '<div style="padding:20px;border:1px solid #ccc;">' + c.name + '</div>'; // fallback
-    }
-  });
-  h += '</div>';
-  
-  grid.innerHTML = h;
-}
 async function renderExams() {
   hideAIWidget();
   if (!currentUser) { renderPage('login'); return; }
