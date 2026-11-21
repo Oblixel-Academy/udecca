@@ -976,7 +976,7 @@ function renderLibraryBooks(books) {
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' *. ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
-    if (isPurchased) { h += '*¬‡ï¸ Download'; } else if (isFree) { h += '“– Read Free'; } else { h += '›’ Buy ' + priceTag; }
+    if (isPurchased) { h += 'Download'; } else if (isFree) { h += 'Read Free'; } else { h += 'Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
   });
@@ -1706,7 +1706,7 @@ function renderTestimonials() {
 
   testis.forEach(function(t) {
     html += '<div class="testi-card">';
-    html += '<div class="testi-quote">*</div>';
+    html += '<div class="testi-quote">❞</div>';
     html += '<p class="testi-text">' + t.text + '</p>';
     html += '<div class="testi-user">';
     html += '<div class="testi-avatar">' + t.initials + '</div>';
@@ -1741,7 +1741,7 @@ function renderCareerPaths() {
     html += '<div class="career-body">';
     html += '<div class="career-name">' + c.name + '</div>';
     html += '<div class="career-meta">';
-    html += '<span class="career-rating">*** ' + c.rating + '</span>';
+    html += '<span class="career-rating">★ ' + c.rating + '</span>';
     html += '<span>(' + c.reviews + ')</span>';
     html += '<span>*± ' + c.hours + '</span>';
     html += '</div>';
@@ -2234,8 +2234,8 @@ function renderCourseCard(cert) {
     <div class="rc-card" data-course-id="${cert.id}">
       <div class="rc-thumb" style="background-image:url('${thumb}')">
         <div class="rc-badges">
-          ${isBestseller ? '<span class="rc-badge rc-badge-best"> Bestseller</span>' : ''}
-          ${isPremium ? '<span class="rc-badge rc-badge-prem">’Ž Premium</span>' : ''}
+          ${isBestseller ? '<span class="rc-badge rc-badge-best">Bestseller</span>' : ''}
+          ${isPremium ? '<span class="rc-badge rc-badge-prem">Premium</span>' : ''}
         </div>
         <div class="rc-icon-overlay"><i class="fa-solid ${icon}"></i></div>
       </div>
@@ -2247,7 +2247,7 @@ function renderCourseCard(cert) {
         <h3 class="rc-title">${escapeHtml(cert.name || 'Untitled Course')}</h3>
         <p class="rc-instructor">By obliXel Faculty</p>
         <div class="rc-rating">
-          <span class="rc-rating-stars">*** ${ratingText}</span>
+          <span class="rc-rating-stars">★ ${ratingText}</span>
           <span class="rc-rating-count">(${reviews.toLocaleString()} ratings)</span>
         </div>
         <div class="rc-meta">
@@ -2573,7 +2573,7 @@ function renderLibrarySection() {
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' *. ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
-    if (isPurchased) { h += '*¬‡ï¸ Download'; } else if (isFree) { h += '“– Read Free'; } else { h += '›’ Buy ' + priceTag; }
+    if (isPurchased) { h += 'Download'; } else if (isFree) { h += 'Read Free'; } else { h += 'Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
   });
@@ -11388,7 +11388,7 @@ function renderLibraryBooks(books) {
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' *. ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
-    if (isPurchased) { h += '*¬‡ï¸ Download'; } else if (isFree) { h += '“– Read Free'; } else { h += '›’ Buy ' + priceTag; }
+    if (isPurchased) { h += 'Download'; } else if (isFree) { h += 'Read Free'; } else { h += 'Buy ' + priceTag; }
     h += '</button></div></div>';
   });
   return h;
@@ -11542,7 +11542,7 @@ document.addEventListener('click', function(e) {
   if (target) {
     e.preventDefault();
     var fileId = target.getAttribute('data-lib-id') || target.getAttribute('data-bookid');
-    console.log('-¥ BUY CLICKED. File ID:', fileId);
+    console.log('BUY CLICKED. File ID:', fileId);
     
     if (typeof window.openGuestCheckout === 'function') {
       console.log('*œ… openGuestCheckout exists. Triggering...');
