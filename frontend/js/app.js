@@ -1009,6 +1009,8 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
+  var skel = document.getElementById('initialSkeleton');
+  if (skel) skel.remove();
   // Remove static skeleton (if present) before rendering
   var staticSkeleton = document.getElementById('initialSkeleton');
   if (staticSkeleton) staticSkeleton.remove();
@@ -3520,7 +3522,7 @@ async function renderCourses() {
 
     // Header
     h += '<div style="margin-bottom:20px;">';
-    h += '<div style="margin-bottom:20px;"><a onclick="window.renderPage(' + String.fromCharCode(39) + 'landing' + String.fromCharCode(39) + ')" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:#F3F4F6;border:1px solid #E5E7EB;color:#111827;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>';
+    h += '<div style="margin-bottom:20px;"><a onclick="window.renderPage(' + String.fromCharCode(39) + 'landing' + String.fromCharCode(39) + ')" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></div>';
     h += '<div class="u-hero-stats"><span class="u-hero-stat"><i class="fa-solid fa-book"></i> ' + coursesData.length + ' certifications available</span></div>';
     h += '</div>';
 
