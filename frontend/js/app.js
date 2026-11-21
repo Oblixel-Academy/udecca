@@ -1009,6 +1009,9 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
+  // Remove static skeleton when we start rendering the real page
+  var skel = document.getElementById('initialSkeleton');
+  if (skel) skel.remove();
   // DO NOT remove skeleton here — let the page renderer remove it AFTER content loads
   // Ensure only landing page has white theme
   if (page !== 'landing') {
