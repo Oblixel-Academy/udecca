@@ -4226,3 +4226,45 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
 .auth-cta:hover {
   opacity: 0.9 !important;
 }
+
+/* ==================== AUTH CARD (MOBILE OPTIMIZATION) ==================== */
+@media (max-width: 640px) {
+  /* Darker background so the white card pops */
+  .auth-wrap {
+    background: #F3F4F6 !important;
+    padding: 16px !important;
+    min-height: calc(100vh - 80px) !important; /* Account for navbar */
+  }
+  
+  .auth-card {
+    padding: 24px 20px !important; /* More compact padding */
+    border-radius: 20px !important;
+    margin-top: 16px !important; /* Less top margin, closer to navbar */
+    box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.2) !important; /* Stronger shadow */
+    border: 1px solid #E5E7EB !important;
+  }
+  
+  .auth-title {
+    font-size: 24px !important;
+    margin-bottom: 4px !important;
+  }
+  
+  .auth-sub {
+    font-size: 14px !important;
+    margin-bottom: 16px !important;
+  }
+  
+  .auth-field {
+    margin-bottom: 12px !important;
+  }
+  
+  .auth-input {
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+  }
+  
+  .auth-cta {
+    padding: 12px !important;
+    font-size: 15px !important;
+  }
+}
