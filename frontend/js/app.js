@@ -115,7 +115,7 @@ let customTextFields = [];
 
 // AI Chat History
 let aiChatHistory = [
-  { role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant· Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! Ž“" }
+  { role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant· Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! ŽTemplate:" }
 ];
 
 // Track if AI widget conversation is active
@@ -359,7 +359,7 @@ function logout() {
   myAdminPrivileges = null;
   userEnrollmentsCache = [];
   customTextFields = [];
-  aiChatHistory = [{ role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant· Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! Ž“" }];
+  aiChatHistory = [{ role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant· Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! ŽTemplate:" }];
   aiWidgetActive = false;
   updateAuthUI();
   updateNavbarStyle();
@@ -450,7 +450,7 @@ window·__showExamStartScreen = function(courseId, response) {
     root·innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
         '<div style="text-align:center;margin-bottom:20px;">' +
-        '<div style="font-size:48px;margin-bottom:12px;">Ž“</div>' +
+        '<div style="font-size:48px;margin-bottom:12px;">ŽTemplate:</div>' +
         '<h2 style="font-size:24px;font-weight:800;color:#111827;margin:0 0 8px 0;">Ready for the final exam?</h2>' +
         '<p style="font-size:14px;color:#6B7280;margin:0;">Complete the payment to unlock your certification exam·</p>' +
         '</div>' +
@@ -507,7 +507,7 @@ window·__showExamStartScreen = function(courseId, response) {
         '<p class="text-5xl font-black gradient-text mb-2">' + score + '%</p>' +
         '<p class="text-sm text-gray-300 mb-6">You already passed this exam· Your certificate is ready·</p>' +
         (certCode ? ('<div class="glass rounded-2xl p-5 mb-6 text-left"><p class="text-xs text-gray-400 mb-1">-‘ Certificate ID</p><p class="text-lg font-mono font-bold text-cyan-400">' + certCode + '</p></div>') : '') +
-        '<button onclick="window·renderPage(\'certificates\')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold mb-3">“„ View Certificate</button>' +
+        '<button onclick="window·renderPage(\'certificates\')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold mb-3">Template:„ View Certificate</button>' +
         '<button onclick="window·renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">★★ Back to Dashboard</button>' +
       '</div>' +
     '</div>';
@@ -971,7 +971,7 @@ function renderLibraryBooks(books) {
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book·fileType === 'template' ? '📁' : book·fileType === 'legal' ? '★š–ï¸' : book·fileType === 'pdf' ? '“„' : '📚') + ' ' + (book·fileType || 'Book')·charAt(0)·toUpperCase() + (book·fileType || 'Book')·slice(1) + ' · ' + (book·category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book·fileType === 'template' ? '📁' : book·fileType === 'legal' ? '★š–ï¸' : book·fileType === 'pdf' ? 'Template:„' : '📚') + ' ' + (book·fileType || 'Book')·charAt(0)·toUpperCase() + (book·fileType || 'Book')·slice(1) + ' · ' + (book·category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1·3;margin-bottom:6px;">' + (book·title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book·author || 'obliXel') + (book·fileSize ? ' · ' + book·fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book·_id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
@@ -2263,7 +2263,7 @@ function renderCourseCard(cert) {
         <div class="rc-cta-row">
           <button class="rc-btn-enroll ${enrolled ? 'rc-enrolled' : ''}"
                   onclick="event·stopPropagation(); window·handleEnrollClick('${cert·id}')">
-            ${enrolled ? '“– Continue Learning' : 'Enroll Now'}
+            ${enrolled ? 'Template:– Continue Learning' : 'Enroll Now'}
           </button>
           <button class="rc-btn-share"
                   onclick="event·stopPropagation(); window·shareCourse('${cert·id}')"
@@ -2568,7 +2568,7 @@ function renderLibrarySection() {
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:16px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book·fileType === 'template' ? '📁' : book·fileType === 'legal' ? '★š–ï¸' : book·fileType === 'pdf' ? '“„' : '📚') + ' ' + (book·fileType || 'Book')·charAt(0)·toUpperCase() + (book·fileType || 'Book')·slice(1) + ' · ' + (book·category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book·fileType === 'template' ? '📁' : book·fileType === 'legal' ? '★š–ï¸' : book·fileType === 'pdf' ? 'Template:„' : '📚') + ' ' + (book·fileType || 'Book')·charAt(0)·toUpperCase() + (book·fileType || 'Book')·slice(1) + ' · ' + (book·category || 'General')) + '</div>';
     h += '<div style="font-size:16px;font-weight:800;color:#fff;line-height:1·2;margin-bottom:4px;">' + (book·title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book·author || 'obliXel') + (book·fileSize ? ' · ' + book·fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book·_id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
@@ -3272,7 +3272,7 @@ async function renderDashboard() {
     var isOffline = msg·includes('failed to fetch') || msg·includes('no internet') || msg·includes('networkerror');
     
     var html = '<div style="padding:60px 20px;text-align:center;max-width:400px;margin:40px auto;">';
-    html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? '“¡' : '★š ï¸') + '</div>';
+    html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? 'Template:¡' : '★š ï¸') + '</div>';
     html += '<h2 style="color:#fff;font-size:22px;margin-bottom:12px;">' + (isOffline ? 'No Internet Connection' : 'Something went wrong') + '</h2>';
     html += '<p style="color:#94a3b8;font-size:14px;line-height:1·6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again·' : 'We could not load your dashboard· Please try again·') + '</p>';
     html += '<button onclick="location·reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">-„ Retry</button>';
@@ -3861,7 +3861,7 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-emerald-500/60 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl">Ž“</div>' +
+        '<div class="text-4xl">ŽTemplate:</div>' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-emerald-400">Certified!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">You passed with <strong class="text-white">' + (es·score || 0) + '%</strong>· Your certificate is ready·</p>' +
@@ -3919,11 +3919,11 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-purple-500/60 glow relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-cyan-500/5 pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl">Ž“</div>' +
+        '<div class="text-4xl">ŽTemplate:</div>' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">All modules complete· Take the exam to earn your certificate·</p>' +
-          '<p class="text-xs text-gray-400 mt-1">“‹ 40 questions · ⏱ 30 minutes · 70% to pass</p>' +
+          '<p class="text-xs text-gray-400 mt-1">Template:‹ 40 questions · ⏱ 30 minutes · 70% to pass</p>' +
         '</div>' +
         '<button onclick="window·startExamCheck(\'' + courseId + '\')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-4 py-2 rounded-xl font-bold text-sm glow whitespace-nowrap">Start Final Exam</button>' +
       '</div>' +
@@ -4110,8 +4110,8 @@ window·__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee)
   var html = `
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
-        <div id="chalkboardTitle">Ž“ Professor Carlos</div>
-        <div class="offline-banner" id="offlineBanner">“¡ Lecture Mode: Network is busy</div>
+        <div id="chalkboardTitle">ŽTemplate: Professor Carlos</div>
+        <div class="offline-banner" id="offlineBanner">Template:¡ Lecture Mode: Network is busy</div>
         <button id="chalkboardExit" onclick="window·closeChalkboard()">★œ• Exit</button>
       </div>
       <div id="chalkboardArea">
@@ -4725,7 +4725,7 @@ window·retryQuiz = async function (courseId, moduleId, moduleName) {
 
 window·__moduleExamGate = function(courseId, moduleId) {
   if (typeof showToast === "function") {
-    showToast("“‹ Please pass this module exam (70%+) before moving to the next module", "warning");
+    showToast("Template:‹ Please pass this module exam (70%+) before moving to the next module", "warning");
   }
   var allBtns = document·querySelectorAll("button[onclick]");
   for (var i = 0; i < allBtns·length; i++) {
@@ -4786,7 +4786,7 @@ window·__renderQuizResult = function(score, passed, correct, total) {
   var pct = Math·round(score);
   var color = passed ? 'text-emerald-400' : 'text-red-400';
   var html = '<div class="text-center p-6">';
-  html += '<div class="text-6xl mb-4">' + (passed ? 'Ž‰' : '“–') + '</div>';
+  html += '<div class="text-6xl mb-4">' + (passed ? 'Ž‰' : 'Template:–') + '</div>';
   html += '<h2 class="text-3xl font-black mb-2">' + (passed ? 'Passed!' : 'Not Yet') + '</h2>';
   html += '<p class="text-4xl font-black ' + color + ' mb-2">' + pct + '%</p>';
   html += '<p class="text-sm text-gray-400 mb-6">' + correct + ' of ' + total + ' correct</p>';
@@ -4906,7 +4906,7 @@ const overlay = document·createElement('div');
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full my-8">
         <div class="flex items-center justify-between mb-6">
           <span class="text-xs px-3 py-1 ${isPractice ? 'bg-blue-500/20 text-blue-300' : 'bg-purple-500/20 text-purple-300'} rounded-full">
-            ${isPractice ? '“ Practice' : 'Module Exam'}
+            ${isPractice ? 'Template: Practice' : 'Module Exam'}
           </span>
           <div class="flex items-center gap-3">
             <span class="text-sm text-gray-400">${currentIdx + 1} / ${questions·length}</span>
@@ -4936,7 +4936,7 @@ const overlay = document·createElement('div');
         <div class="flex justify-between gap-3">
           <button onclick="window·__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:·4"' : ''}>★★ Prev</button>
           ${currentIdx === questions·length - 1
-            ? `<button onclick="window·__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ★œ“</button>`
+            ? `<button onclick="window·__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ★œTemplate:</button>`
             : `<button onclick="window·__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null || selected === undefined ? 'disabled style="opacity:·4;cursor:not-allowed"': ''}>Next ★’</button>`}
         </div>
       </div>
@@ -5065,7 +5065,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
     overlay·innerHTML = `
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full">
         <div class="flex items-center justify-between mb-6">
-          <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? '“ Practice' : 'Module Exam'}</span>
+          <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? 'Template: Practice' : 'Module Exam'}</span>
           <span class="text-sm text-gray-400">${currentIdx + 1} / ${shuffled·length}</span>
         </div>
 
@@ -5088,7 +5088,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
         <div class="flex justify-between gap-3">
           <button onclick="window·__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:·4"' : ''}>★★ Prev</button>
           ${currentIdx === shuffled·length - 1
-            ? `<button onclick="window·__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ★œ“</button>`
+            ? `<button onclick="window·__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ★œTemplate:</button>`
             : `<button onclick="window·__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null ? 'disabled style="opacity:·4"' : ''}>Next ★’</button>`}
         </div>
       </div>
@@ -5165,7 +5165,7 @@ window·openLessonDrawer = function () {
     var _cid = _drawer·dataset·course;
     var _mid = parseInt(_drawer·dataset·module, 10);
     var _mname = (_drawer·querySelector('·lesson-drawer-header h2') || {})·textContent || 'Module';
-    window·kelvinMount(_cid, _mid, _mname·replace(/^“–s★/, ''));
+    window·kelvinMount(_cid, _mid, _mname·replace(/^Template:–s★/, ''));
   }
   const backdrop = document·getElementById('lessonDrawerBackdrop');
   const drawer = document·getElementById('lessonDrawer');
@@ -5310,8 +5310,8 @@ window·kelvinRender = function () {
         <div class="bubble">Hi, I'm <strong>Prof· Kelvin</strong> — your AI tutor· I've read this module and I'm here to help· Ask me anything about it·
           <div class="kelvin-quick">
             <button onclick="window·kelvinQuick('Explain the key concept like I\\'m 5')">§  Explain like I\\'m 5</button>
-            <button onclick="window·kelvinQuick('Quiz me on this module')">“ Quiz me</button>
-            <button onclick="window·kelvinQuick('Summarize this module in 5 bullets')">“‹ Summarize</button>
+            <button onclick="window·kelvinQuick('Quiz me on this module')">Template: Quiz me</button>
+            <button onclick="window·kelvinQuick('Summarize this module in 5 bullets')">Template:‹ Summarize</button>
           </div>
         </div>
       </div>
@@ -5642,7 +5642,7 @@ async function renderModulePage(courseId, moduleId) {
 
     const tocHtml = tocItems·length > 0 ? `
       <div class="lesson-toc">
-        <h3>“‘ On this page</h3>
+        <h3>Template:‘ On this page</h3>
         <ol>
           ${tocItems·map(t => `<li><a href="#${t·id}" onclick="event·preventDefault(); document·getElementById('${t·id}')·scrollIntoView({behavior:'smooth', block:'start'});">${escapeHtml(t·title)}</a></li>`)·join('')}
         </ol>
@@ -5717,14 +5717,14 @@ async function renderModulePage(courseId, moduleId) {
         <div class="mb-6">
           <button class="open-lesson-btn" onclick="window·openLessonDrawer('${courseId}', ${moduleId})">
             <div class="left">
-              <span class="icon">“–</span>
+              <span class="icon">Template:–</span>
               <div class="label">
                 <span class="title">Open Full Lesson</span>
                 <span class="subtitle">${readingMin} min read · ${m·lessonContent ? 'Tap to read' : 'Coming soon'}</span>
               </div>
             </div>
             <div style="display:flex;align-items:center;">
-              ${(prog·lessonRead || false) ? '<span class="read-badge">★œ“ Read</span>' : ''}
+              ${(prog·lessonRead || false) ? '<span class="read-badge">★œTemplate: Read</span>' : ''}
               <span class="arrow">★’</span>
             </div>
           </button>
@@ -5734,7 +5734,7 @@ async function renderModulePage(courseId, moduleId) {
         <div class="lesson-drawer-backdrop" id="lessonDrawerBackdrop"></div>
         <div class="lesson-drawer" id="lessonDrawer" data-course="${courseId}" data-module="${moduleId}">
           <div class="lesson-drawer-header">
-            <h2>“– ${escapeHtml(m·name)}</h2>
+            <h2>Template:– ${escapeHtml(m·name)}</h2>
             <button class="lesson-drawer-close" onclick="window·closeLessonDrawer()" title="Close (ESC)">
               <i class="fa-solid fa-xmark"></i>
             </button>
@@ -5769,10 +5769,10 @@ async function renderModulePage(courseId, moduleId) {
           <h2 class="text-lg font-black mb-4"><i class="fa-solid fa-pencil text-cyan-400 mr-2"></i>Module Exam</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button onclick="window·startModuleQuiz('${courseId}', ${moduleId}, true)" class="py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl font-bold text-sm transition">
-              “ Practice Quiz<br><span class="text-xs text-gray-400 font-normal">Unlimited tries · no score</span>
+              Template: Practice Quiz<br><span class="text-xs text-gray-400 font-normal">Unlimited tries · no score</span>
             </button>
             <button onclick="window·startModuleQuiz('${courseId}', ${moduleId}, false)" class="py-3 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-2xl font-bold text-sm glow">
-              “‹ Module Exam<br><span class="text-xs opacity-80 font-normal">${prog·moduleCooldownUntil && new Date(prog·moduleCooldownUntil) > new Date() ? '-’ Cooldown — retake in ' + Math·ceil((new Date(prog·moduleCooldownUntil) - new Date()) / 60000) + ' min' : (prog·moduleExamAttempts >= 1 ? '★š ï¸ ' + prog·moduleExamAttempts + ' fail' + (prog·moduleExamAttempts > 1 ? 's' : '') + ' — one more = 2h cooldown' : 'Pass with 70% to unlock · 5 min exam')}</span>
+              Template:‹ Module Exam<br><span class="text-xs opacity-80 font-normal">${prog·moduleCooldownUntil && new Date(prog·moduleCooldownUntil) > new Date() ? '-’ Cooldown — retake in ' + Math·ceil((new Date(prog·moduleCooldownUntil) - new Date()) / 60000) + ' min' : (prog·moduleExamAttempts >= 1 ? '★š ï¸ ' + prog·moduleExamAttempts + ' fail' + (prog·moduleExamAttempts > 1 ? 's' : '') + ' — one more = 2h cooldown' : 'Pass with 70% to unlock · 5 min exam')}</span>
             </button>
           </div>
           ${prog·quizScore !== null ? `<p class="text-xs text-gray-400 mt-3 text-center">Best score: <span class="text-emerald-400 font-bold">${prog·bestScore || prog·quizScore}%</span></p>` : ''}
@@ -5787,7 +5787,7 @@ async function renderModulePage(courseId, moduleId) {
             </div>
             <div class="flex-1 min-w-[200px]">
               <h3 class="text-xl font-black mb-1">
-                ${prog·completed ? 'Ž“ Final Exam Ready!' : '-’ Final Exam — Complete all modules first'}
+                ${prog·completed ? 'ŽTemplate: Final Exam Ready!' : '-’ Final Exam — Complete all modules first'}
               </h3>
               <p class="text-sm text-gray-400">
                 ${prog·completed
@@ -6288,7 +6288,7 @@ function renderExamPage(courseId, examData) {
                 <p class="text-xs text-green-400 mt-2">★œ… Auto-issued — Download now!</p>
               </div>
               <div class="flex gap-3 flex-wrap">
-                <button onclick="window·location·href='/certificate-generator·html?id=${result·certificateCode}'" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold">“¥ Download Certificate</button>
+                <button onclick="window·location·href='/certificate-generator·html?id=${result·certificateCode}'" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold">Template:¥ Download Certificate</button>
               </div>
               <button onclick="window·renderPage('certificates')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">… View All Certificates ★’</button>
             </div>
@@ -6306,7 +6306,7 @@ function renderExamPage(courseId, examData) {
         const reviewTopics = result·reviewTopics || [];
         let reviewTopicsHTML = '';
         if (reviewTopics·length > 0) {
-          reviewTopicsHTML = '<div class="text-left mb-6"><h3 class="font-bold mb-2">“ Topics to review:</h3>' + reviewTopics·map(function(t) { return '<div class="glass rounded-lg p-2 mb-1 text-sm">★-¢ ' + escapeHtml(t) + '</div>'; })·join('') + '</div>';
+          reviewTopicsHTML = '<div class="text-left mb-6"><h3 class="font-bold mb-2">Template: Topics to review:</h3>' + reviewTopics·map(function(t) { return '<div class="glass rounded-lg p-2 mb-1 text-sm">★-¢ ' + escapeHtml(t) + '</div>'; })·join('') + '</div>';
         }
         let wrongAnswersHTML = '';
         if (result·wrongAnswers && result·wrongAnswers·length > 0) {
@@ -6329,7 +6329,7 @@ function renderExamPage(courseId, examData) {
               ${reviewTopicsHTML}
               ${wrongAnswersHTML}
               <div class="flex gap-3 flex-wrap">
-                <button onclick="window·renderCourseDashboard('${courseId}')" class="flex-1 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-xl font-bold transition">“– Review Course Material</button>
+                <button onclick="window·renderCourseDashboard('${courseId}')" class="flex-1 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-xl font-bold transition">Template:– Review Course Material</button>
               </div>
               <button onclick="window·renderPage('dashboard')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">★★ Back to Dashboard</button>
             </div>
@@ -6395,7 +6395,7 @@ window·openCheckout = async (courseId) => {
           <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">’³ Pay With</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="pay-method-btn" data-method="ecocash" onclick="window·selectPayMethod(this)" style="padding:12px;border:1px solid #007AFF;border-radius:8px;text-align:center;cursor:pointer;background:#F0F7FF;">
-              <div style="font-size:18px;">“±</div><div style="font-size:12px;font-weight:600;color:#007AFF;">EcoCash</div>
+              <div style="font-size:18px;">Template:±</div><div style="font-size:12px;font-weight:600;color:#007AFF;">EcoCash</div>
             </div>
             <div class="pay-method-btn" data-method="innbucks" onclick="window·selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
               <div style="font-size:18px;">···</div><div style="font-size:12px;font-weight:600;color:#4B5563;">InnBucks</div>
@@ -6404,7 +6404,7 @@ window·openCheckout = async (courseId) => {
               <div style="font-size:18px;">’³</div><div style="font-size:12px;font-weight:600;color:#4B5563;">Visa/MC</div>
             </div>
             <div class="pay-method-btn" data-method="onemoney" onclick="window·selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
-              <div style="font-size:18px;">“±</div><div style="font-size:12px;font-weight:600;color:#4B5563;">OneMoney</div>
+              <div style="font-size:18px;">Template:±</div><div style="font-size:12px;font-weight:600;color:#4B5563;">OneMoney</div>
             </div>
           </div>
         </div>
@@ -6576,7 +6576,7 @@ window·downloadCertificatePDF = async function(certificateId) {
       const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
       pdf·addImage(imgData, "JPEG", 0, 0, 297, 210);
       pdf·save(baseName + "·pdf");
-      if (typeof showToast === "function") showToast("“„ PDF downloaded!", "success");
+      if (typeof showToast === "function") showToast("Template:„ PDF downloaded!", "success");
     } else {
       // Fallback: PNG
       const canvas = await window·html2canvas(inner, { scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false });
@@ -6584,7 +6584,7 @@ window·downloadCertificatePDF = async function(certificateId) {
       link·download = baseName + "·png";
       link·href = canvas·toDataURL("image/png");
       link·click();
-      if (typeof showToast === "function") showToast("“„ Downloaded as image (PDF unavailable)", "info");
+      if (typeof showToast === "function") showToast("Template:„ Downloaded as image (PDF unavailable)", "info");
     }
 
     wrap·remove();
@@ -7796,7 +7796,7 @@ async function loadAdminLibraryTable() {
       return;
     }
 
-    const icons = { book: '📚', template: '📁', legal: '★š–ï¸', pdf: '“„' };
+    const icons = { book: '📚', template: '📁', legal: '★š–ï¸', pdf: 'Template:„' };
     const labels = { book: 'Book', template: 'Template', legal: 'Legal', pdf: 'PDF' };
 
     let html = '<div style="padding:10px 12px;background:rgba(139,92,246,0·08);border-radius:8px;margin-bottom:12px;font-size:13px;color:var(--a-meta);"><i class="fa-solid fa-grip-vertical" style="margin-right:6px;"></i>Drag the ★‹®★‹® handle to reorder· Changes save automatically·</div>';
@@ -7810,9 +7810,9 @@ async function loadAdminLibraryTable() {
 
       html += '<div class="lib-sort-row" data-id="' + b·_id + '" style="display:flex;align-items:center;gap:10px;padding:12px;background:' + (isHidden ? 'rgba(239,68,68,0·05)' : 'rgba(255,255,255,0·03)') + ';border:1px solid ' + (isPinned ? 'rgba(251,191,36,0·4)' : 'rgba(255,255,255,0·08)') + ';border-radius:10px;cursor:move;">';
       html += '<div class="drag-handle" style="cursor:grab;color:var(--a-muted);font-size:16px;user-select:none;">★‹®★‹®</div>';
-      html += '<div style="font-size:24px;">' + (icons[type] || '“„') + '</div>';
+      html += '<div style="font-size:24px;">' + (icons[type] || 'Template:„') + '</div>';
       html += '<div style="flex:1;min-width:0;">';
-      html += '<div style="font-weight:700;color:var(--a-text);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(b·title || 'Untitled') + (isPinned ? ' <span style="color:#fbbf24;font-size:11px;">“Œ PINNED</span>' : '') + '</div>';
+      html += '<div style="font-weight:700;color:var(--a-text);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(b·title || 'Untitled') + (isPinned ? ' <span style="color:#fbbf24;font-size:11px;">Template:Œ PINNED</span>' : '') + '</div>';
       html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b·author || 'obliXel') + ' · ' + (b·fileSize || '—') + ' · ' + (labels[type] || 'File') + '</div>';
       html += '</div>';
       html += '<div style="font-weight:700;color:' + (b·price === 0 ? '#10b981' : '#007AFF') + ';font-size:13px;min-width:60px;text-align:right;">' + (b·price === 0 ? 'FREE' : '$' + b·price·toFixed(2)) + '</div>';
@@ -7947,7 +7947,7 @@ window·showAdminLibraryUploadModal = function(editId) {
       { id: 'book', icon: '📚', label: 'Book' },
       { id: 'template', icon: '📁', label: 'Template' },
       { id: 'legal', icon: '★š–ï¸', label: 'Legal' },
-      { id: 'pdf', icon: '“„', label: 'PDF' }
+      { id: 'pdf', icon: 'Template:„', label: 'PDF' }
     ];
     types·forEach(t => {
       const isActive = (b·fileType || 'book') === t·id;
@@ -7975,7 +7975,7 @@ window·showAdminLibraryUploadModal = function(editId) {
     // Files
     // Thumbnail section (ALWAYS renders the file input)
     m += '<div style="border-top:1px solid #E5E7EB;padding-top:14px;margin-bottom:14px;">';
-    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">“¸ Thumbnail Image (optional)</label>';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Template:¸ Thumbnail Image (optional)</label>';
     if (b·thumbnail || b·coverImage) {
       var thumbUrl = b·thumbnail || b·coverImage;
       m += '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;margin-bottom:8px;">';
@@ -7989,10 +7989,10 @@ window·showAdminLibraryUploadModal = function(editId) {
 
     // Resource file section (ALWAYS renders the file input)
     m += '<div style="margin-bottom:18px;">';
-    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">“„ Resource File ★ (PDF, DOCX, XLSX, PPTX — Max 50MB)</label>';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Template:„ Resource File ★ (PDF, DOCX, XLSX, PPTX — Max 50MB)</label>';
     if (b·pdfUrl) {
       m += '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;margin-bottom:8px;">';
-      m += '<div style="width:40px;height:40px;border-radius:6px;background:#E0F2FE;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">“„</div>';
+      m += '<div style="width:40px;height:40px;border-radius:6px;background:#E0F2FE;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">Template:„</div>';
       m += '<div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#111827;">Current file: ' + (b·fileSize || 'Uploaded') + '</div>';
       m += '<a href="' + b·pdfUrl + '" target="_blank" style="font-size:11px;color:#007AFF;text-decoration:underline;">View / download current file</a></div>';
       m += '</div>';
@@ -8467,7 +8467,7 @@ function renderAdminCertTemplateContent() {
   if (hasSignature) h += '<button class="admin-btn admin-btn-danger" onclick="window·clearSavedSignature()"><i class="fa-solid fa-trash"></i></button>';
   h += '</div></div>';
 
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:·5px;margin:18px 0 8px;">“ Test Data</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:·5px;margin:18px 0 8px;">Template: Test Data</div>';
   h += '<div style="display:grid;gap:8px;">';
   h += '<input type="text" id="testStudentName" value="John Doe" placeholder="Student name" class="admin-search" style="padding-left:12px;width:100%;">';
   h += '<input type="text" id="testCourseName" value="Computer Certified Professional (CCP)" placeholder="Course name" class="admin-search" style="padding-left:12px;width:100%;">';
@@ -8480,7 +8480,7 @@ function renderAdminCertTemplateContent() {
   // RIGHT — Position sliders + font settings + presets + expiry + verify URL + custom text
   h += '<div>';
 
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:·5px;margin-bottom:8px;">“ Positions</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:·5px;margin-bottom:8px;">Template: Positions</div>';
   h += '<div style="display:grid;gap:8px;max-height:340px;overflow-y:auto;padding-right:4px;">';
 
   function posBlock(label, xId, yId, xVal, yVal, color) {
@@ -8521,9 +8521,9 @@ function renderAdminCertTemplateContent() {
     return b;
   }
 
-  h += fontBlock('“› Student Name', 'fontNameSize', 'fontNameColor', 'fontNameColorText', sty·nameFontSize || 52, sty·nameFontColor || '#1a1a1a', '#8b5cf6');
+  h += fontBlock('Template:› Student Name', 'fontNameSize', 'fontNameColor', 'fontNameColorText', sty·nameFontSize || 52, sty·nameFontColor || '#1a1a1a', '#8b5cf6');
   h += fontBlock('📚 Course Name', 'fontCourseSize', 'fontCourseColor', 'fontCourseColorText', sty·courseFontSize || 36, sty·courseFontColor || '#1a1a1a', '#06b6d4');
-  h += fontBlock('“… Issue Date', 'fontDateSize', 'fontDateColor', 'fontDateColorText', sty·dateFontSize || 28, sty·dateFontColor || '#1a1a1a', '#10b981');
+  h += fontBlock('Template:… Issue Date', 'fontDateSize', 'fontDateColor', 'fontDateColorText', sty·dateFontSize || 28, sty·dateFontColor || '#1a1a1a', '#10b981');
   h += fontBlock('·ï¸ Certificate ID', 'fontCertIdSize', 'fontCertIdColor', 'fontCertIdColorText', sty·certIdFontSize || 28, sty·certIdFontColor || '#1a1a1a', '#f59e0b');
   h += '</div>';
 
@@ -8535,7 +8535,7 @@ function renderAdminCertTemplateContent() {
 
   // Expiry date
   h += '<div style="padding:12px;background:rgba(245,158,11,0·05);border:1px solid rgba(245,158,11,0·2);border-radius:10px;margin-top:14px;">';
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-warning);margin-bottom:8px;">“… Expiry Date (Auto-calculated)</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-warning);margin-bottom:8px;">Template:… Expiry Date (Auto-calculated)</div>';
   h += '<select id="expiryPeriod" class="admin-search" style="padding-left:12px;width:100%;" onchange="redrawCertPreviewCanvas();">';
   ['never','1year','2years','3years']·forEach(v => {
     const label = { never: 'Never Expires', '1year': '1 Year', '2years': '2 Years', '3years': '3 Years' }[v];
@@ -8565,7 +8565,7 @@ function renderAdminCertTemplateContent() {
   // Custom text fields
   h += '<div style="padding:12px;background:rgba(16,185,129,0·05);border:1px solid rgba(16,185,129,0·2);border-radius:10px;margin-top:14px;">';
   h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">';
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-success);">“ Custom Text Fields</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-success);">Template: Custom Text Fields</div>';
   h += '<button class="admin-btn admin-btn-ghost" style="height:28px;font-size:11px;" onclick="window·addCustomTextField()"><i class="fa-solid fa-plus"></i> Add</button>';
   h += '</div>';
   h += '<div id="customTextFieldsContainer"></div>';
@@ -9281,7 +9281,7 @@ function showAdminEditLegalNameModal(user) {
         return;
       }
 
-      debug('★œ“ SUCCESS: ' + JSON·stringify(data));
+      debug('★œTemplate: SUCCESS: ' + JSON·stringify(data));
       showToast('Legal name updated: ' + (data·newName || firstName + ' ' + lastName), 'success');
 
       // Close modal
@@ -9306,7 +9306,7 @@ function showAdminEditLegalNameModal(user) {
     try {
       debug('DELETE legal name···');
       await apiRequest('/admin/users/' + user·id + '/legal-name', { method: 'DELETE', body: JSON·stringify({}) });
-      debug('★œ“ Cleared');
+      debug('★œTemplate: Cleared');
       showToast('Legal name cleared', 'success');
       document·getElementById('adminEditLegalNameModal')·remove();
       setTimeout(() => { if (typeof renderAdmin === 'function') renderAdmin(); }, 400);
@@ -9605,7 +9605,7 @@ window·showManageVideosModal = function(courseId) {
   for (var i2 = 1; i2 <= tm; i2++) {
     mi += '<div><label class="block text-sm mb-1">Module ' + i2 + '</label><input type="text" id="videoUrl' + i2 + '" value="' + escapeHtml(c['module' + i2 + 'VideoUrl'] || '') + '" placeholder="YouTube URL" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-yellow-400 transition mb-2" autocomplete="off"></div>';
   }
-  var m = '<div id="manageVideosModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-orange-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">“¹ Videos: ' + escapeHtml(c·name) + '</h2><button onclick="closeModal(\'manageVideosModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-3">' + mi + '</div><div class="pt-4 flex gap-3"><button onclick="saveCourseVideos(\'' + courseId + '\', ' + tm + ')" class="flex-1 bg-yellow-600 py-3 rounded-xl font-bold">’¾ Save All</button><button onclick="closeModal(\'manageVideosModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="manageVideosModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-orange-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">Template:¹ Videos: ' + escapeHtml(c·name) + '</h2><button onclick="closeModal(\'manageVideosModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-3">' + mi + '</div><div class="pt-4 flex gap-3"><button onclick="saveCourseVideos(\'' + courseId + '\', ' + tm + ')" class="flex-1 bg-yellow-600 py-3 rounded-xl font-bold">’¾ Save All</button><button onclick="closeModal(\'manageVideosModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document·body·insertAdjacentHTML('beforeend', m);
 };
 
@@ -9649,7 +9649,7 @@ async function createNewVoucher() {
 }
 
 function showBatchVoucherModal() {
-  var m = '<div id="batchVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">“··· Batch Vouchers</h2><button onclick="closeModal(\'batchVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Prefix ★</label><input type="text" id="batchPrefix" placeholder="SUMMER" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase"></div><div><label class="block text-sm mb-1">Count ★</label><input type="number" id="batchCount" value="10" min="1" max="500" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Discount Type</label><select id="batchDiscountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage</option><option value="fixed">Fixed</option><option value="free">Free</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="batchDiscountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createBatchVouchers()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">“··· Create</button><button onclick="closeModal(\'batchVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="batchVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">Template:··· Batch Vouchers</h2><button onclick="closeModal(\'batchVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Prefix ★</label><input type="text" id="batchPrefix" placeholder="SUMMER" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase"></div><div><label class="block text-sm mb-1">Count ★</label><input type="number" id="batchCount" value="10" min="1" max="500" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Discount Type</label><select id="batchDiscountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage</option><option value="fixed">Fixed</option><option value="free">Free</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="batchDiscountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createBatchVouchers()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">Template:··· Create</button><button onclick="closeModal(\'batchVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
   document·body·insertAdjacentHTML('beforeend', m);
 }
 
@@ -9834,7 +9834,7 @@ var currentTeacherCourseId = null;
 
 function getTeacherConfig(courseId) {
   var t = {
-    ncp: { name: 'Professor Carlos', title: 'Network Certified Instructor ★-¢ 12 Years', avatar: '“¡', theme: 'ncp', greeting: 'Hello! I\'m Professor Carlos· I specialize in networking certifications· How can I help you master NCP today? “¡\n\nFeel free to ask me about:\n★-¢ Subnetting and IP addressing\n★-¢ Routing protocols\n★-¢ Network security\n★-¢ Exam preparation tips' },
+    ncp: { name: 'Professor Carlos', title: 'Network Certified Instructor ★-¢ 12 Years', avatar: 'Template:¡', theme: 'ncp', greeting: 'Hello! I\'m Professor Carlos· I specialize in networking certifications· How can I help you master NCP today? Template:¡\n\nFeel free to ask me about:\n★-¢ Subnetting and IP addressing\n★-¢ Routing protocols\n★-¢ Network security\n★-¢ Exam preparation tips' },
     ccp: { name: 'Professor Sarah Chen', title: 'Computer Science Professor ★-¢ 15 Years', avatar: '📚', theme: 'ccp', greeting: 'Welcome! I\'m Professor Sarah Chen· Ready to dive into computer science fundamentals? Let\'s learn together! 📚\n\nI can help you with:\n★-¢ Computer hardware and architecture\n★-¢ Operating systems\n★-¢ Programming basics\n★-¢ Database concepts' },
     clp: { name: 'Professor Mike Ross', title: 'Cloud Architect ★-¢ AWS Certified', avatar: '★˜ï¸', theme: 'clp', greeting: 'Hey there! I\'m Professor Mike Ross· The cloud is infinite — let me show you how to master it! ★˜ï¸' },
     aip: { name: 'Professor Nova Turing', title: 'AI Research Scientist', avatar: '§ ', theme: 'aip', greeting: 'Greetings! I\'m Professor Nova Turing· Neural networks, deep learning — let\'s explore AI together! § ' },
@@ -10610,7 +10610,7 @@ function showShareModal(course, url) {
   modal·className = 'fixed inset-0 bg-black/85 z-[1400] flex items-center justify-center p-4';
   modal·style·backdropFilter = 'blur(6px)';
 
-  const shareText = encodeURIComponent(`Check out "${course·name}" on obliXel Academy Ž“`);
+  const shareText = encodeURIComponent(`Check out "${course·name}" on obliXel Academy ŽTemplate:`);
   const urlEnc = encodeURIComponent(url);
 
   modal·innerHTML = `
@@ -10986,7 +10986,7 @@ window·showExamHistoryModal = async function(user) {
             inner += '<div style="font-size:11px;color:var(--a-muted);margin-left:20px;">';
             var correctOpt = q·options[q·correct] || '—';
             var userOpt = (q·userAnswer >= 0 && q·userAnswer < q·options·length) ? q·options[q·userAnswer] : '(not answered)';
-            inner += '<div style="color:var(--a-success);margin-bottom:2px;">★œ“ Correct: ' + escapeHtml(correctOpt) + '</div>';
+            inner += '<div style="color:var(--a-success);margin-bottom:2px;">★œTemplate: Correct: ' + escapeHtml(correctOpt) + '</div>';
             inner += '<div style="color:' + qcolor + ';">★œ— Chose: ' + escapeHtml(userOpt) + '</div>';
             inner += '</div>';
           }
@@ -11163,9 +11163,9 @@ async function showLibrarySuccessScreen(purchaseId) {
     }
     
     // Determine icon based on fileType
-    var icons = { book: '📚', template: '📁', legal: '★š–ï¸', pdf: '“„' };
+    var icons = { book: '📚', template: '📁', legal: '★š–ï¸', pdf: 'Template:„' };
     var typeLabels = { book: 'Book', template: 'Template', legal: 'Legal Form', pdf: 'PDF' };
-    var fileIcon = icons[book·fileType] || '“„';
+    var fileIcon = icons[book·fileType] || 'Template:„';
     var typeLabel = typeLabels[book·fileType] || 'File';
     
     // Get file extension from fileType or fallback
@@ -11223,7 +11223,7 @@ async function showLibrarySuccessScreen(purchaseId) {
 
     // SAVED HINT
     h += '<div style="background:rgba(16,185,129,0·08);border:1px solid rgba(16,185,129,0·25);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;">';
-    h += '<span style="font-size:18px;">“Œ</span>';
+    h += '<span style="font-size:18px;">Template:Œ</span>';
     h += '<span style="font-size:13px;color:#6ee7b7;font-weight:600;">Saved to your Dashboard ★’ My Files</span>';
     h += '</div>';
 
@@ -11329,7 +11329,7 @@ if (currentUser && !window·_userLibraryPurchases) {
   // TABS
   h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
   const tabs = [
-    { id: 'all', label: '“– All Resources' },
+    { id: 'all', label: 'Template:– All Resources' },
     { id: 'book', label: '📚 Books & Guides' },
     { id: 'template', label: '📁 Business Templates' },
     { id: 'legal', label: '★š–ï¸ Legal Forms' }
@@ -11383,7 +11383,7 @@ function renderLibraryBooks(books) {
     h += '<div style="height:320px;background-image:url(' + String·fromCharCode(39) + cover + String·fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div></div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book·fileType === 'template' ? '📁' : book·fileType === 'legal' ? '★š–ï¸' : book·fileType === 'pdf' ? '“„' : '📚') + ' ' + (book·fileType || 'Book')·charAt(0)·toUpperCase() + (book·fileType || 'Book')·slice(1) + ' · ' + (book·category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book·fileType === 'template' ? '📁' : book·fileType === 'legal' ? '★š–ï¸' : book·fileType === 'pdf' ? 'Template:„' : '📚') + ' ' + (book·fileType || 'Book')·charAt(0)·toUpperCase() + (book·fileType || 'Book')·slice(1) + ' · ' + (book·category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1·3;margin-bottom:6px;">' + (book·title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book·author || 'obliXel') + (book·fileSize ? ' · ' + book·fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book·_id + '" data-lib-id="' + book·_id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
@@ -11472,10 +11472,10 @@ window·openGuestCheckout = async function(fileId) {
     m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Pay With</label>';
     m += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
     var methods = [
-      { id: 'ecocash', label: 'EcoCash', icon: '“±' },
+      { id: 'ecocash', label: 'EcoCash', icon: 'Template:±' },
       { id: 'innbucks', label: 'InnBucks', icon: '···' },
       { id: 'visa', label: 'Visa/MC', icon: '’³' },
-      { id: 'onemoney', label: 'OneMoney', icon: '“±' }
+      { id: 'onemoney', label: 'OneMoney', icon: 'Template:±' }
     ];
     methods·forEach(function(method, i) {
       var isActive = i === 0;
@@ -11486,7 +11486,7 @@ window·openGuestCheckout = async function(fileId) {
     });
     m += '</div></div>';
   }
-  var btnText = isFree ? '“¥ Get Free Download' : '-’ PAY $' + price·toFixed(2);
+  var btnText = isFree ? 'Template:¥ Get Free Download' : '-’ PAY $' + price·toFixed(2);
   m += '<button onclick="window·processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">' + btnText + '</button>';
   m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">›¡ï¸ 256-bit SSL Encryption ★-¢ Powered by Linkwa</div>';
   m += '</div></div></div>';
@@ -11533,7 +11533,7 @@ window·processGuestCheckout = async function(fileId, isFree) {
   } catch (e) {
     showToast(e·message, 'error');
     btn·disabled = false;
-    btn·innerHTML = isFree ? '“¥ Get Free Download' : '-’ Pay via Linkwa';
+    btn·innerHTML = isFree ? 'Template:¥ Get Free Download' : '-’ Pay via Linkwa';
   }
 };
 // ==================== GLOBAL LIBRARY BUY BUTTON LISTENER ====================
