@@ -2864,8 +2864,10 @@ function renderLogin() {
             <input id="loginPass" name="password" type="password" class="auth-input has-icon" placeholder="Your password" autocomplete="current-password">
             <button id="togglePassword" class="auth-toggle-pass" type="button" tabindex="-1" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
           </div>
+          <div style="text-align:right; margin-top:8px; margin-bottom:2px;">
+            <a id="forgotPasswordLink" style="font-size:13px; color:#06b6d4; cursor:pointer;">Forgot password?</a>
+          </div>
         </div>
-
         <label class="auth-check-row">
           <input type="checkbox" id="rememberMe">
           <span>Keep me signed in</span>
@@ -3041,7 +3043,7 @@ function renderLogin() {
     e.preventDefault(); renderPage('register');
   });
 
-  document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+  (document.getElementById('forgotPasswordLink') || { addEventListener: function(){} }).addEventListener('click', (e) => {
     e.preventDefault();
     if (typeof window.openForgotPassword === 'function') {
       window.openForgotPassword();
