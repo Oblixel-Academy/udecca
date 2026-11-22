@@ -152,20 +152,20 @@
   <link rel="stylesheet" href="/css/lesson.css">
   <!-- SortableJS for drag-and-drop ordering -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-  <!-- Inline boot script: ALWAYS WHITE while loading - like Udemy --><script>(function(){try{document.documentElement.style.setProperty('background',
-<style>
-  html, body { background-color: #FFFFFF !important; color: #1C1D1F !important; }
-  #app-root { background-color: #FFFFFF !important; min-height: 100vh; }
-</style>
-<script>
-  // Force white immediately to stop the black flash
-  document.documentElement.style.background = '#FFFFFF';
-  document.documentElement.style.color = '#1C1D1F';
-  
-  // Preload the first hero image so it's instant
-  var heroPreload = new Image();
-  heroPreload.src = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80'; // Replace with your actual first hero image URL
-</script>
+  <!-- Inline boot script: ALWAYS WHITE while loading - like Udemy -->
+  <script>
+    (function() {
+      try {
+        document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+        document.documentElement.style.setProperty('color', '#1C1D1F', 'important');
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.style.setProperty('background', '#FFFFFF', 'important');
+          document.body.style.setProperty('color', '#1C1D1F', 'important');
+        }, { once: true });
+      } catch (e) {}
+    })();
+  </script>
 
 
 
@@ -377,7 +377,7 @@
 </div>
 
 <!-- ==================== SCRIPTS ==================== -->
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
   <!-- Certificate PDF export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -385,7 +385,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="js/app.js" defer></script>
 <script>
-  AOS.init({ duration: 800, once: true });
+  if (window.AOS) { AOS.init({ duration: 800, once: true }); }
 </script>
   <script src="/js/enroll-modal.js"></script>
 <!-- ==================== ENROLL MODAL ==================== -->
