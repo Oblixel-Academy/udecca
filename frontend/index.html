@@ -212,6 +212,19 @@
     } catch(e){}
   })();
 </script>
+
+  <!-- hero-preload-fast: fetch hero images BEFORE page renders -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80" fetchpriority="high">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80" fetchpriority="high">
+  <link rel="dns-prefetch" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <style>
+    /* Blur placeholder - shows instantly, sharp image fades over it */
+    .hero-slide { background-color: #0f172a !important; }
+    .hero-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); z-index: 0; }
+    .hero-slide img { opacity: 0; transition: opacity 0.6s ease; }
+    .hero-slide img.loaded { opacity: 1; }
+  </style>
 </head>
 <body style="background:#FFFFFF;color:#1C1D1F;margin:0;">
 

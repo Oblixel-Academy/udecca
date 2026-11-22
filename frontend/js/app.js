@@ -12227,3 +12227,38 @@ if (!window.__courseFilterDelegated) {
   `;
   document.head.appendChild(s);
 })();
+
+/* __heroImageCache__ - preload + cache hero images so 2nd visit is instant */
+(function(){
+  var HERO_IMAGES = [
+    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80',
+    'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80',
+    'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1920&q=80'
+  ];
+  // 1. Preload with Image() - browser caches them
+  HERO_IMAGES.forEach(function(src){
+    var img = new Image();
+    img.src = src;
+    img.decoding = 'async';
+    img.fetchPriority = 'high';
+  });
+  // 2. Try Cache API - persists across refreshes, faster than localStorage for images
+  if ('caches' in window) {
+    caches.open('oblixel-hero-v1').then(function(cache){
+      HERO_IMAGES.forEach(function(src){
+        cache.match(src).then(function(hit){
+          if (!hit) cache.add(src).catch(function(){});
+        });
+      });
+    }).catch(function(){});
+  }
+  // 3. Mark hero slides as loaded when image finishes - fade in, no pop
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(function(){
+      document.querySelectorAll('.hero-slide img, .hero-slideshow img').forEach(function(im){
+        if (im.complete) im.classList.add('loaded');
+        else im.addEventListener('load', function(){ im.classList.add('loaded'); });
+      });
+    }, 100);
+  });
+})();
