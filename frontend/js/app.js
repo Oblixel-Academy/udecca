@@ -11102,6 +11102,12 @@ if (document.readyState === 'loading') {
   
 // ==================== FULL PAGE SKELETON BOOT ====================
 document.addEventListener('DOMContentLoaded', function() {
+  // __skeletonBootGuarded__ - logged in? NEVER inject hero skeleton
+  if (localStorage.getItem('auth_token')) {
+    var r = document.getElementById('app-root');
+    if (r) r.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+    return;
+  }
   var root = document.getElementById('app-root');
   if (root && root.innerHTML.trim() === '') {
     // LOGGED IN? Never show hero skeleton - show dark dashboard loader
