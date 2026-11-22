@@ -3218,7 +3218,7 @@ async function renderDashboard() {
       h += '<h2 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:16px;">Continue Learning</h2>';
       
       // The Banner Card
-      h += '<div onclick="window.renderCourseDashboard(\'' + active.courseId + '\')" style="position:relative;border-radius:24px;overflow:hidden;cursor:pointer;display:flex;align-items:stretch;min-height:220px;border:1px solid rgba(255,255,255,0.1);background:#0f172a;transition:transform 0.2s;" onmouseover="this.style.transform=\'translateY(-4px)\'" onmouseout="this.style.transform=\'translateY(0)\'">';
+      h += '<div onclick="window.renderCourseDashboard(\'' + active.courseId + '\')" class="continue-banner" style="position:relative;border-radius:24px;overflow:hidden;cursor:pointer;display:flex;align-items:stretch;min-height:220px;border:1px solid rgba(255,255,255,0.1);background:#0f172a;transition:transform 0.2s;" onmouseover="this.style.transform=\'translateY(-4px)\'" onmouseout="this.style.transform=\'translateY(0)\'">';
       
       // Left Image
       h += '<div style="width:40%;background-image:url(' + String.fromCharCode(39) + img + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
@@ -3253,9 +3253,9 @@ async function renderDashboard() {
       h += '<a onclick="window.renderPage(\'courses\')" style="color:#a855f7;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;">See all →</a>';
       h += '</div>';
       
-      h += '<div style="display:flex;overflow-x:auto;gap:20px;padding-bottom:12px;scrollbar-width:none;-ms-overflow-style:none;">';
+      h += '<div class="rec-row" style="display:flex;overflow-x:auto;gap:20px;padding-bottom:12px;scrollbar-width:none;-ms-overflow-style:none;">';
       recommended.forEach(c => {
-        h += '<div style="min-width:280px;max-width:280px;flex-shrink:0;scroll-snap-align:start;">' + renderCourseCard(c) + '</div>';
+        h += '<div class="rec-card-wrap" style="min-width:280px;max-width:280px;flex-shrink:0;scroll-snap-align:start;">' + renderCourseCard(c) + '</div>';
       });
       h += '</div></div>';
     }
@@ -12164,3 +12164,38 @@ if (!window.__courseFilterDelegated) {
     }
   });
 }
+
+/* --- MOBILE DASHBOARD FIX --- */
+(function(){
+  if (document.getElementById('mobile-dashboard-fix')) return;
+  var s = document.createElement('style');
+  s.id = 'mobile-dashboard-fix';
+  s.textContent = `
+    *{box-sizing:border-box}
+    html,body{overflow-x:hidden}
+    .rc-card{width:100% !important;max-width:100% !important;min-width:0 !important}
+    .rc-card img{max-width:100%;height:auto}
+    @media (max-width: 768px){
+      /* Dashboard outer padding - no touch corners */
+      #app-root > div{padding-left:16px !important;padding-right:16px !important}
+      /* Continue Learning: stack vertically */
+      .continue-banner{flex-direction:column !important;min-height:0 !important}
+      .continue-banner > div:first-child{width:100% !important;height:180px !important;min-height:180px !important}
+      .continue-banner > div:last-child{padding:20px !important}
+      .continue-banner > div:last-child > div:nth-child(2){font-size:20px !important}
+      /* Recommended: NO horizontal bleed - clean vertical stack */
+      .rec-row{display:grid !important;grid-template-columns:1fr !important;gap:16px !important;overflow:visible !important;padding:0 !important}
+      .rec-card-wrap{min-width:0 !important;max-width:100% !important;width:100% !important;flex-shrink:1 !important}
+      /* Courses grid on mobile */
+      #coursesGrid{grid-template-columns:1fr !important;gap:16px !important}
+      /* Achievements grid: 2 cols not squished */
+      .u-panel > div[style*="grid-template-columns"]{grid-template-columns:repeat(2,1fr) !important}
+    }
+    @media (min-width: 769px) and (max-width: 1024px){
+      .rec-row{scroll-snap-type:x mandatory;padding-left:4px !important;padding-right:4px !important}
+      .rec-card-wrap{scroll-snap-align:start}
+      #coursesGrid{grid-template-columns:repeat(2,1fr) !important}
+    }
+  `;
+  document.head.appendChild(s);
+})();
