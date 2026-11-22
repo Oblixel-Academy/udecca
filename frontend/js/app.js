@@ -451,8 +451,8 @@ window.__showExamStartScreen = function(courseId, response) {
       '<div class="glass rounded-3xl p-8 text-center">' +
         '<div style="text-align:center;margin-bottom:20px;">' +
         '<div style="font-size:48px;margin-bottom:12px;">🎓</div>' +
-        '<h2 style="font-size:24px;font-weight:800;color:#111827;margin:0 0 8px 0;">Ready for the final exam?</h2>' +
-        '<p style="font-size:14px;color:#6B7280;margin:0;">Complete the payment to unlock your certification exam.</p>' +
+        '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Ready for the final exam?</h2>' +
+        '<p style="font-size:14px;color:#CBD5E1;margin:0;">Complete the payment to unlock your certification exam.</p>' +
         '</div>' +
         '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;">' +
           '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:13px;color:#6B7280;">Course</span><span style="font-size:14px;font-weight:600;color:#111827;">' + courseName + '</span></div>' +
@@ -560,7 +560,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
     '<div style="background:#FFFFFF;border-radius:16px;max-width:420px;width:100%;padding:28px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);">' +
       '<div style="text-align:center;margin-bottom:20px;">' +
       '<div style="font-size:48px;margin-bottom:12px;">🔁</div>' +
-      '<h2 style="font-size:24px;font-weight:800;color:#111827;margin:0 0 8px 0;">Retake Fee Required</h2>' +
+      '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Retake Fee Required</h2>' +
       '<p style="font-size:14px;color:#6B7280;margin:0;">' + courseName + '</p>' +
       '</div>' +
       '<p style="font-size:14px;color:#6B7280;text-align:center;margin-bottom:20px;">You failed your previous attempt. Pay the retake fee to unlock another attempt.</p>' +
@@ -12477,3 +12477,40 @@ document.addEventListener('click', function(e){
   else if (window.renderPage) window.renderPage('forgot');
 });
 
+
+/* __DARK_MODAL_TEXT_FIX__ - dark glass modals: all text must be visible on black */
+(function(){
+  if (document.getElementById('dark-modal-text-style')) return;
+  var s = document.createElement('style');
+  s.id = 'dark-modal-text-style';
+  s.textContent = `
+    /* Only inside dark glass modals (bg-black/90 + glass), NOT white cards */
+    #addCourseModal .glass label,
+    #editCourseModal .glass label,
+    #createVoucherModal .glass label,
+    #batchVoucherModal .glass label,
+    #editPrivilegesModal .glass label,
+    #makeAdminPrivModal .glass label,
+    #addAdminModal .glass label {
+      color: #fff !important;
+    }
+    #addCourseModal .glass input,
+    #addCourseModal .glass textarea,
+    #addCourseModal .glass select,
+    #createVoucherModal .glass input,
+    #createVoucherModal .glass select,
+    #batchVoucherModal .glass input,
+    #editPrivilegesModal .glass p,
+    #makeAdminPrivModal .glass p {
+      color: #fff !important;
+    }
+    #addCourseModal .glass .text-gray-500,
+    #addCourseModal .glass .text-gray-400,
+    #createVoucherModal .glass .text-gray-500,
+    #createVoucherModal .glass .text-gray-400,
+    #batchVoucherModal .glass .text-gray-500 {
+      color: #cbd5e1 !important;
+    }
+  `;
+  document.head.appendChild(s);
+})();
