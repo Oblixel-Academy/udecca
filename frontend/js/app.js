@@ -1015,7 +1015,7 @@ function renderPage(page) {
     if (typeof currentUser !== 'undefined' && currentUser) { page = 'dashboard'; }
     else {
       var rr = document.getElementById('app-root');
-      if (rr) rr.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+      if (rr) rr.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
       return;
     }
   }
@@ -3145,7 +3145,7 @@ async function renderDashboard() {
   document.body.classList.remove('landing-mode');
   
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+  root.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
 
   try {
     const profileData = await getUserProfile();
@@ -3248,7 +3248,7 @@ async function renderDashboard() {
     var html = '<div style="padding:60px 20px;text-align:center;max-width:400px;margin:40px auto;">';
     html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? '📡' : '⚠️') + '</div>';
     html += '<h2 style="color:#fff;font-size:22px;margin-bottom:12px;">' + (isOffline ? 'No Internet Connection' : 'Something went wrong') + '</h2>';
-    html += '<p style="color:#94a3b8;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
+    html += '<p style="color:#64748b;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
     html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">🔄 Retry</button>';
     html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">← Home</button>';
     html += '</div>';
@@ -11083,7 +11083,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // __skeletonBootGuarded__ - logged in? NEVER inject hero skeleton
   if (localStorage.getItem('auth_token')) {
     var r = document.getElementById('app-root');
-    if (r) r.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+    if (r) r.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
     return;
   }
   var root = document.getElementById('app-root');
