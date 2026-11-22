@@ -11114,6 +11114,9 @@ if (document.readyState === 'loading') {
   
 // ==================== FULL PAGE SKELETON BOOT ====================
 document.addEventListener('DOMContentLoaded', function() {
+  // __fakeHeroDisabled__ - NO fake hero. Real landing renders straight away. Skeleton only inside sections.
+  return;
+  // --- OLD FAKE HERO CODE DISABLED BELOW ---
   // __skeletonBootGuarded__ - logged in? NEVER inject hero skeleton
   if (localStorage.getItem('auth_token')) {
     var r = document.getElementById('app-root');
