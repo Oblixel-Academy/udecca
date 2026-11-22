@@ -375,7 +375,7 @@
     }
 
     updatePayButton();
-    injectSupportLink();
+    if (typeof injectSupportLink === "function") { injectSupportLink(); }
     document.getElementById('enrollModalBackdrop').classList.add('active');
   };
 
