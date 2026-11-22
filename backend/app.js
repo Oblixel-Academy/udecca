@@ -405,7 +405,21 @@ async function startServer() {
     console.warn('âÅ¡Â Ã¯Â¸Â Running without MongoDB\n');
   }
 
-  app.listen(PORT, () => {
+  
+// --- /api/courses alias for hero (MongoDB bannerImages) ---
+app.get('/api/courses', async (req, res) => {
+  try {
+    const Course = require('./models/Course');
+    const courses = await Course.find({}).lean();
+    res.json(courses.map(c => ({ _id: c._id, title: c.title, bannerImage: c.bannerImage, imageUrl: c.imageUrl, image: c.image })));
+  } catch(e) {
+    // Fallback: try via existing router logic - return empty so frontend uses local+Unsplash
+    console.error('alias /api/courses error', e.message);
+    res.json([]);
+  }
+});
+
+app.listen(PORT, () => {
     console.log(`\nÃ°Å¸Å¡â‚¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
     console.log(`📚 API: http://localhost:${PORT}/api`);
     console.log(`Ã°Å¸Å’Â Frontend: http://localhost:${PORT}`);

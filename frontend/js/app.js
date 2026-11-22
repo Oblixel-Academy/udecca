@@ -12275,10 +12275,10 @@ if (!window.__courseFilterDelegated) {
       }
     }).catch(function(){});
     // Slideshow cycle
-    if (window.__heroTimer) clearInterval(window.__heroTimer);
+    if (window.__heroTimer_OLD_DISABLED) clearInterval(window.__heroTimer_OLD_DISABLED);
     var cur = 0;
     var slides = hero.querySelectorAll('.hero-slide');
-    window.__heroTimer = setInterval(function(){
+    window.__heroTimer_OLD_DISABLED = setInterval(function(){
       slides[cur].style.opacity = '0';
       cur = (cur + 1) % slides.length;
       slides[cur].style.opacity = '1';
@@ -12332,8 +12332,8 @@ if (!window.__courseFilterDelegated) {
   }
   function start(){
     if (!applyHero()) { setTimeout(start, 300); return; }
-    if (window.__heroDirectTimer) clearInterval(window.__heroDirectTimer);
-    window.__heroDirectTimer = setInterval(function(){ idx++; applyHero(); }, 5000);
+    if (window.__heroDirectTimer_OLD_DISABLED) clearInterval(window.__heroDirectTimer_OLD_DISABLED);
+    /* disabled */ window.__heroDirectTimer_OLD_DISABLED = setInterval(function(){ idx++; applyHero(); }, 5000);
   }
   // Try MongoDB first - YOUR images from courses
   fetch(BACKEND + '/api/courses').then(function(r){ return r.json(); }).then(function(data){
@@ -12386,8 +12386,8 @@ if (!window.__courseFilterDelegated) {
   }
   function startCycle(){
     if (!applyHero()) { setTimeout(startCycle, 300); return; }
-    if (window.__heroYourTimer) clearInterval(window.__heroYourTimer);
-    window.__heroYourTimer = setInterval(function(){ idx++; applyHero(); }, 5000);
+    if (window.__heroYourTimer_OLD_DISABLED) clearInterval(window.__heroYourTimer_OLD_DISABLED);
+    window.__heroYourTimer_OLD_DISABLED = setInterval(function(){ idx++; applyHero(); }, 5000);
   }
   // 1. Get YOUR MongoDB images from /api/courses (bannerImage / imageUrl)
   fetch(BACKEND + '/api/courses').then(function(r){ return r.json(); }).then(function(data){
