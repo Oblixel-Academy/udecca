@@ -152,30 +152,17 @@
   <link rel="stylesheet" href="/css/lesson.css">
   <!-- SortableJS for drag-and-drop ordering -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-  <!-- Inline boot script: set theme + nav state in ~5ms before anything renders -->
-  
-  <!-- Inline boot script: set theme in <5ms before render -->
+  <!-- Inline boot script: ALWAYS WHITE while loading - no dark blank moment, like 【entity-Udemy¦canonical_name=Udemy】 -->
   <script>
     (function() {
       try {
-        var path = window.location.pathname;
-        var isWhitePage = (path === '/' || path === '/login' || path === '/register');
-        var isDarkPage = !isWhitePage;
-        
-        if (isDarkPage) {
-          document.documentElement.style.setProperty('background', '#050816', 'important');
-          document.documentElement.style.setProperty('color', '#FFFFFF', 'important');
-          document.documentElement.setAttribute('data-theme', 'dark');
-          // Pre-set body once parsed
-          document.addEventListener('DOMContentLoaded', function() {
-            document.body.style.setProperty('background', '#050816', 'important');
-            document.body.style.setProperty('color', '#FFFFFF', 'important');
-          }, { once: true });
-        } else {
-          document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
-          document.documentElement.style.setProperty('color', '#1C1D1F', 'important');
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
+        document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+        document.documentElement.style.setProperty('color', '#1C1D1F', 'important');
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.style.setProperty('background', '#FFFFFF', 'important');
+          document.body.style.setProperty('color', '#1C1D1F', 'important');
+        }, { once: true });
       } catch (e) {}
     })();
   </script>
