@@ -2859,10 +2859,7 @@ function renderLogin() {
         </div>
 
         <div class="auth-field">
-          <label class="auth-label">
-            <span>Password</span>
-            <a id="forgotPasswordLink">Forgot password?</a>
-          </label>
+          <label class="auth-label"><span>Password</span></label>
           <div class="auth-input-wrap">
             <input id="loginPass" name="password" type="password" class="auth-input has-icon" placeholder="Your password" autocomplete="current-password">
             <button id="togglePassword" class="auth-toggle-pass" type="button" tabindex="-1" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
@@ -12437,7 +12434,7 @@ if (!window.__courseFilterDelegated) {
 /* __AUTH_CARD_VISIBLE__ - card pops from background */
 (function(){
   var s = document.createElement('style');
-  s.textContent = '.auth-wrap{background:#f1f5f9 !important;}.auth-card{background:#ffffff !important;border:1.5px solid #e2e8f0 !important;box-shadow:0 20px 50px rgba(15,23,42,0.14),0 4px 12px rgba(15,23,42,0.08) !important;border-radius:24px !important;}';
+  s.textContent = '.auth-wrap{background:#e2e8f0 !important;}.auth-card{background:#ffffff !important;border:2.5px solid #94a3b8 !important;box-shadow:0 30px 80px rgba(15,23,42,0.28),0 10px 25px rgba(15,23,42,0.18) !important;border-radius:24px !important;}';
   document.head.appendChild(s);
 })();
 
@@ -12459,4 +12456,11 @@ if (!window.__courseFilterDelegated) {
       } catch(err){}
     }, 800);
   });
+})();
+
+/* __KEEP_SIGNED_SMALL_MOBILE__ */
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '@media (max-width:768px){ .auth-check-row{gap:8px !important; font-size:13px !important; margin:12px 0 !important;} .auth-check-row input[type="checkbox"]{width:16px !important; height:16px !important; min-width:16px !important; accent-color:#7c3aed;} }';
+  document.head.appendChild(s);
 })();
