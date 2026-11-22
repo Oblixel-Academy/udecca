@@ -418,13 +418,13 @@ router.put('/courses/:id', async (req, res) => {
     if (updates.price !== undefined && updates.pathPrice === undefined) { updates.pathPrice = parseFloat(updates.price); }
 
     // Split pricing (v16)
-    if (updates.enrollPrice !== undefined) updates.enrollPrice = parseFloat(updates.enrollPrice);
-    if (updates.examPrice !== undefined) updates.examPrice = parseFloat(updates.examPrice);
+    if (updates.enrollPrice !== undefined) updates.enrollPrice = Math.round(parseFloat(updates.enrollPrice) * 100) / 100;
+    if (updates.examPrice !== undefined) updates.examPrice = Math.round(parseFloat(updates.examPrice) * 100) / 100;
 
-    // Auto-compute bundle if both provided
+    // FIX: Admin price = EXACTLY what admin typed. No auto .99, no sum. price = enrollPrice.
     if (updates.enrollPrice !== undefined && updates.examPrice !== undefined) {
-      updates.pathPrice = updates.enrollPrice + updates.examPrice;
-      updates.price = updates.pathPrice;
+      updates.price = updates.enrollPrice;
+      updates.pathPrice = Math.round((updates.enrollPrice + updates.examPrice) * 100) / 100;
     } else {
       // Partial update — recompute from existing values
       const existing = await Course.findOne({ courseId: req.params.id });
@@ -432,8 +432,8 @@ router.put('/courses/:id', async (req, res) => {
         const enroll = updates.enrollPrice !== undefined ? updates.enrollPrice : (existing.enrollPrice || 0);
         const exam = updates.examPrice !== undefined ? updates.examPrice : (existing.examPrice || existing.price || 0);
         if (updates.enrollPrice !== undefined || updates.examPrice !== undefined) {
-          updates.pathPrice = enroll + exam;
-          updates.price = updates.pathPrice;
+          updates.pathPrice = Math.round((enroll + exam) * 100) / 100;
+          if (updates.enrollPrice !== undefined) updates.price = updates.enrollPrice;
         }
       }
     }
@@ -1602,3 +1602,4 @@ router.post('/certificates/:certificateId/status', isMainAdmin, async (req, res)
 });
 
 module.exports = router;
+
