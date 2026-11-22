@@ -972,7 +972,7 @@ function renderLibraryBooks(books) {
     
     h += '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
+    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, transparent);"></div>';
     h += '</div>';
     h += '<div style="padding:18px;">';
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
@@ -2531,7 +2531,7 @@ function renderLibrarySection() {
 
     h += '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">';
     h += '<div style="height:280px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
+    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, transparent);"></div>';
     h += '</div>';
     h += '<div style="padding:16px;">';
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
@@ -2548,7 +2548,7 @@ function renderLibrarySection() {
 
   // See More Button
   h += '<div style="text-align:center;margin-top:40px;">';
-  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#1C1D1F;font-weight:700;font-size:15px;border:none;cursor:pointer;">📚 See more books →</button>';
+  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;font-weight:700;font-size:15px;border:none;cursor:pointer;">📚 See more books →</button>';
   h += '</div>';
 
   h += '</div></section>';
@@ -3075,7 +3075,7 @@ function renderAdminMobileNav(activeTab) {
     { id: 'settings',    icon: 'fa-gear',      label: 'Settings' }
   ];
 
-  var h = '<nav id="adminMobileNav" style="position:fixed;bottom:0;left:0;right:0;height:64px;background:#FFFFFF;border-top:1px solid rgba(255,255,255,0.1);z-index:9999;display:flex;align-items:center;overflow-x:auto;padding:0 8px;scrollbar-width:none;">';
+  var h = '<nav id="adminMobileNav" style="position:fixed;bottom:0;left:0;right:0;height:64px;background:#FFFFFF;border-top:1px solid #E2E8F0;z-index:9999;display:flex;align-items:center;overflow-x:auto;padding:0 8px;scrollbar-width:none;">';
   
   tabs.forEach(function(t) {
     var isActive = t.id === activeTab;
@@ -3111,7 +3111,7 @@ function renderMobileBottomNav(activeTab) {
     tabs.push({ id: 'admin', route: 'admin', icon: 'fa-crown', label: 'Admin' });
   }
 
-  var h = '<nav id="mobileBottomNav" style="display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:#FFFFFF;border-top:1px solid rgba(255,255,255,0.1);z-index:9999;justify-content:space-around;align-items:center;padding:0 8px;">';
+  var h = '<nav id="mobileBottomNav" style="display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:#FFFFFF;border-top:1px solid #E2E8F0;z-index:9999;justify-content:space-around;align-items:center;padding:0 8px;">';
   
   tabs.forEach(function(t) {
     var isActive = t.id === activeTab;
@@ -3194,7 +3194,7 @@ async function renderDashboard() {
       
       // Left Image
       h += '<div style="width:40%;background-image:url(' + String.fromCharCode(39) + img + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-      h += '<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(15,23,42,1));"></div>';
+      h += '<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,transparent);"></div>';
       h += '</div>';
       
       // Right Content
@@ -3207,12 +3207,12 @@ async function renderDashboard() {
       h += '<span>' + (active.moduleProgress?.completedCount || 0) + ' / ' + (active.moduleProgress?.totalModules || 8) + ' modules complete</span>';
       h += '<span style="color:#a855f7;">' + pct + '%</span>';
       h += '</div>';
-      h += '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-bottom:24px;">';
+      h += '<div style="height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden;margin-bottom:24px;">';
       h += '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:4px;"></div>';
       h += '</div>';
       
       // Button
-      h += '<div><button style="padding:12px 24px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#1C1D1F;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning →</button></div>';
+      h += '<div><button style="padding:12px 24px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning →</button></div>';
       
       h += '</div></div></div>';
     }
@@ -3237,8 +3237,8 @@ async function renderDashboard() {
     h += '<div class="u-panel-title"><div class="u-panel-title-left"><i class="fa-solid fa-trophy"></i> Achievements</div></div>';
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;">';
     // Hardcoded achievements for now, can be expanded later
-    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">🔥</div><div style="font-size:12px;font-weight:700;color:#1C1D1F;">7-day streak</div></div>';
-    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">📚</div><div style="font-size:12px;font-weight:700;color:#1C1D1F;">First Course</div></div>';
+    h += '<div style="text-align:center;padding:16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">🔥</div><div style="font-size:12px;font-weight:700;color:#1C1D1F;">7-day streak</div></div>';
+    h += '<div style="text-align:center;padding:16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">📚</div><div style="font-size:12px;font-weight:700;color:#1C1D1F;">First Course</div></div>';
     h += '</div></div>';
 
     h += '</div></main></div>';
@@ -3252,8 +3252,8 @@ async function renderDashboard() {
     html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? '📡' : '⚠️') + '</div>';
     html += '<h2 style="color:#1C1D1F;font-size:22px;margin-bottom:12px;">' + (isOffline ? 'No Internet Connection' : 'Something went wrong') + '</h2>';
     html += '<p style="color:#64748b;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
-    html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#1C1D1F;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">🔄 Retry</button>';
-    html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:rgba(255,255,255,0.1);color:#1C1D1F;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">← Home</button>';
+    html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">🔄 Retry</button>';
+    html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:#F1F5F9;color:#1C1D1F;border:1px solid #E2E8F0;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">← Home</button>';
     html += '</div>';
     
     root.innerHTML = html;
@@ -5953,7 +5953,7 @@ function _pauseExam() {
       '<p style="font-size:14px;color:#334155;margin-bottom:8px;">Tab switch detected.</p>' +
       '<p id="exam-pause-warning" style="font-size:13px;color:#fbbf24;margin-bottom:20px;"></p>' +
       '<p style="font-size:12px;color:#64748B;margin-bottom:24px;">Time is frozen. Click below to continue.<br>On the 3rd switch, your attempt will be voided.</p>' +
-      '<button id="exam-pause-resume" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#1C1D1F;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Resume Exam</button>' +
+      '<button id="exam-pause-resume" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Resume Exam</button>' +
       '</div>';
     document.body.appendChild(ov);
   }
@@ -5994,7 +5994,7 @@ function _voidSessionForCheating(reason) {
     '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;color:#fca5a5;">Exam Voided</h2>' +
     '<p style="font-size:14px;color:#334155;margin-bottom:16px;">' + reason + '</p>' +
     '<p style="font-size:12px;color:#64748B;margin-bottom:24px;">This attempt has been marked void. A cooldown applies before your next attempt, and you will receive a fresh set of questions.</p>' +
-    '<button id="exam-void-back" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#1C1D1F;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Back to Course</button>' +
+    '<button id="exam-void-back" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Back to Course</button>' +
     '</div>';
   document.body.appendChild(ov);
 
@@ -11261,10 +11261,10 @@ async function renderLibraryPage() {
   }
   document.body.style.removeProperty('background');
   document.body.style.color = '#FFFFFF';
-  document.documentElement.style.background = '#050816';
-  document.documentElement.style.background = '#050816';
+  document.documentElement.style.background = '#FFFFFF';
+  document.documentElement.style.background = '#FFFFFF';
   if (document.getElementById('app-root')) {
-    document.getElementById('app-root').style.background = '#050816';
+    document.getElementById('app-root').style.background = '#FFFFFF';
     document.getElementById('app-root').style.minHeight = '100vh';
   }
 
@@ -11382,7 +11382,7 @@ function renderLibraryBooks(books) {
     
     h += '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div></div>';
+    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, transparent);"></div></div>';
     h += '<div style="padding:18px;">';
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#1C1D1F;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
@@ -12218,7 +12218,7 @@ if (!window.__courseFilterDelegated) {
     hero.style.position = 'relative';
     hero.style.overflow = 'hidden';
     hero.style.minHeight = '80vh';
-    hero.style.background = '#0f172a';
+    hero.style.background = '#FFFFFF';
     // Remove old broken slides
     hero.querySelectorAll('.hero-slide').forEach(function(s){ s.remove(); });
     // Create slides BEHIND content
@@ -12303,7 +12303,7 @@ if (!window.__courseFilterDelegated) {
     }
     // DIRECT background on the section - this is what you see behind the text
     var img = IMAGES[idx % IMAGES.length];
-    hero.style.setProperty('background-image', "url('" + img + "'), url('" + BACKEND + "/images/hero/" + (idx+1) + ".jpg'), linear-gradient(135deg,#0f172a,#1e293b)", 'important');
+    hero.style.setProperty('background-image', "url('" + img + "'), url('" + BACKEND + "/images/hero/" + (idx+1) + ".jpg'), linear-gradient(135deg,#FFFFFF,#F8FAFC)", 'important');
     hero.style.setProperty('background-size', 'cover', 'important');
     hero.style.setProperty('background-position', 'center', 'important');
     hero.style.setProperty('background-repeat', 'no-repeat', 'important');
