@@ -1782,6 +1782,7 @@ button.disabled {
 .user-shell {
   display: grid;
   grid-template-columns: 240px 1fr;
+  align-items: start;
   min-height: calc(100vh - 76px);
   background: var(--u-bg);
   margin: -1rem -1rem 0 -1rem;
@@ -1789,6 +1790,7 @@ button.disabled {
 }
 
 .user-sidebar {
+  align-self: start;
   background: var(--u-panel);
   border-right: 1px solid var(--u-border);
   padding: 20px 12px;
@@ -3155,7 +3157,7 @@ body.landing-mode #aiChatModal .ai-chat-container {
   box-shadow: 0 20px 60px rgba(0,0,0,0.6) !important;
 }
 
-/* Ensure padding from edges — don't bleed on mobile */
+/* Ensure padding from edges ï¿½ don't bleed on mobile */
 #aiChatModal {
   padding: 16px !important;
 }
@@ -3203,7 +3205,7 @@ body.landing-mode #aiChatModal .ai-chat-container {
   color: #94A3B8 !important;
 }
 
-/* Header keeps its gradient — no override needed */
+/* Header keeps its gradient ï¿½ no override needed */
 
 /* ==================== STATIC SKELETON (white, for initial load) ==================== */
 #initialSkeleton .skeleton {
@@ -3225,7 +3227,7 @@ html[data-theme="light"] #initialSkeleton {
 /* ==================== TEXT CONTRAST FIX ==================== */
 /* Force white text on dark backgrounds for course cards, dashboard, library */
 
-/* Course cards — force white text (unless landing mode active) */
+/* Course cards ï¿½ force white text (unless landing mode active) */
 body:not(.landing-mode) .course-card,
 body:not(.landing-mode) [class*="course-card"],
 body:not(.landing-mode) .u-course-card,
@@ -3254,14 +3256,14 @@ body:not(.landing-mode) .u-course-card .u-course-meta {
   color: #94A3B8 !important;
 }
 
-/* Progress percentages and stats — white */
+/* Progress percentages and stats ï¿½ white */
 body:not(.landing-mode) .u-course-progress,
 body:not(.landing-mode) [class*="progress-text"],
 body:not(.landing-mode) [class*="percentage"] {
   color: #FFFFFF !important;
 }
 
-/* AI MODAL — force dark background + white text */
+/* AI MODAL ï¿½ force dark background + white text */
 #aiChatModal .ai-chat-container,
 body.landing-mode #aiChatModal .ai-chat-container,
 body.auth-mode #aiChatModal .ai-chat-container {
@@ -3312,7 +3314,7 @@ body.landing-mode #aiChatModal .bg-gradient-to-r * {
   color: #94A3B8 !important;
 }
 
-/* Dashboard page — force white text on dark */
+/* Dashboard page ï¿½ force white text on dark */
 body:not(.landing-mode):not(.auth-mode) #app-root {
   color: #FFFFFF;
 }
@@ -3345,7 +3347,7 @@ html[data-theme="dark"] body {
   color: #FFFFFF !important;
 }
 
-/* Static skeleton — white shimmer on white bg */
+/* Static skeleton ï¿½ white shimmer on white bg */
 html[data-theme="light"] #initialSkeleton .skeleton {
   background: linear-gradient(90deg, #F7F9FA 25%, #E5E7EB 50%, #F7F9FA 75%) !important;
   background-size: 200% 100% !important;
@@ -3382,7 +3384,7 @@ html[data-theme="dark"] #initialSkeleton {
   border-radius: 12px !important;
 }
 
-/* The specific white box in the screenshot — target any white-background div inside the modal */
+/* The specific white box in the screenshot ï¿½ target any white-background div inside the modal */
 #aiChatModal .ai-chat-container div[style*="background:#FFFFFF"],
 #aiChatModal .ai-chat-container div[style*="background: #FFFFFF"],
 #aiChatModal .ai-chat-container div[style*="background:#fff"],
@@ -3708,7 +3710,7 @@ form:has(input[type="password"]) {
 /* ==================== LOGOUT BUTTON VISIBILITY ==================== */
 /* Make logout button visible on both white and dark backgrounds */
 
-/* On white theme (landing, login, register) — dark text */
+/* On white theme (landing, login, register) ï¿½ dark text */
 body.landing-mode #logout-btn,
 body.auth-mode #logout-btn {
   color: #DC2626 !important;
@@ -3727,7 +3729,7 @@ body.auth-mode #logout-btn:hover {
   color: #991B1B !important;
 }
 
-/* On dark theme (dashboard, library, admin) — red text on subtle bg */
+/* On dark theme (dashboard, library, admin) ï¿½ red text on subtle bg */
 body:not(.landing-mode):not(.auth-mode) #logout-btn {
   color: #F87171 !important;
   background: rgba(239,68,68,0.1) !important;
@@ -3744,7 +3746,7 @@ body:not(.landing-mode):not(.auth-mode) #logout-btn:hover {
   color: #FCA5A5 !important;
 }
 
-/* Mobile logout — ensure visible */
+/* Mobile logout ï¿½ ensure visible */
 #mobileLogoutBtn {
   color: #F87171 !important;
 }
