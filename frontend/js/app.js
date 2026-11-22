@@ -12204,7 +12204,7 @@ if (!window.__courseFilterDelegated) {
 
 
 /* __HERO_BEHIND_FINAL__ - images BEHIND hero, always */
-(function(){
+(function(){ return; // DISABLED - keep only FINAL_SINGLE
   var IMAGES = [
     'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop',
     'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80&auto=format&fit=crop',
@@ -12283,7 +12283,7 @@ if (!window.__courseFilterDelegated) {
 })();
 
 /* __HERO_DIRECT_BG__ - image directly on hero section, no slides to break */
-(function(){
+(function(){ return; // DISABLED - keep only FINAL_SINGLE
   var IMAGES = [
     'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop',
     'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80&auto=format&fit=crop',
@@ -12341,7 +12341,7 @@ if (!window.__courseFilterDelegated) {
 })();
 
 /* __HERO_YOUR_IMAGES__ - YOUR images + Unsplash, all cycling behind hero */
-(function(){
+(function(){ return; // DISABLED - keep only FINAL_SINGLE
   var BACKEND = window.location.hostname.includes('localhost') ? 'http://localhost:5000' : '';
   var UNSPLASH = [
     'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop',
