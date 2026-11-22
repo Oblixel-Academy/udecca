@@ -202,11 +202,12 @@
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <style>
     /* Blur placeholder - shows instantly, sharp image fades over it */
-    .hero-slide { background-color: #0f172a !important; }
-    .hero-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); z-index: 0; }
+    .hero-slide { background-color: #FFFFFF !important; }
+    .hero-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); z-index: 0; }
     .hero-slide img { opacity: 0; transition: opacity 0.6s ease; }
     .hero-slide img.loaded { opacity: 1; }
   </style>
+<style>/* no-dark-flash - Udemy style white loading */ html,body,#app-root { background: #FFFFFF !important; color: #1C1D1F !important; } </style>
 </head>
 <body style="background:#FFFFFF;color:#1C1D1F;margin:0;">
 
