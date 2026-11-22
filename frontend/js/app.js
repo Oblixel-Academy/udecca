@@ -2321,36 +2321,19 @@ setInterval(__tagCourseCards, 1500);
 try { setTimeout(function() { if (typeof window.__preloadHeroImages === 'function') window.__preloadHeroImages(); }, 0); } catch (_) {}
 
 const __heroPhotos__ = [
-  '/images/hero/1.jpg',
-  '/images/hero/2.jpg',
-  '/images/hero/3.jpg',
-  '/images/hero/4.jpg',
-  '/images/hero/5.jpg',
-  '/images/hero/6.jpg',
-  '/images/hero/7.jpg',
-  '/images/hero/8.jpg',
-  '/images/hero/9.jpg',
-  '/images/hero/10.jpg',
-  '/images/hero/11.jpg',
-  '/images/hero/12.jpg',
-  '/images/hero/13.jpg',
-  '/images/hero/14.jpg',
-  '/images/hero/15.jpg',
-  '/images/hero/16.jpg',
-  '/images/hero/17.jpg',
-  '/images/hero/18.jpg',
-  '/images/hero/19.jpg',
-  '/images/hero/20.jpg',
-  '/images/hero/21.jpg',
-  '/images/hero/22.jpg',
-  '/images/hero/23.jpg',
-  '/images/hero/24.jpg',
-  '/images/hero/25.jpg',
-  '/images/hero/26.jpg',
-  '/images/hero/27.jpg',
-  '/images/hero/28.jpg',
-  '/images/hero/29.jpg',
-  '/images/hero/30.jpg'
+  // URL - PRIMARY, always loads, education themed
+  'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop', // students studying
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80&auto=format&fit=crop', // laptop learning
+  'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1920&q=80&auto=format&fit=crop', // graduation
+  'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1920&q=80&auto=format&fit=crop', // classroom
+  'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1920&q=80&auto=format&fit=crop', // university
+  'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1920&q=80&auto=format&fit=crop', // books education
+  'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80&auto=format&fit=crop', // AI tech
+  'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=80&auto=format&fit=crop'  // cybersecurity
+];
+const __heroPhotosLocal__ = [
+  'images/hero/1.jpg','images/hero/2.jpg','images/hero/3.jpg','images/hero/4.jpg',
+  'images/hero/5.jpg','images/hero/6.jpg','images/hero/7.jpg','images/hero/8.jpg'
 ];
 
 const __preloadHeroImages = function() {
@@ -2382,36 +2365,20 @@ let __heroInterval__ = null;
 function __createHeroSlides__() {
   var hero = document.querySelector('.hero-slideshow');
   if (!hero) return;
-  if (hero.querySelectorAll('.hero-slide').length > 0) return;
-  var photos = (typeof __heroPhotos__ !== 'undefined' && __heroPhotos__.length) ? __heroPhotos__ : ['/images/hero/1.jpg','/images/hero/2.jpg','/images/hero/3.jpg'];
-  // Fallbacks if local /images/hero/ is missing on Render
-  var fallbacks = [
-    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80',
-    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80',
-    'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80'
-  ];
-  photos.forEach(function(src, i){
+  // Clear old broken slides
+  hero.querySelectorAll('.hero-slide').forEach(function(s){ s.remove(); });
+  __heroPhotos__.forEach(function(url, i){
+    var local = (typeof __heroPhotosLocal__ !== 'undefined') ? __heroPhotosLocal__[i % __heroPhotosLocal__.length] : '';
     var d = document.createElement('div');
     d.className = 'hero-slide' + (i === 0 ? ' active' : '');
-    d.style.cssText = 'position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:' + (i===0?'1':'0') + ';transition:opacity 1.2s ease-in-out;';
-    // Try local first, fallback to Unsplash if 404
-    var probe = new Image();
-    probe.onload = function(){ d.style.backgroundImage = "url('" + src + "')"; };
-    probe.onerror = function(){ d.style.backgroundImage = "url('" + fallbacks[i % fallbacks.length] + "')"; };
-    probe.src = src;
-    // Show something instantly - gradient + fallback while probe loads
-    d.style.backgroundImage = "url('" + fallbacks[i % fallbacks.length] + "'), linear-gradient(135deg,#0f172a,#1e293b)";
+    d.style.cssText = 'position:absolute;inset:0;display:block;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:' + (i===0?'1':'0') + ';transition:opacity 1.2s ease-in-out;z-index:0;';
+    // BOTH: URL first, LOCAL second - browser shows whichever loads
+    d.style.backgroundImage = "url('" + url + "'), url('" + local + "'), linear-gradient(135deg,#0f172a,#1e293b)";
+    // Preload + Cache API so 2nd visit is instant
+    var pre = new Image(); pre.src = url;
     hero.insertBefore(d, hero.firstChild);
   });
-  // Preload + Cache API so 2nd visit is instant (localStorage can't hold images)
-  try {
-    photos.forEach(function(src){ var im = new Image(); im.src = src; });
-    if ('caches' in window) {
-      caches.open('oblixel-hero-v1').then(function(c){
-        photos.forEach(function(src){ c.match(src).then(function(h){ if(!h) c.add(src).catch(function(){}); }); });
-      });
-    }
-  } catch(e){}
+  console.log('[HERO] Slides created with URL+Local:', __heroPhotos__.length);
 }
 
 function __startHeroSlideshow__() {
