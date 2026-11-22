@@ -1009,6 +1009,16 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
+  // __noLandingFlashGuard__ - NEVER show landing if logged in
+  if (page === 'landing' && localStorage.getItem('auth_token')) {
+    if (typeof currentUser !== 'undefined' && currentUser) { page = 'dashboard'; }
+    else {
+      var rr = document.getElementById('app-root');
+      if (rr) rr.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+      return;
+    }
+  }
+
   // Remove static skeleton when we start rendering the real page
   var skel = document.getElementById('initialSkeleton');
   if (skel) skel.remove();
@@ -2596,6 +2606,8 @@ window.openBookCheckout = function(bookId, priceTag) {
 
 
 function renderLandingPage() {
+  // __noLandingFlashGuard2__
+  if (localStorage.getItem('auth_token')) { if (typeof renderPage === 'function') { renderPage('dashboard'); } return; }
   document.body.classList.add('landing-mode');
   document.body.style.setProperty('background', '#FFFFFF', 'important');
   document.body.style.setProperty('color', '#1C1D1F', 'important');
