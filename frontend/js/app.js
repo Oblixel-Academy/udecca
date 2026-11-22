@@ -3176,7 +3176,7 @@ async function renderDashboard() {
   document.body.classList.remove('landing-mode');
   
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div class="text-center py-20"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading your dashboard...</p></div>';
+  root.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
 
   try {
     const profileData = await getUserProfile();
@@ -11112,7 +11112,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (root && root.innerHTML.trim() === '') {
     // LOGGED IN? Never show hero skeleton - show dark dashboard loader
     if (localStorage.getItem('auth_token') || window.__isLoggedInBoot) {
-      root.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+      root.innerHTML = '';
       document.body.classList.remove('landing-mode');
       document.documentElement.style.setProperty('background', '#0f172a', 'important');
       return;
