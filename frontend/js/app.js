@@ -10141,14 +10141,21 @@ document.addEventListener('DOMContentLoaded', async function() {
     } else {
       renderPage('landing');
     }
-    // 3. Load data in BACKGROUND - re-render when ready
+    // 3. Load data in BACKGROUND - FILL IN PLACE, NEVER re-render whole page (no flash)
     loadCourses().then(function() {
-      if (window.location.pathname !== '/library' && !currentUser) renderPage('landing');
+      // Courses loaded - update grid in place if landing is showing, do NOT call renderPage again
+      var grid = document.getElementById('instant-courses');
+      if (grid && typeof renderCourseCard === 'function' && typeof coursesData !== 'undefined' && coursesData.length) {
+        try { grid.innerHTML = coursesData.slice(0,6).map(renderCourseCard).join(''); } catch(e) {}
+      }
+      var msg = document.getElementById('instant-loading-msg');
+      if (msg) msg.textContent = 'Showing ' + (coursesData ? coursesData.length : 0) + ' courses';
     }).catch(function(e){ console.warn('bg loadCourses failed', e); });
     checkAuth().then(function() {
       updateAuthUI();
       updateNavbarStyle();
-      if (currentUser && window.location.pathname !== '/library') renderPage('dashboard');
+      // Do NOT re-render to dashboard here - that causes 3rd flash.
+      // User stays on landing they already see. Dashboard only when they click Dashboard / Login.
     }).catch(function(e){ console.warn('bg checkAuth failed', e); });
     console.log('✅ obliXel Academy v13.0 fully initialized - INSTANT');
     console.log('🎉 ALL FEATURES READY');
