@@ -2667,7 +2667,7 @@ function renderRegister() {
         <div class="auth-field">
           <label class="auth-label">Full name</label>
           <div class="auth-input-wrap">
-            <input id="regName" type="text" class="auth-input" placeholder="Tafara Moyo" autocomplete="name" autocapitalize="words" spellcheck="false">
+            <input id="regName" type="text" class="auth-input" placeholder="Sarah Jones" autocomplete="name" autocapitalize="words" spellcheck="false">
           </div>
         </div>
 
@@ -2854,7 +2854,7 @@ function renderLogin() {
         <div class="auth-field">
           <label class="auth-label">Email</label>
           <div class="auth-input-wrap">
-            <input id="loginEmail" type="email" class="auth-input" placeholder="you@example.com" autocomplete="email" autocapitalize="off" spellcheck="false">
+            <input id="loginEmail" name="username" type="email" class="auth-input" placeholder="you@example.com" autocomplete="username" autocapitalize="off" spellcheck="false">
           </div>
         </div>
 
@@ -2864,7 +2864,7 @@ function renderLogin() {
             <a id="forgotPasswordLink">Forgot password?</a>
           </label>
           <div class="auth-input-wrap">
-            <input id="loginPass" type="password" class="auth-input has-icon" placeholder="Your password" autocomplete="current-password">
+            <input id="loginPass" name="password" type="password" class="auth-input has-icon" placeholder="Your password" autocomplete="current-password">
             <button id="togglePassword" class="auth-toggle-pass" type="button" tabindex="-1" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
           </div>
         </div>
@@ -12432,4 +12432,31 @@ if (!window.__courseFilterDelegated) {
   });
   document.addEventListener('DOMContentLoaded', start);
   setTimeout(start, 500);
+})();
+
+/* __AUTH_CARD_VISIBLE__ - card pops from background */
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '.auth-wrap{background:#f1f5f9 !important;}.auth-card{background:#ffffff !important;border:1.5px solid #e2e8f0 !important;box-shadow:0 20px 50px rgba(15,23,42,0.14),0 4px 12px rgba(15,23,42,0.08) !important;border-radius:24px !important;}';
+  document.head.appendChild(s);
+})();
+
+/* __AUTO_LOGIN_FIX__ - if token exists after login, auto go to dashboard */
+(function(){
+  var _origRender = window.renderPage;
+  // Patch: after login, if token saved, don't stay on login page
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('#doLogin');
+    if (!btn) return;
+    setTimeout(function(){
+      try {
+        var tok = localStorage.getItem('auth_token') || localStorage.getItem('token');
+        var stillLogin = document.getElementById('loginEmail');
+        if (tok && stillLogin) {
+          console.log('[AUTO-LOGIN] Token found, going to dashboard');
+          if (window.renderPage) window.renderPage('dashboard');
+        }
+      } catch(err){}
+    }, 800);
+  });
 })();
