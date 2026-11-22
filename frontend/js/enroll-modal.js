@@ -45,6 +45,270 @@
     pane.appendChild(link);
   }
 
+  function fmtPrice(n){ n = Number(n||0); return '
+  var currentPrice = 0;
+
+  function getCourseFee(course) {
+    // v16: Show ENROLL fee (not bundle total) — exam fee shown later at the exam wall
+    var enroll = Number(course.enrollPrice || 0);
+    if (enroll > 0) return enroll;
+    var p = Number(course.pathPrice || 0);
+    if (p > 0) return p;
+    return Number(course.examPrice || 0);
+  }
+
+  window.openEnrollModal = async function (course) {
+    // Fetch fresh course data
+    try {
+      var res = await fetch('/api/courses');
+      if (res.ok) {
+        var data = await res.json();
+        var fresh = (data.courses || []).find(function(c) {
+          return c.id === course.courseId || c.courseId === course.courseId || c.id === course.id;
+        });
+        if (fresh) {
+          course.name = fresh.name || course.name;
+          course.enrollPrice = fresh.enrollPrice || 0;
+          course.examPrice = fresh.examPrice || fresh.price || 0;
+          course.pathPrice = fresh.pathPrice || fresh.examPrice || fresh.price || 0;
+          course.icon = fresh.icon || course.icon;
+        }
+      }
+    } catch (e) { console.warn('[Enroll] Could not fetch fresh course', e); }
+
+    if (!course.pathPrice && !course.examPrice && !course.price) {
+      try {
+        var token = localStorage.getItem('auth_token');
+        var res2 = await fetch('/api/courses/' + course.courseId, {
+          headers: token ? { Authorization: 'Bearer ' + token } : {}
+        });
+        if (res2.ok) {
+          var data2 = await res2.json();
+          if (data2.course) {
+            course.examPrice = data2.course.examPrice || 0;
+            course.pathPrice = data2.course.pathPrice || data2.course.examPrice || 0;
+          }
+        }
+      } catch (e) { console.warn('[Enroll] Could not fetch course', e); }
+    }
+
+    currentCourse = course;
+    currentPrice = getCourseFee(course);
+
+    document.getElementById('enrollCourseName').textContent = course.name || 'Course';
+
+    var priceEl = document.getElementById('enrollPathPrice');
+    if (priceEl) {
+      priceEl.textContent = fmtPrice(currentPrice);
+    }
+
+    switchEnrollTab('linkwa');
+    resetVoucherMsg();
+    var lm = document.getElementById('enrollLinkwaMsg');
+    if (lm) {
+      lm.classList.remove('show');
+      lm.textContent = '';
+    }
+
+    updatePayButton();
+    injectSupportLink();
+    document.getElementById('enrollModalBackdrop').classList.add('active');
+  };
+
+  window.closeEnrollModal = function () {
+    document.getElementById('enrollModalBackdrop').classList.remove('active');
+  };
+
+  window.switchEnrollTab = function (tab) {
+    document.querySelectorAll('.enroll-tab').forEach(function(el) {
+      el.classList.toggle('active', el.dataset.tab === tab);
+    });
+    document.querySelectorAll('.enroll-pane').forEach(function(el) {
+      el.classList.toggle('active', el.id === 'pane-' + tab);
+    });
+  };
+
+  function updatePayButton() {
+    if (!currentCourse) return;
+    var price = getCourseFee(currentCourse);
+    currentPrice = price;
+    var el = document.getElementById('enrollPayAmount');
+    if (el) el.textContent = fmtPrice(price);
+  }
+
+  window.startLinkwaPayment = async function () {
+    if (!requireLogin()) return;
+    if (!currentCourse) return;
+
+    var btn = document.getElementById('enrollPayBtn');
+    var msg = document.getElementById('enrollLinkwaMsg');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Creating payment...';
+    msg.classList.remove('show');
+
+    try {
+      var token = localStorage.getItem('auth_token');
+
+      try {
+        sessionStorage.setItem('linkwa_pending_course', JSON.stringify({
+          courseId: currentCourse.courseId,
+          name: currentCourse.name,
+          examPrice: currentCourse.examPrice,
+          pathPrice: currentCourse.pathPrice || currentCourse.examPrice,
+          icon: currentCourse.icon
+        }));
+      } catch (e) {}
+
+      var res = await fetch('/api/payments/initiate', {
+        method: 'POST',
+        headers: Object.assign(
+          { 'Content-Type': 'application/json' },
+          token ? { Authorization: 'Bearer ' + token } : {}
+        ),
+        body: JSON.stringify({
+          courseId: currentCourse.courseId,
+          type: 'enroll_only'
+        })
+      });
+
+      var data = await res.json();
+
+      if (!res.ok || !data.checkoutUrl) {
+        if (data.alreadyEnrolled) {
+          msg.className = 'enroll-msg show info';
+          msg.textContent = 'You are already enrolled in this course.';
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Already Enrolled';
+          return;
+        }
+        throw new Error(data.error || 'Failed to initiate payment');
+      }
+
+      document.getElementById('linkwaRedirectOverlay').classList.add('active');
+      sessionStorage.setItem('linkwa_last_ref', data.sessionId);
+      sessionStorage.setItem('linkwa_last_course', currentCourse.courseId);
+
+      setTimeout(function() {
+        window.open(data.checkoutUrl, '_blank', 'noopener');
+        closeEnrollModal();
+        setTimeout(function() {
+          document.getElementById('linkwaRedirectOverlay').classList.remove('active');
+        }, 1500);
+      }, 500);
+
+    } catch (err) {
+      console.error('[Enroll] Linkwa error:', err);
+      msg.className = 'enroll-msg show error';
+      msg.textContent = 'Error: ' + (err.message || 'Something went wrong. Try again.');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-lock mr-2"></i> Pay <span id="enrollPayAmount">$' + currentPrice.toFixed(2) + '</span> to Linkwa';
+    }
+  };
+
+  window.resetVoucherMsg = function () {
+    var vm = document.getElementById('enrollVoucherMsg');
+    if (!vm) return;
+    vm.classList.remove('show');
+    vm.textContent = '';
+  };
+
+  window.applyVoucher = async function () {
+    if (!requireLogin()) return;
+    if (!currentCourse) return;
+    var code = document.getElementById('enrollVoucherInput').value.trim().toUpperCase();
+    var msg = document.getElementById('enrollVoucherMsg');
+    var btn = document.getElementById('enrollVoucherBtn');
+
+    if (!code) {
+      msg.className = 'enroll-msg show error';
+      msg.textContent = 'Please enter a voucher code.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Validating...';
+
+    try {
+      var token = localStorage.getItem('auth_token');
+      var res = await fetch('/api/payments/create-checkout', {
+        method: 'POST',
+        headers: Object.assign(
+          { 'Content-Type': 'application/json' },
+          token ? { Authorization: 'Bearer ' + token } : {}
+        ),
+        body: JSON.stringify({
+          courseId: currentCourse.courseId,
+          type: 'enroll_only',
+          voucherCode: code
+        })
+      });
+
+      var data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Voucher failed');
+
+      msg.className = 'enroll-msg show success';
+      msg.innerHTML = (data.message || 'Enrolled successfully!') +
+        '<br><span class="text-xs">Redirecting to your dashboard...</span>';
+      btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Enrolled!';
+
+      setTimeout(function() {
+        closeEnrollModal();
+        location.reload();
+      }, 1800);
+
+    } catch (err) {
+      msg.className = 'enroll-msg show error';
+      msg.textContent = 'Error: ' + (err.message || 'Invalid voucher');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-ticket mr-2"></i> Apply Voucher';
+    }
+  };
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.id === 'enrollModalBackdrop') {
+      closeEnrollModal();
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeEnrollModal();
+  });
+})();
+
+// ==================== GET A VOUCHER (WhatsApp request) ====================
+// Opens WhatsApp with the buyer's course + price pre-filled.
+(function () {
+  var SUPPORT_WHATSAPP = '263714587259';
+
+  window.requestVoucher = function () {
+    var courseName = 'Course';
+    var price = 0;
+
+    try {
+      var modalCourse = document.getElementById('enrollCourseName');
+      if (modalCourse && modalCourse.textContent && modalCourse.textContent.trim() !== 'Loading...') {
+        courseName = modalCourse.textContent.trim();
+      }
+    } catch (e) {}
+
+    try {
+      var priceEl = document.getElementById('enrollPathPrice');
+      if (priceEl) {
+        var raw = (priceEl.textContent || '').replace(/[^0-9.]/g, '');
+        var parsed = parseFloat(raw);
+        if (!isNaN(parsed)) price = parsed;
+      }
+    } catch (e) {}
+
+    var msg = "Hi obliXel support, I'd like to get a voucher.\n\n"
+      + "Course: " + courseName + "\n"
+      + "Price: $" + price;
+
+    var url = 'https://wa.me/' + SUPPORT_WHATSAPP + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank', 'noopener');
+  };
+})();
+ + (Number.isInteger(n) ? n.toString() : n.toFixed(2)); }
   var currentCourse = null;
   var currentPrice = 0;
 
