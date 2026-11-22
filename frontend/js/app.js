@@ -1018,7 +1018,7 @@ function renderPage(page) {
     if (typeof currentUser !== 'undefined' && currentUser) { page = 'dashboard'; }
     else {
       var rr = document.getElementById('app-root');
-      if (rr) rr.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+      if (rr) rr.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
       return;
     }
   }
@@ -3148,7 +3148,7 @@ async function renderDashboard() {
   document.body.classList.remove('landing-mode');
   
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+  root.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
 
   try {
     const profileData = await getUserProfile();
@@ -3251,7 +3251,7 @@ async function renderDashboard() {
     var html = '<div style="padding:60px 20px;text-align:center;max-width:400px;margin:40px auto;">';
     html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? '📡' : '⚠️') + '</div>';
     html += '<h2 style="color:#fff;font-size:22px;margin-bottom:12px;">' + (isOffline ? 'No Internet Connection' : 'Something went wrong') + '</h2>';
-    html += '<p style="color:#94a3b8;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
+    html += '<p style="color:#64748b;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
     html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">🔄 Retry</button>';
     html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">← Home</button>';
     html += '</div>';
@@ -10143,20 +10143,17 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     // 3. Load data in BACKGROUND - FILL IN PLACE, NEVER re-render whole page (no flash)
     loadCourses().then(function() {
-      // Courses loaded - update grid in place if landing is showing, do NOT call renderPage again
       var grid = document.getElementById('instant-courses');
       if (grid && typeof renderCourseCard === 'function' && typeof coursesData !== 'undefined' && coursesData.length) {
         try { grid.innerHTML = coursesData.slice(0,6).map(renderCourseCard).join(''); } catch(e) {}
       }
       var msg = document.getElementById('instant-loading-msg');
       if (msg) msg.textContent = 'Showing ' + (coursesData ? coursesData.length : 0) + ' courses';
-    }).catch(function(e){ console.warn('bg loadCourses failed', e); });
+    }).catch(function(e){});
     checkAuth().then(function() {
       updateAuthUI();
       updateNavbarStyle();
-      // Do NOT re-render to dashboard here - that causes 3rd flash.
-      // User stays on landing they already see. Dashboard only when they click Dashboard / Login.
-    }).catch(function(e){ console.warn('bg checkAuth failed', e); });
+    }).catch(function(e){});
     console.log('✅ obliXel Academy v13.0 fully initialized - INSTANT');
     console.log('🎉 ALL FEATURES READY');
   }, 0);
@@ -11093,7 +11090,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // __skeletonBootGuarded__ - logged in? NEVER inject hero skeleton
   if (localStorage.getItem('auth_token')) {
     var r = document.getElementById('app-root');
-    if (r) r.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
+    if (r) r.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
     return;
   }
   var root = document.getElementById('app-root');
@@ -12329,8 +12326,7 @@ if (!window.__courseFilterDelegated) {
     if (urls.length >= 2) { IMAGES = urls; console.log('[HERO DIRECT] Using MongoDB images:', urls.length); }
     start();
   }).catch(function(){ start(); });
-  document.addEventListener('DOMContentLoaded', start);
-  setTimeout(start, 500);
+  // NO DOMContentLoaded + NO setTimeout start - fetch already starts, duplicates cause flash
   setTimeout(start, 1500);
   // Re-apply whenever landing re-renders
   var obs = new MutationObserver(function(){
@@ -12412,6 +12408,7 @@ if (!window.__courseFilterDelegated) {
   ];
   var ALL = UNSPLASH.slice();
   var idx = 0;
+  var started = false;
   function apply(){
     var hero = document.querySelector('.hero-slideshow');
     if (!hero) return false;
@@ -12428,7 +12425,9 @@ if (!window.__courseFilterDelegated) {
     return true;
   }
   function start(){
+    if (started) return;
     if (!apply()) { setTimeout(start, 300); return; }
+    started = true;
     if (window.__HERO_FINAL_TIMER) clearInterval(window.__HERO_FINAL_TIMER);
     window.__HERO_FINAL_TIMER = setInterval(function(){ idx++; apply(); }, 5000);
   }
@@ -12446,8 +12445,7 @@ if (!window.__courseFilterDelegated) {
     try { var c = JSON.parse(localStorage.getItem('oblixel_hero_final') || '[]'); if (c.length) ALL = c; } catch(e){}
     start();
   });
-  document.addEventListener('DOMContentLoaded', start);
-  setTimeout(start, 500);
+  // NO DOMContentLoaded + NO setTimeout start - fetch already starts, duplicates cause flash
 })();
 
 /* __AUTH_CARD_VISIBLE__ - card pops from background */
