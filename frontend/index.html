@@ -192,6 +192,28 @@
   var heroPreload = new Image();
   heroPreload.src = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80'; // Replace with your actual first hero image URL
 </script>
+
+<script>
+  // __oblixelAuthGate__ - hide hero skeleton if logged in
+  (function(){
+    try {
+      var hasToken = !!localStorage.getItem('auth_token');
+      window.__isLoggedInBoot = hasToken;
+      if (hasToken) {
+        document.documentElement.style.background = '#0f172a';
+        document.documentElement.style.color = '#fff';
+        // Hide hardcoded hero as soon as body parses
+        document.addEventListener('DOMContentLoaded', function(){
+          var root = document.getElementById('app-root');
+          if (root) {
+            root.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div><style>@keyframes spin{to{transform:rotate(360deg)}}</style></div>';
+            root.style.background = '#0f172a';
+          }
+        }, { once: true });
+      }
+    } catch(e){}
+  })();
+</script>
 </head>
 <body style="background:#FFFFFF;color:#1C1D1F;margin:0;">
 
