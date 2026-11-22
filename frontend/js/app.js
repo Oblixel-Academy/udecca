@@ -10128,22 +10128,28 @@ document.addEventListener('DOMContentLoaded', async function() {
   var pb = document.getElementById('loaderProgress');
   if (pb) { var width = 0; var interval = setInterval(function() { width += (100 / (6000 / 50)); if (width >= 100) { width = 100; pb.style.width = '100%'; clearInterval(interval); } else pb.style.width = width + '%'; }, 50); }
   
-  // Initialize app
-  setTimeout(async function() {
-    await loadCourses();
-    await checkAuth();
-    updateAuthUI();
-    updateNavbarStyle();
-    if (loader) { loader.style.transition = 'opacity 0.5s ease-out'; loader.style.opacity = '0'; setTimeout(function() { loader.style.display = 'none'; }, 500); }
-    // Check URL path for direct navigation
-if (window.location.pathname === '/library') {
-  renderPage('library');
-} else {
-  renderPage(currentUser ? 'dashboard' : 'landing');
-}
-    console.log('✅ obliXel Academy v13.0 fully initialized');
+  // Initialize app - UDEMY STYLE: show landing INSTANTLY, load data in background, NO blank moment
+  setTimeout(function() {
+    // 1. Kill loader INSTANTLY - no 6s progress, no fade
+    if (loader) loader.style.display = 'none';
+    // 2. Show landing INSTANTLY - don't wait for API
+    if (window.location.pathname === '/library') {
+      renderPage('library');
+    } else {
+      renderPage('landing');
+    }
+    // 3. Load data in BACKGROUND - re-render when ready
+    loadCourses().then(function() {
+      if (window.location.pathname !== '/library' && !currentUser) renderPage('landing');
+    }).catch(function(e){ console.warn('bg loadCourses failed', e); });
+    checkAuth().then(function() {
+      updateAuthUI();
+      updateNavbarStyle();
+      if (currentUser && window.location.pathname !== '/library') renderPage('dashboard');
+    }).catch(function(e){ console.warn('bg checkAuth failed', e); });
+    console.log('✅ obliXel Academy v13.0 fully initialized - INSTANT');
     console.log('🎉 ALL FEATURES READY');
-  }, 100);
+  }, 0);
 });
 
 console.log('🎉 obliXel Academy v13.0 - COMPLETE - All 3 Parts Loaded');
