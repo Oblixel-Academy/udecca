@@ -1790,17 +1790,20 @@ button.disabled {
 }
 
 .user-sidebar {
-  align-self: start;
+  position: fixed !important;
+  top: 76px !important;
+  left: 0 !important;
+  width: 240px !important;
+  height: calc(100vh - 76px) !important;
+  z-index: 50 !important;
   background: var(--u-panel);
   border-right: 1px solid var(--u-border);
   padding: 20px 12px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  position: sticky;
-  top: 76px;
-  height: calc(100vh - 76px);
-  overflow-y: auto;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
 }
 
 .user-sidebar-brand {
