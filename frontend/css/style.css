@@ -4346,18 +4346,3 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
     width: 100% !important;
   }
 }
-
-/* __WHITE_ALL_LOGGEDIN__ - white bg, dark text everywhere */
-body, #app-root, .dashboard, .home-page, .courses-page, .exams-page, .profile-page, .admin-page { background: #FFFFFF !important; color: #1C1D1F !important; }
-.glass, .glass-white { background: #FFFFFF !important; color: #1C1D1F !important; border: 1px solid #E2E8F0 !important; box-shadow: 0 4px 20px rgba(0,0,0,0.06) !important; }
-.glass *, .glass-white *, .dashboard *, #app-root * { color: #1C1D1F !important; }
-.glass .text-gray-400, .glass .text-slate-400, .glass .text-white, .dashboard .text-white, #app-root .text-white { color: #1C1D1F !important; }
-.glass .text-gray-500, .glass .text-slate-500, #app-root .text-gray-500 { color: #64748B !important; }
-/* Keep accent colors */
-.text-purple-600, .text-violet-600, a { color: #7C3AED !important; }
-button, .btn-primary { color: #FFFFFF !important; background: #7C3AED !important; }
-button.text-white, .btn-primary * { color: #FFFFFF !important; }
-/* Course cards */
-.course-card, .courseCard { background: #FFFFFF !important; color: #1C1D1F !important; border: 1px solid #E2E8F0 !important; }
-.course-card *, .courseCard * { color: #1C1D1F !important; }
-.course-card .text-gray-500, .courseCard .text-gray-500 { color: #64748B !important; }

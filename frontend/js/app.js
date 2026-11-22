@@ -425,17 +425,17 @@ window.__showExamStartScreen = function(courseId, response) {
     var dateStr = dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
     var timeStr = dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
-      '<div class="glass-white-white rounded-3xl p-8 text-center">' +
+      '<div class="glass rounded-3xl p-8 text-center">' +
         '<div class="text-6xl mb-4">⏳</div>' +
         '<h2 class="text-3xl font-black mb-2">Cooldown Active</h2>' +
         '<p class="text-5xl font-black text-red-400 mb-2">' + (response.score || 0) + '%</p>' +
         '<p class="text-sm text-gray-400 mb-6">You failed your previous attempt. Retake is locked for now.</p>' +
-        '<div class="glass-white-white rounded-2xl p-5 mb-4 text-left border-2 border-amber-500/40">' +
+        '<div class="glass rounded-2xl p-5 mb-4 text-left border-2 border-amber-500/40">' +
           '<p class="text-lg font-black text-amber-400 mb-2">⏳ Retake Available In</p>' +
           '<p class="text-3xl font-black text-white mb-1">' + cdText + ' remaining</p>' +
           '<p class="text-sm text-gray-300">' + dateStr + ' at ' + timeStr + '</p>' +
         '</div>' +
-        '<div class="glass-white-white rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
+        '<div class="glass rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
           '<p class="text-lg font-black text-red-400 mb-2">💰 Retake Fee</p>' +
           '<p class="text-3xl font-black text-cyan-400">&#36;' + fee + ' USD</p>' +
           '<p class="text-xs text-gray-500 mt-1">Required after cooldown expires (30% of course fee)</p>' +
@@ -452,7 +452,7 @@ window.__showExamStartScreen = function(courseId, response) {
     var examFee = response.examFee || 40;
     var courseName = response.courseName || courseId.toUpperCase();
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
-      '<div class="glass-white-white rounded-3xl p-8 text-center">' +
+      '<div class="glass rounded-3xl p-8 text-center">' +
         '<div style="text-align:center;margin-bottom:20px;">' +
         '<div style="font-size:48px;margin-bottom:12px;">🎓</div>' +
         '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Ready for the final exam?</h2>' +
@@ -505,12 +505,12 @@ window.__showExamStartScreen = function(courseId, response) {
     var certCode = response.certificateCode || '';
     var score = response.score || 0;
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
-      '<div class="glass-white-white rounded-3xl p-8 text-center">' +
+      '<div class="glass rounded-3xl p-8 text-center">' +
         '<div class="text-6xl mb-4">🎉</div>' +
         '<h2 class="text-3xl font-black mb-2">Already Certified!</h2>' +
         '<p class="text-5xl font-black gradient-text mb-2">' + score + '%</p>' +
         '<p class="text-sm text-gray-300 mb-6">You already passed this exam. Your certificate is ready.</p>' +
-        (certCode ? ('<div class="glass-white-white rounded-2xl p-5 mb-6 text-left"><p class="text-xs text-gray-400 mb-1">🔑 Certificate ID</p><p class="text-lg font-mono font-bold text-cyan-400">' + certCode + '</p></div>') : '') +
+        (certCode ? ('<div class="glass rounded-2xl p-5 mb-6 text-left"><p class="text-xs text-gray-400 mb-1">🔑 Certificate ID</p><p class="text-lg font-mono font-bold text-cyan-400">' + certCode + '</p></div>') : '') +
         '<button onclick="window.renderPage(\'certificates\')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold mb-3">📄 View Certificate</button>' +
         '<button onclick="window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">← Back to Dashboard</button>' +
       '</div>' +
@@ -525,12 +525,12 @@ window.__showExamStartScreen = function(courseId, response) {
     var pct = tot > 0 ? Math.round((comp / tot) * 100) : 0;
     var nextMod = comp + 1;
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
-      '<div class="glass-white-white rounded-3xl p-8 text-center">' +
+      '<div class="glass rounded-3xl p-8 text-center">' +
         '<div class="text-6xl mb-4">🔒</div>' +
         '<h2 class="text-3xl font-black mb-2">Final Exam Locked</h2>' +
         '<p class="text-sm text-gray-300 mb-6">Complete all ' + tot + ' modules first.</p>' +
         '<p class="text-sm text-gray-400 mb-4">You have completed ' + comp + ' of ' + tot + ' modules.</p>' +
-        '<div class="glass-white-white rounded-2xl p-5 mb-6 text-left">' +
+        '<div class="glass rounded-2xl p-5 mb-6 text-left">' +
           '<p class="text-xs text-gray-400 mb-2">Progress</p>' +
           '<div class="w-full bg-gray-700 h-3 rounded-full"><div class="bg-gradient-to-r from-purple-600 to-cyan-500 h-3 rounded-full" style="width: ' + pct + '%"></div></div>' +
           '<p class="text-xs text-gray-400 mt-2">' + pct + '%</p>' +
@@ -960,7 +960,7 @@ async function loadCourses() {
 
 function renderLibraryBooks(books) {
   if (books.length === 0) {
-    return '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#64748B;"><i class="fa-solid fa-book" style="font-size:48px;opacity:0.3;margin-bottom:16px;"></i><p>No books match your search.</p></div>';
+    return '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#94a3b8;"><i class="fa-solid fa-book" style="font-size:48px;opacity:0.3;margin-bottom:16px;"></i><p>No books match your search.</p></div>';
   }
   
   var h = '';
@@ -970,15 +970,15 @@ function renderLibraryBooks(books) {
     var priceColor = isFree ? '#10b981' : '#a855f7';
     var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
     
-    h += '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">';
+    h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, transparent);"></div>';
+    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:18px;">';
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
-    h += '<div style="font-size:17px;font-weight:800;color:#1C1D1F;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#64748B;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
-    h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#1C1D1F;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
+    h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
     if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
@@ -1018,7 +1018,7 @@ function renderPage(page) {
     if (typeof currentUser !== 'undefined' && currentUser) { page = 'dashboard'; }
     else {
       var rr = document.getElementById('app-root');
-      if (rr) rr.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
+      if (rr) rr.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
       return;
     }
   }
@@ -1029,7 +1029,7 @@ function renderPage(page) {
   // DO NOT remove skeleton here — let the page renderer remove it AFTER content loads
   // Ensure only landing page has white theme
   if (page !== 'landing') {
-    document.body.classList.add('landing-mode');
+    document.body.classList.remove('landing-mode');
     
     
     document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
@@ -1070,7 +1070,7 @@ function renderPage(page) {
   // Force theme based on page type
   if (page === 'login' || page === 'register') {
     document.body.classList.add('auth-mode');
-    document.body.classList.add('landing-mode');
+    document.body.classList.remove('landing-mode');
     document.body.style.setProperty('background', '#FFFFFF', 'important');
     document.body.style.setProperty('color', '#1C1D1F', 'important');
     if (document.getElementById('app-root')) {
@@ -1293,7 +1293,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     }
     .trusted-business-cta:hover {
       background: #7c3aed;
-      color: #1C1D1F;
+      color: #fff;
     }
     @media (max-width: 640px) {
       .trusted-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -1356,10 +1356,10 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       backdrop-filter: blur(8px);
       background: rgba(0,0,0,0.4);
     }
-    .cat-name { font-size: 17px; font-weight: 800; color: #1C1D1F; margin-bottom: 4px; }
+    .cat-name { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .cat-desc { font-size: 12.5px; color: rgba(255,255,255,0.75); line-height: 1.4; }
     .cat-explore {
-      font-size: 12px; font-weight: 700; color: #1C1D1F;
+      font-size: 12px; font-weight: 700; color: #fff;
       margin-top: 12px; display: inline-flex; align-items: center; gap: 4px;
       opacity: .85;
     }
@@ -1367,7 +1367,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
 
     /* ===== Dark Why-Us panel ===== */
     .whyus-panel {
-      background: linear-gradient(135deg, #FFFFFF 0%, #1a0b3d 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1a0b3d 100%);
       border: 1px solid rgba(168,85,247,0.2);
       border-radius: 28px;
       padding: 40px 32px;
@@ -1383,23 +1383,23 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       pointer-events: none;
     }
     .whyus-title {
-      font-size: 28px; font-weight: 900; color: #1C1D1F;
+      font-size: 28px; font-weight: 900; color: #fff;
       margin-bottom: 12px; line-height: 1.15;
     }
     .whyus-sub {
-      font-size: 15px; color: #334155; line-height: 1.6;
+      font-size: 15px; color: #cbd5e1; line-height: 1.6;
       margin-bottom: 24px; max-width: 520px;
     }
     .whyus-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
     .whyus-item {
       display: flex; align-items: center; gap: 12px;
-      font-size: 14.5px; color: #1C1D1F;
+      font-size: 14.5px; color: #e2e8f0;
     }
     .whyus-check {
       width: 28px; height: 28px; border-radius: 8px;
       background: linear-gradient(135deg, #7c3aed, #06b6d4);
       display: flex; align-items: center; justify-content: center;
-      font-size: 13px; color: #1C1D1F; flex-shrink: 0;
+      font-size: 13px; color: #fff; flex-shrink: 0;
     }
     .whyus-cta {
       display: inline-flex; align-items: center; gap: 8px;
@@ -1410,7 +1410,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       transition: transform .2s ease, box-shadow .2s ease;
     }
     .whyus-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.2); }
-    .whyus-price { font-size: 13px; color: #64748B; margin-top: 16px; }
+    .whyus-price { font-size: 13px; color: #94a3b8; margin-top: 16px; }
 
     /* ===== Testimonials ===== */
     .testi-grid {
@@ -1427,17 +1427,17 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     }
     .testi-card:hover { transform: translateY(-3px); border-color: rgba(168,85,247,0.4); }
     .testi-quote { font-size: 32px; color: #7c3aed; line-height: 1; margin-bottom: 8px; }
-    .testi-text { font-size: 14px; color: #334155; line-height: 1.6; margin-bottom: 20px; }
+    .testi-text { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin-bottom: 20px; }
     .testi-user { display: flex; align-items: center; gap: 12px; }
     .testi-avatar {
       width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #7c3aed, #06b6d4);
       display: flex; align-items: center; justify-content: center;
-      color: #1C1D1F; font-weight: 800; font-size: 15px;
+      color: #fff; font-weight: 800; font-size: 15px;
       flex-shrink: 0;
     }
-    .testi-name { font-size: 14px; font-weight: 700; color: #1C1D1F; }
-    .testi-role { font-size: 12px; color: #64748B; }
+    .testi-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .testi-role { font-size: 12px; color: #94a3b8; }
 
     /* ===== Career paths ===== */
     .career-grid {
@@ -1466,8 +1466,8 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.5) 100%);
     }
     .career-body { padding: 18px 20px 20px; }
-    .career-name { font-size: 17px; font-weight: 800; color: #1C1D1F; margin-bottom: 8px; }
-    .career-meta { display: flex; gap: 12px; font-size: 12px; color: #64748B; flex-wrap: wrap; }
+    .career-name { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .career-meta { display: flex; gap: 12px; font-size: 12px; color: #94a3b8; flex-wrap: wrap; }
     .career-meta span { display: inline-flex; align-items: center; gap: 4px; }
     .career-rating { color: #f59e0b; font-weight: 700; }
 
@@ -1490,19 +1490,19 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       pointer-events: none;
     }
     .final-cta-title {
-      font-size: 30px; font-weight: 900; color: #1C1D1F;
+      font-size: 30px; font-weight: 900; color: #fff;
       margin-bottom: 12px; line-height: 1.2;
       position: relative;
     }
     .final-cta-sub {
-      font-size: 15px; color: #334155; margin-bottom: 28px;
+      font-size: 15px; color: #cbd5e1; margin-bottom: 28px;
       position: relative;
     }
     .final-cta-btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 16px 36px; border-radius: 14px;
       background: linear-gradient(90deg, #7c3aed, #06b6d4);
-      color: #1C1D1F; font-weight: 800; font-size: 15px;
+      color: #fff; font-weight: 800; font-size: 15px;
       border: none; cursor: pointer;
       text-decoration: none;
       transition: transform .2s ease, box-shadow .2s ease;
@@ -1513,10 +1513,10 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     /* ===== Section headers (shared) ===== */
     .ls-header { text-align: center; margin-bottom: 8px; }
     .ls-header h2 {
-      font-size: 30px; font-weight: 900; color: #1C1D1F;
+      font-size: 30px; font-weight: 900; color: #fff;
       margin-bottom: 8px; line-height: 1.2;
     }
-    .ls-header p { font-size: 14px; color: #64748B; }
+    .ls-header p { font-size: 14px; color: #94a3b8; }
 
     /* Responsive */
     @media (max-width: 640px) {
@@ -1584,7 +1584,7 @@ function renderCategoryPage(tileId, levelFilter) {
   }).length;
 
   var h = '<div style="max-width:1280px;margin:0 auto;padding:100px 20px 60px;">';
-  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
+  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
 
   // Category banner image — unique per tile
   var bannerImgs = {
@@ -1599,7 +1599,7 @@ function renderCategoryPage(tileId, levelFilter) {
   h += '<div style="position:relative;border-radius:24px;overflow:hidden;margin-bottom:32px;min-height:220px;background-image:url(\'' + bannerUrl + '\');background-size:cover;background-position:center;">';
   h += '<div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,26,0.75) 0%,rgba(10,10,26,0.5) 100%);"></div>';
   h += '<div style="position:relative;z-index:2;padding:36px 32px;">';
-  h += '<div style="font-size:34px;font-weight:900;color:#1C1D1F;line-height:1.15;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,0.5);">' + tile.label + '</div>';
+  h += '<div style="font-size:34px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,0.5);">' + tile.label + '</div>';
   h += '<div style="font-size:15px;color:rgba(255,255,255,0.85);line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,0.5);">' + tile.desc + '</div>';
   h += '<div style="display:inline-block;margin-top:12px;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(16,185,129,0.3);color:#6ee7b7;border:1px solid rgba(16,185,129,0.5);backdrop-filter:blur(8px);">' + totalInCat + ' ' + (totalInCat === 1 ? 'course' : 'courses') + ' available</div>';
   h += '</div>';
@@ -1623,7 +1623,7 @@ function renderCategoryPage(tileId, levelFilter) {
     });
     h += '</div>';
   } else {
-    h += '<div style="text-align:center;padding:80px 20px;color:#64748B;"><i class="fa-solid fa-inbox" style="font-size:56px;color:rgba(124,58,237,0.35);margin-bottom:20px;display:block;"></i><h3 style="color:#1C1D1F;font-size:20px;margin-bottom:8px;">No courses found</h3><p>Try a different level filter or browse all categories.</p></div>';
+    h += '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><i class="fa-solid fa-inbox" style="font-size:56px;color:rgba(124,58,237,0.35);margin-bottom:20px;display:block;"></i><h3 style="color:#fff;font-size:20px;margin-bottom:8px;">No courses found</h3><p>Try a different level filter or browse all categories.</p></div>';
   }
 
   h += '</div>';
@@ -1859,14 +1859,14 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode [onclick*="toggleAI"],
     body.landing-mode [onclick*="openAI"] {
       background: linear-gradient(135deg, #7c3aed, #06b6d4) !important;
-      color: #1C1D1Ffff !important;
+      color: #ffffff !important;
       border: none !important;
       box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4) !important;
     }
     
     body.landing-mode .ls-section-alt {
       background: #ffffff !important;
-      border-color: #1C1D1F !important;
+      border-color: #e2e8f0 !important;
     }
 
     body.landing-mode .ls-header h2 { color: #0f172a !important; }
@@ -1877,14 +1877,14 @@ window.renderTrustedBy = renderTrustedBy;
     /* Ensure the icon chip is dark purple on light bg */
     .cat-icon {
       background: rgba(0,0,0,0.4) !important;
-      color: #1C1D1F !important;
+      color: #fff !important;
       border: none !important;
     }
 
     /* Hero text — keep readable on photos */
     body.landing-mode .hero-slideshow h1,
-    body.landing-mode .hero-slideshow h2 { color: #1C1D1Ffff !important; }
-    body.landing-mode .hero-slideshow p { color: #1C1D1F !important; }
+    body.landing-mode .hero-slideshow h2 { color: #ffffff !important; }
+    body.landing-mode .hero-slideshow p { color: #e2e8f0 !important; }
 
     /* Course cards */
     body.landing-mode .rc-card {
@@ -1899,7 +1899,7 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode .rc-title { color: #0f172a !important; }
     body.landing-mode .rc-instructor { color: #64748b !important; }
     body.landing-mode .rc-price { color: #0f172a !important; }
-    body.landing-mode .rc-price-old { color: #64748B !important; }
+    body.landing-mode .rc-price-old { color: #94a3b8 !important; }
     body.landing-mode .rc-rating { color: #475569 !important; }
     body.landing-mode .rc-meta { color: #64748b !important; }
 
@@ -2004,7 +2004,7 @@ window.renderTrustedBy = renderTrustedBy;
       backdrop-filter: blur(8px);
     }
     .rc-badge-best { background: #fef3c7; color: #92400e; }
-    .rc-badge-prem { background: #7c3aed; color: #1C1D1F; }
+    .rc-badge-prem { background: #7c3aed; color: #fff; }
     .rc-icon-overlay {
       position: absolute; bottom: 12px; right: 12px;
       width: 40px; height: 40px; border-radius: 12px;
@@ -2037,7 +2037,7 @@ window.renderTrustedBy = renderTrustedBy;
     }
     .rc-title {
       font-size: 17px; font-weight: 700;
-      line-height: 1.3; color: #1C1D1F;
+      line-height: 1.3; color: #fff;
       margin-bottom: 6px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -2045,19 +2045,19 @@ window.renderTrustedBy = renderTrustedBy;
       overflow: hidden;
     }
     .rc-instructor {
-      font-size: 12px; color: #64748B;
+      font-size: 12px; color: #94a3b8;
       margin-bottom: 10px;
     }
     .rc-rating {
       display: flex; align-items: center; gap: 6px;
-      font-size: 13px; color: #334155;
+      font-size: 13px; color: #cbd5e1;
       margin-bottom: 6px;
     }
     .rc-rating-stars { color: #f59e0b; font-weight: 700; }
     .rc-rating-count { color: #64748b; font-size: 12px; }
     .rc-meta {
       display: flex; gap: 14px;
-      font-size: 12px; color: #64748B;
+      font-size: 12px; color: #94a3b8;
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
@@ -2067,7 +2067,7 @@ window.renderTrustedBy = renderTrustedBy;
       margin-bottom: 12px;
       margin-top: auto;
     }
-    .rc-price { font-size: 22px; font-weight: 800; color: #1C1D1F; }
+    .rc-price { font-size: 22px; font-weight: 800; color: #fff; }
     .rc-price-old { font-size: 14px; color: #64748b; text-decoration: line-through; }
     .rc-discount {
       font-size: 11px; font-weight: 700;
@@ -2080,7 +2080,7 @@ window.renderTrustedBy = renderTrustedBy;
     .rc-btn-enroll {
       flex: 1;
       background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 100%);
-      color: #1C1D1F; font-weight: 700;
+      color: #fff; font-weight: 700;
       padding: 11px 16px; border-radius: 12px;
       border: none; cursor: pointer;
       font-size: 14px;
@@ -2094,9 +2094,9 @@ window.renderTrustedBy = renderTrustedBy;
     }
     .rc-btn-share {
       width: 42px;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      color: #334155;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1;
       border-radius: 12px; cursor: pointer;
       transition: background .2s ease;
       display: flex; align-items: center; justify-content: center;
@@ -2516,8 +2516,8 @@ function renderLibrarySection() {
 
   // Header
   h += '<div style="text-align:center;margin-bottom:40px;">';
-  h += '<h2 style="font-size:32px;font-weight:900;color:#1C1D1F;margin-bottom:8px;">📚 The obliXel Library</h2>';
-  h += '<p style="font-size:15px;color:#64748B;">Read exclusive guides, books, and resources. Free for enrolled students, or buy individually.</p>';
+  h += '<h2 style="font-size:32px;font-weight:900;color:#fff;margin-bottom:8px;">📚 The obliXel Library</h2>';
+  h += '<p style="font-size:15px;color:#94a3b8;">Read exclusive guides, books, and resources. Free for enrolled students, or buy individually.</p>';
   h += '</div>';
 
   // Books Grid
@@ -2529,15 +2529,15 @@ function renderLibrarySection() {
     var priceColor = isFree ? '#10b981' : '#a855f7';
     var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
 
-    h += '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">';
+    h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:280px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, transparent);"></div>';
+    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:16px;">';
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
-    h += '<div style="font-size:16px;font-weight:800;color:#1C1D1F;line-height:1.2;margin-bottom:4px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#64748B;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
-    h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#1C1D1F;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<div style="font-size:16px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px;">' + (book.title || 'Untitled') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
+    h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
     if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
@@ -2548,7 +2548,7 @@ function renderLibrarySection() {
 
   // See More Button
   h += '<div style="text-align:center;margin-top:40px;">';
-  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;font-weight:700;font-size:15px;border:none;cursor:pointer;">📚 See more books →</button>';
+  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;">📚 See more books →</button>';
   h += '</div>';
 
   h += '</div></section>';
@@ -2599,12 +2599,12 @@ function renderLandingPage() {
   root.innerHTML = `
     <div class="max-w-7xl mx-auto">
       <!-- HERO SECTION (Instant Gradient Background, No Images Yet) -->
-      <section class="hero-slideshow relative min-h-[80vh] flex items-center overflow-hidden" style="background: linear-gradient(135deg, #FFFFFF 0%, #1e293b 100%);">
+      <section class="hero-slideshow relative min-h-[80vh] flex items-center overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
         <div class="hero-overlay" style="background: transparent !important;"></div>
         <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6">
           <div class="max-w-2xl" data-aos="fade-right">
             <p class="uppercase tracking-[6px] text-cyan-400 text-sm mb-5">Future Of Professional Certification</p>
-            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight" style="text-shadow: 0 2px 20px rgba(0,0,0,0.5); color:#1C1D1F;">Build Your <span class="gradient-text">Global Skills</span></h1>
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight" style="text-shadow: 0 2px 20px rgba(0,0,0,0.5); color:#fff;">Build Your <span class="gradient-text">Global Skills</span></h1>
             <p class="mt-4 sm:mt-6 text-gray-200 text-sm sm:text-base lg:text-lg" style="text-shadow: 0 1px 8px rgba(0,0,0,0.4);">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>
             <div class="flex gap-3 sm:gap-5 mt-6 sm:mt-10"><button id="landingStartBtn" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 sm:px-8 py-2 sm:py-4 rounded-2xl font-bold text-sm sm:text-base glow">Start Learning</button><button id="landingExploreBtn" style="background:#FFFFFF;color:#1C1D1F;border:2px solid #FFFFFF;padding:12px 24px;border-radius:16px;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='#F3F4F6';this.style.transform='translateY(-2px)';" onmouseout="this.style.background='#FFFFFF';this.style.transform='translateY(0)';">Explore</button></div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 mt-8 sm:mt-12 max-w-2xl"><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">42,000+</h2><p class="text-gray-300 text-xs sm:text-sm">Students</p></div><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">200+</h2><p class="text-gray-300 text-xs sm:text-sm">Certifications</p></div><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">98%</h2><p class="text-gray-300 text-xs sm:text-sm">Success</p></div><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">40+</h2><p class="text-gray-300 text-xs sm:text-sm">Countries</p></div></div>
@@ -2625,7 +2625,7 @@ function renderLandingPage() {
           ${coursesHtml}
         </div>
         <div class="text-center mt-8 sm:mt-12">
-          <button onclick="window.renderPage('courses')" class="glass-white-white px-5 sm:px-8 py-2 sm:py-3 rounded-2xl font-semibold text-sm sm:text-base">🔍 See All ${coursesData.length > 0 ? coursesData.length : '53'} Certifications →</button>
+          <button onclick="window.renderPage('courses')" class="glass px-5 sm:px-8 py-2 sm:py-3 rounded-2xl font-semibold text-sm sm:text-base">🔍 See All ${coursesData.length > 0 ? coursesData.length : '53'} Certifications →</button>
         </div>
       </section>
 
@@ -3075,7 +3075,7 @@ function renderAdminMobileNav(activeTab) {
     { id: 'settings',    icon: 'fa-gear',      label: 'Settings' }
   ];
 
-  var h = '<nav id="adminMobileNav" style="position:fixed;bottom:0;left:0;right:0;height:64px;background:#FFFFFF;border-top:1px solid #E2E8F0;z-index:9999;display:flex;align-items:center;overflow-x:auto;padding:0 8px;scrollbar-width:none;">';
+  var h = '<nav id="adminMobileNav" style="position:fixed;bottom:0;left:0;right:0;height:64px;background:#0f172a;border-top:1px solid rgba(255,255,255,0.1);z-index:9999;display:flex;align-items:center;overflow-x:auto;padding:0 8px;scrollbar-width:none;">';
   
   tabs.forEach(function(t) {
     var isActive = t.id === activeTab;
@@ -3111,7 +3111,7 @@ function renderMobileBottomNav(activeTab) {
     tabs.push({ id: 'admin', route: 'admin', icon: 'fa-crown', label: 'Admin' });
   }
 
-  var h = '<nav id="mobileBottomNav" style="display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:#FFFFFF;border-top:1px solid #E2E8F0;z-index:9999;justify-content:space-around;align-items:center;padding:0 8px;">';
+  var h = '<nav id="mobileBottomNav" style="display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:#0f172a;border-top:1px solid rgba(255,255,255,0.1);z-index:9999;justify-content:space-around;align-items:center;padding:0 8px;">';
   
   tabs.forEach(function(t) {
     var isActive = t.id === activeTab;
@@ -3145,10 +3145,10 @@ async function renderDashboard() {
   if (typeof renderMobileBottomNav === 'function') renderMobileBottomNav('dashboard');
   if (!currentUser) { renderPage('login'); return; }
   hideAIWidget();
-  document.body.classList.add('landing-mode');
+  document.body.classList.remove('landing-mode');
   
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
+  root.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
 
   try {
     const profileData = await getUserProfile();
@@ -3170,8 +3170,8 @@ async function renderDashboard() {
     const firstName = (user.name || 'Learner').split(' ')[0];
     const streak = user.streak || 0;
     h += '<div style="margin-bottom:30px;">';
-    h += '<div style="font-size:28px;font-weight:800;color:#1C1D1F;margin-bottom:8px;">Good evening, ' + firstName + ' 👋</div>';
-    h += '<div style="display:flex;gap:12px;font-size:13px;color:#64748B;font-weight:600;">';
+    h += '<div style="font-size:28px;font-weight:800;color:#fff;margin-bottom:8px;">Good evening, ' + firstName + ' 👋</div>';
+    h += '<div style="display:flex;gap:12px;font-size:13px;color:#94a3b8;font-weight:600;">';
     h += '<span>🔥 ' + streak + '-day streak</span>';
     h += '<span>·</span>';
     h += '<span>🏅 Level ' + (user.level || 1) + '</span>';
@@ -3187,32 +3187,32 @@ async function renderDashboard() {
       const img = courseInfo.bannerImage || __courseImageMap__[active.courseId] || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600&q=80&fit=crop';
 
       h += '<div style="margin-bottom:40px;">';
-      h += '<h2 style="font-size:20px;font-weight:800;color:#1C1D1F;margin-bottom:16px;">Continue Learning</h2>';
+      h += '<h2 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:16px;">Continue Learning</h2>';
       
       // The Banner Card
-      h += '<div onclick="window.renderCourseDashboard(\'' + active.courseId + '\')" class="continue-banner" style="position:relative;border-radius:24px;overflow:hidden;cursor:pointer;display:flex;align-items:stretch;min-height:220px;border:1px solid #E2E8F0;background:#FFFFFF;transition:transform 0.2s;" onmouseover="this.style.transform=\'translateY(-4px)\'" onmouseout="this.style.transform=\'translateY(0)\'">';
+      h += '<div onclick="window.renderCourseDashboard(\'' + active.courseId + '\')" class="continue-banner" style="position:relative;border-radius:24px;overflow:hidden;cursor:pointer;display:flex;align-items:stretch;min-height:220px;border:1px solid rgba(255,255,255,0.1);background:#0f172a;transition:transform 0.2s;" onmouseover="this.style.transform=\'translateY(-4px)\'" onmouseout="this.style.transform=\'translateY(0)\'">';
       
       // Left Image
       h += '<div style="width:40%;background-image:url(' + String.fromCharCode(39) + img + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-      h += '<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,transparent);"></div>';
+      h += '<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(15,23,42,1));"></div>';
       h += '</div>';
       
       // Right Content
       h += '<div style="flex:1;padding:32px;display:flex;flex-direction:column;justify-content:center;">';
       h += '<div style="font-size:12px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:8px;">' + (courseInfo.category || 'Course') + '</div>';
-      h += '<div style="font-size:24px;font-weight:900;color:#1C1D1F;line-height:1.2;margin-bottom:16px;">' + (active.courseName || courseInfo.name || 'Course') + '</div>';
+      h += '<div style="font-size:24px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:16px;">' + (active.courseName || courseInfo.name || 'Course') + '</div>';
       
       // Progress Bar
-      h += '<div style="display:flex;justify-content:space-between;font-size:13px;color:#334155;font-weight:600;margin-bottom:8px;">';
+      h += '<div style="display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;font-weight:600;margin-bottom:8px;">';
       h += '<span>' + (active.moduleProgress?.completedCount || 0) + ' / ' + (active.moduleProgress?.totalModules || 8) + ' modules complete</span>';
       h += '<span style="color:#a855f7;">' + pct + '%</span>';
       h += '</div>';
-      h += '<div style="height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden;margin-bottom:24px;">';
+      h += '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-bottom:24px;">';
       h += '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:4px;"></div>';
       h += '</div>';
       
       // Button
-      h += '<div><button style="padding:12px 24px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning →</button></div>';
+      h += '<div><button style="padding:12px 24px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning →</button></div>';
       
       h += '</div></div></div>';
     }
@@ -3221,7 +3221,7 @@ async function renderDashboard() {
     if (recommended.length > 0) {
       h += '<div style="margin-bottom:40px;">';
       h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">';
-      h += '<h2 style="font-size:20px;font-weight:800;color:#1C1D1F;margin:0;">Recommended for You</h2>';
+      h += '<h2 style="font-size:20px;font-weight:800;color:#fff;margin:0;">Recommended for You</h2>';
       h += '<a onclick="window.renderPage(\'courses\')" style="color:#a855f7;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;">See all →</a>';
       h += '</div>';
       
@@ -3237,8 +3237,8 @@ async function renderDashboard() {
     h += '<div class="u-panel-title"><div class="u-panel-title-left"><i class="fa-solid fa-trophy"></i> Achievements</div></div>';
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;">';
     // Hardcoded achievements for now, can be expanded later
-    h += '<div style="text-align:center;padding:16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">🔥</div><div style="font-size:12px;font-weight:700;color:#1C1D1F;">7-day streak</div></div>';
-    h += '<div style="text-align:center;padding:16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">📚</div><div style="font-size:12px;font-weight:700;color:#1C1D1F;">First Course</div></div>';
+    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">🔥</div><div style="font-size:12px;font-weight:700;color:#fff;">7-day streak</div></div>';
+    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">📚</div><div style="font-size:12px;font-weight:700;color:#fff;">First Course</div></div>';
     h += '</div></div>';
 
     h += '</div></main></div>';
@@ -3250,10 +3250,10 @@ async function renderDashboard() {
     
     var html = '<div style="padding:60px 20px;text-align:center;max-width:400px;margin:40px auto;">';
     html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? '📡' : '⚠️') + '</div>';
-    html += '<h2 style="color:#1C1D1F;font-size:22px;margin-bottom:12px;">' + (isOffline ? 'No Internet Connection' : 'Something went wrong') + '</h2>';
-    html += '<p style="color:#64748b;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
-    html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">🔄 Retry</button>';
-    html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:#F1F5F9;color:#1C1D1F;border:1px solid #E2E8F0;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">← Home</button>';
+    html += '<h2 style="color:#fff;font-size:22px;margin-bottom:12px;">' + (isOffline ? 'No Internet Connection' : 'Something went wrong') + '</h2>';
+    html += '<p style="color:#94a3b8;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
+    html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">🔄 Retry</button>';
+    html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">← Home</button>';
     html += '</div>';
     
     root.innerHTML = html;
@@ -3345,7 +3345,7 @@ window.showLegalNameModal = function() {
   modal.className = 'fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4';
   modal.style.backdropFilter = 'blur(4px)';
   modal.innerHTML = `
-    <div class="glass-white-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+    <div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
       <div class="sticky top-0 bg-gradient-to-r from-green-600 to-emerald-500 px-6 py-4 flex justify-between items-center rounded-t-3xl">
         <h2 class="text-xl font-bold"><i class="fa-solid fa-id-card mr-2"></i> Legal Name for Certificates</h2>
         <button onclick="closeModal('legalNameModal')" class="text-white/80 hover:text-white text-2xl">&times;</button>
@@ -3541,7 +3541,7 @@ async function renderCourses() {
 
   } catch (error) {
     console.error('Failed to render courses:', error);
-    document.getElementById('app-root').innerHTML = '<div class="glass-white-white rounded-3xl p-12 text-center"><p class="text-red-400">Failed to load courses. Please try again.</p></div>';
+    document.getElementById('app-root').innerHTML = '<div class="glass rounded-3xl p-12 text-center"><p class="text-red-400">Failed to load courses. Please try again.</p></div>';
   }
 }
 
@@ -3588,7 +3588,7 @@ function renderCoursesGrid() {
     if (typeof renderCourseCard === 'function') {
       html += renderCourseCard(c);
     } else {
-      html += '<div class="glass-white-white" style="padding:20px;border-radius:16px;background:#FFF;border:1px solid #E5E7EB;"><h3 style="color:#1C1D1F;">' + c.name + '</h3></div>';
+      html += '<div class="glass" style="padding:20px;border-radius:16px;background:#FFF;border:1px solid #E5E7EB;"><h3 style="color:#1C1D1F;">' + c.name + '</h3></div>';
     }
   });
 
@@ -3608,7 +3608,7 @@ async function renderExams() {
         <button onclick="window.renderPage('dashboard')" class="text-gray-400 hover:text-white mb-4 text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Dashboard</button>
         <h1 class="text-2xl font-black mb-6">Certification Exams</h1>
         ${activeExams.length > 0 ? activeExams.map(e => `
-          <div class="glass-white-white rounded-2xl p-5 mb-4 flex justify-between items-center flex-wrap gap-3">
+          <div class="glass rounded-2xl p-5 mb-4 flex justify-between items-center flex-wrap gap-3">
             <div>
               <h2 class="text-xl font-bold">${escapeHtml(e.courseName)}</h2>
               <p class="text-gray-400">Attempts: ${e.examAttempts || 0}</p>
@@ -3616,11 +3616,11 @@ async function renderExams() {
             </div>
             ${e.status !== 'certified' ? `<button onclick="window.startExamCheck('${e.courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-2 rounded-xl text-sm">Start Final Exam →</button>` : '<span class="text-green-400 font-bold">✅ Certified!</span>'}
           </div>
-        `).join('') : '<div class="glass-white-white rounded-3xl p-12 text-center"><p>No active exams available.</p><button onclick="renderPage(\'courses\')" class="mt-4 bg-purple-600 px-6 py-2 rounded-xl">Browse Courses</button></div>'}
+        `).join('') : '<div class="glass rounded-3xl p-12 text-center"><p>No active exams available.</p><button onclick="renderPage(\'courses\')" class="mt-4 bg-purple-600 px-6 py-2 rounded-xl">Browse Courses</button></div>'}
       </div>
     `;
   } catch (error) {
-    document.getElementById('app-root').innerHTML = `<div class="glass-white-white rounded-3xl p-12 text-center"><p class="text-red-400">Failed to load exams</p></div>`;
+    document.getElementById('app-root').innerHTML = `<div class="glass rounded-3xl p-12 text-center"><p class="text-red-400">Failed to load exams</p></div>`;
   }
 }
 
@@ -3757,7 +3757,7 @@ async function renderProfile() {
     // Profile card
     h += '<div class="u-panel" style="margin-bottom:16px;">';
     h += '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">';
-    h += '<div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--u-accent),#6d28d9);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#1C1D1F;">' + escapeHtml(initial) + '</div>';
+    h += '<div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--u-accent),#6d28d9);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;">' + escapeHtml(initial) + '</div>';
     h += '<div style="flex:1;min-width:180px;">';
     h += '<div style="font-size:20px;font-weight:700;color:var(--u-text);">' + escapeHtml(user.fullName || user.name || '') + '</div>';
     h += '<div style="font-size:13px;color:var(--u-meta);margin-top:2px;">' + escapeHtml(user.email || '') + '</div>';
@@ -3841,7 +3841,7 @@ function __renderExamCard(courseId, progress) {
   var retakeTimeIso = es.cooldownUntil || '';
 
   if (state === 'passed') {
-    return '<div class="glass-white-white rounded-2xl p-5 border-2 border-emerald-500/60 relative overflow-hidden">' +
+    return '<div class="glass rounded-2xl p-5 border-2 border-emerald-500/60 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
         '<div class="text-4xl">🎓</div>' +
@@ -3855,7 +3855,7 @@ function __renderExamCard(courseId, progress) {
   }
 
   if (state === 'failed_cooldown') {
-    return '<div class="glass-white-white rounded-2xl p-5 border-2 border-amber-500/50 relative overflow-hidden cursor-pointer hover:border-amber-400 transition" onclick="__showCooldownFullScreen(\'' + courseId + '\', ' + (es.score || 0) + ', \'' + retakeTimeIso + '\', ' + fee + ')">' +
+    return '<div class="glass rounded-2xl p-5 border-2 border-amber-500/50 relative overflow-hidden cursor-pointer hover:border-amber-400 transition" onclick="__showCooldownFullScreen(\'' + courseId + '\', ' + (es.score || 0) + ', \'' + retakeTimeIso + '\', ' + fee + ')">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
         '<div class="text-4xl">⏳</div>' +
@@ -3870,7 +3870,7 @@ function __renderExamCard(courseId, progress) {
   }
 
   if (state === 'failed_fee_required') {
-    return '<div class="glass-white-white rounded-2xl p-5 border-2 border-red-500/50 relative overflow-hidden">' +
+    return '<div class="glass rounded-2xl p-5 border-2 border-red-500/50 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-red-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
         '<div class="text-4xl">💰</div>' +
@@ -3885,7 +3885,7 @@ function __renderExamCard(courseId, progress) {
   }
 
   if (state === 'failed_paid_ready') {
-    return '<div class="glass-white-white rounded-2xl p-5 border-2 border-cyan-500/60 glow relative overflow-hidden">' +
+    return '<div class="glass rounded-2xl p-5 border-2 border-cyan-500/60 glow relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
         '<div class="text-4xl">✅</div>' +
@@ -3899,7 +3899,7 @@ function __renderExamCard(courseId, progress) {
   }
 
   if (progress.examUnlocked) {
-    return '<div class="glass-white-white rounded-2xl p-5 border-2 border-purple-500/60 glow relative overflow-hidden">' +
+    return '<div class="glass rounded-2xl p-5 border-2 border-purple-500/60 glow relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-cyan-500/5 pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
         '<div class="text-4xl">🎓</div>' +
@@ -3947,7 +3947,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     var pct = Math.min(100, Math.max(0, 100 - (msLeft / initialTotalMs) * 100));
 
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
-      '<div class="glass-white-white rounded-3xl p-8 text-center relative overflow-hidden">' +
+      '<div class="glass rounded-3xl p-8 text-center relative overflow-hidden">' +
         '<div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-purple-500/10 pointer-events-none"></div>' +
         '<div class="relative">' +
           '<div class="text-6xl mb-4 animate-pulse">⏳</div>' +
@@ -3957,7 +3957,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
             '<p class="text-xs text-gray-400 uppercase tracking-wider mb-2">Your Score</p>' +
             '<p class="text-5xl font-black text-red-400">' + score + '%</p>' +
           '</div>' +
-          '<div class="glass-white-white rounded-2xl p-6 mb-4 border-2 border-amber-500/40">' +
+          '<div class="glass rounded-2xl p-6 mb-4 border-2 border-amber-500/40">' +
             '<p class="text-sm text-amber-400 font-bold mb-3">⏱ Time Remaining</p>' +
             '<p class="text-5xl font-black text-white mb-3 font-mono">' + bigText + '</p>' +
             '<div class="w-full bg-gray-700/50 h-2 rounded-full overflow-hidden mb-3">' +
@@ -3965,12 +3965,12 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
             '</div>' +
             '<p class="text-xs text-gray-400">Roughly ' + hoursText + ' remaining</p>' +
           '</div>' +
-          '<div class="glass-white-white rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
+          '<div class="glass rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
             '<p class="text-sm font-black text-red-400 mb-2">💰 Retake Fee (after cooldown)</p>' +
             '<p class="text-3xl font-black text-cyan-400">&#36;' + fee + ' USD</p>' +
             '<p class="text-xs text-gray-500 mt-1">30% of course fee · Required to unlock next attempt</p>' +
           '</div>' +
-          '<div class="glass-white-white rounded-2xl p-4 mb-6">' +
+          '<div class="glass rounded-2xl p-4 mb-6">' +
             '<p class="text-xs text-gray-400">💡 Use this time to review the module content and prepare for your retake.</p>' +
           '</div>' +
           '<button onclick="if (window.__cooldownStop) window.__cooldownStop(); window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">← Back to Dashboard</button>' +
@@ -4005,11 +4005,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   // --- 1. CSS INJECTION ---
   var style = document.createElement('style');
   style.textContent = `
-    #chalkboardOverlay { position: fixed; inset: 0; z-index: 10000; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #1C1D1F; padding-bottom: 80px; }
+    #chalkboardOverlay { position: fixed; inset: 0; z-index: 10000; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; padding-bottom: 80px; }
     #chalkboardHeader { min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #161b22; gap: 10px; flex-wrap: wrap; }
     #chalkboardTitle { font-weight: 800; font-size: 16px; flex: 1; min-width: 150px; }
     .offline-banner { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; display: none; margin: 0 10px; }
-    #chalkboardExit { background: rgba(255,255,255,0.1); border: none; color: #1C1D1F; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    #chalkboardExit { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
     #chalkboardArea { flex: 1; position: relative; overflow: hidden; background: #0d1117; }
     #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     
@@ -4054,10 +4054,10 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     .orb-vibrating { animation: orbVibrate 0.15s infinite !important; }
 
     #chalkboardControls { min-height: 80px; padding: 12px 16px; background: #161b22; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    #chalkboardInput { flex: 1; min-width: 200px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 16px; color: #1C1D1F; font-size: 14px; outline: none; }
-    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #1C1D1F; font-size: 20px; flex-shrink: 0; }
+    #chalkboardInput { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; outline: none; }
+    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; flex-shrink: 0; }
     .send-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
-    .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #1C1D1F; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; flex-shrink: 0; }
+    .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; flex-shrink: 0; }
 
     @media (max-width: 768px) {
       #chalkboardOverlay { padding-bottom: 70px; }
@@ -4478,7 +4478,7 @@ async function renderCourseDashboard(courseId) {
       return;
     }
   }
-  document.body.classList.add('landing-mode');
+  document.body.classList.remove('landing-mode');
   hideAIWidget();
   if (!currentUser) { renderPage('login'); return; }
   const root = document.getElementById('app-root');
@@ -4539,7 +4539,7 @@ async function renderCourseDashboard(courseId) {
       const cursor = isUnlocked ? 'cursor-pointer hover:scale-[1.02]' : 'cursor-not-allowed';
 
       return `
-        <div class="glass-white-white rounded-2xl p-4 ${borderStyle} ${cursor} transition-all duration-200 relative overflow-hidden group" data-module="${m.moduleId}" data-status="${isCompleted ? 'done' : isUnlocked ? 'todo' : 'locked'}" data-bookmarked="${isBookmarked}" ${clickable}>
+        <div class="glass rounded-2xl p-4 ${borderStyle} ${cursor} transition-all duration-200 relative overflow-hidden group" data-module="${m.moduleId}" data-status="${isCompleted ? 'done' : isUnlocked ? 'todo' : 'locked'}" data-bookmarked="${isBookmarked}" ${clickable}>
           ${isBookmarked ? '<i class="fa-solid fa-bookmark absolute top-3 right-3 text-amber-400 text-xs"></i>' : ''}
           <div class="flex items-start gap-3">
             <i class="fa-solid ${iconState} text-xl mt-0.5"></i>
@@ -4570,7 +4570,7 @@ async function renderCourseDashboard(courseId) {
           <i class="fa-solid fa-arrow-left mr-1"></i> Back to Dashboard
         </button>
 
-        <div class="glass-white-white rounded-3xl p-6 mb-6 overflow-hidden relative">
+        <div class="glass rounded-3xl p-6 mb-6 overflow-hidden relative">
           <div class="absolute inset-0 opacity-10" style="background-image: url('${course.bannerImage || ''}'); background-size: cover; background-position: center;"></div>
           <div class="relative flex flex-col md:flex-row items-center gap-6">
             <!-- Progress ring -->
@@ -4646,7 +4646,7 @@ async function renderCourseDashboard(courseId) {
 
             <!-- WHAT YOU'LL LEARN -->
             ${course.learningOutcomes && course.learningOutcomes.length ? `
-            <div class="glass-white-white rounded-2xl p-5">
+            <div class="glass rounded-2xl p-5">
               <h3 class="font-black text-lg mb-3"><i class="fa-solid fa-graduation-cap text-cyan-400 mr-2"></i>What You'll Learn</h3>
               <ul class="space-y-2">
                 ${course.learningOutcomes.map(o => `<li class="text-sm text-gray-300 flex gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5 flex-shrink-0"></i><span>${escapeHtml(o)}</span></li>`).join('')}
@@ -4655,7 +4655,7 @@ async function renderCourseDashboard(courseId) {
 
             <!-- CAREER PATHS -->
             ${course.careerPaths && course.careerPaths.length ? `
-            <div class="glass-white-white rounded-2xl p-5">
+            <div class="glass rounded-2xl p-5">
               <h3 class="font-black text-lg mb-3"><i class="fa-solid fa-briefcase text-purple-400 mr-2"></i>Career Paths</h3>
               <div class="flex flex-wrap gap-2">
                 ${course.careerPaths.map(c => `<span class="text-xs px-3 py-1.5 bg-purple-500/20 border border-purple-500/40 rounded-full">${escapeHtml(c)}</span>`).join('')}
@@ -4663,7 +4663,7 @@ async function renderCourseDashboard(courseId) {
             </div>` : ''}
 
             <!-- YOUR STATS -->
-            <div class="glass-white-white rounded-2xl p-5">
+            <div class="glass rounded-2xl p-5">
               <h3 class="font-black text-lg mb-3"><i class="fa-solid fa-chart-line text-emerald-400 mr-2"></i>Your Progress</h3>
               <div class="space-y-3 text-sm">
                 <div class="flex justify-between"><span class="text-gray-400">Modules done</span><span class="font-bold">${completedCount}/${totalModules}</span></div>
@@ -4675,7 +4675,7 @@ async function renderCourseDashboard(courseId) {
 
             <!-- NEXT UP -->
             ${progress.nextModuleId ? `
-            <div class="glass-white-white rounded-2xl p-5 border-l-4 border-cyan-500/60">
+            <div class="glass rounded-2xl p-5 border-l-4 border-cyan-500/60">
               <p class="text-xs uppercase tracking-widest text-cyan-400 font-bold mb-1">Next Up</p>
               <h3 class="font-black text-base mb-1">${escapeHtml(progress.nextModuleName || '')}</h3>
               <button onclick="window.renderModulePage('${courseId}', ${progress.nextModuleId})" class="mt-3 w-full py-2 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-xl font-bold text-sm">
@@ -4691,7 +4691,7 @@ async function renderCourseDashboard(courseId) {
     if (typeof AOS !== 'undefined') AOS.refresh();
   } catch (error) {
     console.error('Dashboard error:', error);
-    root.innerHTML = `<div class="glass-white-white rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load course: ${error.message}</p><button onclick="window.renderPage('dashboard')" class="bg-purple-600 px-6 py-2 rounded-xl">← Dashboard</button></div>`;
+    root.innerHTML = `<div class="glass rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load course: ${error.message}</p><button onclick="window.renderPage('dashboard')" class="bg-purple-600 px-6 py-2 rounded-xl">← Dashboard</button></div>`;
   }
 }
 
@@ -4744,7 +4744,7 @@ window.startModuleQuiz = async function (courseId, moduleId, isPractice) {
       const overlay = document.createElement("div");
       overlay.id = "quizOverlay";
       overlay.className = "fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4";
-      overlay.innerHTML = '<div class="glass-white-white rounded-3xl p-8 max-w-md text-center"><div class="text-6xl mb-4">⏳</div><h2 class="text-2xl font-black mb-2">Cooldown Active</h2><p class="text-gray-300 mb-4">' + (data.message || "Please wait before retrying this module exam.") + '</p><p class="text-sm text-gray-400 mb-6">Retake available at <strong class="text-white">' + timeStr + '</strong> (~' + mins + ' min from now)</p><p class="text-xs text-gray-500 mb-6">Use the time to re-read the module content. Failing twice quickly triggers a 2-hour cooldown.</p><button onclick="document.getElementById(\'quizOverlay\').remove()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold">Got it</button></div>';
+      overlay.innerHTML = '<div class="glass rounded-3xl p-8 max-w-md text-center"><div class="text-6xl mb-4">⏳</div><h2 class="text-2xl font-black mb-2">Cooldown Active</h2><p class="text-gray-300 mb-4">' + (data.message || "Please wait before retrying this module exam.") + '</p><p class="text-sm text-gray-400 mb-6">Retake available at <strong class="text-white">' + timeStr + '</strong> (~' + mins + ' min from now)</p><p class="text-xs text-gray-500 mb-6">Use the time to re-read the module content. Failing twice quickly triggers a 2-hour cooldown.</p><button onclick="document.getElementById(\'quizOverlay\').remove()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold">Got it</button></div>';
       document.body.appendChild(overlay);
       if (typeof window.stopAntiCheat === "function") window.stopAntiCheat();
       return;
@@ -4886,7 +4886,7 @@ const overlay = document.createElement('div');
     const progress = Math.round(((currentIdx + 1) / questions.length) * 100);
 
     overlay.innerHTML = `
-      <div class="glass-white-white rounded-3xl p-6 md:p-8 max-w-2xl w-full my-8">
+      <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full my-8">
         <div class="flex items-center justify-between mb-6">
           <span class="text-xs px-3 py-1 ${isPractice ? 'bg-blue-500/20 text-blue-300' : 'bg-purple-500/20 text-purple-300'} rounded-full">
             ${isPractice ? '📝 Practice' : 'Module Exam'}
@@ -4917,7 +4917,7 @@ const overlay = document.createElement('div');
         </div>
 
         <div class="flex justify-between gap-3">
-          <button onclick="window.__quizPrev()" class="glass-white-white px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>
+          <button onclick="window.__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>
           ${currentIdx === questions.length - 1
             ? `<button onclick="window.__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ✓</button>`
             : `<button onclick="window.__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null || selected === undefined ? 'disabled style="opacity:.4;cursor:not-allowed"': ''}>Next →</button>`}
@@ -4957,7 +4957,7 @@ const overlay = document.createElement('div');
 
       const passed = data.passed;
       overlay.innerHTML = `
-        <div class="glass-white-white rounded-3xl p-10 max-w-lg w-full text-center my-8">
+        <div class="glass rounded-3xl p-10 max-w-lg w-full text-center my-8">
           <div class="w-24 h-24 mx-auto mb-6 rounded-full ${passed ? 'bg-gradient-to-r from-emerald-400 to-cyan-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'} flex items-center justify-center">
             <i class="fa-solid ${passed ? 'fa-trophy' : 'fa-redo'} text-4xl text-white"></i>
           </div>
@@ -4998,7 +4998,7 @@ async function runInlineModuleQuiz(courseId, moduleId, isPractice) {
   const overlay = document.createElement('div');
   overlay.id = 'quizOverlay';
   overlay.className = 'fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto';
-  overlay.innerHTML = '<div class="glass-white-white rounded-3xl p-10 max-w-lg w-full text-center"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading quiz...</p></div>';
+  overlay.innerHTML = '<div class="glass rounded-3xl p-10 max-w-lg w-full text-center"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading quiz...</p></div>';
   document.body.appendChild(overlay);
 
   try {
@@ -5025,7 +5025,7 @@ async function runInlineModuleQuiz(courseId, moduleId, isPractice) {
 
     renderQuizUI(overlay, questions, courseId, moduleId, isPractice);
   } catch (e) {
-    overlay.innerHTML = `<div class="glass-white-white rounded-3xl p-10 max-w-lg w-full text-center">
+    overlay.innerHTML = `<div class="glass rounded-3xl p-10 max-w-lg w-full text-center">
       <i class="fa-solid fa-triangle-exclamation text-4xl text-amber-400 mb-4"></i>
       <h2 class="text-xl font-black mb-2">Quiz Unavailable</h2>
       <p class="text-gray-400 text-sm mb-6">${e.message}</p>
@@ -5046,7 +5046,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
     const progress = Math.round(((currentIdx + 1) / shuffled.length) * 100);
 
     overlay.innerHTML = `
-      <div class="glass-white-white rounded-3xl p-6 md:p-8 max-w-2xl w-full">
+      <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full">
         <div class="flex items-center justify-between mb-6">
           <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? '📝 Practice' : 'Module Exam'}</span>
           <span class="text-sm text-gray-400">${currentIdx + 1} / ${shuffled.length}</span>
@@ -5069,7 +5069,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
         </div>
 
         <div class="flex justify-between gap-3">
-          <button onclick="window.__quizPrev()" class="glass-white-white px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>
+          <button onclick="window.__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>
           ${currentIdx === shuffled.length - 1
             ? `<button onclick="window.__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ✓</button>`
             : `<button onclick="window.__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null ? 'disabled style="opacity:.4"' : ''}>Next →</button>`}
@@ -5103,7 +5103,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
     } catch (e) { console.warn('[Quiz] Save failed:', e); }
 
     overlay.innerHTML = `
-      <div class="glass-white-white rounded-3xl p-10 max-w-lg w-full text-center">
+      <div class="glass rounded-3xl p-10 max-w-lg w-full text-center">
         <div class="w-24 h-24 mx-auto mb-6 rounded-full ${passed ? 'bg-gradient-to-r from-emerald-400 to-cyan-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'} flex items-center justify-center">
           <i class="fa-solid ${passed ? 'fa-trophy' : 'fa-redo'} text-4xl text-white"></i>
         </div>
@@ -5552,7 +5552,7 @@ async function renderModulePage(courseId, moduleId) {
       const doneIds = progressData.progress.modules.filter(p => p.completed).map(p => p.moduleId);
       const missing = prereqs.filter(p => !doneIds.includes(p));
       if (missing.length > 0) {
-        root.innerHTML = `<div class="glass-white-white rounded-3xl p-10 text-center max-w-lg mx-auto mt-10 module-header-bg">
+        root.innerHTML = `<div class="glass rounded-3xl p-10 text-center max-w-lg mx-auto mt-10 module-header-bg">
           <div class="module-bg-img" style="background-image:url('${__getModuleHeaderBg(courseId)}')"></div>
           <div class="module-bg-overlay"></div>
           <i class="fa-solid fa-lock text-4xl text-amber-400 mb-4"></i>
@@ -5654,7 +5654,7 @@ async function renderModulePage(courseId, moduleId) {
       <div class="max-w-6xl mx-auto px-4 py-6">
 
         <!-- Sticky top bar -->
-        <div class="glass-white-white rounded-2xl p-4 mb-4 sticky top-2 z-20 flex items-center justify-between flex-wrap gap-3">
+        <div class="glass rounded-2xl p-4 mb-4 sticky top-2 z-20 flex items-center justify-between flex-wrap gap-3">
           <button onclick="window.leaveModule('${courseId}')" class="text-gray-400 hover:text-white text-sm">
             <i class="fa-solid fa-arrow-left mr-1"></i> Back to Course
           </button>
@@ -5689,7 +5689,7 @@ async function renderModulePage(courseId, moduleId) {
 
         <!-- What You'll Learn -->
         ${m.learningObjectives && m.learningObjectives.length ? `
-        <div class="glass-white-white rounded-3xl p-6 mb-6">
+        <div class="glass rounded-3xl p-6 mb-6">
           <h2 class="text-lg font-black mb-4"><i class="fa-solid fa-bullseye text-purple-400 mr-2"></i>What You'll Learn</h2>
           <ul class="space-y-2">
             ${m.learningObjectives.map(o => `<li class="text-sm text-gray-300 flex gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5 flex-shrink-0"></i><span>${escapeHtml(o)}</span></li>`).join('')}
@@ -5734,7 +5734,7 @@ async function renderModulePage(courseId, moduleId) {
 
         <!-- Video -->
         ${videoEmbed ? `
-        <div class="glass-white-white rounded-3xl p-6 mb-6" id="videoSection">
+        <div class="glass rounded-3xl p-6 mb-6" id="videoSection">
           <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
             <h2 class="text-lg font-black"><i class="fa-solid fa-play text-cyan-400 mr-2"></i>Watch the Lesson</h2>
             ${videoList.length > 1 ? '<span class="text-xs text-gray-400">' + videoList.length + ' videos</span>' : ''}
@@ -5748,7 +5748,7 @@ async function renderModulePage(courseId, moduleId) {
 
 
         <!-- Quiz -->
-        <div class="glass-white-white rounded-3xl p-6 mb-6">
+        <div class="glass rounded-3xl p-6 mb-6">
           <h2 class="text-lg font-black mb-4"><i class="fa-solid fa-pencil text-cyan-400 mr-2"></i>Module Exam</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button onclick="window.startModuleQuiz('${courseId}', ${moduleId}, true)" class="py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl font-bold text-sm transition">
@@ -5763,7 +5763,7 @@ async function renderModulePage(courseId, moduleId) {
 
         <!-- Final Exam CTA (only on last module) -->
         ${m.moduleId === 15 ? `
-        <div class="glass-white-white rounded-3xl p-6 mb-6 border-2 ${prog.completed ? 'border-purple-500/50 glow' : 'border-dashed border-white/20'}">
+        <div class="glass rounded-3xl p-6 mb-6 border-2 ${prog.completed ? 'border-purple-500/50 glow' : 'border-dashed border-white/20'}">
           <div class="flex items-center gap-4 flex-wrap">
             <div class="w-16 h-16 rounded-2xl ${prog.completed ? 'bg-gradient-to-r from-purple-600 to-cyan-500' : 'bg-white/10'} flex items-center justify-center flex-shrink-0">
               <i class="fa-solid fa-trophy text-2xl ${prog.completed ? 'text-white' : 'text-gray-500'}"></i>
@@ -5788,8 +5788,8 @@ async function renderModulePage(courseId, moduleId) {
 
         <!-- Nav -->
         <div class="flex justify-between items-center gap-3 flex-wrap">
-          ${m.moduleId > 1 ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId - 1})" class="glass-white-white px-6 py-3 rounded-2xl font-bold text-sm">← Previous</button>` : '<span></span>'}
-          <button onclick="window.leaveModule('${courseId}')" class="glass-white-white px-6 py-3 rounded-2xl font-bold text-sm">All Modules</button>
+          ${m.moduleId > 1 ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId - 1})" class="glass px-6 py-3 rounded-2xl font-bold text-sm">← Previous</button>` : '<span></span>'}
+          <button onclick="window.leaveModule('${courseId}')" class="glass px-6 py-3 rounded-2xl font-bold text-sm">All Modules</button>
           ${m.moduleId === 15 && prog.completed
             ? `<button onclick="window.startExamCheck('${courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Take Final Exam</button>`
             : (m.moduleId < 15 ? `${m.moduleId < 15 ? (prog.completed ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId + 1})" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Next →</button>` : `<button onclick="window.__moduleExamGate('${courseId}', ${m.moduleId})" class="bg-white/5 border border-white/10 px-6 py-3 rounded-2xl font-bold text-sm text-gray-400 cursor-not-allowed">🔒 Pass exam to continue</button>`) : '<span></span>'}` : '<span></span>')}
@@ -5822,7 +5822,7 @@ async function renderModulePage(courseId, moduleId) {
     if (typeof AOS !== 'undefined') AOS.refresh();
   } catch (error) {
     console.error('Module error:', error);
-    root.innerHTML = `<div class="glass-white-white rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load module: ${error.message}</p><button onclick="window.renderCourseDashboard('${courseId}')" class="bg-purple-600 px-6 py-2 rounded-xl">← Back</button></div>`;
+    root.innerHTML = `<div class="glass rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load module: ${error.message}</p><button onclick="window.renderCourseDashboard('${courseId}')" class="bg-purple-600 px-6 py-2 rounded-xl">← Back</button></div>`;
   }
 }
 window.__swapModuleVideo = function(youtubeId, btn) {
@@ -5947,13 +5947,13 @@ function _pauseExam() {
     ov = document.createElement('div');
     ov.id = 'exam-pause-overlay';
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.85);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
-    ov.innerHTML = '<div style="max-width:480px;background:rgba(30,30,50,0.95);border:2px solid rgba(239,68,68,0.6);border-radius:24px;padding:32px;text-align:center;color:#1C1D1F;">' +
+    ov.innerHTML = '<div style="max-width:480px;background:rgba(30,30,50,0.95);border:2px solid rgba(239,68,68,0.6);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
       '<div style="font-size:64px;margin-bottom:16px;">⚠️</div>' +
       '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;">Exam Paused</h2>' +
-      '<p style="font-size:14px;color:#334155;margin-bottom:8px;">Tab switch detected.</p>' +
+      '<p style="font-size:14px;color:#cbd5e1;margin-bottom:8px;">Tab switch detected.</p>' +
       '<p id="exam-pause-warning" style="font-size:13px;color:#fbbf24;margin-bottom:20px;"></p>' +
-      '<p style="font-size:12px;color:#64748B;margin-bottom:24px;">Time is frozen. Click below to continue.<br>On the 3rd switch, your attempt will be voided.</p>' +
-      '<button id="exam-pause-resume" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Resume Exam</button>' +
+      '<p style="font-size:12px;color:#94a3b8;margin-bottom:24px;">Time is frozen. Click below to continue.<br>On the 3rd switch, your attempt will be voided.</p>' +
+      '<button id="exam-pause-resume" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Resume Exam</button>' +
       '</div>';
     document.body.appendChild(ov);
   }
@@ -5989,12 +5989,12 @@ function _voidSessionForCheating(reason) {
   const ov = document.createElement('div');
   ov.id = 'exam-void-overlay';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.95);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
-  ov.innerHTML = '<div style="max-width:480px;background:rgba(40,20,30,0.95);border:2px solid rgba(239,68,68,0.8);border-radius:24px;padding:32px;text-align:center;color:#1C1D1F;">' +
+  ov.innerHTML = '<div style="max-width:480px;background:rgba(40,20,30,0.95);border:2px solid rgba(239,68,68,0.8);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
     '<div style="font-size:64px;margin-bottom:16px;">🚫</div>' +
     '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;color:#fca5a5;">Exam Voided</h2>' +
-    '<p style="font-size:14px;color:#334155;margin-bottom:16px;">' + reason + '</p>' +
-    '<p style="font-size:12px;color:#64748B;margin-bottom:24px;">This attempt has been marked void. A cooldown applies before your next attempt, and you will receive a fresh set of questions.</p>' +
-    '<button id="exam-void-back" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#FFFFFF;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Back to Course</button>' +
+    '<p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;">' + reason + '</p>' +
+    '<p style="font-size:12px;color:#94a3b8;margin-bottom:24px;">This attempt has been marked void. A cooldown applies before your next attempt, and you will receive a fresh set of questions.</p>' +
+    '<button id="exam-void-back" style="background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Back to Course</button>' +
     '</div>';
   document.body.appendChild(ov);
 
@@ -6210,7 +6210,7 @@ function renderExamPage(courseId, examData) {
     const secs = timeLeft % 60;
     root.innerHTML = `
       <div class="max-w-4xl mx-auto p-4 fade-in">
-        <div class="glass-white-white rounded-3xl p-6">
+        <div class="glass rounded-3xl p-6">
           <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
             <h1 class="text-xl font-bold">Final Certification Exam</h1>
             <div class="exam-timer">${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}</div>
@@ -6226,7 +6226,7 @@ function renderExamPage(courseId, examData) {
             `).join('')}
           </div>
           <div class="flex justify-between">
-            <button id="prevBtn" class="glass-white-white px-6 py-2 rounded-xl" ${currentIndex === 0 ? 'disabled style="opacity:0.5"' : ''}>← Previous</button>
+            <button id="prevBtn" class="glass px-6 py-2 rounded-xl" ${currentIndex === 0 ? 'disabled style="opacity:0.5"' : ''}>← Previous</button>
             <button id="nextBtn" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-2 rounded-xl font-bold">${currentIndex === questions.length - 1 ? 'Submit Final Exam' : 'Next →'}</button>
           </div>
           <p class="text-xs text-gray-500 mt-4 text-center">⚠️ Do not refresh the page.</p>
@@ -6259,7 +6259,7 @@ function renderExamPage(courseId, examData) {
       if (result.passed) {
         root.innerHTML = `
           <div class="max-w-2xl mx-auto fade-in">
-            <div class="glass-white-white rounded-3xl p-8 text-center">
+            <div class="glass rounded-3xl p-8 text-center">
               <div class="text-6xl mb-4">🎉</div>
               <h2 class="text-2xl font-bold mb-2">Congratulations ${escapeHtml(studentName)}!</h2>
               <p class="text-4xl font-black gradient-text mb-2">${result.score}% - PASSED</p>
@@ -6273,7 +6273,7 @@ function renderExamPage(courseId, examData) {
               <div class="flex gap-3 flex-wrap">
                 <button onclick="window.location.href='/certificate-generator.html?id=${result.certificateCode}'" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold">📥 Download Certificate</button>
               </div>
-              <button onclick="window.renderPage('certificates')" class="glass-white-white px-6 py-3 rounded-xl font-bold mt-3 w-full">🏅 View All Certificates →</button>
+              <button onclick="window.renderPage('certificates')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">🏅 View All Certificates →</button>
             </div>
           </div>
         `;
@@ -6289,21 +6289,21 @@ function renderExamPage(courseId, examData) {
         const reviewTopics = result.reviewTopics || [];
         let reviewTopicsHTML = '';
         if (reviewTopics.length > 0) {
-          reviewTopicsHTML = '<div class="text-left mb-6"><h3 class="font-bold mb-2">📝 Topics to review:</h3>' + reviewTopics.map(function(t) { return '<div class="glass-white-white rounded-lg p-2 mb-1 text-sm">• ' + escapeHtml(t) + '</div>'; }).join('') + '</div>';
+          reviewTopicsHTML = '<div class="text-left mb-6"><h3 class="font-bold mb-2">📝 Topics to review:</h3>' + reviewTopics.map(function(t) { return '<div class="glass rounded-lg p-2 mb-1 text-sm">• ' + escapeHtml(t) + '</div>'; }).join('') + '</div>';
         }
         let wrongAnswersHTML = '';
         if (result.wrongAnswers && result.wrongAnswers.length > 0) {
-          wrongAnswersHTML = '<div class="text-left mb-6 max-h-40 overflow-y-auto"><h3 class="font-bold mb-2">❌ Questions missed:</h3>' + result.wrongAnswers.map(function(wa) { return '<div class="glass-white-white rounded-xl p-3 mb-2"><p class="text-sm font-medium">' + escapeHtml(wa.question) + '</p><p class="text-xs text-green-400">✅ Correct: ' + escapeHtml(wa.correctAnswer) + '</p><p class="text-xs text-red-400">❌ Your answer: ' + escapeHtml(wa.yourAnswer) + '</p></div>'; }).join('') + '</div>';
+          wrongAnswersHTML = '<div class="text-left mb-6 max-h-40 overflow-y-auto"><h3 class="font-bold mb-2">❌ Questions missed:</h3>' + result.wrongAnswers.map(function(wa) { return '<div class="glass rounded-xl p-3 mb-2"><p class="text-sm font-medium">' + escapeHtml(wa.question) + '</p><p class="text-xs text-green-400">✅ Correct: ' + escapeHtml(wa.correctAnswer) + '</p><p class="text-xs text-red-400">❌ Your answer: ' + escapeHtml(wa.yourAnswer) + '</p></div>'; }).join('') + '</div>';
         }
         root.innerHTML = `
           <div class="max-w-2xl mx-auto fade-in">
-            <div class="glass-white-white rounded-3xl p-8 text-center">
+            <div class="glass rounded-3xl p-8 text-center">
               <div class="text-6xl mb-4">😔</div>
               <h2 class="text-2xl font-bold mb-2">Not Passed</h2>
               <p class="text-4xl font-black text-red-400 mb-2">${failPercent}%</p>
               <p class="text-gray-400 mb-2">${result.correctCount}/${result.totalQuestions} correct • Need 70% to pass</p>
               <div class="w-full bg-gray-700 h-3 rounded-full mb-6"><div class="bg-red-500 h-3 rounded-full transition-all" style="width: ${failBarWidth}%"></div></div>
-              <div class="glass-white-white rounded-xl p-4 mb-6">
+              <div class="glass rounded-xl p-4 mb-6">
                 <p class="text-sm text-gray-400">⏰ Retake available at:</p>
                 <p class="text-lg text-yellow-400 font-bold">${retakeTimeFormatted}</p>
                 <p class="text-sm text-gray-400">${retakeDateFormatted}</p>
@@ -6314,7 +6314,7 @@ function renderExamPage(courseId, examData) {
               <div class="flex gap-3 flex-wrap">
                 <button onclick="window.renderCourseDashboard('${courseId}')" class="flex-1 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-xl font-bold transition">📖 Review Course Material</button>
               </div>
-              <button onclick="window.renderPage('dashboard')" class="glass-white-white px-6 py-3 rounded-xl font-bold mt-3 w-full">← Back to Dashboard</button>
+              <button onclick="window.renderPage('dashboard')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">← Back to Dashboard</button>
             </div>
           </div>
         `;
@@ -6646,7 +6646,7 @@ function openSignaturePadModal() {
   modal.className = 'fixed inset-0 bg-black/95 z-[1400] flex items-center justify-center p-4';
   modal.style.backdropFilter = 'blur(8px)';
   modal.innerHTML = `
-    <div class="glass-white-white rounded-3xl w-full max-w-2xl max-h-[95vh] overflow-y-auto">
+    <div class="glass rounded-3xl w-full max-w-2xl max-h-[95vh] overflow-y-auto">
       <div class="sticky top-0 bg-gradient-to-r from-amber-500 to-yellow-500 px-6 py-4 flex justify-between items-center rounded-t-3xl">
         <h2 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-signature mr-2"></i> Draw Your Signature</h2>
         <button onclick="closeSignaturePadModal()" class="text-gray-900/80 hover:text-gray-900 text-2xl">&times;</button>
@@ -6905,7 +6905,7 @@ function renderCustomTextFieldsList() {
     return;
   }
   container.innerHTML = customTextFields.map(field => `
-    <div class="glass-white-white rounded-xl p-3 mb-3 border border-white/5">
+    <div class="glass rounded-xl p-3 mb-3 border border-white/5">
       <div class="flex justify-between items-center mb-2">
         <span class="text-xs font-medium text-purple-400">Custom Text</span>
         <button onclick="removeCustomTextField('${field.id}')" class="text-red-400 hover:text-red-300 text-xs">
@@ -7165,7 +7165,7 @@ function showCertPreviewModal(imageUrl, positions, styles, testData, signatureIm
     } catch(e) {}
   }
   
-  var m = '<div id="certPreviewModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-3xl max-h-[95vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"><i class="fa-solid fa-eye mr-2"></i> Certificate Preview</h2><button onclick="closeModal(\'certPreviewModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6 text-center"><div class="canvas-wrapper" style="background: #FFFFFF; border-radius: 16px; padding: 20px; border: 1px solid #E2E8F0;"><canvas id="previewCanvas" width="1600" height="1131" style="max-width: 100%; height: auto;"></canvas></div><p class="text-xs text-gray-500 mt-3">Test preview with: <strong>' + escapeHtml(td.studentName) + '</strong></p><button onclick="closeModal(\'certPreviewModal\')" class="glass-white-white px-6 py-3 rounded-xl font-bold mt-4">Close Preview</button></div></div></div>';
+  var m = '<div id="certPreviewModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-3xl max-h-[95vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"><i class="fa-solid fa-eye mr-2"></i> Certificate Preview</h2><button onclick="closeModal(\'certPreviewModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6 text-center"><div class="canvas-wrapper" style="background: rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.1);"><canvas id="previewCanvas" width="1600" height="1131" style="max-width: 100%; height: auto;"></canvas></div><p class="text-xs text-gray-500 mt-3">Test preview with: <strong>' + escapeHtml(td.studentName) + '</strong></p><button onclick="closeModal(\'certPreviewModal\')" class="glass px-6 py-3 rounded-xl font-bold mt-4">Close Preview</button></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
   
   setTimeout(function() {
@@ -7420,7 +7420,7 @@ let _adminState = {
 };
 
 async function renderAdmin() {
-  document.body.classList.add('landing-mode');
+  document.body.classList.remove('landing-mode');
   hideAIWidget();
   if (!currentUser || currentUser.role !== 'admin') { renderPage('dashboard'); showToast('Admin access required', 'error'); return; }
   const root = document.getElementById('app-root');
@@ -7868,7 +7868,7 @@ window.deleteAdminLibraryItem = function(id, title) {
   modal.id = 'deleteLibModal';
   modal.className = 'fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4';
   modal.style.backdropFilter = 'blur(4px)';
-  modal.innerHTML = '<div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">🗑️ Delete Resource</h2><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + title + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This removes the file permanently.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteLibConfirm" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteLibraryItem(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div>';
+  modal.innerHTML = '<div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">🗑️ Delete Resource</h2><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + title + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This removes the file permanently.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteLibConfirm" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteLibraryItem(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div>';
   document.body.appendChild(modal);
 };
 
@@ -8838,7 +8838,7 @@ async function loadAdminActivityFeed() {
       const color = ev.type === 'payment' ? 'var(--a-success)' : ev.type === 'signup' ? 'var(--a-accent-hi)' : 'var(--a-warning)';
       const ago = timeAgo(ev.at);
       h += '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--a-border);">';
-      h += '<div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;"><i class="fa-solid ' + icon + '" style="color:' + color + ';font-size:12px;"></i></div>';
+      h += '<div style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;"><i class="fa-solid ' + icon + '" style="color:' + color + ';font-size:12px;"></i></div>';
       h += '<div style="flex:1;font-size:13px;">' + escapeHtml(ev.label) + '</div>';
       h += '<div style="font-size:11px;color:var(--a-muted);">' + ago + '</div>';
       h += '</div>';
@@ -9461,7 +9461,7 @@ function initDragAndDrop() {
 
 // ==================== ADMIN MODALS ====================
 function showAddAdminModal() {
-  var m = '<div id="addAdminModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white"><i class="fa-solid fa-crown mr-2"></i> Add Admin</h2><button onclick="closeModal(\'addAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Create a new admin account or promote an existing user.</p><div class="mb-6"><h3 class="font-semibold mb-3 text-yellow-400">Option 1: Create New Admin</h3><div class="space-y-3"><input type="text" id="newAdminName" placeholder="Full name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="email" id="newAdminEmail" placeholder="Email address" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="password" id="newAdminPassword" placeholder="Password (min 5 chars)" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="createNewAdminAccount()" class="w-full bg-yellow-600 hover:bg-yellow-500 py-2 rounded-xl font-bold text-sm transition">➕ Create Admin Account</button></div></div><div class="border-t border-white/10 pt-4"><h3 class="font-semibold mb-3 text-cyan-400">Option 2: Promote Existing User</h3><div class="space-y-3"><input type="text" id="promoteUserEmail" placeholder="Enter user email to promote" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="promoteExistingUser()" class="w-full bg-cyan-600 hover:bg-cyan-500 py-2 rounded-xl font-bold text-sm transition">👑 Promote to Admin</button></div></div><button onclick="closeModal(\'addAdminModal\')" class="w-full glass py-3 rounded-xl font-bold mt-4">Cancel</button></div></div></div>';
+  var m = '<div id="addAdminModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white"><i class="fa-solid fa-crown mr-2"></i> Add Admin</h2><button onclick="closeModal(\'addAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Create a new admin account or promote an existing user.</p><div class="mb-6"><h3 class="font-semibold mb-3 text-yellow-400">Option 1: Create New Admin</h3><div class="space-y-3"><input type="text" id="newAdminName" placeholder="Full name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="email" id="newAdminEmail" placeholder="Email address" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="password" id="newAdminPassword" placeholder="Password (min 5 chars)" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="createNewAdminAccount()" class="w-full bg-yellow-600 hover:bg-yellow-500 py-2 rounded-xl font-bold text-sm transition">➕ Create Admin Account</button></div></div><div class="border-t border-white/10 pt-4"><h3 class="font-semibold mb-3 text-cyan-400">Option 2: Promote Existing User</h3><div class="space-y-3"><input type="text" id="promoteUserEmail" placeholder="Enter user email to promote" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="promoteExistingUser()" class="w-full bg-cyan-600 hover:bg-cyan-500 py-2 rounded-xl font-bold text-sm transition">👑 Promote to Admin</button></div></div><button onclick="closeModal(\'addAdminModal\')" class="w-full glass py-3 rounded-xl font-bold mt-4">Cancel</button></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 }
 
@@ -9498,7 +9498,7 @@ window.createNewAdminAccount = createNewAdminAccount;
 window.promoteExistingUser = promoteExistingUser;
 
 function showAddCourseModal() {
-  var m = '<div id="addCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"><i class="fa-solid fa-plus-circle mr-2"></i> Add New Course</h2><button onclick="closeModal(\'addCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Course Name *</label><input type="text" id="courseName" placeholder="Course name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Description</label><textarea id="courseDesc" rows="3" placeholder="Course description..." class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></textarea></div><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Course Fee *</label><input type="number" step="0.01" min="0" id="coursePrice" placeholder="199" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Icon</label><input type="text" id="courseIcon" placeholder="fa-certificate" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Category</label><select id="courseCategory" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2"><option>Networking</option><option>Cybersecurity</option><option>Cloud Computing</option><option>Development</option><option>AI</option><option>Business</option><option>Professional Skills</option></select></div></div><div class="pt-4 flex gap-3"><button onclick="createNewCourse()" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-xl font-bold">➕ Create Course</button><button onclick="closeModal(\'addCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold text-white">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="addCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"><i class="fa-solid fa-plus-circle mr-2"></i> Add New Course</h2><button onclick="closeModal(\'addCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="courseName" placeholder="Course name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="courseDesc" rows="3" placeholder="Course description..." class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></textarea></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Fee *</label><input type="number" step="0.01" min="0" id="coursePrice" placeholder="199" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Icon</label><input type="text" id="courseIcon" placeholder="fa-certificate" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Category</label><select id="courseCategory" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2"><option>Networking</option><option>Cybersecurity</option><option>Cloud Computing</option><option>Development</option><option>AI</option><option>Business</option><option>Professional Skills</option></select></div></div><div class="pt-4 flex gap-3"><button onclick="createNewCourse()" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-xl font-bold">➕ Create Course</button><button onclick="closeModal(\'addCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold text-white">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 }
 
@@ -9522,7 +9522,7 @@ window.showEditCourseModal = function(courseId) {
   var c = coursesData.find(function(x) { return x.id === courseId; });
   if (!c) { showToast('Course not found', 'error'); return; }
   var cp = c.price || c.examPrice || 0;
-  var m = '<div id="editCourseModal" style="color:#1C1D1F" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-cyan-600 to-blue-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">✏️ Edit: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'editCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Course Name *</label><input type="text" id="editCourseName" style="color:#1C1D1F" value="' + escapeHtml(c.name) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"><div><label class="block text-sm font-medium mb-1 mt-2" style="color:#1C1D1F">Duration</label><input type="text" id="editCourseDuration" style="color:#1C1D1F" value="' + (c.duration || '' ) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="e.g. 12 weeks"></div></div><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Thumbnail Image URL</label><input type="text" id="editCourseImage" style="color:#1C1D1F" value="' + escapeHtml(c.bannerImage || '') + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="https://images.unsplash.com/..."></div><div><label class="block text-sm font-medium mb-1" style="color:#1C1D1F">Description</label><textarea id="editCourseDesc" style="color:#1C1D1F" rows="3" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition">' + escapeHtml(c.description || '') + '</textarea></div><div style="padding:14px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:12px;margin-bottom:8px;"><p class="text-xs font-bold uppercase tracking-widest text-purple-300 mb-3">💰 Pricing</p><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-medium mb-1" style="color:#1C1D1F">Enroll fee (modules only)</label><input type="number" step="0.01" min="0" id="editCourseEnrollPrice" style="color:#1C1D1F" value="' + (c.enrollPrice || c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="10"><p class="text-[10px] text-slate-300 mt-1">Learner pays this to access all modules.</p></div><div><label class="block text-xs font-medium mb-1" style="color:#1C1D1F">Exam fee (final exam)</label><input type="number" step="0.01" min="0" id="editCourseExamPrice" style="color:#1C1D1F" value="' + (c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="40"><p class="text-[10px] text-slate-300 mt-1">Charged before the certificate exam.</p></div></div><p class="text-[11px] text-slate-300 mt-3">Full course = enroll + exam. Students who enroll see the exam wall when they click Take Final Exam.</p></div><div class="pt-4 flex gap-3"><button onclick="saveEditCourse(\'' + courseId + '\')" class="flex-1 bg-cyan-600 py-3 rounded-xl font-bold text-white">💾 Save Changes</button><button onclick="closeModal(\'editCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="editCourseModal" style="color:#fff" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-cyan-600 to-blue-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">✏️ Edit: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'editCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="editCourseName" style="color:#fff" value="' + escapeHtml(c.name) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"><div><label class="block text-sm font-medium mb-1 mt-2" style="color:#fff">Duration</label><input type="text" id="editCourseDuration" style="color:#fff" value="' + (c.duration || '' ) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="e.g. 12 weeks"></div></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Thumbnail Image URL</label><input type="text" id="editCourseImage" style="color:#fff" value="' + escapeHtml(c.bannerImage || '') + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="https://images.unsplash.com/..."></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="editCourseDesc" style="color:#fff" rows="3" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition">' + escapeHtml(c.description || '') + '</textarea></div><div style="padding:14px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:12px;margin-bottom:8px;"><p class="text-xs font-bold uppercase tracking-widest text-purple-300 mb-3">💰 Pricing</p><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-medium mb-1" style="color:#fff">Enroll fee (modules only)</label><input type="number" step="0.01" min="0" id="editCourseEnrollPrice" style="color:#fff" value="' + (c.enrollPrice || c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="10"><p class="text-[10px] text-slate-300 mt-1">Learner pays this to access all modules.</p></div><div><label class="block text-xs font-medium mb-1" style="color:#fff">Exam fee (final exam)</label><input type="number" step="0.01" min="0" id="editCourseExamPrice" style="color:#fff" value="' + (c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="40"><p class="text-[10px] text-slate-300 mt-1">Charged before the certificate exam.</p></div></div><p class="text-[11px] text-slate-300 mt-3">Full course = enroll + exam. Students who enroll see the exam wall when they click Take Final Exam.</p></div><div class="pt-4 flex gap-3"><button onclick="saveEditCourse(\'' + courseId + '\')" class="flex-1 bg-cyan-600 py-3 rounded-xl font-bold text-white">💾 Save Changes</button><button onclick="closeModal(\'editCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9564,7 +9564,7 @@ window.saveEditCourse = async function(courseId) {
 };
 
 window.showDeleteCourseModal = function(courseId, courseName) {
-  var m = '<div id="deleteCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">⚠️ Delete Course</h2><button onclick="closeModal(\'deleteCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(courseName) + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteCourse(\'' + courseId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
+  var m = '<div id="deleteCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">⚠️ Delete Course</h2><button onclick="closeModal(\'deleteCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(courseName) + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteCourse(\'' + courseId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9588,7 +9588,7 @@ window.showManageVideosModal = function(courseId) {
   for (var i2 = 1; i2 <= tm; i2++) {
     mi += '<div><label class="block text-sm mb-1">Module ' + i2 + '</label><input type="text" id="videoUrl' + i2 + '" value="' + escapeHtml(c['module' + i2 + 'VideoUrl'] || '') + '" placeholder="YouTube URL" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-yellow-400 transition mb-2" autocomplete="off"></div>';
   }
-  var m = '<div id="manageVideosModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-orange-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">📹 Videos: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'manageVideosModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-3">' + mi + '</div><div class="pt-4 flex gap-3"><button onclick="saveCourseVideos(\'' + courseId + '\', ' + tm + ')" class="flex-1 bg-yellow-600 py-3 rounded-xl font-bold">💾 Save All</button><button onclick="closeModal(\'manageVideosModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="manageVideosModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-orange-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">📹 Videos: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'manageVideosModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-3">' + mi + '</div><div class="pt-4 flex gap-3"><button onclick="saveCourseVideos(\'' + courseId + '\', ' + tm + ')" class="flex-1 bg-yellow-600 py-3 rounded-xl font-bold">💾 Save All</button><button onclick="closeModal(\'manageVideosModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9606,7 +9606,7 @@ window.saveCourseVideos = async function(courseId, count) {
 };
 
 function showCreateVoucherModal() {
-  var m = '<div id="createVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass-white-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🎟️ Create Voucher</h2><button onclick="closeModal(\'createVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Code *</label><input type="text" id="voucherCode" placeholder="SUMMER2026" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase focus:border-cyan-400 transition" autocomplete="off"><button id="genRandomCode" class="mt-1 text-xs text-cyan-400 hover:underline">🎲 Random</button></div><div><label class="block text-sm mb-1">Discount Type *</label><select id="discountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed ($)</option><option value="free">Free (100%)</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="discountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Course</label><select id="voucherCourse" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="all">All Courses</option>' + coursesData.map(function(c2) { return '<option value="' + c2.id + '">' + escapeHtml(c2.name) + '</option>'; }).join('') + '</select></div><div><label class="block text-sm mb-1">Max Uses</label><input type="number" id="maxUses" value="100" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createNewVoucher()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">🎟️ Create</button><button onclick="closeModal(\'createVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="createVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🎟️ Create Voucher</h2><button onclick="closeModal(\'createVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Code *</label><input type="text" id="voucherCode" placeholder="SUMMER2026" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase focus:border-cyan-400 transition" autocomplete="off"><button id="genRandomCode" class="mt-1 text-xs text-cyan-400 hover:underline">🎲 Random</button></div><div><label class="block text-sm mb-1">Discount Type *</label><select id="discountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed ($)</option><option value="free">Free (100%)</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="discountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Course</label><select id="voucherCourse" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="all">All Courses</option>' + coursesData.map(function(c2) { return '<option value="' + c2.id + '">' + escapeHtml(c2.name) + '</option>'; }).join('') + '</select></div><div><label class="block text-sm mb-1">Max Uses</label><input type="number" id="maxUses" value="100" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createNewVoucher()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">🎟️ Create</button><button onclick="closeModal(\'createVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
   document.getElementById('genRandomCode')?.addEventListener('click', function() {
     var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -9632,7 +9632,7 @@ async function createNewVoucher() {
 }
 
 function showBatchVoucherModal() {
-  var m = '<div id="batchVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass-white-white rounded-3xl w-full max-w-lg"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">📦 Batch Vouchers</h2><button onclick="closeModal(\'batchVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Prefix *</label><input type="text" id="batchPrefix" placeholder="SUMMER" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase"></div><div><label class="block text-sm mb-1">Count *</label><input type="number" id="batchCount" value="10" min="1" max="500" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Discount Type</label><select id="batchDiscountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage</option><option value="fixed">Fixed</option><option value="free">Free</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="batchDiscountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createBatchVouchers()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">📦 Create</button><button onclick="closeModal(\'batchVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="batchVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">📦 Batch Vouchers</h2><button onclick="closeModal(\'batchVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Prefix *</label><input type="text" id="batchPrefix" placeholder="SUMMER" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase"></div><div><label class="block text-sm mb-1">Count *</label><input type="number" id="batchCount" value="10" min="1" max="500" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Discount Type</label><select id="batchDiscountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage</option><option value="fixed">Fixed</option><option value="free">Free</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="batchDiscountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createBatchVouchers()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">📦 Create</button><button onclick="closeModal(\'batchVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 }
 
@@ -9653,14 +9653,14 @@ window.approveCertificateItem = async function(id) { try { await approveCertific
 window.rejectCertificateItem = async function(id) { try { await rejectCertificate(id); showToast('Rejected', 'info'); renderAdmin(); } catch(e) { showToast('Failed', 'error'); } };
 
 window.deleteVoucherItem = function(id) {
-  var m = '<div id="deleteVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🗑️ Delete Voucher</h2><button onclick="closeModal(\'deleteVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-ticket text-5xl text-red-400 mb-3"></i><p>Delete this voucher?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="flex gap-3"><button onclick="confirmDeleteVoucher(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="deleteVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🗑️ Delete Voucher</h2><button onclick="closeModal(\'deleteVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-ticket text-5xl text-red-400 mb-3"></i><p>Delete this voucher?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="flex gap-3"><button onclick="confirmDeleteVoucher(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
 window.confirmDeleteVoucher = async function(id) { closeModal('deleteVoucherModal'); try { await deleteVoucher(id); showToast('Voucher deleted', 'success'); renderAdmin(); } catch(e) { showToast('Failed: ' + e.message, 'error'); } };
 
 window.showDeleteUserModal = function(userId, userName) {
-  var m = '<div id="deleteUserModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🗑️ Delete User</h2><button onclick="closeModal(\'deleteUserModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(userName) + '"</strong>?</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteUserConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteUser(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteUserModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="deleteUserModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🗑️ Delete User</h2><button onclick="closeModal(\'deleteUserModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(userName) + '"</strong>?</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteUserConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteUser(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteUserModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9675,7 +9675,7 @@ window.closeModal = closeModal;
 
 // ==================== SYSTEM RESET MODALS ====================
 window.showResetRevenueModal = function() {
-  var m = '<div id="resetRevenueModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Revenue</h2><button onclick="closeModal(\'resetRevenueModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-dollar-sign text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">permanently delete</strong> all payment records and reset revenue to $0.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetRevenueInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetRevenue()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Revenue</button><button onclick="closeModal(\'resetRevenueModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="resetRevenueModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Revenue</h2><button onclick="closeModal(\'resetRevenueModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-dollar-sign text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">permanently delete</strong> all payment records and reset revenue to $0.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetRevenueInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetRevenue()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Revenue</button><button onclick="closeModal(\'resetRevenueModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9686,7 +9686,7 @@ window.confirmResetRevenue = async function() {
 };
 
 window.showResetEnrollmentsModal = function() {
-  var m = '<div id="resetEnrollmentsModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Enrollments</h2><button onclick="closeModal(\'resetEnrollmentsModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-users-slash text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all enrollments</strong> and progress for all users.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetEnrollmentsInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetEnrollments()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Enrollments</button><button onclick="closeModal(\'resetEnrollmentsModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="resetEnrollmentsModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Enrollments</h2><button onclick="closeModal(\'resetEnrollmentsModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-users-slash text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all enrollments</strong> and progress for all users.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetEnrollmentsInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetEnrollments()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Enrollments</button><button onclick="closeModal(\'resetEnrollmentsModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9697,7 +9697,7 @@ window.confirmResetEnrollments = async function() {
 };
 
 window.showResetCertificatesModal = function() {
-  var m = '<div id="resetCertificatesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Certificates</h2><button onclick="closeModal(\'resetCertificatesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-certificate text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all certificates</strong> issued to students.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetCertificatesInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetCertificates()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Certificates</button><button onclick="closeModal(\'resetCertificatesModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="resetCertificatesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Certificates</h2><button onclick="closeModal(\'resetCertificatesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-certificate text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all certificates</strong> issued to students.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetCertificatesInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetCertificates()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Certificates</button><button onclick="closeModal(\'resetCertificatesModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9709,7 +9709,7 @@ window.confirmResetCertificates = async function() {
 
 // ==================== EDIT ADMIN PRIVILEGES MODAL ====================
 window.showEditAdminPrivilegesModal = function(userId, userName, userEmail) {
-  var m = '<div id="editPrivilegesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">⚙️ Edit Admin Privileges</h2><button onclick="closeModal(\'editPrivilegesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-2">Admin: <strong>' + escapeHtml(userName) + '</strong> (' + escapeHtml(userEmail) + ')</p><p class="text-xs text-gray-500 mb-4">Select which permissions this admin has.</p><div class="space-y-3">';
+  var m = '<div id="editPrivilegesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">⚙️ Edit Admin Privileges</h2><button onclick="closeModal(\'editPrivilegesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-2">Admin: <strong>' + escapeHtml(userName) + '</strong> (' + escapeHtml(userEmail) + ')</p><p class="text-xs text-gray-500 mb-4">Select which permissions this admin has.</p><div class="space-y-3">';
   
   var privList = [
     { key: 'manageCourses', label: 'Manage Courses', desc: 'Add, edit, delete courses' },
@@ -9753,7 +9753,7 @@ window.saveAdminPrivileges = async function(userId) {
 
 // ==================== REMOVE ADMIN MODAL ====================
 window.showRemoveAdminModal = function(userId, userName) {
-  var m = '<div id="removeAdminModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Remove Admin</h2><button onclick="closeModal(\'removeAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user-slash text-5xl text-red-400 mb-3"></i><p>Remove admin status from <strong class="text-red-400">' + escapeHtml(userName) + '</strong>?</p><p class="text-sm text-gray-400 mt-2">They will become a regular student.</p></div><div class="flex gap-3"><button onclick="window.confirmRemoveAdmin(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Remove Admin</button><button onclick="closeModal(\'removeAdminModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="removeAdminModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Remove Admin</h2><button onclick="closeModal(\'removeAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user-slash text-5xl text-red-400 mb-3"></i><p>Remove admin status from <strong class="text-red-400">' + escapeHtml(userName) + '</strong>?</p><p class="text-sm text-gray-400 mt-2">They will become a regular student.</p></div><div class="flex gap-3"><button onclick="window.confirmRemoveAdmin(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Remove Admin</button><button onclick="closeModal(\'removeAdminModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9768,7 +9768,7 @@ window.confirmRemoveAdmin = async function(userId) {
 
 // ==================== MAKE ADMIN MODAL (WITH PRIVILEGES) ====================
 window.showMakeAdminModal = function(userId, userName) {
-  var m = '<div id="makeAdminPrivModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass-white-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-gray-900">👑 Make Admin: ' + escapeHtml(userName) + '</h2><button onclick="closeModal(\'makeAdminPrivModal\')" class="text-gray-900/80 hover:text-gray-900 text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Select which privileges this admin should have.</p><div class="space-y-3">';
+  var m = '<div id="makeAdminPrivModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-gray-900">👑 Make Admin: ' + escapeHtml(userName) + '</h2><button onclick="closeModal(\'makeAdminPrivModal\')" class="text-gray-900/80 hover:text-gray-900 text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Select which privileges this admin should have.</p><div class="space-y-3">';
   
   var privList2 = [
     { key: 'manageCourses', label: 'Manage Courses', desc: 'Add, edit, delete courses' },
@@ -9863,7 +9863,7 @@ function restoreTeacherChatHistory(courseId, teacher) {
       var content = msg.content;
       var wa = '+263714587259';
       if (content.indexOf(wa) !== -1) content = content.replace(new RegExp(escapeRegex(wa), 'g'), '<a href="https://wa.me/' + wa.replace(/\+/g, '') + '" target="_blank" class="whatsapp-link">' + wa + '</a>');
-      d2.innerHTML = '<div class="w-8 h-8 rounded-full teacher-avatar-bg-' + teacher.theme + ' flex items-center justify-center text-xs text-white shrink-0">' + teacher.avatar + '</div><div class="glass-white-white rounded-2xl p-3 max-w-[80%]"><div class="text-sm whitespace-pre-wrap">' + content + '</div><div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2"><button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition"><i class="fa-regular fa-copy"></i></button><button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition"><i class="fa-regular fa-thumbs-up"></i></button><button class="ai-dislike-btn text-xs text-gray-400 hover:text-red-400 transition"><i class="fa-regular fa-thumbs-down"></i></button><button class="ai-regenerate-btn text-xs text-gray-400 hover:text-yellow-400 transition"><i class="fa-solid fa-rotate"></i></button></div></div>';
+      d2.innerHTML = '<div class="w-8 h-8 rounded-full teacher-avatar-bg-' + teacher.theme + ' flex items-center justify-center text-xs text-white shrink-0">' + teacher.avatar + '</div><div class="glass rounded-2xl p-3 max-w-[80%]"><div class="text-sm whitespace-pre-wrap">' + content + '</div><div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2"><button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition"><i class="fa-regular fa-copy"></i></button><button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition"><i class="fa-regular fa-thumbs-up"></i></button><button class="ai-dislike-btn text-xs text-gray-400 hover:text-red-400 transition"><i class="fa-regular fa-thumbs-down"></i></button><button class="ai-regenerate-btn text-xs text-gray-400 hover:text-yellow-400 transition"><i class="fa-solid fa-rotate"></i></button></div></div>';
       var cb = d2.querySelector('.ai-copy-btn');
       if (cb) cb.addEventListener('click', function() { navigator.clipboard.writeText(msg.content); showToast('Copied!', 'success'); });
       var lb = d2.querySelector('.ai-like-btn');
@@ -9889,7 +9889,7 @@ async function sendTeacherChatMessage() {
   chatDiv.appendChild(ud);
   var ad = document.createElement('div');
   ad.className = 'flex gap-2 mb-3';
-  ad.innerHTML = '<div class="w-8 h-8 rounded-full teacher-avatar-bg-' + teacher.theme + ' flex items-center justify-center text-xs text-white shrink-0">' + teacher.avatar + '</div><div class="glass-white-white rounded-2xl p-3 max-w-[80%]"><div class="thinking-dots"><span></span><span></span><span></span></div></div>';
+  ad.innerHTML = '<div class="w-8 h-8 rounded-full teacher-avatar-bg-' + teacher.theme + ' flex items-center justify-center text-xs text-white shrink-0">' + teacher.avatar + '</div><div class="glass rounded-2xl p-3 max-w-[80%]"><div class="thinking-dots"><span></span><span></span><span></span></div></div>';
   chatDiv.appendChild(ad);
   var rd = ad.querySelector('.glass');
   var dots = ad.querySelector('.thinking-dots');
@@ -9944,7 +9944,7 @@ function restoreChatHistory() {
       var content = msg.content;
       var wa = '+263714587259';
       if (content.indexOf(wa) !== -1) content = content.replace(new RegExp(escapeRegex(wa), 'g'), '<a href="https://wa.me/' + wa.replace(/\+/g, '') + '" target="_blank" class="whatsapp-link">' + wa + '</a>');
-      d2.innerHTML = '<div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-xs text-white shrink-0">AI</div><div class="glass-white-white rounded-2xl p-3 max-w-[80%]"><div class="text-sm whitespace-pre-wrap">' + content + '</div><div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2"><button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition"><i class="fa-regular fa-copy"></i></button><button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition"><i class="fa-regular fa-thumbs-up"></i></button><button class="ai-dislike-btn text-xs text-gray-400 hover:text-red-400 transition"><i class="fa-regular fa-thumbs-down"></i></button><button class="ai-regenerate-btn text-xs text-gray-400 hover:text-yellow-400 transition"><i class="fa-solid fa-rotate"></i></button></div></div>';
+      d2.innerHTML = '<div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-xs text-white shrink-0">AI</div><div class="glass rounded-2xl p-3 max-w-[80%]"><div class="text-sm whitespace-pre-wrap">' + content + '</div><div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2"><button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition"><i class="fa-regular fa-copy"></i></button><button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition"><i class="fa-regular fa-thumbs-up"></i></button><button class="ai-dislike-btn text-xs text-gray-400 hover:text-red-400 transition"><i class="fa-regular fa-thumbs-down"></i></button><button class="ai-regenerate-btn text-xs text-gray-400 hover:text-yellow-400 transition"><i class="fa-solid fa-rotate"></i></button></div></div>';
       var cb3 = d2.querySelector('.ai-copy-btn');
       if (cb3) cb3.addEventListener('click', function() { navigator.clipboard.writeText(msg.content); showToast('Copied!', 'success'); });
       var lb3 = d2.querySelector('.ai-like-btn');
@@ -9973,7 +9973,7 @@ async function sendAIChatMessage() {
   chatDiv.appendChild(ud);
   var ad = document.createElement('div');
   ad.className = 'flex gap-2 mb-3';
-  ad.innerHTML = '<div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-xs text-white shrink-0">AI</div><div class="glass-white-white rounded-2xl p-3 max-w-[80%]"><div class="thinking-dots"><span></span><span></span><span></span></div></div>';
+  ad.innerHTML = '<div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-xs text-white shrink-0">AI</div><div class="glass rounded-2xl p-3 max-w-[80%]"><div class="thinking-dots"><span></span><span></span><span></span></div></div>';
   chatDiv.appendChild(ad);
   var rd = ad.querySelector('.glass');
   var dots = ad.querySelector('.thinking-dots');
@@ -10143,17 +10143,20 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     // 3. Load data in BACKGROUND - FILL IN PLACE, NEVER re-render whole page (no flash)
     loadCourses().then(function() {
+      // Courses loaded - update grid in place if landing is showing, do NOT call renderPage again
       var grid = document.getElementById('instant-courses');
       if (grid && typeof renderCourseCard === 'function' && typeof coursesData !== 'undefined' && coursesData.length) {
         try { grid.innerHTML = coursesData.slice(0,6).map(renderCourseCard).join(''); } catch(e) {}
       }
       var msg = document.getElementById('instant-loading-msg');
       if (msg) msg.textContent = 'Showing ' + (coursesData ? coursesData.length : 0) + ' courses';
-    }).catch(function(e){});
+    }).catch(function(e){ console.warn('bg loadCourses failed', e); });
     checkAuth().then(function() {
       updateAuthUI();
       updateNavbarStyle();
-    }).catch(function(e){});
+      // Do NOT re-render to dashboard here - that causes 3rd flash.
+      // User stays on landing they already see. Dashboard only when they click Dashboard / Login.
+    }).catch(function(e){ console.warn('bg checkAuth failed', e); });
     console.log('✅ obliXel Academy v13.0 fully initialized - INSTANT');
     console.log('🎉 ALL FEATURES READY');
   }, 0);
@@ -10434,7 +10437,7 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
     banner.style.cssText = `
       position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
       z-index: 200; background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-      color: #1C1D1F; padding: 14px 18px; border-radius: 14px;
+      color: #fff; padding: 14px 18px; border-radius: 14px;
       box-shadow: 0 20px 60px rgba(139,92,246,0.5), 0 0 0 1px rgba(255,255,255,0.1);
       max-width: 92vw; width: 480px; display: flex; align-items: center; gap: 14px;
       font-size: 13.5px; font-weight: 600; animation: dlIn 0.5s ease;
@@ -10448,8 +10451,8 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
         <div style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${course.name}</div>
         <div style="font-size:11.5px;opacity:.85;margin-top:1px;">From $${price} · Tap to jump</div>
       </div>
-      <button id="deeplinkJump" style="background:rgba(255,255,255,0.22);border:none;color:#1C1D1F;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;font-family:inherit;"><i class="fa-solid fa-arrow-down"></i>Jump</button>
-      <button id="deeplinkClose" style="background:transparent;border:none;color:#1C1D1F;width:26px;height:26px;cursor:pointer;font-size:16px;opacity:.7;">✕</button>
+      <button id="deeplinkJump" style="background:rgba(255,255,255,0.22);border:none;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;font-family:inherit;"><i class="fa-solid fa-arrow-down"></i>Jump</button>
+      <button id="deeplinkClose" style="background:transparent;border:none;color:#fff;width:26px;height:26px;cursor:pointer;font-size:16px;opacity:.7;">✕</button>
     `;
     document.body.appendChild(banner);
 
@@ -10607,7 +10610,7 @@ function showShareModal(course, url) {
   const urlEnc = encodeURIComponent(url);
 
   modal.innerHTML = `
-    <div class="glass-white-white rounded-3xl w-full max-w-md overflow-hidden" style="background: #131320; border: 1px solid #35354d;">
+    <div class="glass rounded-3xl w-full max-w-md overflow-hidden" style="background: #131320; border: 1px solid #35354d;">
       <div class="flex justify-between items-center px-6 py-4" style="border-bottom: 1px solid #26263a;">
         <div>
           <div style="font-size:11px;color:#71717a;text-transform:uppercase;letter-spacing:.6px;font-weight:700;">Share this course</div>
@@ -10620,7 +10623,7 @@ function showShareModal(course, url) {
         <div style="padding:12px 14px;background:#1c1c2e;border:1px solid #26263a;border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:16px;">
           <i class="fa-solid fa-link" style="color:#a78bfa;font-size:13px;"></i>
           <div style="flex:1;min-width:0;font-family:monospace;font-size:12px;color:#a1a1aa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(url)}</div>
-          <button id="shareCopyBtn" style="background:#8b5cf6;border:none;color:#1C1D1F;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">
+          <button id="shareCopyBtn" style="background:#8b5cf6;border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">
             <i class="fa-solid fa-copy" style="margin-right:4px;"></i>Copy
           </button>
         </div>
@@ -10628,28 +10631,28 @@ function showShareModal(course, url) {
         <div style="font-size:11px;color:#71717a;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:10px;">Share to</div>
 
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
-          <button onclick="window.open('https://wa.me/?text=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://wa.me/?text=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-brands fa-whatsapp" style="font-size:20px;color:#25D366;"></i>WhatsApp
           </button>
-          <button onclick="window.open('mailto:?subject=${shareText}&body=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('mailto:?subject=${shareText}&body=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-solid fa-envelope" style="font-size:20px;color:#a78bfa;"></i>Email
           </button>
-          <button onclick="window.open('https://twitter.com/intent/tweet?url=${urlEnc}&text=${shareText}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
-            <i class="fa-brands fa-x-twitter" style="font-size:20px;color:#1C1D1F;"></i>Twitter
+          <button onclick="window.open('https://twitter.com/intent/tweet?url=${urlEnc}&text=${shareText}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-brands fa-x-twitter" style="font-size:20px;color:#fff;"></i>Twitter
           </button>
-          <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-brands fa-facebook" style="font-size:20px;color:#1877F2;"></i>Facebook
           </button>
-          <button onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-brands fa-linkedin" style="font-size:20px;color:#0A66C2;"></i>LinkedIn
           </button>
-          <button onclick="window.open('sms:?body=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('sms:?body=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-solid fa-comment-sms" style="font-size:20px;color:#a78bfa;"></i>SMS
           </button>
-          <button id="shareNativeBtn" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button id="shareNativeBtn" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-solid fa-share" style="font-size:20px;color:#a78bfa;"></i>More
           </button>
-          <button onclick="window.open('https://api.whatsapp.com/send?text=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#1C1D1F;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://api.whatsapp.com/send?text=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-solid fa-qrcode" style="font-size:20px;color:#a78bfa;"></i>QR
           </button>
         </div>
@@ -11090,7 +11093,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // __skeletonBootGuarded__ - logged in? NEVER inject hero skeleton
   if (localStorage.getItem('auth_token')) {
     var r = document.getElementById('app-root');
-    if (r) r.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid #E5E7EB;border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#64748b;font-size:14px;">Loading your dashboard...</div></div>';
+    if (r) r.innerHTML = '<div style="min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;"><div style="width:40px;height:40px;border:3px solid rgba(255,255,255,0.2);border-top-color:#a855f7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#94a3b8;font-size:14px;">Loading your dashboard...</div></div>';
     return;
   }
   var root = document.getElementById('app-root');
@@ -11098,11 +11101,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // LOGGED IN? Never show hero skeleton - show dark dashboard loader
     if (localStorage.getItem('auth_token') || window.__isLoggedInBoot) {
       root.innerHTML = '';
-      document.body.classList.add('landing-mode');
-      document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
+      document.body.classList.remove('landing-mode');
+      document.documentElement.style.setProperty('background', '#0f172a', 'important');
       return;
     }
-    root.innerHTML = "\n<div id=\"initialWhiteSkeleton\" style=\"background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0; overflow-x:hidden;\">\n  <style>\n    #mainNavbar { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; }\n    #mainNavbar *, #mainNavbar a, #mainNavbar span, #mainNavbar button { color: #1C1D1F !important; }\n    #navbarLogo { display: flex !important; }\n  </style>\n\n  <!-- REAL HERO SECTION -->\n  <div style=\"width:100vw; min-height:80vh; background:linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); display:flex; align-items:center; padding-top: 80px;\">\n    <div style=\"max-width:1280px; margin:0 auto; width:100%; padding:0 24px;\">\n      <p style=\"color:#22d3ee; text-transform:uppercase; letter-spacing:6px; font-size:14px; margin-bottom:24px;\">Future Of Professional Certification</p>\n      <h1 style=\"color:#1C1D1F; font-size:64px; font-weight:900; line-height:1.1; margin-bottom:24px;\">Build Your <span style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent;\">Global Skills</span></h1>\n      <p style=\"color:#1C1D1F; font-size:18px; margin-bottom:40px; max-width:600px;\">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>\n      <div style=\"display:flex; gap:16px; margin-bottom:48px;\">\n        <button style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); color:#FFFFFF; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Start Learning</button>\n        <button style=\"background:#FFFFFF; color:#1C1D1F; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Explore</button>\n      </div>\n      <div style=\"display:grid; grid-template-columns: repeat(4, 1fr); gap:32px; max-width:600px;\">\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">42,000+</h2><p style=\"color:#64748B; font-size:14px; margin:0;\">Students</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">200+</h2><p style=\"color:#64748B; font-size:14px; margin:0;\">Certifications</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">98%</h2><p style=\"color:#64748B; font-size:14px; margin:0;\">Success</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">40+</h2><p style=\"color:#64748B; font-size:14px; margin:0;\">Countries</p></div>\n      </div>\n    </div>\n  </div>\n\n  <!-- REAL AI SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding:64px 24px;\">\n    <div style=\"background:#F7F9FA; border:1px solid #E5E7EB; border-radius:24px; padding:40px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin-top:0;\">Reimagine your career<br>in the AI era</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-bottom:24px;\">Future-proof your skills with obliXel Academy. Get certified in weeks, not months. Learn from industry experts and practice with real-world labs.</p>\n      <div style=\"display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px;\">\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Learn AI and emerging tech</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Prep for industry certifications</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Practice with hands-on labs</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Advance your career</div>\n      </div>\n      <a href=\"#certifications\" style=\"color:#7c3aed; font-weight:700; text-decoration:none; font-size:18px;\">Explore Certifications →</a>\n      <p style=\"color:#6A6F73; font-size:14px; margin-top:12px;\">Starting at $15 per certification</p>\n    </div>\n  </div>\n\n  <!-- SKELETON COURSES SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Featured <span style=\"color:#7c3aed;\">Certifications</span></h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Industry-recognized credentials</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n\n  <!-- SKELETON LIBRARY SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">📚 The obliXel Library</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Read exclusive guides, books, and resources.</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n</div>\n";
+    root.innerHTML = "\n<div id=\"initialWhiteSkeleton\" style=\"background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0; overflow-x:hidden;\">\n  <style>\n    #mainNavbar { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; }\n    #mainNavbar *, #mainNavbar a, #mainNavbar span, #mainNavbar button { color: #1C1D1F !important; }\n    #navbarLogo { display: flex !important; }\n  </style>\n\n  <!-- REAL HERO SECTION -->\n  <div style=\"width:100vw; min-height:80vh; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display:flex; align-items:center; padding-top: 80px;\">\n    <div style=\"max-width:1280px; margin:0 auto; width:100%; padding:0 24px;\">\n      <p style=\"color:#22d3ee; text-transform:uppercase; letter-spacing:6px; font-size:14px; margin-bottom:24px;\">Future Of Professional Certification</p>\n      <h1 style=\"color:#FFFFFF; font-size:64px; font-weight:900; line-height:1.1; margin-bottom:24px;\">Build Your <span style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent;\">Global Skills</span></h1>\n      <p style=\"color:#e2e8f0; font-size:18px; margin-bottom:40px; max-width:600px;\">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>\n      <div style=\"display:flex; gap:16px; margin-bottom:48px;\">\n        <button style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); color:#FFFFFF; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Start Learning</button>\n        <button style=\"background:#FFFFFF; color:#1C1D1F; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Explore</button>\n      </div>\n      <div style=\"display:grid; grid-template-columns: repeat(4, 1fr); gap:32px; max-width:600px;\">\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">42,000+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Students</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">200+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Certifications</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">98%</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Success</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">40+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Countries</p></div>\n      </div>\n    </div>\n  </div>\n\n  <!-- REAL AI SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding:64px 24px;\">\n    <div style=\"background:#F7F9FA; border:1px solid #E5E7EB; border-radius:24px; padding:40px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin-top:0;\">Reimagine your career<br>in the AI era</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-bottom:24px;\">Future-proof your skills with obliXel Academy. Get certified in weeks, not months. Learn from industry experts and practice with real-world labs.</p>\n      <div style=\"display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px;\">\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Learn AI and emerging tech</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Prep for industry certifications</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Practice with hands-on labs</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Advance your career</div>\n      </div>\n      <a href=\"#certifications\" style=\"color:#7c3aed; font-weight:700; text-decoration:none; font-size:18px;\">Explore Certifications →</a>\n      <p style=\"color:#6A6F73; font-size:14px; margin-top:12px;\">Starting at $15 per certification</p>\n    </div>\n  </div>\n\n  <!-- SKELETON COURSES SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Featured <span style=\"color:#7c3aed;\">Certifications</span></h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Industry-recognized credentials</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n\n  <!-- SKELETON LIBRARY SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">📚 The obliXel Library</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Read exclusive guides, books, and resources.</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n</div>\n";
   }
 });
 // ==============================================================
@@ -11136,7 +11139,7 @@ document.addEventListener('DOMContentLoaded', __obliXelBoot__);
 })();// ==================== OBLIXEL LIBRARY PAGE ====================
 async function showLibrarySuccessScreen(purchaseId) {
   var root = document.getElementById('app-root');
-  root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#64748B;"><div style="display:inline-block;width:40px;height:40px;border:3px solid #007AFF;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div><p style="margin-top:16px;">Loading your purchase...</p></div>';
+  root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><div style="display:inline-block;width:40px;height:40px;border:3px solid #007AFF;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div><p style="margin-top:16px;">Loading your purchase...</p></div>';
 
   try {
     var _su = new URLSearchParams(window.location.search);
@@ -11159,7 +11162,7 @@ async function showLibrarySuccessScreen(purchaseId) {
     // If payment is still pending, show a verifying message
     if (!data.paid) {
       var root2 = document.getElementById('app-root');
-      root2.innerHTML = '<div style="min-height:100vh;background:#FFFFFF;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;"><div style="max-width:560px;width:100%;text-align:center;"><div style="width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(245,158,11,0.4);font-size:40px;">⏳</div><h1 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Payment Processing</h1><p style="font-size:15px;color:#64748B;margin:0 0 24px 0;line-height:1.5;">' + (data.message || 'We are waiting for confirmation from the payment provider. This usually takes 30 seconds.') + '</p><button onclick="window.location.reload()" style="padding:14px 32px;background:#007AFF;color:#1C1D1F;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">🔄 Refresh to Check</button><div style="margin-top:20px;"><a href="/library" style="color:#64748B;font-size:13px;text-decoration:none;">← Back to Library</a></div></div></div>';
+      root2.innerHTML = '<div style="min-height:100vh;background:#050816;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;"><div style="max-width:560px;width:100%;text-align:center;"><div style="width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(245,158,11,0.4);font-size:40px;">⏳</div><h1 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Payment Processing</h1><p style="font-size:15px;color:#94a3b8;margin:0 0 24px 0;line-height:1.5;">' + (data.message || 'We are waiting for confirmation from the payment provider. This usually takes 30 seconds.') + '</p><button onclick="window.location.reload()" style="padding:14px 32px;background:#007AFF;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">🔄 Refresh to Check</button><div style="margin-top:20px;"><a href="/library" style="color:#94a3b8;font-size:13px;text-decoration:none;">← Back to Library</a></div></div></div>';
       return;
     }
     
@@ -11187,7 +11190,7 @@ async function showLibrarySuccessScreen(purchaseId) {
     // Download URL
     var downloadUrl = '/api/library/download/' + book._id + '?token=' + purchase.downloadToken;
 
-    var h = '<div style="min-height:100vh;background:#FFFFFF;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;">';
+    var h = '<div style="min-height:100vh;background:#050816;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;">';
     h += '<div style="max-width:560px;width:100%;">';
 
     // SUCCESS ICON + HEADER
@@ -11196,7 +11199,7 @@ async function showLibrarySuccessScreen(purchaseId) {
     h += '<svg width="40" height="40" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>';
     h += '</div>';
     h += '<h1 style="font-size:28px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;letter-spacing:-0.02em;">Payment Successful!</h1>';
-    h += '<p style="font-size:15px;color:#64748B;margin:0;line-height:1.5;">Your purchase is complete and ready to download.</p>';
+    h += '<p style="font-size:15px;color:#94a3b8;margin:0;line-height:1.5;">Your purchase is complete and ready to download.</p>';
     h += '</div>';
 
     // PRODUCT CARD (WHITE)
@@ -11230,8 +11233,8 @@ async function showLibrarySuccessScreen(purchaseId) {
 
     // CTAs
     h += '<div style="display:flex;gap:12px;margin-bottom:20px;">';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:14px;background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">← Back to Library</a>';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:14px;background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">Dashboard →</a>';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">← Back to Library</a>';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">Dashboard →</a>';
     h += '</div>';
 
     // SUPPORT LINK
@@ -11245,12 +11248,12 @@ async function showLibrarySuccessScreen(purchaseId) {
     window.scrollTo(0, 0);
   } catch (e) {
     console.error('[Success screen error]', e);
-    document.getElementById('app-root').innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;box-shadow:0 20px 40px -10px rgba(0,0,0,0.4);"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Purchase Not Found</h2><p style="color:#6B7280;font-size:14px;line-height:1.5;">We couldn\'t load your purchase details. If you paid, please contact support.</p><div style="margin-top:20px;"><a href="/library" style="display:inline-block;padding:12px 24px;background:#007AFF;color:#1C1D1F;border-radius:8px;text-decoration:none;font-weight:600;">← Back to Library</a></div></div>';
+    document.getElementById('app-root').innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;box-shadow:0 20px 40px -10px rgba(0,0,0,0.4);"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Purchase Not Found</h2><p style="color:#6B7280;font-size:14px;line-height:1.5;">We couldn\'t load your purchase details. If you paid, please contact support.</p><div style="margin-top:20px;"><a href="/library" style="display:inline-block;padding:12px 24px;background:#007AFF;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">← Back to Library</a></div></div>';
   }
 }
 async function renderLibraryPage() {
   // FORCE dark theme — remove landing-mode and force dark colors
-  document.body.classList.add('landing-mode');
+  document.body.classList.remove('landing-mode');
   
   
   document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
@@ -11261,10 +11264,10 @@ async function renderLibraryPage() {
   }
   document.body.style.removeProperty('background');
   document.body.style.color = '#FFFFFF';
-  document.documentElement.style.background = '#FFFFFF';
-  document.documentElement.style.background = '#FFFFFF';
+  document.documentElement.style.background = '#050816';
+  document.documentElement.style.background = '#050816';
   if (document.getElementById('app-root')) {
-    document.getElementById('app-root').style.background = '#FFFFFF';
+    document.getElementById('app-root').style.background = '#050816';
     document.getElementById('app-root').style.minHeight = '100vh';
   }
 
@@ -11280,7 +11283,7 @@ async function renderLibraryPage() {
     await showLibrarySuccessScreen(urlParams.get('purchase'));
     return;
   }
-  document.body.classList.add('landing-mode');
+  document.body.classList.remove('landing-mode');
   
   // Fetch user's purchases (if logged in)
 if (currentUser && !window._userLibraryPurchases) {
@@ -11310,7 +11313,7 @@ if (currentUser && !window._userLibraryPurchases) {
     }
   } catch (e) {
     console.error('[Library] FETCH FAILED:', e);
-    if (rootEl) rootEl.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Failed to Load Library</h2><p style="color:#6B7280;font-size:14px;">' + e.message + '</p><button onclick="location.reload() " style="margin-top:20px;padding:12px 24px;background:#007AFF;color:#1C1D1F;border:none;border-radius:8px;font-weight:600;cursor:pointer;">🔄 Retry</button></div>';
+    if (rootEl) rootEl.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Failed to Load Library</h2><p style="color:#6B7280;font-size:14px;">' + e.message + '</p><button onclick="location.reload() " style="margin-top:20px;padding:12px 24px;background:#007AFF;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">🔄 Retry</button></div>';
     return;
   }
 
@@ -11321,11 +11324,11 @@ if (currentUser && !window._userLibraryPurchases) {
   
   // BACK BUTTON
   h += '<div style="margin-bottom:24px;">';
-  h += '<a onclick="window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
+  h += '<a onclick="window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
   h += '</div>';
 
   // HEADER
-  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#1C1D1F;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#64748B;max-width:600px;margin:0 auto;">Exclusive guides, business templates, and legal forms. Built for professionals.</p></div>';
+  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, business templates, and legal forms. Built for professionals.</p></div>';
   
   // TABS
   h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
@@ -11337,13 +11340,13 @@ if (currentUser && !window._userLibraryPurchases) {
   ];
   tabs.forEach(t => {
     var isActive = window._activeLibraryTab === t.id;
-    h += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#1C1D1F;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + t.label + '</button>';
+    h += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + t.label + '</button>';
   });
   h += '</div>';
   
   // SEARCH
   h += '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px;justify-content:center;">';
-  h += '<input id="librarySearch" type="text" placeholder="🔍 Search resources..." style="width:100%;max-width:600px;padding:14px 20px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E8F0;color:#1C1D1F;font-size:15px;outline:none;" oninput="window.filterLibraryBooks()">';
+  h += '<input id="librarySearch" type="text" placeholder="🔍 Search resources..." style="width:100%;max-width:600px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:15px;outline:none;" oninput="window.filterLibraryBooks()">';
   h += '</div>';
   
   // GRID
@@ -11372,7 +11375,7 @@ window.filterLibraryData = function() {
 };
 
 function renderLibraryBooks(books) {
-  if (books.length === 0) return '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#64748B;"><i class="fa-solid fa-book" style="font-size:48px;opacity:0.3;margin-bottom:16px;"></i><p>No books match your search.</p></div>';
+  if (books.length === 0) return '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#94a3b8;"><i class="fa-solid fa-book" style="font-size:48px;opacity:0.3;margin-bottom:16px;"></i><p>No books match your search.</p></div>';
   var h = '';
   books.forEach(function(book) {
     var isFree = book.price === 0;
@@ -11380,14 +11383,14 @@ function renderLibraryBooks(books) {
     var priceColor = isFree ? '#10b981' : '#a855f7';
     var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
     
-    h += '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">';
+    h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, transparent);"></div></div>';
+    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div></div>';
     h += '<div style="padding:18px;">';
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
-    h += '<div style="font-size:17px;font-weight:800;color:#1C1D1F;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#64748B;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
-    h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#1C1D1F;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
+    h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
     if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button></div></div>';
@@ -11749,21 +11752,21 @@ window.manageCertStatus = async function(certificateId, currentStatus) {
 
   const html = `
     <div id="certStatusModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(4px);z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px;">
-      <div style="background:#161b22;border:1px solid #E2E8F0;border-radius:16px;padding:24px;max-width:400px;width:100%;">
+      <div style="background:#161b22;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px;max-width:400px;width:100%;">
         <h3 style="margin-top:0;">Manage Certificate</h3>
-        <p style="font-size:13px;color:#64748B;margin-bottom:20px;">Certificate: ${certificateId}</p>
+        <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">Certificate: ${certificateId}</p>
         
-        <label style="font-size:12px;font-weight:700;color:#334155;text-transform:uppercase;">New Status</label>
-        <select id="newCertStatus" style="width:100%;padding:12px;margin-top:6px;border-radius:8px;background:#0d1117;color:#1C1D1F;border:1px solid #30363d;">
+        <label style="font-size:12px;font-weight:700;color:#cbd5e1;text-transform:uppercase;">New Status</label>
+        <select id="newCertStatus" style="width:100%;padding:12px;margin-top:6px;border-radius:8px;background:#0d1117;color:#fff;border:1px solid #30363d;">
           ${selectOptions}
         </select>
 
-        <label style="font-size:12px;font-weight:700;color:#334155;text-transform:uppercase;margin-top:16px;display:block;">Reason (optional)</label>
-        <input id="certStatusReason" type="text" placeholder="e.g. Payment dispute" style="width:100%;padding:12px;margin-top:6px;border-radius:8px;background:#0d1117;color:#1C1D1F;border:1px solid #30363d;">
+        <label style="font-size:12px;font-weight:700;color:#cbd5e1;text-transform:uppercase;margin-top:16px;display:block;">Reason (optional)</label>
+        <input id="certStatusReason" type="text" placeholder="e.g. Payment dispute" style="width:100%;padding:12px;margin-top:6px;border-radius:8px;background:#0d1117;color:#fff;border:1px solid #30363d;">
 
         <div style="display:flex;gap:10px;margin-top:24px;">
-          <button onclick="document.getElementById('certStatusModal').remove()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #30363d;background:transparent;color:#1C1D1F;cursor:pointer;">Cancel</button>
-          <button id="saveCertStatusBtn" style="flex:1;padding:10px;border-radius:8px;background:#7c3aed;border:none;color:#1C1D1F;font-weight:700;cursor:pointer;">Save</button>
+          <button onclick="document.getElementById('certStatusModal').remove()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #30363d;background:transparent;color:#fff;cursor:pointer;">Cancel</button>
+          <button id="saveCertStatusBtn" style="flex:1;padding:10px;border-radius:8px;background:#7c3aed;border:none;color:#fff;font-weight:700;cursor:pointer;">Save</button>
         </div>
       </div>
     </div>
@@ -11895,7 +11898,7 @@ window.switchLibraryTab = function(tabId) {
   style.id = 'final-ai-chat-fix';
   style.textContent = 
     /* Force the AI chat widget background */
-    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #F8FAFC !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
+    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
     
     /* Force ALL text to be white by default (for the header, input, etc.) */
     '#aiChatWidget *, .ai-chat-widget *, [class*="ai-chat"] * { color: #f3f4f6 !important; text-shadow: none !important; }' +
@@ -11917,10 +11920,10 @@ window.switchLibraryTab = function(tabId) {
     /* Force USER messages to be purple with white text */
     '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
     '  background-color: #7c3aed !important;' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '}' +
     '#aiChatWidget .user-message *, #aiChatWidget .sent-message *, #aiChatWidget .message.user * {' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '}';
     
   document.head.appendChild(style);
@@ -11933,7 +11936,7 @@ window.switchLibraryTab = function(tabId) {
   style.id = 'final-ai-chat-fix';
   style.textContent = 
     /* Force the AI chat widget background */
-    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #F8FAFC !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
+    '#aiChatWidget, .ai-chat-widget, [class*="ai-chat"] { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.2) !important; }' +
     
     /* Force ALL text to be white by default (for the header, input, etc.) */
     '#aiChatWidget *, .ai-chat-widget *, [class*="ai-chat"] * { color: #f3f4f6 !important; text-shadow: none !important; }' +
@@ -11955,10 +11958,10 @@ window.switchLibraryTab = function(tabId) {
     /* Force USER messages to be purple with white text */
     '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
     '  background-color: #7c3aed !important;' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '}' +
     '#aiChatWidget .user-message *, #aiChatWidget .sent-message *, #aiChatWidget .message.user * {' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '}';
     
   document.head.appendChild(style);
@@ -12078,7 +12081,7 @@ window.switchLibraryTab = function(tabId) {
 
 // ==================== CONSOLE DEBUGGER ====================
 (function() {
-  console.log('%c🐛 obliXel Debug Mode ACTIVE', 'background:#7c3aed;color:#1C1D1F;padding:4px 12px;border-radius:4px;font-weight:bold;font-size:14px;');
+  console.log('%c🐛 obliXel Debug Mode ACTIVE', 'background:#7c3aed;color:#fff;padding:4px 12px;border-radius:4px;font-weight:bold;font-size:14px;');
   
   // 1. CLICK LOGGER
   document.addEventListener('click', function(e) {
@@ -12113,23 +12116,23 @@ window.switchLibraryTab = function(tabId) {
     /* Force ALL AI messages to have a dark background and white text */
     '.flex.gap-2.mb-3 > div, [class*="ai-message"], [class*="bot-message"] {' +
     '  background-color: #1e293b !important;' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '  padding: 12px 16px !important;' +
     '  border-radius: 12px !important;' +
-    '  border: 1px solid #E2E8F0 !important;' +
+    '  border: 1px solid rgba(255,255,255,0.1) !important;' +
     '}' +
     '.flex.gap-2.mb-3 > div *, [class*="ai-message"] *, [class*="bot-message"] * {' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '}' +
     /* Force ALL user messages to be purple with white text */
     '.flex.justify-end.mb-3 > div, [class*="user-message"], [class*="sent-message"] {' +
     '  background-color: #7c3aed !important;' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '  padding: 12px 16px !important;' +
     '  border-radius: 12px !important;' +
     '}' +
     '.flex.justify-end.mb-3 > div *, [class*="user-message"] *, [class*="sent-message"] * {' +
-    '  color: #1C1D1Ffff !important;' +
+    '  color: #ffffff !important;' +
     '}';
   document.head.appendChild(style);
 })();
@@ -12218,7 +12221,7 @@ if (!window.__courseFilterDelegated) {
     hero.style.position = 'relative';
     hero.style.overflow = 'hidden';
     hero.style.minHeight = '80vh';
-    hero.style.background = '#FFFFFF';
+    hero.style.background = '#0f172a';
     // Remove old broken slides
     hero.querySelectorAll('.hero-slide').forEach(function(s){ s.remove(); });
     // Create slides BEHIND content
@@ -12303,7 +12306,7 @@ if (!window.__courseFilterDelegated) {
     }
     // DIRECT background on the section - this is what you see behind the text
     var img = IMAGES[idx % IMAGES.length];
-    hero.style.setProperty('background-image', "url('" + img + "'), url('" + BACKEND + "/images/hero/" + (idx+1) + ".jpg'), linear-gradient(135deg,#FFFFFF,#F8FAFC)", 'important');
+    hero.style.setProperty('background-image', "url('" + img + "'), url('" + BACKEND + "/images/hero/" + (idx+1) + ".jpg'), linear-gradient(135deg,#0f172a,#1e293b)", 'important');
     hero.style.setProperty('background-size', 'cover', 'important');
     hero.style.setProperty('background-position', 'center', 'important');
     hero.style.setProperty('background-repeat', 'no-repeat', 'important');
@@ -12326,7 +12329,8 @@ if (!window.__courseFilterDelegated) {
     if (urls.length >= 2) { IMAGES = urls; console.log('[HERO DIRECT] Using MongoDB images:', urls.length); }
     start();
   }).catch(function(){ start(); });
-  // NO DOMContentLoaded + NO setTimeout start - fetch already starts, duplicates cause flash
+  document.addEventListener('DOMContentLoaded', start);
+  setTimeout(start, 500);
   setTimeout(start, 1500);
   // Re-apply whenever landing re-renders
   var obs = new MutationObserver(function(){
@@ -12408,7 +12412,6 @@ if (!window.__courseFilterDelegated) {
   ];
   var ALL = UNSPLASH.slice();
   var idx = 0;
-  var started = false;
   function apply(){
     var hero = document.querySelector('.hero-slideshow');
     if (!hero) return false;
@@ -12425,9 +12428,7 @@ if (!window.__courseFilterDelegated) {
     return true;
   }
   function start(){
-    if (started) return;
     if (!apply()) { setTimeout(start, 300); return; }
-    started = true;
     if (window.__HERO_FINAL_TIMER) clearInterval(window.__HERO_FINAL_TIMER);
     window.__HERO_FINAL_TIMER = setInterval(function(){ idx++; apply(); }, 5000);
   }
@@ -12445,7 +12446,8 @@ if (!window.__courseFilterDelegated) {
     try { var c = JSON.parse(localStorage.getItem('oblixel_hero_final') || '[]'); if (c.length) ALL = c; } catch(e){}
     start();
   });
-  // NO DOMContentLoaded + NO setTimeout start - fetch already starts, duplicates cause flash
+  document.addEventListener('DOMContentLoaded', start);
+  setTimeout(start, 500);
 })();
 
 /* __AUTH_CARD_VISIBLE__ - card pops from background */
@@ -12507,7 +12509,7 @@ document.addEventListener('click', function(e){
     #editPrivilegesModal .glass label,
     #makeAdminPrivModal .glass label,
     #addAdminModal .glass label {
-      color: #1C1D1F !important;
+      color: #fff !important;
     }
     #addCourseModal .glass input,
     #addCourseModal .glass textarea,
@@ -12517,14 +12519,14 @@ document.addEventListener('click', function(e){
     #batchVoucherModal .glass input,
     #editPrivilegesModal .glass p,
     #makeAdminPrivModal .glass p {
-      color: #1C1D1F !important;
+      color: #fff !important;
     }
     #addCourseModal .glass .text-gray-500,
     #addCourseModal .glass .text-gray-400,
     #createVoucherModal .glass .text-gray-500,
     #createVoucherModal .glass .text-gray-400,
     #batchVoucherModal .glass .text-gray-500 {
-      color: #334155 !important;
+      color: #cbd5e1 !important;
     }
   `;
   document.head.appendChild(s);
