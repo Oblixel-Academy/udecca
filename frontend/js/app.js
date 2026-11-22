@@ -2377,6 +2377,43 @@ window.__preloadHeroImages = __preloadHeroImages;
 
 let __heroInterval__ = null;
 
+
+/* __createHeroSlides__ - hero had 0 .hero-slide divs, so slideshow never ran */
+function __createHeroSlides__() {
+  var hero = document.querySelector('.hero-slideshow');
+  if (!hero) return;
+  if (hero.querySelectorAll('.hero-slide').length > 0) return;
+  var photos = (typeof __heroPhotos__ !== 'undefined' && __heroPhotos__.length) ? __heroPhotos__ : ['/images/hero/1.jpg','/images/hero/2.jpg','/images/hero/3.jpg'];
+  // Fallbacks if local /images/hero/ is missing on Render
+  var fallbacks = [
+    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80',
+    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80',
+    'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80'
+  ];
+  photos.forEach(function(src, i){
+    var d = document.createElement('div');
+    d.className = 'hero-slide' + (i === 0 ? ' active' : '');
+    d.style.cssText = 'position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:' + (i===0?'1':'0') + ';transition:opacity 1.2s ease-in-out;';
+    // Try local first, fallback to Unsplash if 404
+    var probe = new Image();
+    probe.onload = function(){ d.style.backgroundImage = "url('" + src + "')"; };
+    probe.onerror = function(){ d.style.backgroundImage = "url('" + fallbacks[i % fallbacks.length] + "')"; };
+    probe.src = src;
+    // Show something instantly - gradient + fallback while probe loads
+    d.style.backgroundImage = "url('" + fallbacks[i % fallbacks.length] + "'), linear-gradient(135deg,#0f172a,#1e293b)";
+    hero.insertBefore(d, hero.firstChild);
+  });
+  // Preload + Cache API so 2nd visit is instant (localStorage can't hold images)
+  try {
+    photos.forEach(function(src){ var im = new Image(); im.src = src; });
+    if ('caches' in window) {
+      caches.open('oblixel-hero-v1').then(function(c){
+        photos.forEach(function(src){ c.match(src).then(function(h){ if(!h) c.add(src).catch(function(){}); }); });
+      });
+    }
+  } catch(e){}
+}
+
 function __startHeroSlideshow__() {
   __stopHeroSlideshow__();
   var slides = document.querySelectorAll('.hero-slide');
