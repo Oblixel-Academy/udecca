@@ -2587,7 +2587,7 @@ function renderLandingPage() {
   // 3. RENDER SKELETON CARDS IF NO DATA IS LOADED YET
   var coursesHtml = '';
   if (featuredCourses.length === 0) {
-    coursesHtml = '<div class="skeleton-white-card"><div class="skeleton-white-card-img" style="height:200px;"></div><div class="skeleton-white-card-body" style="padding:24px;"><div class="skeleton-white-text lg" style="height:24px; margin-bottom:12px;"></div><div class="skeleton-white-text sm" style="height:16px; margin-bottom:16px; width:70%;"></div><div class="skeleton-white" style="height:20px; width:40%; border-radius:4px;"></div></div></div>'.repeat(3);
+    coursesHtml = ''; // No skeleton - real cards only, no fake boxes
   } else {
     coursesHtml = featuredCourses.map(renderCourseCard).join('');
   }
