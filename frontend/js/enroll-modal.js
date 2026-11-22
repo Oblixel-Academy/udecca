@@ -45,7 +45,7 @@
     pane.appendChild(link);
   }
 
-  function fmtPrice(n){ n = Number(n||0); return '
+  function fmtPrice(n){ n = Number(n||0); return "$" + n.toFixed(2); }
   var currentPrice = 0;
 
   function getCourseFee(course) {
@@ -308,8 +308,8 @@
     window.open(url, '_blank', 'noopener');
   };
 })();
- + (Number.isInteger(n) ? n.toString() : n.toFixed(2)); }
   var currentCourse = null;
+(function () {
   var currentPrice = 0;
 
   function getCourseFee(course) {
