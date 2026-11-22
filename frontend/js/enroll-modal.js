@@ -137,7 +137,7 @@
   }
 
   window.startLinkwaPayment = async function () {
-    if (!requireLogin()) return;
+    if (!(typeof requireLogin === 'function' ? requireLogin() : (localStorage.getItem('auth_token') ? true : (window.showLoginModal ? (window.showLoginModal(), false) : false)))) return;
     if (!currentCourse) return;
 
     var btn = document.getElementById('enrollPayBtn');
@@ -213,7 +213,7 @@
   };
 
   window.applyVoucher = async function () {
-    if (!requireLogin()) return;
+    if (!(typeof requireLogin === 'function' ? requireLogin() : (localStorage.getItem('auth_token') ? true : (window.showLoginModal ? (window.showLoginModal(), false) : false)))) return;
     if (!currentCourse) return;
     var code = document.getElementById('enrollVoucherInput').value.trim().toUpperCase();
     var msg = document.getElementById('enrollVoucherMsg');
@@ -401,7 +401,7 @@
   }
 
   window.startLinkwaPayment = async function () {
-    if (!requireLogin()) return;
+    if (!(typeof requireLogin === 'function' ? requireLogin() : (localStorage.getItem('auth_token') ? true : (window.showLoginModal ? (window.showLoginModal(), false) : false)))) return;
     if (!currentCourse) return;
 
     var btn = document.getElementById('enrollPayBtn');
@@ -477,7 +477,7 @@
   };
 
   window.applyVoucher = async function () {
-    if (!requireLogin()) return;
+    if (!(typeof requireLogin === 'function' ? requireLogin() : (localStorage.getItem('auth_token') ? true : (window.showLoginModal ? (window.showLoginModal(), false) : false)))) return;
     if (!currentCourse) return;
     var code = document.getElementById('enrollVoucherInput').value.trim().toUpperCase();
     var msg = document.getElementById('enrollVoucherMsg');
