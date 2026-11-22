@@ -12464,3 +12464,13 @@ if (!window.__courseFilterDelegated) {
   s.textContent = '@media (max-width:768px){ .auth-check-row{gap:8px !important; font-size:13px !important; margin:12px 0 !important;} .auth-check-row input[type="checkbox"]{width:16px !important; height:16px !important; min-width:16px !important; accent-color:#7c3aed;} }';
   document.head.appendChild(s);
 })();
+
+/* __FORGOT_REATTACH__ - ensure Forgot password click works after move */
+document.addEventListener('click', function(e){
+  var el = e.target.closest && e.target.closest('#forgotPasswordLink');
+  if (!el) return;
+  e.preventDefault();
+  if (typeof window.showForgotPassword === 'function') window.showForgotPassword();
+  else if (typeof showForgotPassword === 'function') showForgotPassword();
+  else if (window.renderPage) window.renderPage('forgot');
+});
