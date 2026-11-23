@@ -32,14 +32,14 @@ router.post('/chat', async (req, res) => {
     // EXACT FEE - never let LLM guess prices, answer directly from DB
     try {
       var msgLower = (message || '').toLowerCase();
-      var isFeeQ = /how much|price|cost|fee|enroll.*price|pay/.test(msgLower);
+      var isFeeQ = /how much|price|cost|fee|enroll|pay|ncp|ccp|pmp|python|network|cloud|cyber/.test(msgLower) || msgLower.trim().split(' ').length <= 2;
       if (isFeeQ) {
         var dbC = await Course.find({ isActive: { $ne: false } }).lean();
         var found = null;
         for (var i = 0; i < dbC.length; i++) { var c = dbC[i]; var n = (c.name || '').toLowerCase(); var ab = (c.abbreviation || '').toLowerCase(); if (msgLower.includes(ab) && ab.length >= 2) { found = c; break; } if (ab && msgLower === ab) { found = c; break; } var words = n.split(' '); for (var w = 0; w < words.length; w++) { if (words[w].length > 4 && msgLower.includes(words[w])) { found = c; break; } } if (found) break; }
         if (found) {
           var exact = Number(found.enrollPrice).toFixed(2);
-          return res.json({ success: true, response: found.name + ' (' + (found.abbreviation || '') + ') - Enrollment fee: $' + exact + '. That is enrollment only. For community + support, join us on Reddit: https://www.reddit.com/user/oblixelacademy/' });
+          return res.json({ success: true, response: found.name + ' (' + (found.abbreviation || '') + ') - Enrollment fee: $' + exact + '. That is enrollment only.' });
         }
       }
     } catch(e) { console.log('[AI] exact fee failed', e.message); }
@@ -69,7 +69,7 @@ FEE RULES - VERY IMPORTANT:
 
 IMPORTANT INSTRUCTIONS:
 - Use dashes (-) for bullet points, not asterisks.
-- For community / support / follow us, ALWAYS mention Reddit: https://www.reddit.com/user/oblixelacademy/
+- For community / support / follow us, ONLY mention Reddit IF user asks for social / contact / follow / community / reddit / where to find you. NEVER add Reddit to fee answers unless asked: https://www.reddit.com/user/oblixelacademy/
 - NEVER mention exam fee. Only enrollment fee.
 - If you mention any URL or email, you MUST wrap it in an HTML link tag so it is clickable. Use this format: <a href="URL" target="_blank" style="color:#7c3aed;text-decoration:underline;">Link Text</a>
 . For WhatsApp, use: <a href="https://wa.me/263714587259" target="_blank" style="color:#7c3aed;text-decoration:underline;">+263714587259</a>
