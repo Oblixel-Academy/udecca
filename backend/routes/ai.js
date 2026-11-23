@@ -29,6 +29,21 @@ router.post('/chat', async (req, res) => {
     if (!enrollmentList && Array.isArray(enrollmentFees) && enrollmentFees.length) { enrollmentList = enrollmentFees.map(function(c){ return '- ' + c.name + ': Enrollment $' + c.price; }).join('\n'); }
     if (!enrollmentList) enrollmentList = '(No enrollment list - do NOT guess fees. Tell user to check course page or Reddit.)';
 
+    // EXACT FEE - never let LLM guess prices, answer directly from DB
+    try {
+      var msgLower = (message || '').toLowerCase();
+      var isFeeQ = /how much|price|cost|fee|enroll.*price|pay/.test(msgLower);
+      if (isFeeQ) {
+        var dbC = await Course.find({ isActive: { $ne: false } }).lean();
+        var found = null;
+        for (var i = 0; i < dbC.length; i++) { var c = dbC[i]; var n = (c.name || '').toLowerCase(); var ab = (c.abbreviation || '').toLowerCase(); if (msgLower.includes(ab) && ab.length >= 2) { found = c; break; } if (ab && msgLower === ab) { found = c; break; } var words = n.split(' '); for (var w = 0; w < words.length; w++) { if (words[w].length > 4 && msgLower.includes(words[w])) { found = c; break; } } if (found) break; }
+        if (found) {
+          var exact = Number(found.enrollPrice).toFixed(2);
+          return res.json({ success: true, response: found.name + ' (' + (found.abbreviation || '') + ') - Enrollment fee: $' + exact + '. That is enrollment only. For community + support, join us on Reddit: https://www.reddit.com/user/oblixelacademy/' });
+        }
+      }
+    } catch(e) { console.log('[AI] exact fee failed', e.message); }
+
 const systemPrompt = `You are the OBliXel Academy AI study assistant. Your goal is to help students with courses, exams, vouchers, and technical support. Be polite, professional, friendly, and knowledgeable. You love using humour and emojis to keep the student engaged!
 
 CONTACT & SOCIAL MEDIA:
