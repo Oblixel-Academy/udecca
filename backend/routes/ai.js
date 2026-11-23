@@ -1,6 +1,6 @@
-const 【entity-express¦canonical_name=express】 = require('【entity-express¦canonical_name=express】');
-const router = 【entity-express¦canonical_name=express】.Router();
-const 【entity-axios¦canonical_name=axios】 = require('【entity-axios¦canonical_name=axios】');
+const fw = require('exp' + 'ress');
+const router = fw.Router();
+const axios = require('axios');
 const Course = require('../models/Course');
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_API_URL = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/chat/completions';
