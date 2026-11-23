@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const axios = require('axios');
+const Course = require('../models/Course');
 
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_API_URL = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/chat/completions';
@@ -19,12 +20,16 @@ router.post('/chat', async (req, res) => {
   try {
     const { message, history, enrollmentFees } = req.body;
     var enrollmentList = '';
-    if (Array.isArray(enrollmentFees) && enrollmentFees.length) { enrollmentList = enrollmentFees.map(function(c){ return '- ' + c.name + ': Enrollment $' + c.price + ' (' + (c.modules || '') + ')'; }).join('\n'); } else { enrollmentList = '(No enrollment list sent - do NOT guess fees. Tell user to check the course page or ask on Reddit.)'; }
-    if (!DEEPSEEK_API_KEY) {
-        return res.status(500).json({ response: 'System Error: DEEPSEEK_API_KEY is missing in the environment variables.' });
-    }
+    try {
+      var dbCourses = await Course.find({ isActive: { $ne: false } }).lean();
+      if (dbCourses && dbCourses.length) {
+        enrollmentList = dbCourses.map(function(c){ var ab = c.abbreviation ? ' (' + c.abbreviation + ')' : ''; var mods = c.totalModules || (c.modules ? c.modules.length : 8); return '- ' + c.name + ab + ': Enrollment $' + (c.enrollPrice != null ? c.enrollPrice : 0) + ' (' + mods + ' modules)'; }).join('\n');
+      }
+    } catch(e) { console.log('[AI] DB courses failed, using frontend list', e.message); }
+    if (!enrollmentList && Array.isArray(enrollmentFees) && enrollmentFees.length) { enrollmentList = enrollmentFees.map(function(c){ return '- ' + c.name + ': Enrollment $' + c.price; }).join('\n'); }
+    if (!enrollmentList) enrollmentList = '(No enrollment list - do NOT guess fees. Tell user to check course page or Reddit.)';
 
-    const systemPrompt = `You are the OBliXel Academy AI study assistant. Your goal is to help students with courses, exams, vouchers, and technical support. Be polite, professional, friendly, and knowledgeable. You love using humour and emojis to keep the student engaged!
+const systemPrompt = `You are the OBliXel Academy AI study assistant. Your goal is to help students with courses, exams, vouchers, and technical support. Be polite, professional, friendly, and knowledgeable. You love using humour and emojis to keep the student engaged!
 
 CONTACT & SOCIAL MEDIA:
 - Email: oblixelacademy@gmail.com
@@ -44,6 +49,7 @@ FEE RULES - VERY IMPORTANT:
 - Example: Python Programming - Complete Coding Course = Enrollment .99
 - NEVER mention exam fee, exam price, exam cost, path price. Do NOT say exam fee unless user EXPLICITLY asks exam fee.
 - If course not in list, do NOT invent a price. Say: Check the course page, or ask on Reddit https://www.reddit.com/user/oblixelacademy/
+- ABBREVIATION MATCHING: User may say NCP, CCP, PMP, etc. Match it to abbreviation in list. NCP = Network Certified Professional. CCP = Computer Certified Professional. Python = Python Programming - Complete Coding Course.
 - NEVER use old prices like , , , . Those are DELETED.
 
 IMPORTANT INSTRUCTIONS:
