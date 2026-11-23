@@ -12532,3 +12532,286 @@ document.addEventListener('click', function(e){
   document.head.appendChild(s);
 })();
 
+/* ==================== ADA CHALKBOARD - PART 1: BOARD + PLACE TEXT + SVG ==================== */
+(function(){
+  var style = document.createElement('style');
+  style.textContent = `
+    #adaBoardOverlay { position: fixed; inset: 0; z-index: 10001; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; padding-bottom: 80px; }
+    #adaBoardHeader { min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1a0b2e; gap: 10px; }
+    #adaBoardTitle { font-weight: 800; font-size: 16px; flex: 1; }
+    #adaBoardExit { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    #adaBoardArea { flex: 1; position: relative; overflow: hidden; background: #0d1117; }
+    #adaBoardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    .ada-text { fill: #e6edf3; font-family: 'Kalam', 'Caveat', 'Comic Sans MS', cursive, sans-serif; font-weight: 700; }
+    .ada-code { fill: #06b6d4; font-family: monospace; font-weight: 700; }
+    .ada-laptop { stroke: #fff; stroke-width: 3; fill: #161b22; }
+    .ada-box { stroke: #7c3aed; stroke-width: 3; fill: none; }
+    .ada-arrow { stroke: #06b6d4; stroke-width: 3; }
+    #adaBoardControls { min-height: 80px; padding: 12px 16px; background: #1a0b2e; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #adaBoardInput { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; outline: none; }
+    .ada-send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; }
+    .ada-play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .ada-try-badge { position: absolute; top: 70px; right: 16px; background: #7c3aed; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; z-index: 20; }
+  `;
+  document.head.appendChild(style);
+  var html = `
+    <div id="adaBoardOverlay">
+      <div id="adaBoardHeader">
+        <div id="adaBoardTitle">👩🏾‍🏫 Prof. Ada - Python Teacher</div>
+        <button id="adaBoardExit" onclick="window.closeAdaBoard()">✕ Exit</button>
+      </div>
+      <div id="adaBoardArea">
+        <svg id="adaBoardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="adaTryBadge" class="ada-try-badge" style="display:none;">Tries left: 3</div>
+      </div>
+      <div id="adaBoardControls">
+        <input type="text" id="adaBoardInput" placeholder="Ask Prof. Ada...">
+        <button class="ada-send-btn" id="adaSendBtn" title="Send">➤</button>
+        <button class="ada-play-btn" id="adaPlayBtn">▶ Start Lesson with Ada</button>
+      </div>
+    </div>
+  `;
+  var c = document.createElement('div');
+  c.innerHTML = html;
+  document.body.appendChild(c.firstElementChild);
+  var svg = document.getElementById('adaBoardSvg');
+  var adaState = { moduleId: 1, step: 0, triesLeft: 3, currentAnswer: '' };
+  window.adaState = adaState;
+  window.openAdaBoard = function(moduleId){
+    adaState.moduleId = moduleId || 1; adaState.step = 0; adaState.triesLeft = 3;
+    document.getElementById('adaBoardOverlay').style.display = 'flex';
+    document.getElementById('adaBoardTitle').textContent = '👩🏾‍🏫 Prof. Ada - Module ' + adaState.moduleId;
+    window.adaClearBoard();
+    window.adaPlaceText(50, 80, 'Hi! I am Prof. Ada!', 32, '#fff');
+    window.adaPlaceText(50, 130, 'Today we learn Module ' + adaState.moduleId, 22, '#06b6d4');
+  };
+  window.closeAdaBoard = function(){
+    document.getElementById('adaBoardOverlay').style.display = 'none';
+    if (window.speechSynthesis) speechSynthesis.cancel();
+  };
+  window.adaClearBoard = function(){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+  };
+  window.adaPlaceText = function(x, y, text, size, color){
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y);
+    t.setAttribute('font-size', size || 22);
+    t.setAttribute('fill', color || '#e6edf3');
+    t.setAttribute('class', 'ada-text');
+    t.textContent = text;
+    svg.appendChild(t);
+    return t;
+  };
+  window.adaPlaceCode = function(x, y, code, size){
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y);
+    t.setAttribute('font-size', size || 20);
+    t.setAttribute('fill', '#06b6d4');
+    t.setAttribute('class', 'ada-code');
+    t.setAttribute('font-family', 'monospace');
+    t.textContent = code;
+    svg.appendChild(t);
+    return t;
+  };
+  window.adaCreateSVG = function(type, x, y, w, h, label){
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    if (type === 'box') {
+      var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w || 180); r.setAttribute('height', h || 80);
+      r.setAttribute('rx', 12); r.setAttribute('class', 'ada-box');
+      g.appendChild(r);
+    }
+    if (type === 'arrow') {
+      var l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', x); l.setAttribute('y1', y); l.setAttribute('x2', (x + (w || 120))); l.setAttribute('y2', y);
+      l.setAttribute('class', 'ada-arrow'); l.setAttribute('marker-end', 'url(#adaArrow)');
+      g.appendChild(l);
+    }
+    if (type === 'circle') {
+      var ci = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ci.setAttribute('cx', x); ci.setAttribute('cy', y); ci.setAttribute('r', w || 40);
+      ci.setAttribute('class', 'ada-box');
+      g.appendChild(ci);
+    }
+    if (label) {
+      var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', x + 10); t.setAttribute('y', y + 30); t.setAttribute('fill', '#fff'); t.setAttribute('font-size', 18); t.setAttribute('class', 'ada-text');
+      t.textContent = label;
+      g.appendChild(t);
+    }
+    svg.appendChild(g);
+    return g;
+  };
+  window.adaSpeak = function(text, cb){
+    if (!window.speechSynthesis) { if (cb) cb(); return; }
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.95;
+    u.onend = function(){ if (cb) cb(); };
+    speechSynthesis.speak(u);
+  };
+  var playBtn = document.getElementById('adaPlayBtn');
+  if (playBtn) playBtn.onclick = function(){ if (window.adaTeachModule) window.adaTeachModule(adaState.moduleId); };
+  var sendBtn = document.getElementById('adaSendBtn');
+  if (sendBtn) sendBtn.onclick = function(){
+    var inp = document.getElementById('adaBoardInput');
+    var q = inp.value.trim(); if (!q) return;
+    window.adaPlaceText(50, 500, 'You: ' + q, 18, '#a78bfa');
+    inp.value = '';
+    if (window.adaAnswerQuestion) window.adaAnswerQuestion(q);
+  };
+})();
+/* ==================== ADA CHALKBOARD - PART 2: LAPTOP + CODE + TRIES + TEST + TEACH ==================== */
+(function(){
+  var svg = null;
+  function getSvg(){ if (!svg) svg = document.getElementById('adaBoardSvg'); return svg; }
+  window.adaShowLaptop = function(x, y, codeLines, output){
+    var s = getSvg(); if (!s) return;
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    var screen = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    screen.setAttribute('x', x); screen.setAttribute('y', y); screen.setAttribute('width', 420); screen.setAttribute('height', 260);
+    screen.setAttribute('rx', 12); screen.setAttribute('class', 'ada-laptop');
+    g.appendChild(screen);
+    var base = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    base.setAttribute('x', x - 20); base.setAttribute('y', y + 260); base.setAttribute('width', 460); base.setAttribute('height', 16);
+    base.setAttribute('rx', 6); base.setAttribute('fill', '#fff');
+    g.appendChild(base);
+    var yy = y + 40;
+    (codeLines || []).forEach(function(line){
+      var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', x + 20); t.setAttribute('y', yy); t.setAttribute('fill', '#06b6d4'); t.setAttribute('font-size', 18); t.setAttribute('font-family', 'monospace');
+      t.textContent = line;
+      g.appendChild(t); yy += 28;
+    });
+    if (output) {
+      var o = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      o.setAttribute('x', x + 20); o.setAttribute('y', yy + 10); o.setAttribute('fill', '#22c55e'); o.setAttribute('font-size', 18); o.setAttribute('font-family', 'monospace');
+      o.textContent = '> ' + output;
+      g.appendChild(o);
+    }
+    s.appendChild(g);
+    return g;
+  };
+  window.adaShowCode = function(lines){
+    var s = getSvg(); if (!s) return;
+    window.adaClearBoard();
+    window.adaPlaceText(50, 60, 'Prof. Ada shows you the code:', 24, '#fff');
+    var yy = 110;
+    (lines || []).forEach(function(line, idx){
+      window.adaPlaceCode(70, yy, (idx + 1) + '. ' + line, 20);
+      yy += 36;
+    });
+    return yy;
+  };
+  window.adaGiveTry = function(question, correctAnswer, onPass){
+    var s = getSvg();
+    window.adaState.triesLeft = 3;
+    window.adaState.currentAnswer = correctAnswer;
+    window.adaState.onPass = onPass;
+    var badge = document.getElementById('adaTryBadge');
+    if (badge) { badge.style.display = 'block'; badge.textContent = 'Tries left: 3 - Your turn!'; }
+    window.adaPlaceText(50, 500, 'YOUR TRY: ' + question, 22, '#fbbf24');
+    window.adaPlaceText(50, 540, 'Type your answer in the box below. You have 3 tries!', 16, '#fff');
+    window.adaSpeak('Your turn! ' + question + '. You have 3 tries.');
+  };
+  window.adaCheckTry = function(userAnswer){
+    var correct = String(window.adaState.currentAnswer || '').trim().toLowerCase();
+    var got = String(userAnswer || '').trim().toLowerCase();
+    var badge = document.getElementById('adaTryBadge');
+    if (got === correct) {
+      if (badge) { badge.textContent = 'Correct! Well done!'; badge.style.background = '#22c55e'; }
+      window.adaPlaceText(50, 570, 'Correct! Well done! Ada is proud of you!', 20, '#22c55e');
+      window.adaSpeak('Correct! Well done! Ada is so proud of you!');
+      if (window.adaState.onPass) window.adaState.onPass();
+      return true;
+    }
+    window.adaState.triesLeft--;
+    if (badge) badge.textContent = 'Tries left: ' + window.adaState.triesLeft;
+    if (window.adaState.triesLeft <= 0) {
+      window.adaPlaceText(50, 570, 'No worries! Answer was: ' + window.adaState.currentAnswer, 18, '#f87171');
+      window.adaSpeak('No worries! The answer was ' + window.adaState.currentAnswer + '. Let us try again together.');
+      if (badge) badge.textContent = 'Ada showed you the answer';
+      return false;
+    }
+    window.adaPlaceText(50, 570, 'Close! Try again. Tries left: ' + window.adaState.triesLeft, 18, '#fbbf24');
+    window.adaSpeak('Close! Try again. You have ' + window.adaState.triesLeft + ' tries left.');
+    return false;
+  };
+  window.adaTestStudent = function(moduleId){
+    var quizzes = {
+      1: { q: 'What does print() do?', a: 'prints', opts: ['prints', 'deletes', 'hides'] },
+      2: { q: 'What is a variable?', a: 'box', opts: ['box', 'dog', 'car'] },
+      3: { q: 'What does upper() do?', a: 'uppercase', opts: ['uppercase', 'lowercase', 'delete'] },
+      4: { q: 'What does if do?', a: 'decision', opts: ['decision', 'loop', 'sleep'] },
+      5: { q: 'What does a loop do?', a: 'repeat', opts: ['repeat', 'stop', 'hide'] }
+    };
+    var quiz = quizzes[moduleId] || quizzes[1];
+    window.adaClearBoard();
+    window.adaPlaceText(50, 80, 'Ada Quiz - Module ' + moduleId, 28, '#fff');
+    window.adaPlaceText(50, 130, quiz.q, 22, '#06b6d4');
+    var yy = 180;
+    quiz.opts.forEach(function(opt, i){
+      window.adaPlaceText(70, yy, (i + 1) + '. ' + opt, 20, '#fff');
+      yy += 40;
+    });
+    window.adaPlaceText(50, 340, 'Type 1, 2 or 3 in the box below!', 16, '#fbbf24');
+    window.adaState.currentAnswer = quiz.a;
+    window.adaState.triesLeft = 3;
+    window.adaSpeak('Quiz time! ' + quiz.q);
+  };
+  window.adaAnswerQuestion = function(q){
+    var low = (q || '').toLowerCase();
+    if (low.indexOf('print') !== -1) { window.adaPlaceText(50, 540, 'Ada: print() shows text on screen.', 18, '#fff'); window.adaSpeak('print shows text on screen.'); return; }
+    if (low.indexOf('variable') !== -1) { window.adaPlaceText(50, 540, 'Ada: A variable is a box with a name.', 18, '#fff'); window.adaSpeak('A variable is a box with a name.'); return; }
+    window.adaPlaceText(50, 540, 'Ada: Good question! Let us learn it together step by step.', 18, '#fff');
+    window.adaSpeak('Good question! Let us learn it together step by step.');
+  };
+  window.adaTeachModule = function(moduleId){
+    var lessons = {
+      1: { title: 'What is Python? + Your First Code', code: ["print('Hello ObliXel!')"], output: 'Hello ObliXel!', explain: 'Python is like talking to your computer in simple English. print shows words on screen.' },
+      2: { title: 'Variables', code: ["name = 'Joe'", "print(name)"], output: 'Joe', explain: 'A variable is a box. name is the box, Joe is inside.' },
+      3: { title: 'Numbers & Strings', code: ["print(2 + 3)", "print('Hi ' * 3)"], output: '5 Hi Hi Hi', explain: 'Numbers do maths. Strings are text. You can repeat them.' },
+      4: { title: 'If / Else', code: ["age = 18", "if age >= 18:", "    print('You can vote!')"], output: 'You can vote!', explain: 'If is a decision. If true, do this. Else, do that.' },
+      5: { title: 'Loops', code: ["for i in range(1, 6):", "    print(i)"], output: '1 2 3 4 5', explain: 'A loop repeats. No need to type 100 times.' }
+    };
+    var lesson = lessons[moduleId] || lessons[1];
+    window.adaClearBoard();
+    window.adaPlaceText(50, 60, 'Module ' + moduleId + ': ' + lesson.title, 26, '#fff');
+    window.adaPlaceText(50, 100, lesson.explain, 18, '#a78bfa');
+    window.adaShowLaptop(50, 140, lesson.code, lesson.output);
+    window.adaCreateSVG('box', 550, 160, 180, 80, 'variable');
+    window.adaCreateSVG('arrow', 550, 260, 120, 0, '');
+    window.adaPlaceText(550, 300, 'Ada draws it', 16, '#fff');
+    window.adaSpeak(lesson.explain + '. Look at the laptop. This is the code. This is what it prints.');
+    setTimeout(function(){
+      window.adaGiveTry('What will print(' + lesson.code[0] + ') show?', lesson.output, function(){
+        window.adaPlaceText(50, 480, 'You learnt Module ' + moduleId + '! Now open Notes!', 20, '#22c55e');
+        if (window.localStorage) { try { localStorage.setItem('adaLearnt_pyt_' + moduleId, 'yes'); } catch(e){} }
+      });
+    }, 1500);
+  };
+  var inp = document.getElementById('adaBoardInput');
+  if (inp) {
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') {
+        var v = inp.value.trim(); if (!v) return;
+        if (window.adaState && window.adaState.currentAnswer && window.adaState.triesLeft > 0 && v.length < 30) {
+          window.adaCheckTry(v);
+        } else if (window.adaAnswerQuestion) { window.adaAnswerQuestion(v); }
+        inp.value = '';
+      }
+    });
+  }
+  window.openAdaBoard = window.openAdaBoard || function(m){ if (document.getElementById('adaBoardOverlay')) document.getElementById('adaBoardOverlay').style.display = 'flex'; };
+  var oldOpen = window.openAITeacherChat;
+  window.openAITeacherChat = function(courseId){
+    if (courseId === 'pyt' || courseId === 'PYT') {
+      var mod = 1;
+      try { var u = new URLSearchParams(window.location.search); if (u.get('module')) mod = parseInt(u.get('module')); } catch(e){}
+      window.openAdaBoard(mod);
+      setTimeout(function(){ if (window.adaTeachModule) window.adaTeachModule(mod); }, 300);
+      return;
+    }
+    if (oldOpen) oldOpen(courseId);
+  };
+})();
