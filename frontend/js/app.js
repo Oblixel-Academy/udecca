@@ -5696,6 +5696,19 @@ async function renderModulePage(courseId, moduleId) {
           </ul>
         </div>` : ''}
 
+        <!-- Learn from Tutor Ada - SAME Carlos code -->
+        <div class="mb-6">
+          <button class="open-lesson-btn" onclick="window.openAITeacherChat('pyt')">
+            <div class="left">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop" style="width:44px;height:44px;border-radius:12px;object-fit:cover;" alt="Prof. Ada" />
+              <div class="label">
+                <span class="title">Learn from our Tutor</span>
+                <span class="subtitle">Prof. Ada - Python Teacher - Click to learn</span>
+              </div>
+            </div>
+            <span class="arrow">→</span>
+          </button>
+        </div>
         <!-- Open Full Lesson Button -->
         <div class="mb-6">
           <button class="open-lesson-btn" onclick="window.openLessonDrawer('${courseId}', ${moduleId})">
