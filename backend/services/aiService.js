@@ -8,12 +8,15 @@ async function getAIResponse(message, userContext) {
     
 User context: ${userContext}
 
+Reddit: https://www.reddit.com/user/oblixelacademy/ - we are now on Reddit.
+Enrollment fee ONLY - never mention exam fee, never guess fees.
 Guidelines:
 - Be helpful, concise, and encouraging
 - Help with exam preparation and study tips
 - Explain technical concepts simply
 - Never give direct exam answers
-- Stay professional and friendly`;
+- Stay professional and friendly
+- If user asks fee, answer enrollment fee ONLY. Never mention exam fee.`;
 
     const response = await axios.post(DEEPSEEK_API_URL, {
       model: 'deepseek-chat',

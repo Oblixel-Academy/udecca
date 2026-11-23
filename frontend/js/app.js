@@ -683,7 +683,7 @@ async function sendAIMessage(message) {
     const response = await fetch(`${API_BASE_URL}/ai/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: message, history: aiChatHistory.slice(-20) })
+      body: JSON.stringify({ message: message, history: aiChatHistory.slice(-20), enrollmentFees: (typeof coursesData !== 'undefined' ? coursesData.map(function(c){ return { name: c.name || c.title, price: (c.price != null ? c.price : (c.enrollPrice != null ? c.enrollPrice : c.enrollmentFee)), modules: (c.modules ? c.modules.length : c.totalModules) }; }) : []) })
     });
     const data = await response.json();
     const aiResponse = data.response || data.message || "I'm here to help!";

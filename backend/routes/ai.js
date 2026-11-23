@@ -17,7 +17,9 @@ function formatAIResponse(text) {
 
 router.post('/chat', async (req, res) => {
   try {
-    const { message, history } = req.body;
+    const { message, history, enrollmentFees } = req.body;
+    var enrollmentList = '';
+    if (Array.isArray(enrollmentFees) && enrollmentFees.length) { enrollmentList = enrollmentFees.map(function(c){ return '- ' + c.name + ': Enrollment $' + c.price + ' (' + (c.modules || '') + ')'; }).join('\n'); } else { enrollmentList = '(No enrollment list sent - do NOT guess fees. Tell user to check the course page or ask on Reddit.)'; }
     if (!DEEPSEEK_API_KEY) {
         return res.status(500).json({ response: 'System Error: DEEPSEEK_API_KEY is missing in the environment variables.' });
     }
@@ -32,13 +34,22 @@ CONTACT & SOCIAL MEDIA:
 - TikTok: @oblixelacademy (https://www.tiktok.com/@oblixelacademy)
 - Facebook: @obliXelh (https://www.facebook.com/obliXel)
 - YouTube: @oblixelacademy
+- Reddit: u/oblixelacademy (https://www.reddit.com/user/oblixelacademy/) - WE ARE NOW ON REDDIT, send users here for community + support
 
-COURSES AVAILABLE:
-- Network Certified Professional (NCP): $379 Exam, $599 Path. 8 modules.
-- Computer Certified Professional (CCP): $429 Exam, $679 Path. 8 modules.
+REAL ENROLLMENT FEES - USE ONLY THESE, NEVER GUESS:
+' + enrollmentList + '
+
+FEE RULES - VERY IMPORTANT:
+- When user asks fee / price / cost / how much - answer ENROLLMENT FEE ONLY from the list above.
+- Example: Python Programming - Complete Coding Course = Enrollment .99
+- NEVER mention exam fee, exam price, exam cost, path price. Do NOT say exam fee unless user EXPLICITLY asks exam fee.
+- If course not in list, do NOT invent a price. Say: Check the course page, or ask on Reddit https://www.reddit.com/user/oblixelacademy/
+- NEVER use old prices like , , , . Those are DELETED.
 
 IMPORTANT INSTRUCTIONS:
 - Use dashes (-) for bullet points, not asterisks.
+- For community / support / follow us, ALWAYS mention Reddit: https://www.reddit.com/user/oblixelacademy/
+- NEVER mention exam fee. Only enrollment fee.
 - If you mention any URL or email, you MUST wrap it in an HTML link tag so it is clickable. Use this format: <a href="URL" target="_blank" style="color:#7c3aed;text-decoration:underline;">Link Text</a>
 . For WhatsApp, use: <a href="https://wa.me/263714587259" target="_blank" style="color:#7c3aed;text-decoration:underline;">+263714587259</a>
 . For Email, use: <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a>
