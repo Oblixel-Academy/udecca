@@ -4346,3 +4346,18 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
     width: 100% !important;
   }
 }
+/* __BLEED_AND_DARK_CARD_FIX__ - mobile only, no desktop change */
+@media (max-width: 768px) {
+  #app-root > div, .user-shell, .user-content, main { padding-left: 0 !important; padding-right: 0 !important; }
+  #app-root > div > *, .user-content > *, main > * { padding-left: 16px !important; padding-right: 16px !important; box-sizing: border-box !important; }
+  #app-root > div > .continue-row, #app-root > div > .rec-row, .user-content > .continue-row, .user-content > .rec-row { padding-left: 16px !important; padding-right: 16px !important; scroll-padding-left: 16px !important; scroll-padding-right: 16px !important; }
+  .continue-row > *, .rec-row > * { margin-left: 0 !important; margin-right: 0 !important; }
+  #coursesGrid { padding-left: 16px !important; padding-right: 16px !important; box-sizing: border-box !important; }
+  #coursesGrid > * { min-width: 0 !important; max-width: 100% !important; }
+  .back-to-home-btn { padding-left: 16px !important; }
+}
+body[data-theme-dark="1"] .back-to-home-btn, body[data-theme-dark="1"] a.back-to-home-btn { color: #ffffff !important; }
+body:not([data-theme-dark="1"]) .back-to-home-btn { color: #1C1D1F !important; }
+body[data-theme-dark="1"] .rc-card, body[data-theme-dark="1"] [class*="course-card"], body[data-theme-dark="1"] #coursesGrid > *, body[data-theme-dark="1"] #coursesGrid .glass, body[data-theme-dark="1"] #coursesGrid .rc-card { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.1) !important; }
+body[data-theme-dark="1"] .rc-card *, body[data-theme-dark="1"] [class*="course-card"] *, body[data-theme-dark="1"] #coursesGrid > * *, body[data-theme-dark="1"] #coursesGrid .glass * { color: #ffffff !important; }
+body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] #coursesGrid [class*="course-card"] span { color: #cbd5e1 !important; }

@@ -1032,7 +1032,7 @@ function renderPage(page) {
   window.__oblixelIsDark = (!!localStorage.getItem('auth_token') && page !== 'landing' && page !== 'login' && page !== 'register');
   if (page !== 'landing') {
     document.body.classList.remove('landing-mode');
-    if (window.__oblixelIsDark) { document.body.style.setProperty('background', '#0f172a', 'important'); document.body.style.setProperty('color', '#ffffff', 'important'); document.documentElement.style.setProperty('background', '#0f172a', 'important'); if (document.getElementById('app-root')) document.getElementById('app-root').style.setProperty('background', '#0f172a', 'important'); }
+    if (window.__oblixelIsDark) { document.body.setAttribute('data-theme-dark','1'); document.body.style.setProperty('background', '#0f172a', 'important'); document.body.style.setProperty('color', '#ffffff', 'important'); document.documentElement.style.setProperty('background', '#0f172a', 'important'); if (document.getElementById('app-root')) document.getElementById('app-root').style.setProperty('background', '#0f172a', 'important'); }
     
     
     document.documentElement.style.setProperty('background', '#FFFFFF', 'important');
