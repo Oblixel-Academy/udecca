@@ -12456,7 +12456,7 @@ if (!window.__courseFilterDelegated) {
 /* __AUTH_CARD_VISIBLE__ - card pops from background */
 (function(){
   var s = document.createElement('style');
-  s.textContent = '.auth-wrap{background:#E8ECF1 !important;padding:16px !important;min-height:100vh !important;box-sizing:border-box !important;}.auth-card{background:#ffffff !important;border:none !important;border-radius:24px !important;box-shadow:0 24px 60px rgba(15,23,42,0.22),0 8px 20px rgba(15,23,42,0.12) !important;margin:16px auto !important;max-width:420px !important;width:calc(100% - 32px) !important;padding:28px 20px !important;box-sizing:border-box !important;}';
+  s.textContent = '.auth-wrap{background:#DDE3EB !important;padding:24px 16px !important;min-height:100vh !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;}.auth-card{background:#ffffff !important;border:none !important;border-radius:28px !important;box-shadow:0 32px 70px rgba(15,23,42,0.30),0 12px 28px rgba(15,23,42,0.18),0 0 0 1px rgba(255,255,255,0.8) inset !important;margin:0 auto !important;max-width:380px !important;width:100% !important;padding:24px 20px 20px !important;box-sizing:border-box !important;}';
   document.head.appendChild(s);
 })();
 
