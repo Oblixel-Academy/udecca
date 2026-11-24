@@ -4511,32 +4511,23 @@ async function renderCourseDashboard(courseId) {
       const isBookmarked = status.bookmarked;
       const score = status.quizScore;
 
-      const complexityColor =
-        m.complexity === 'Beginner' ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30' :
-        m.complexity === 'Intermediate' ? 'text-amber-400 bg-amber-400/10 border-amber-400/30' :
-        m.complexity === 'Advanced' ? 'text-red-400 bg-red-400/10 border-red-400/30' :
-        'text-purple-400 bg-purple-400/10 border-purple-400/30';
 
       const iconState = isCompleted ? 'fa-circle-check text-emerald-400' :
                         isUnlocked ? 'fa-circle-play text-cyan-400' :
                         'fa-lock text-gray-500';
 
-      const borderStyle = isCompleted ? 'border-l-4 border-emerald-500/60' :
-                          isUnlocked ? 'border-l-4 border-cyan-500/60' :
-                          'border-l-4 border-gray-700 opacity-60';
 
       const clickable = isUnlocked ? `onclick="window.renderModulePage('${courseId}', ${m.moduleId})"` : '';
       const cursor = isUnlocked ? 'cursor-pointer hover:scale-[1.02]' : 'cursor-not-allowed';
 
       return `
-        <div class="glass rounded-2xl p-4 ${borderStyle} ${cursor} transition-all duration-200 relative overflow-hidden group" data-module="${m.moduleId}" data-status="${isCompleted ? 'done' : isUnlocked ? 'todo' : 'locked'}" data-bookmarked="${isBookmarked}" ${clickable}>
+        <div class="glass rounded-2xl p-5 min-h- flex flex-col justify-between ${cursor} transition-all duration-200 relative overflow-hidden group" data-module="${m.moduleId}" data-status="${isCompleted ? 'done' : isUnlocked ? 'todo' : 'locked'}" data-bookmarked="${isBookmarked}" ${clickable}>
           ${isBookmarked ? '<i class="fa-solid fa-bookmark absolute top-3 right-3 text-amber-400 text-xs"></i>' : ''}
           <div class="flex items-start gap-3">
             <i class="fa-solid ${iconState} text-xl mt-0.5"></i>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="text-xs text-gray-400 font-mono">M${m.moduleId}</span>
-                <span class="text-xs px-2 py-0.5 rounded-full border ${complexityColor}">${m.complexity || 'Beginner'}</span>
               </div>
               <h4 class="font-bold text-sm leading-tight mb-1">${escapeHtml(m.name)}</h4>
               <div class="flex items-center gap-3 text-xs text-gray-400 mt-2 flex-wrap">
@@ -4624,7 +4615,7 @@ async function renderCourseDashboard(courseId) {
               </div>
             </div>
             <div class="space-y-3" id="moduleListContainer">
-              ${moduleCardsHtml}
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">${moduleCardsHtml}</div>
             </div>
 
             <!-- __renderExamCard call -->
@@ -5665,7 +5656,6 @@ async function renderModulePage(courseId, moduleId) {
           <div class="lesson-hero-content">
             <div class="lesson-hero-badges">
               <span class="lesson-badge">Module ${m.moduleId} of ${currentModuleProgress?.totalModules || 15}</span>
-              <span class="lesson-badge">${m.complexity || 'Beginner'}</span>
               <span class="lesson-badge time">⏱ ${readingMin} min read</span>
               
             </div>
