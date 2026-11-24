@@ -3158,7 +3158,7 @@ body.landing-mode #aiChatModal .ai-chat-container {
 
 /* Ensure padding from edges � don't bleed on mobile */
 #aiChatModal {
-  padding: 16px !important;
+  padding: 24px !important;
 }
 
 #aiChatModal .ai-chat-container {
@@ -3988,7 +3988,7 @@ body:not(.landing-mode) #app-root {
   }
   .cat-tile {
     min-height: 160px !important;
-    padding: 16px !important;
+    padding: 24px !important;
     display: flex !important;
     flex-direction: column !important;
   }
@@ -4105,7 +4105,7 @@ body.landing-mode footer .flex-wrap a:hover i {
   }
   .cat-tile {
     min-height: 160px !important;
-    padding: 16px !important;
+    padding: 24px !important;
     display: flex !important;
     flex-direction: column !important;
   }
@@ -4166,14 +4166,14 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
 /* Mobile View - Make it look like an app card */
 @media (max-width: 640px) {
   .auth-wrap {
-    padding: 16px !important;
-    align-items: flex-start !important; /* Push to top on small screens */
+    padding: 24px !important;
+    align-items: center !important;
   }
   
   .auth-card {
     padding: 24px !important;
     border-radius: 20px !important;
-    margin-top: 40px !important; /* Space below navbar */
+    margin-top: 0 !important;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
   }
 }
@@ -4233,7 +4233,7 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
   /* Darker background so the white card pops */
   .auth-wrap {
     background: #F3F4F6 !important;
-    padding: 16px !important;
+    padding: 24px !important;
     min-height: calc(100vh - 80px) !important; /* Account for navbar */
   }
   
