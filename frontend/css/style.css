@@ -4378,3 +4378,31 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   .max-w-7xl{ padding-left:16px !important; padding-right:16px !important; }
   .glass{ margin-left:0 !important; margin-right:0 !important; max-width:100% !important; box-sizing:border-box !important; }
 }
+
+/* === NO BLEED - WHOLE COURSE - NO CARD TOUCHES EDGE === */
+@media (max-width:768px){
+  /* Page wrappers - 16px breathing */
+  #root, #app, main, .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl{
+    padding-left:16px !important; padding-right:16px !important;
+    box-sizing:border-box !important; overflow-x:hidden !important;
+  }
+  /* EVERY card - glass, lesson hero, exam, video, module squares */
+  .glass, .lesson-hero, .lesson-drawer, .lesson-progress-bar,
+  .open-lesson-btn, .video-card, .module-card, [data-module]{
+    margin-left:0 !important; margin-right:0 !important;
+    max-width:100% !important; box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  /* Images / videos inside cards never overflow */
+  .glass img, .glass video, .glass iframe, .lesson-hero img{
+    max-width:100% !important; height:auto !important; object-fit:cover;
+  }
+  /* 2-col module squares - fit with 16px page padding, 12px gap */
+  div[style*="grid-template-columns:1fr 1fr"]{
+    gap:12px !important; width:100% !important; box-sizing:border-box !important;
+  }
+  /* Bottom pills row - already side by side, keep 16px */
+  div[style*="margin-bottom:110px"]{
+    padding-left:0 !important; padding-right:0 !important; width:100% !important;
+  }
+}
