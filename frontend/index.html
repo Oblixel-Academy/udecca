@@ -160,7 +160,7 @@
         document.documentElement.style.setProperty('color', '#1C1D1F', 'important');
         document.documentElement.setAttribute('data-theme', 'light');
         document.addEventListener('DOMContentLoaded', function() {
-          document.body.style.setProperty('background', '#FFFFFF', 'important');
+          if(!localStorage.getItem('auth_token')){document.body.style.setProperty('background', '#FFFFFF', 'important');}else{document.body.style.setProperty('background', '#0f172a', 'important');}
           document.body.style.setProperty('color', '#1C1D1F', 'important');
         }, { once: true });
       } catch (e) {}
@@ -183,7 +183,7 @@
   </style>
 <style>/* no-dark-flash - Udemy style white loading */ html,body,#app-root { background: #FFFFFF !important; color: #1C1D1F !important; } </style>
 </head>
-<body style="background:#FFFFFF;color:#1C1D1F;margin:0;">
+<body style="margin:0;">
 
 
 <!-- ==================== BACKGROUND BLURS ==================== -->

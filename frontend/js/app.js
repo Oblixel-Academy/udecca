@@ -3158,7 +3158,7 @@ async function renderDashboard() {
     
     // Filter out completed courses for "Recommended"
     const enrolledIds = enrollmentsData.map(e => e.courseId);
-    const recommended = (coursesData || []).filter(c => !enrolledIds.includes(c.id)).slice(0, 3);
+    const recommended = (coursesData || []).filter(c => !enrolledIds.includes(c.id)).slice(0, 10);
 
     var skel = document.getElementById('initialSkeleton');
     if (skel) skel.remove();
@@ -3178,46 +3178,27 @@ async function renderDashboard() {
     h += '</div>';
     h += '</div>';
 
-    // --- CONTINUE LEARNING (HERO BANNER) ---
+        // --- CONTINUE LEARNING - ALL COURSES YOU ARE DOING - GO RIGHT ON MOBILE ---
     if (enrollmentsData.length > 0) {
-      // Get the most recent enrollment
-      const active = enrollmentsData[0]; 
-      const courseInfo = (coursesData || []).find(c => c.id === active.courseId) || {};
-      const pct = active.progress || 0;
-      const img = courseInfo.bannerImage || __courseImageMap__[active.courseId] || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600&q=80&fit=crop';
-
-      h += '<div style="margin-bottom:40px;">';
+      h += '<div style="margin-bottom:32px;">';
       h += '<h2 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:16px;">Continue Learning</h2>';
-      
-      // The Banner Card
-      h += '<div onclick="window.renderCourseDashboard(\'' + active.courseId + '\')" class="continue-banner" style="position:relative;border-radius:24px;overflow:hidden;cursor:pointer;display:flex;align-items:stretch;min-height:220px;border:1px solid rgba(255,255,255,0.1);background:#0f172a;transition:transform 0.2s;" onmouseover="this.style.transform=\'translateY(-4px)\'" onmouseout="this.style.transform=\'translateY(0)\'">';
-      
-      // Left Image
-      h += '<div style="width:40%;background-image:url(' + String.fromCharCode(39) + img + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-      h += '<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(15,23,42,1));"></div>';
-      h += '</div>';
-      
-      // Right Content
-      h += '<div style="flex:1;padding:32px;display:flex;flex-direction:column;justify-content:center;">';
-      h += '<div style="font-size:12px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:8px;">' + (courseInfo.category || 'Course') + '</div>';
-      h += '<div style="font-size:24px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:16px;">' + (active.courseName || courseInfo.name || 'Course') + '</div>';
-      
-      // Progress Bar
-      h += '<div style="display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;font-weight:600;margin-bottom:8px;">';
-      h += '<span>' + (active.moduleProgress?.completedCount || 0) + ' / ' + (active.moduleProgress?.totalModules || 8) + ' modules complete</span>';
-      h += '<span style="color:#a855f7;">' + pct + '%</span>';
-      h += '</div>';
-      h += '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-bottom:24px;">';
-      h += '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:4px;"></div>';
-      h += '</div>';
-      
-      // Button
-      h += '<div><button style="padding:12px 24px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning →</button></div>';
-      
-      h += '</div></div></div>';
-    }
-
-    // --- RECOMMENDED FOR YOU ---
+      h += '<div class="continue-row" style="display:flex;overflow-x:auto;gap:16px;padding-bottom:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;">';
+      enrollmentsData.forEach(function(active){
+        var courseInfo = (coursesData || []).find(function(c){ return c.id === active.courseId; }) || {};
+        var pct2 = active.progress || 0;
+        var img2 = courseInfo.bannerImage || __courseImageMap__[active.courseId] || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80&fit=crop';
+        h += '<div onclick="window.renderCourseDashboard(\'' + active.courseId + '\')" style="min-width:300px;max-width:300px;flex-shrink:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:#0f172a;">';
+        h += '<div style="height:170px;background-image:url(' + String.fromCharCode(39) + img2 + String.fromCharCode(39) + ');background-size:cover;background-position:center;"></div>';
+        h += '<div style="padding:20px;">';
+        h += '<div style="font-size:12px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:8px;">' + (courseInfo.category || 'Course') + '</div>';
+        h += '<div style="font-size:18px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:12px;">' + (active.courseName || courseInfo.name || 'Course') + '</div>';
+        h += '<div style="display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;font-weight:600;margin-bottom:8px;"><span>' + (active.moduleProgress?.completedCount || 0) + ' / ' + (active.moduleProgress?.totalModules || 15) + ' modules complete</span><span style="color:#a855f7;">' + pct2 + '%</span></div>';
+        h += '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-bottom:16px;"><div style="height:100%;width:' + pct2 + '%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:4px;"></div></div>';
+        h += '<button style="padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning →</button>';
+        h += '</div></div>';
+      });
+      h += '</div></div>';
+    }// --- RECOMMENDED FOR YOU ---
     if (recommended.length > 0) {
       h += '<div style="margin-bottom:40px;">';
       h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">';
@@ -12191,15 +12172,15 @@ if (!window.__courseFilterDelegated) {
     .rc-card img{max-width:100%;height:auto}
     @media (max-width: 768px){
       /* Dashboard outer padding - no touch corners */
-      #app-root > div{padding-left:16px !important;padding-right:16px !important}
+      #app-root > div{padding-left:0 !important;padding-right:0 !important}
       /* Continue Learning: stack vertically */
-      .continue-banner{flex-direction:column !important;min-height:0 !important}
+      .continue-row{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:16px !important;padding-bottom:12px !important;scroll-snap-type:x mandatory !important}
       .continue-banner > div:first-child{width:100% !important;height:180px !important;min-height:180px !important}
       .continue-banner > div:last-child{padding:20px !important}
       .continue-banner > div:last-child > div:nth-child(2){font-size:20px !important}
-      /* Recommended: NO horizontal bleed - clean vertical stack */
-      .rec-row{display:grid !important;grid-template-columns:1fr !important;gap:16px !important;overflow:visible !important;padding:0 !important}
-      .rec-card-wrap{min-width:0 !important;max-width:100% !important;width:100% !important;flex-shrink:1 !important}
+      /* Recommended: HORIZONTAL on mobile - swipe right */
+      .rec-row{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:16px !important;padding-bottom:12px !important;scroll-snap-type:x mandatory !important;-webkit-overflow-scrolling:touch !important}
+      .rec-card-wrap{min-width:280px !important;max-width:280px !important;flex-shrink:0 !important;scroll-snap-align:start !important}
       /* Courses grid on mobile */
       #coursesGrid{grid-template-columns:1fr !important;gap:16px !important}
       /* Achievements grid: 2 cols not squished */
@@ -12827,4 +12808,35 @@ document.addEventListener('click', function(e){
     }
     if (oldOpen) oldOpen(courseId);
   };
+})();
+
+/* __OBLIXEL_THEME__ - white only Home See More, dark once logged in */
+(function(){
+  window.__oblixelTheme = function(view, cameFrom){
+    var logged = !!localStorage.getItem('auth_token');
+    var body = document.body;
+    body.classList.remove('landing-mode');
+    body.style.removeProperty('background');
+    body.style.removeProperty('color');
+    if (!logged) { body.classList.add('landing-mode'); body.style.setProperty('background','#FFFFFF','important'); return; }
+    if (view === 'courses' && cameFrom === 'home-see-more') { body.classList.add('landing-mode'); body.style.setProperty('background','#FFFFFF','important'); return; }
+    body.style.setProperty('background','#0f172a','important');
+    body.style.setProperty('color','#ffffff','important');
+    var root = document.getElementById('app-root');
+    if (root) root.style.background = '#0f172a';
+  };
+  var oldRender = window.renderPage;
+  window.renderPage = function(view){
+    var from = window.__lastCoursesFrom || '';
+    if (view === 'courses' && from !== 'home-see-more') window.__oblixelTheme('courses','courses-tab');
+    if (view === 'dashboard' || view === 'home') window.__oblixelTheme(view,'');
+    if (oldRender) return oldRender.apply(this, arguments);
+  };
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('a,button');
+    if (!t) return;
+    var txt = (t.textContent || '').trim();
+    if (txt.indexOf('See all') !== -1 || txt.indexOf('See More') !== -1) window.__lastCoursesFrom = 'home-see-more';
+    if (t.textContent && t.textContent.trim() === 'Courses') window.__lastCoursesFrom = 'courses-tab';
+  }, true);
 })();
