@@ -4372,3 +4372,9 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   /* Bottom nav safe area */
   nav, .bottom-nav, #bottomNav{ padding-bottom: env(safe-area-inset-bottom) !important; }
 }
+
+/* === SIDE BY SIDE PILLS + CARDS FIT === */
+@media (max-width:768px){
+  .max-w-7xl{ padding-left:16px !important; padding-right:16px !important; }
+  .glass{ margin-left:0 !important; margin-right:0 !important; max-width:100% !important; box-sizing:border-box !important; }
+}
