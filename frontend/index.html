@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#FFFFFF;">
+<html lang="en" style="background:#FFFFFF;color:#111;">
 <head>
   <meta charset="UTF-8">
   <meta charset="UTF-8" />
@@ -178,12 +178,14 @@
     /* Blur placeholder - shows instantly, sharp image fades over it */
     .hero-slide { background-color: #FFFFFF !important; }
     .hero-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); z-index: 0; }
-    .hero-slide img { opacity: 0; transition: opacity 0.6s ease; }
+    .hero-slide img { opacity: 1; transition: opacity 0.3s ease; }
     .hero-slide img.loaded { opacity: 1; }
   </style>
 <style>html,body,#app-root { background: #FFFFFF; } body[data-theme-dark='1'], body[data-theme-dark='1'] #app-root { background: #0f172a !important; }</style>
+<meta name="theme-color" content="#FFFFFF" />
+<style>#oblixel-splash{position:fixed;inset:0;z-index:99999;background:#F8F9FA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;} #oblixel-splash .o-logo{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,#8B5CF6,#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:64px;font-weight:900;font-family:inherit;} #oblixel-splash p{position:absolute;bottom:28px;left:16px;right:16px;text-align:center;font-size:15px;color:#111;font-family:inherit;margin:0;}</style>
 </head>
-<body style="margin:0;">
+<body style="margin:0;background:#FFFFFF;"><div id="oblixel-splash"><div class="o-logo">O</div><p>obliXel Academy | Professional Certification Platform | 25+ Certifications</p></div>
 
 
 <!-- ==================== BACKGROUND BLURS ==================== -->
@@ -558,5 +560,6 @@
   </div>
 </div>
 <!-- ==================== END FORGOT PASSWORD MODAL ==================== -->
+<script>window.__hideSplash = function(){ var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; }; document.addEventListener("DOMContentLoaded", function(){ setTimeout(window.__hideSplash, 2500); });</script>
 </body>
 </html>
