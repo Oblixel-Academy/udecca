@@ -560,6 +560,7 @@
   </div>
 </div>
 <!-- ==================== END FORGOT PASSWORD MODAL ==================== -->
-<script>window.__hideSplash = function(){ var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; }; document.addEventListener("DOMContentLoaded", function(){ setTimeout(window.__hideSplash, 2500); });</script>
+<script>window.__hideSplash = function(){ if(localStorage.getItem("auth_token")) return; var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; }; document.addEventListener("DOMContentLoaded", function(){ setTimeout(window.__hideSplash, 2500); });</script>
+<script>try{ if(localStorage.getItem("auth_token")){ var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; document.body.setAttribute("data-theme-dark","1"); document.body.style.setProperty("background","#0f172a","important"); document.documentElement.style.setProperty("background","#0f172a","important"); } }catch(e){}</script>
 </body>
 </html>
