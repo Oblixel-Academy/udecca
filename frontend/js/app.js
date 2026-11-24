@@ -5757,7 +5757,7 @@ async function renderModulePage(courseId, moduleId) {
 
         <!-- Final Exam CTA (only on last module) -->
         ${m.moduleId === 15 ? `
-        <div class="glass rounded-3xl p-6 mb-6 border-2 ${prog.completed ? 'border-purple-500/50 glow' : 'border-dashed border-white/20'}">
+        <div class="glass rounded-3xl p-6 mb-6 border-2" style="margin-left:2px;margin-right:2px;" ${prog.completed ? 'border-purple-500/50 glow' : 'border-dashed border-white/20'}">
           <div class="flex items-center gap-4 flex-wrap">
             <div class="w-16 h-16 rounded-2xl ${prog.completed ? 'bg-gradient-to-r from-purple-600 to-cyan-500' : 'bg-white/10'} flex items-center justify-center flex-shrink-0">
               <i class="fa-solid fa-trophy text-2xl ${prog.completed ? 'text-white' : 'text-gray-500'}"></i>
@@ -5780,8 +5780,8 @@ async function renderModulePage(courseId, moduleId) {
           </div>
         </div>` : ''}
 
-        <!-- Nav -->
-        <div class="flex justify-between items-center gap-3 flex-wrap">
+        <!-- Nav - lifted above bottom nav on mobile -->
+        <div class="flex justify-between items-center gap-3 flex-wrap" style="margin-bottom:110px;padding:0 4px;">
           ${m.moduleId > 1 ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId - 1})" class="glass px-6 py-3 rounded-2xl font-bold text-sm">← Previous</button>` : '<span></span>'}
           <button onclick="window.leaveModule('${courseId}')" class="glass px-6 py-3 rounded-2xl font-bold text-sm">All Modules</button>
           ${m.moduleId === 15 && prog.completed

@@ -4361,3 +4361,14 @@ body:not([data-theme-dark="1"]) .back-to-home-btn { color: #1C1D1F !important; }
 body[data-theme-dark="1"] .rc-card, body[data-theme-dark="1"] [class*="course-card"], body[data-theme-dark="1"] #coursesGrid > *, body[data-theme-dark="1"] #coursesGrid .glass, body[data-theme-dark="1"] #coursesGrid .rc-card { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.1) !important; }
 body[data-theme-dark="1"] .rc-card *, body[data-theme-dark="1"] [class*="course-card"] *, body[data-theme-dark="1"] #coursesGrid > * *, body[data-theme-dark="1"] #coursesGrid .glass * { color: #ffffff !important; }
 body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] #coursesGrid [class*="course-card"] span { color: #cbd5e1 !important; }
+
+/* === MOBILE: Exam pill + cards never under bottom nav, no bleed === */
+@media (max-width:768px){
+  body{ padding-bottom:90px !important; }
+  .max-w-7xl, .max-w-6xl, .max-w-5xl{ padding-left:16px !important; padding-right:16px !important; box-sizing:border-box !important; }
+  .glass{ max-width:100% !important; box-sizing:border-box !important; margin-left:0 !important; margin-right:0 !important; }
+  /* 2-col module squares on mobile - no bleed */
+  div[style*="grid-template-columns:1fr 1fr"]{ gap:12px !important; padding-left:0 !important; padding-right:0 !important; }
+  /* Bottom nav safe area */
+  nav, .bottom-nav, #bottomNav{ padding-bottom: env(safe-area-inset-bottom) !important; }
+}
