@@ -12456,7 +12456,7 @@ if (!window.__courseFilterDelegated) {
 /* __AUTH_CARD_VISIBLE__ - card pops from background */
 (function(){
   var s = document.createElement('style');
-  s.textContent = '.auth-wrap{background:#DDE3EB !important;padding:24px 16px !important;min-height:100vh !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;}.auth-card{background:#ffffff !important;border:none !important;border-radius:28px !important;box-shadow:0 32px 70px rgba(15,23,42,0.30),0 12px 28px rgba(15,23,42,0.18),0 0 0 1px rgba(255,255,255,0.8) inset !important;margin:0 auto !important;max-width:380px !important;width:100% !important;padding:24px 20px 20px !important;box-sizing:border-box !important;}';
+  s.textContent = '.auth-wrap{background:#C3CEDD !important;padding:32px 24px !important;min-height:100vh !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;}.auth-card{background:#ffffff !important;border:1px solid #CBD5E1 !important;border-radius:28px !important;box-shadow:0 32px 70px rgba(15,23,42,0.35),0 12px 28px rgba(15,23,42,0.22) !important;margin:0 auto !important;max-width:360px !important;width:calc(100% - 8px) !important;padding:24px 20px 20px !important;box-sizing:border-box !important;}';
   document.head.appendChild(s);
 })();
 
