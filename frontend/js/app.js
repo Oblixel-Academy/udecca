@@ -12456,7 +12456,7 @@ if (!window.__courseFilterDelegated) {
 /* __AUTH_CARD_VISIBLE__ - card pops from background */
 (function(){
   var s = document.createElement('style');
-  s.textContent = '.auth-wrap{background:#e2e8f0 !important;}.auth-card{background:#ffffff !important;border:2.5px solid #94a3b8 !important;box-shadow:0 30px 80px rgba(15,23,42,0.28),0 10px 25px rgba(15,23,42,0.18) !important;border-radius:24px !important;}';
+  s.textContent = '.auth-wrap{background:#E8ECF1 !important;padding:16px !important;min-height:100vh !important;box-sizing:border-box !important;}.auth-card{background:#ffffff !important;border:none !important;border-radius:24px !important;box-shadow:0 24px 60px rgba(15,23,42,0.22),0 8px 20px rgba(15,23,42,0.12) !important;margin:16px auto !important;max-width:420px !important;width:calc(100% - 32px) !important;padding:28px 20px !important;box-sizing:border-box !important;}';
   document.head.appendChild(s);
 })();
 
