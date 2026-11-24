@@ -1013,6 +1013,8 @@ window.filterLibraryBooks = function() {
 
 window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
+  if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
+  if (page === 'library') { window.__allowLeaveLibrary = false; }
   // __noLandingFlashGuard__ - NEVER show landing if logged in
   if (page === 'landing' && localStorage.getItem('auth_token')) {
     if (typeof currentUser !== 'undefined' && currentUser) { page = 'dashboard'; }
@@ -10085,7 +10087,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   var mlb = document.getElementById('mobileLogoutBtn');
   if (mlb) mlb.addEventListener('click', function() { logout(); if (mm) mm.classList.add('hidden'); });
   var logo = document.getElementById('navbarLogo');
-  if (logo) logo.addEventListener('click', function() { renderPage(currentUser ? 'dashboard' : 'landing'); });
+  if (logo) logo.addEventListener('click', function() { window.__allowLeaveLibrary=true;renderPage(currentUser ? 'dashboard' : 'landing'); });
   document.querySelectorAll('[data-nav]').forEach(function(btn) { btn.addEventListener('click', function(e) { e.preventDefault(); renderPage(btn.dataset.nav); if (mm) mm.classList.add('hidden'); }); });
   
   // AI Widget buttons
@@ -11318,7 +11320,7 @@ if (currentUser && !window._userLibraryPurchases) {
   
   // BACK BUTTON
   h += '<div style="margin-bottom:24px;">';
-  h += '<a onclick="window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
+  h += '<a onclick="window.__allowLeaveLibrary=true;window.window.__allowLeaveLibrary=true;renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
   h += '</div>';
 
   // HEADER
