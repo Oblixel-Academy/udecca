@@ -1015,6 +1015,8 @@ window.renderLibraryPage = renderLibraryPage;
 function renderPage(page) {
   if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
   if (page === 'library') { window.__allowLeaveLibrary = false; }
+  if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
+  if (page === 'library') { window.__allowLeaveLibrary = false; }
   // __noLandingFlashGuard__ - NEVER show landing if logged in
   if (page === 'landing' && localStorage.getItem('auth_token')) {
     if (typeof currentUser !== 'undefined' && currentUser) { page = 'dashboard'; }
@@ -2572,6 +2574,7 @@ window.openBookCheckout = function(bookId, priceTag) {
 
 
 function renderLandingPage() {
+  if (window.location.pathname === '/library' && !window.__allowLeaveLibrary) { if (typeof renderPage === 'function') { renderPage('library'); } return; }
   // __noLandingFlashGuard2__
   if (localStorage.getItem('auth_token')) { if (typeof renderPage === 'function') { renderPage('dashboard'); } return; }
   document.body.classList.add('landing-mode');
