@@ -94,6 +94,10 @@ app.get('/payments', (req, res) => {
   res.sendFile(path.join(frontendPath, 'payments.html'));
 });
 
+app.get('/general-complete', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'general-complete.html'));
+});
+
 // ==================== COURSE SHARE LINKS ====================
 // The main /course/:slug route serves the SPA — frontend handles deeplink
 app.get('/course/:slug', (req, res) => {
@@ -111,7 +115,7 @@ app.get('/:shortId([a-z0-9\-]{2,20})', async (req, res, next) => {
   const shortId = req.params.shortId;
 
   // Hard-block everything that has a subpath or is a known static file
-  const reserved = ['api', 'verify', 'payment-complete', 'payments', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'manifest.json', 'library'];
+  const reserved = ['api', 'verify', 'payment-complete', 'payments', 'general-complete', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'manifest.json', 'library'];
   if (reserved.includes(shortId)) return next();
 
   // If the URL has any dot (file extension) OR additional slashes, skip

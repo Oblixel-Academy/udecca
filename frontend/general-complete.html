@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Result - Oblixel Academy</title><style>body{font-family:system-ui;background:#f3f4f6;color:#111;margin:0}button{cursor:pointer}</style></head><body><div id="root" style="max-width:520px;margin:0 auto;padding:24px 16px;text-align:center;font-family:system-ui"><h1>Checking payment...</h1><p style="color:#666">Please wait...</p></div>
+<script>
+(function(){
+  const q = new URLSearchParams(location.search);
+  const ref = q.get('reference') || '';
+  const su = q.get('short_url') || '';
+  const pr = q.get('payment_reference') || '';
+  const reason = q.get('reason') || '';
+  const label = {services:'Services',student:'Student Fees',scholarship:'Scholarship',donations:'Donations',other:'Other'};
+  let attempts = 0;
+  function money(n){ return '$' + Number(n||0).toFixed(2); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function receiptHTML(d){
+    const date = d.paidAt ? new Date(d.paidAt).toLocaleString() : new Date().toLocaleString();
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Oblixel Academy Receipt - '+esc(d.sessionId)+'</title><style>body{font-family:system-ui;max-width:560px;margin:30px auto;padding:20px;color:#111}h1{font-size:22px}table{width:100%;border-collapse:collapse;margin:16px 0}td{padding:8px;border-bottom:1px solid #eee}td:first-child{color:#666}.ok{color:#16a34a;font-weight:800}.foot{color:#888;font-size:12px;margin-top:20px}</style></head><body><h1>ObliXel Academy</h1><div class="ok">Payment Successful</div><p>Thank you, '+esc(d.name)+'</p><table><tr><td>Amount Paid</td><td><b>'+money(d.amount)+'</b></td></tr><tr><td>Paying For</td><td>'+esc(label[d.category]||d.category)+'</td></tr><tr><td>Reference</td><td>'+esc(d.sessionId)+'</td></tr><tr><td>Linkwa Reference</td><td>'+esc(d.linkwaPaymentReference||'-')+'</td></tr><tr><td>Date</td><td>'+esc(date)+'</td></tr><tr><td>Method</td><td>Linkwa</td></tr><tr><td>Note</td><td>'+esc(d.note||'-')+'</td></tr></table><p class="foot">Oblixel Academy - oblixelacademy.com - Thank you for your payment.</p></body></html>';
+  }
+  async function load(){
+    attempts++;
+    const root = document.getElementById('root');
+    if (reason === 'cancelled' || reason === 'failed') {
+      root.innerHTML = '<div style="font-weight:800;font-size:19px;text-align:left">Obli<span style="color:#2563eb">X</span>el Academy</div><div style="width:72px;height:72px;border-radius:50%;background:#dc2626;color:#fff;font-size:36px;line-height:72px;margin:24px auto 12px">X</div><h1>Payment Failed</h1><p style="color:#666">Your payment was not completed.</p><button onclick="location.href=\'/payments\'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;margin-bottom:10px">Try Again</button><button onclick="location.href=\'/\'" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;font-size:16px;font-weight:700">Go Back to Main Home</button>';
+      return;
+    }
+    try{
+      const qs = (su && pr) ? ('?short_url=' + encodeURIComponent(su) + '&payment_reference=' + encodeURIComponent(pr)) : '';
+      const r = await fetch('/api/payments/general/status/' + encodeURIComponent(ref) + qs);
+      const d = await r.json();
+      if (!d.success) throw new Error(d.error || 'Not found');
+      const ok = d.status === 'completed';
+      const failed = d.status === 'failed';
+      const pending = !ok && !failed;
+      const date = d.paidAt ? new Date(d.paidAt).toLocaleString() : 'Pending';
+      root.innerHTML = '<div style="font-weight:800;font-size:19px;text-align:left">Obli<span style="color:#2563eb">X</span>el Academy</div>'
+        + '<div style="width:72px;height:72px;border-radius:50%;background:'+(ok?'#16a34a':failed?'#dc2626':'#f59e0b')+';color:#fff;font-size:36px;line-height:72px;margin:24px auto 12px">'+(ok?'✓':failed?'X':'!')+'</div>'
+        + '<h1 style="font-size:26px;margin:0">'+(ok?'Payment Successful':failed?'Payment Failed':'Payment Pending')+'</h1>'
+        + '<p style="color:#666">Thank you, '+esc(d.name)+'</p>'
+        + (pending?'<p style="color:#666;font-size:14px">EcoCash can take a few minutes. Checking again automatically. Check '+attempts+' of 30.</p>':'')
+        + '<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;text-align:left;margin:16px 0">'
+        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Amount Paid</span><b>'+money(d.amount)+'</b></div>'
+        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Paying For</span><b>'+esc(label[d.category]||d.category)+'</b></div>'
+        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Reference</span><b>'+esc(d.sessionId)+'</b></div>'
+        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Date</span><span>'+esc(date)+'</span></div>'
+        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Method</span><span>Linkwa</span></div></div>'
+        + (ok?'<button id="dl" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;margin-bottom:10px">Download Receipt</button>':'')
+        + (pending?'<button id="check" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;margin-bottom:10px">Check Again</button>':'')
+        + (failed?'<button onclick="location.href=\'/payments\'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;margin-bottom:10px">Try Again</button>':'')
+        + '<button onclick="location.href=\'/\'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;margin-bottom:10px">Go Back to Main Home</button>'
+        + '<button onclick="location.href=\'/payments\'" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;font-size:16px;font-weight:700">Make Another Payment</button>';
+      const btn = document.getElementById('dl');
+      if (btn) btn.onclick = function(){ const blob = new Blob([receiptHTML(d)], {type:'text/html'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Oblixel-Receipt-' + d.sessionId + '.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); };
+      const chk = document.getElementById('check');
+      if (chk) chk.onclick = function(){ load(); };
+      if (pending && attempts < 30) setTimeout(load, 10000);
+    }catch(e){
+      root.innerHTML = '<h1>Payment Not Found</h1><p style="color:#666">'+esc(e.message)+'</p><button onclick="location.href=\'/payments\'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:700">Back to Payments</button>';
+    }
+  }
+  load();
+})();
+</script></body></html>

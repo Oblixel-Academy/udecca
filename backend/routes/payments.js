@@ -26,6 +26,14 @@ async function __applyRetakePayment(payment) {
 
 // ==================== HELPERS ====================
 
+function buildGeneralCallbackUrls(sessionId) {
+  const appUrl = process.env.APP_URL || 'http://localhost:5001';
+  return {
+    returnUrl:  appUrl + '/general-complete?reference=' + sessionId,
+    cancelUrl:  appUrl + '/general-complete?reason=cancelled&reference=' + sessionId,
+    failureUrl: appUrl + '/general-complete?reason=failed&reference=' + sessionId,
+  };
+}
 function buildCallbackUrls(sessionId) {
   const appUrl = process.env.APP_URL || 'http://localhost:5001';
   return {
@@ -317,7 +325,7 @@ router.post('/general/initiate', async (req, res) => {
   try {
     const sessionId = `GPAY-${Date.now()}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
     const appUrl = process.env.APP_URL || 'http://localhost:5001';
-    const urls = buildCallbackUrls(sessionId);
+    const urls = buildGeneralCallbackUrls(sessionId);
     const label = { services:'Services', student:'Student Fees', scholarship:'Scholarship', donations:'Donations', other:'Other' }[category];
     const link = await linkwa.createPaymentLink({
       amount: amt,
