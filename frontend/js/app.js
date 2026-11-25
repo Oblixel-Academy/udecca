@@ -1591,7 +1591,7 @@ function renderCategoryPage(tileId, levelFilter) {
   }).length;
 
   var h = '<div style="max-width:1280px;margin:0 auto;padding:100px 20px 60px;">';
-  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
+  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
 
   // Category banner image — unique per tile
   var bannerImgs = {
@@ -2614,7 +2614,7 @@ function renderLandingPage() {
             <p class="uppercase tracking-[6px] text-cyan-400 text-sm mb-5">Future Of Professional Certification</p>
             <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight" style="text-shadow: 0 2px 20px rgba(0,0,0,0.5); color:#fff;">Build Your <span class="gradient-text">Global Skills</span></h1>
             <p class="mt-4 sm:mt-6 text-gray-200 text-sm sm:text-base lg:text-lg" style="text-shadow: 0 1px 8px rgba(0,0,0,0.4);">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>
-            <div class="flex gap-3 sm:gap-5 mt-6 sm:mt-10"><button id="landingStartBtn" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 sm:px-8 py-2 sm:py-4 rounded-2xl font-bold text-sm sm:text-base glow">Start Learning</button><button id="landingExploreBtn" style="background:#FFFFFF;color:#1C1D1F;border:2px solid #FFFFFF;padding:12px 24px;border-radius:16px;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='#F3F4F6';this.style.transform='translateY(-2px)';" onmouseout="this.style.background='#FFFFFF';this.style.transform='translateY(0)';">Explore</button></div>
+            <div class="flex gap-3 sm:gap-5 mt-6 sm:mt-10"><button id="landingStartBtn" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 sm:px-8 py-2 sm:py-4 rounded-2xl font-bold text-sm sm:text-base glow">Start Learning</button><button id="landingExploreBtn" style="background:#1C1D1F;color:#FFFFFF;border:2px solid #FFFFFF;padding:12px 24px;border-radius:16px;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='#F3F4F6';this.style.transform='translateY(-2px)';" onmouseout="this.style.background='#FFFFFF';this.style.transform='translateY(0)';">Explore</button></div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 mt-8 sm:mt-12 max-w-2xl"><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">42,000+</h2><p class="text-gray-300 text-xs sm:text-sm">Students</p></div><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">200+</h2><p class="text-gray-300 text-xs sm:text-sm">Certifications</p></div><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">98%</h2><p class="text-gray-300 text-xs sm:text-sm">Success</p></div><div><h2 class="text-3xl sm:text-4xl font-black gradient-text">40+</h2><p class="text-gray-300 text-xs sm:text-sm">Countries</p></div></div>
           </div>
         </div>
@@ -11232,8 +11232,8 @@ async function showLibrarySuccessScreen(purchaseId) {
 
     // CTAs
     h += '<div style="display:flex;gap:12px;margin-bottom:20px;">';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">← Back to Library</a>';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">Dashboard →</a>';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:14px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">← Back to Library</a>';
+    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:14px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">Dashboard →</a>';
     h += '</div>';
 
     // SUPPORT LINK
@@ -11323,7 +11323,7 @@ if (currentUser && !window._userLibraryPurchases) {
   
   // BACK BUTTON
   h += '<div style="margin-bottom:24px;">';
-  h += '<a onclick="window.__allowLeaveLibrary=true;window.window.__allowLeaveLibrary=true;renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
+  h += '<a onclick="window.__allowLeaveLibrary=true;window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
   h += '</div>';
 
   // HEADER
