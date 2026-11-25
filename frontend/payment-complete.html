@@ -295,7 +295,10 @@ if (reason) {
   async function load(){
     attempts++;
     try{
-      const r = await fetch('/api/payments/general/status/' + encodeURIComponent(ref));
+      const su = new URLSearchParams(location.search).get('short_url') || '';
+      const pr = new URLSearchParams(location.search).get('payment_reference') || '';
+      const qs = (su && pr) ? ('?short_url=' + encodeURIComponent(su) + '&payment_reference=' + encodeURIComponent(pr)) : '';
+      const r = await fetch('/api/payments/general/status/' + encodeURIComponent(ref) + qs);
       const d = await r.json();
       if (!d.success && d.error) throw new Error(d.error);
       const ok = d.status === 'completed';

@@ -504,6 +504,18 @@ router.post('/initiate', authenticate, async (req, res) => {
 router.get('/general/status/:sessionId', async (req, res) => {
   const p = await GeneralPayment.findOne({ sessionId: req.params.sessionId });
   if (!p) return res.status(404).json({ error: 'Payment not found' });
+  const sUrl = req.query.short_url || p.linkwaShortUrl;
+  const pRef = req.query.payment_reference || p.linkwaPaymentReference;
+  if (p.status !== 'completed' && sUrl && pRef) {
+    try {
+      const r = await linkwa.getPaymentStatus(sUrl, pRef);
+      if (r.success && (r.status === 'PAID' || r.status === 'paid')) {
+        p.status = 'completed'; p.paidAt = new Date(); p.completedAt = new Date();
+        p.linkwaShortUrl = sUrl; p.linkwaPaymentReference = pRef;
+        await p.save();
+      }
+    } catch(e) { console.log('[GENERAL] Linkwa check failed:', e.message); }
+  }
   return res.json({
     success: true, sessionId: p.sessionId, category: p.category,
     amount: p.amount, name: p.name, phone: p.phone, email: p.email, note: p.note,
