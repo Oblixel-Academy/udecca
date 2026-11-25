@@ -1,23 +1,22 @@
 ﻿<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oblixel Academy Payments</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:system-ui;background:#f3f4f6;color:#111;overflow:hidden}
-.wrap{max-width:520px;height:100dvh;margin:0 auto;padding:10px 14px 8px;display:flex;flex-direction:column}
-.top{font-weight:800;font-size:17px}.top span{color:#2563eb}
-h1{font-size:21px;line-height:1.15;margin:8px 0 2px}p.sub{color:#666;margin:0 0 8px;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.card{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit}
-.card.sel{border-color:#2563eb;background:#eff6ff}.card b{display:block;font-size:14px;margin:0 0 2px}.card small{color:#666;font-size:11px;line-height:1.2;display:block}
-.box{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-label{font-weight:700;font-size:12px}input{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:8px;margin:3px 0 6px;font-size:14px}
-button#pay{width:100%;padding:12px;border:0;border-radius:10px;background:#111;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.err{color:#dc2626;font-size:12px;min-height:15px}.fine{color:#888;font-size:11px;text-align:center;margin-top:4px}
-@media(max-width:380px){h1{font-size:19px}.card{padding:8px 10px}.card small{font-size:10px}}
+.wrap{max-width:520px;height:100dvh;margin:0 auto;padding:12px 14px 10px;display:flex;flex-direction:column}
+.top{font-weight:800;font-size:19px}.top span{color:#2563eb}
+h1{font-size:24px;line-height:1.15;margin:8px 0 3px}p.sub{color:#666;margin:0 0 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit}
+.card.sel{border-color:#2563eb;background:#eff6ff}.card b{display:block;font-size:16px;margin:0 0 3px}.card small{color:#666;font-size:13px;line-height:1.25;display:block}
+.box{background:#fff;border-radius:12px;padding:12px;margin-top:10px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+label{font-weight:700;font-size:13px}input{width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;margin:4px 0 7px;font-size:15px}
+button#pay{width:100%;padding:13px;border:0;border-radius:10px;background:#111;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.err{color:#dc2626;font-size:13px;min-height:16px}.fine{color:#888;font-size:12px;text-align:center;margin-top:5px}
 </style></head><body><div class="wrap">
 <div class="top">Obli<span>X</span>el Academy</div>
 <h1>Welcome to Oblixel Academy Payments</h1><p class="sub">What are you paying for?</p>
 <div class="grid" id="cats"></div>
 <div class="box"><div>
-<label>Amount (USD)</label><div style="font-size:22px;font-weight:800">$ <input id="amount" type="number" min="0" step="0.01" value="0" style="width:110px;font-size:22px;font-weight:800;border:0;border-bottom:2px solid #111;border-radius:0;padding:2px"></div>
+<label>Amount (USD)</label><div style="font-size:24px;font-weight:800">$ <input id="amount" type="number" min="0" step="0.01" value="0" style="width:115px;font-size:24px;font-weight:800;border:0;border-bottom:2px solid #111;border-radius:0;padding:2px"></div>
 <label>Your Name</label><input id="name" placeholder="Jane Doe">
 <label>Phone / Email</label><input id="contact" placeholder="077... or email">
 <label>Note / Reference (optional)</label><input id="note" placeholder="e.g. For Jane Doe / Spring enrollment">
