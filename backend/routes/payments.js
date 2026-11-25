@@ -8,6 +8,7 @@ const Course = require('../models/Course');
 const User = require('../models/User');
 const authenticate = require('../middleware/auth');
 const linkwa = require('../utils/linkwa');
+const GeneralPayment = require('../models/GeneralPayment');
 
 async function __applyRetakePayment(payment) {
   if (payment.type !== 'retake') return;
@@ -302,6 +303,42 @@ router.post('/create-checkout', authenticate, async (req, res) => {
   } catch (error) {
     console.error('[PAYMENT] Create checkout error:', error.message);
     res.status(500).json({ error: 'Failed to create checkout: ' + error.message });
+  }
+});
+
+// ==================== GENERAL PAYMENTS (/payments) - NO LOGIN ====================
+router.post('/general/initiate', async (req, res) => {
+  const { category, amount, name, phone, email, note } = req.body;
+  const allowed = ['services','student','scholarship','donations','other'];
+  if (!allowed.includes(category)) return res.status(400).json({ error: 'Pick what you are paying for' });
+  const amt = Number(amount);
+  if (!amt || amt < 1) return res.status(400).json({ error: 'Enter amount, min $1' });
+  if (!name || !name.trim()) return res.status(400).json({ error: 'Enter your name' });
+  try {
+    const sessionId = `GPAY-${Date.now()}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
+    const appUrl = process.env.APP_URL || 'http://localhost:5001';
+    const urls = buildCallbackUrls(sessionId);
+    const label = { services:'Services', student:'Student Fees', scholarship:'Scholarship', donations:'Donations', other:'Other' }[category];
+    const link = await linkwa.createPaymentLink({
+      amount: amt,
+      name: `Oblixel Academy - ${label}`,
+      description: `General payment: ${label}${note ? ' - ' + note : ''}`,
+      returnUrl: urls.returnUrl, cancelUrl: urls.cancelUrl, failureUrl: urls.failureUrl,
+      phone: phone || '', email: email || '', imageUrl: appUrl + '/favicon.svg'
+    });
+    if (!link.success) return res.status(400).json({ error: link.message || 'Linkwa failed' });
+    await GeneralPayment.create({
+      sessionId, category, amount: amt, name: name.trim(),
+      phone: phone || '', email: email || '', note: note || '',
+      status: 'pending', paymentMethod: 'linkwa',
+      linkwaCheckoutUrl: link.checkoutUrl,
+      linkwaExternalLinkId: link.externalPaymentLinkId,
+      linkwaShortUrl: link.shortUrl || null
+    });
+    return res.json({ success: true, sessionId, checkoutUrl: link.checkoutUrl, amount: amt, category });
+  } catch (e) {
+    console.error('[GENERAL] Initiate error:', e.message);
+    return res.status(500).json({ error: 'Failed to start payment' });
   }
 });
 
@@ -664,6 +701,17 @@ async function handleLinkwaWebhook(rawBodyBuffer, signature) {
   if (!externalId) return { ok: true, status: 200, message: 'No external link id' };
 
   const payment = await Payment.findOne({ linkwaExternalLinkId: externalId });
+    const gp = await GeneralPayment.findOne({ linkwaExternalLinkId: externalId });
+    if (gp && gp.status !== 'completed') {
+      gp.status = 'completed'; gp.paidAt = new Date(); gp.completedAt = new Date();
+      gp.webhookPayload = body;
+      if (body.short_url) gp.linkwaShortUrl = body.short_url;
+      if (body.payment_reference) gp.linkwaPaymentReference = body.payment_reference;
+      await gp.save();
+      console.log('[WEBHOOK] General payment paid:', gp.sessionId, gp.category, gp.amount);
+      return { ok: true, status: 200, message: 'General payment processed' };
+    }
+    if (gp) return { ok: true, status: 200, message: 'Already paid' };
   if (!payment) {
     const LibraryPurchase = require('../models/LibraryPurchase');
     const libPurchase = await LibraryPurchase.findOne({ linkwaReference: externalId });
