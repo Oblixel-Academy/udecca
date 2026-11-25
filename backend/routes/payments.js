@@ -500,6 +500,18 @@ router.post('/initiate', authenticate, async (req, res) => {
   }
 });
 
+// ==================== GENERAL PAYMENT STATUS + RECEIPT ====================
+router.get('/general/status/:sessionId', async (req, res) => {
+  const p = await GeneralPayment.findOne({ sessionId: req.params.sessionId });
+  if (!p) return res.status(404).json({ error: 'Payment not found' });
+  return res.json({
+    success: true, sessionId: p.sessionId, category: p.category,
+    amount: p.amount, name: p.name, phone: p.phone, email: p.email, note: p.note,
+    status: p.status, paidAt: p.paidAt || p.completedAt, paymentMethod: p.paymentMethod,
+    linkwaPaymentReference: p.linkwaPaymentReference || null
+  });
+});
+
 // ==================== CHECK PAYMENT STATUS ====================
 router.get('/status/:sessionId', async (req, res) => {
   console.log('[STATUS] Checking:', req.params.sessionId, 'query:', JSON.stringify(req.query));
