@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -276,9 +276,9 @@
       const pathParts = window.location.pathname.split('/');
       const certId = pathParts[pathParts.length - 1];
       
-      if (certId && certId.startsWith('OBX-')) {
-        document.getElementById('certIdInput').value = certId;
-        verifyCert(certId);
+      if (certId && (certId.toUpperCase().startsWith('OBLX-') || certId.toUpperCase().startsWith('OBX-'))) {
+        document.getElementById('certIdInput').value = certId.toUpperCase();
+        verifyCert(certId.toUpperCase());
       }
     });
   </script>
