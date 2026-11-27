@@ -13999,3 +13999,102 @@ document.addEventListener('click', function(e){
     }
   });
 })();
+/* EB-VS-EXACT-2026 + THIS-PC-FIX - Exact VS Code 2026 EMPTY + This PC icon */
+(function(){
+  if(window.__adaEBVSExact) return;
+  window.__adaEBVSExact = true;
+  var VS_ICON = 'https://img.icons8.com/color/96/visual-studio-code-2019.png';
+  var PC_ICON = 'https://img.icons8.com/color/96/my-computer.png';
+  var BIN_ICON = 'https://img.icons8.com/color/96/recycle-bin.png';
+  var EDGE_ICON = 'https://img.icons8.com/color/96/ms-edge-new.png';
+  function fixThisPC(){
+    var icons = document.getElementById('adaDesktopIcons'); if(!icons) return;
+    // If This PC missing, add it at top
+    if(icons.innerHTML.indexOf('This PC') === -1){
+      var d = document.createElement('div'); d.setAttribute('data-icon','explorer'); d.style.cssText='width:88px;text-align:center;cursor:pointer;padding:8px 4px;';
+      d.innerHTML = '<img src="'+PC_ICON+'" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;margin-top:4px;">This PC</div>';
+      d.onclick = function(){ if(window.openExplorer) window.openExplorer(); else alert('This PC - Local Disk (C:) - Downloads - Documents'); };
+      icons.insertBefore(d, icons.firstChild);
+    }
+    // Fix broken This PC icon if img is broken / empty
+    var imgs = icons.querySelectorAll('img');
+    imgs.forEach(function(im){ if(im.src.indexOf('my-computer')===-1 && im.alt==='This PC'){ im.src=PC_ICON; } });
+    // Also fix any This PC div with no img
+    Array.from(icons.children).forEach(function(ch){
+      if(ch.textContent.indexOf('This PC')!==-1 && !ch.querySelector('img')){
+        ch.innerHTML = '<img src="'+PC_ICON+'" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;margin-top:4px;">This PC</div>';
+      }
+    });
+  }
+  function buildEmptyVSCode(winBody){
+    // winBody = the VS Code window content area - replace with exact 2026 EMPTY UI
+    winBody.innerHTML = ''
+    // TITLE BAR - File Edit Selection View Go Run Terminal Help + Command Center
+        + '<div style="display:flex;align-items:center;gap:12px;background:#1f1f1f;color:#ccc;padding:6px 10px;font-size:12px;border-bottom:1px solid #2b2b2b;">'
+        + '<img src="'+VS_ICON+'" style="width:16px;height:16px;"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span>'
+        + '<div style="flex:1;display:flex;justify-content:center;"><div style="background:#2b2b2b;border:1px solid #3a3a3a;border-radius:6px;padding:5px 12px;width:360px;text-align:center;color:#999;">🔍 Search - Ctrl+P - Type to search files, commands...</div></div>'
+        + '<span title="Accounts">👤</span><span title="Manage">⚙</span><span style="margin-left:8px;">— □ ✕</span></div>'
+        + '<div style="display:flex;flex:1;min-height:0;background:#1f1f1f;color:#ccc;">'
+    // ACTIVITY BAR
+        + '<div style="width:48px;background:#181818;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font-size:18px;border-right:1px solid #2b2b2b;">'
+        + '<span data-vs="Explorer" style="cursor:pointer;padding:6px;border-left:2px solid #007acc;">📁</span><span data-vs="Search" style="cursor:pointer;padding:6px;" title="Search Ctrl+Shift+F">🔍</span><span data-vs="Source Control" style="cursor:pointer;padding:6px;" title="Source Control Ctrl+Shift+G">⎇</span><span data-vs="Run" style="cursor:pointer;padding:6px;" title="Run and Debug Ctrl+Shift+D">▶</span><span data-vs="Extensions" style="cursor:pointer;padding:6px;" title="Extensions Ctrl+Shift+X">▦</span>'
+        + '<span style="margin-top:auto;cursor:pointer;padding:6px;" title="Accounts">👤</span><span style="cursor:pointer;padding:6px;" title="Manage">⚙</span></div>'
+    // SIDE BAR - EXPLORER - NO FOLDER OPENED
+        + '<div id="ebVSSide" style="width:230px;background:#181818;border-right:1px solid #2b2b2b;padding:10px;font-size:12px;">'
+        + '<div style="display:flex;justify-content:space-between;"><b style="font-size:11px;letter-spacing:1px;">EXPLORER</b><span>⋯</span></div>'
+        + '<div style="margin-top:14px;"><b>NO FOLDER OPENED</b><p style="color:#999;line-height:1.5;">No folder opened yet.<br>Open a folder to start coding.</p>'
+        + '<button data-vs-open-folder style="width:100%;background:#007acc;color:#fff;border:0;border-radius:4px;padding:8px;cursor:pointer;margin-top:6px;">Open Folder</button>'
+        + '<button data-vs-new-file style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #3a3a3a;border-radius:4px;padding:8px;cursor:pointer;margin-top:6px;">New File...</button>'
+        + '<div style="margin-top:14px;color:#999;">OUTLINE<br><span style="font-size:11px;">No symbols - open a file first</span></div>'
+        + '<div style="margin-top:14px;color:#999;">TIMELINE<br><span style="font-size:11px;">No timeline - open a file first</span></div></div></div>'
+    // EDITOR + PANEL
+        + '<div style="flex:1;display:flex;flex-direction:column;min-width:0;">'
+    // TABS + BREADCRUMBS
+        + '<div style="display:flex;background:#1f1f1f;border-bottom:1px solid #2b2b2b;"><div style="padding:8px 14px;background:#1f1f1f;border-right:1px solid #2b2b2b;font-size:12px;">Welcome ✕</div><div style="padding:8px 14px;font-size:12px;color:#999;">Untitled-1 ✕</div><span style="margin-left:auto;padding:8px;">⋯ ▷ Run</span></div>'
+        + '<div style="padding:5px 12px;font-size:11px;color:#999;border-bottom:1px solid #2b2b2b;">Welcome &gt; Start &gt; <span style="color:#ccc;">No file - create one below</span></div>'
+    // WELCOME - EMPTY RECENT
+        + '<div style="flex:1;overflow:auto;padding:20px 28px;display:flex;gap:20px;">'
+        + '<div style="flex:1;"><h1 style="color:#fff;font-size:28px;margin:0;">Visual Studio Code</h1><p style="color:#999;">Editing evolved</p>'
+        + '<h3 style="color:#fff;margin-top:20px;">Start</h3><div style="display:flex;flex-direction:column;gap:8px;font-size:13px;"><span data-vs-new-file style="cursor:pointer;color:#4ea6ff;">📄 New File...</span><span data-vs-open-file style="cursor:pointer;color:#4ea6ff;">📂 Open File...</span><span data-vs-open-folder style="cursor:pointer;color:#4ea6ff;">📁 Open Folder...</span><span style="cursor:pointer;color:#4ea6ff;">⎇ Clone Git Repository...</span></div>'
+        + '<h3 style="color:#fff;margin-top:20px;">Walkthroughs</h3><div style="font-size:13px;color:#ccc;">Get started with VS Code<br><span style="color:#999;">Learn the Fundamentals</span></div></div>'
+        + '<div style="width:220px;"><h3 style="color:#fff;">Recent</h3><p style="color:#999;font-size:13px;line-height:1.5;">No recent folders.<br><br>Your recent folders will appear here after you open one.<br><br><span style="color:#666;">This is a fresh install - nothing is pre-loaded.</span></p></div>'
+        + '</div>'
+    // MINIMAP - fake but looks real, on right of editor - we show as thin bar
+        + '<div style="display:flex;justify-content:space-between;padding:0 12px 6px;font-size:11px;color:#555;"><span></span><span>Minimap - click to scroll</span></div>'
+    // PANEL - Terminal Problems Output Debug Console Ports
+        + '<div style="background:#181818;border-top:1px solid #2b2b2b;"><div style="display:flex;gap:14px;padding:6px 12px;font-size:12px;border-bottom:1px solid #2b2b2b;"><b>TERMINAL</b><span>PROBLEMS <span style="background:#333;border-radius:999px;padding:0 6px;">0</span></span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span>PORTS</span><span style="margin-left:auto;">+ ▾ ⋯ ✕</span></div>'
+        + '<div style="padding:10px 12px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;min-height:90px;"><div style="color:#999;">PS C:\\Users\\Joel&gt; <span style="color:#fff;">█</span></div><div style="color:#666;font-size:11px;">Fresh terminal - no commands run yet. Type your first command here.</div><div style="color:#666;font-size:11px;">Try: <span style="color:#4ea6ff;">python --version</span> or <span style="color:#4ea6ff;">New File...</span> above</div></div></div>'
+        + '</div></div>'
+    // STATUS BAR - blue, exact
+        + '<div style="display:flex;gap:14px;align-items:center;background:#007acc;color:#fff;padding:4px 10px;font-size:11px;"><span>⎇ main*</span><span>⊗ 0 ⚠ 0</span><span style="margin-left:auto;">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span>Python 3.12.0</span><span>🔔</span></div>';
+    // Wire buttons
+    winBody.querySelectorAll('[data-vs-new-file]').forEach(function(b){ b.onclick=function(){ alert('New File - Type a name: hello.py\nThen type your first code.\nNo pre-written code - you write it.'); }; });
+    winBody.querySelectorAll('[data-vs-open-folder]').forEach(function(b){ b.onclick=function(){ alert('Open Folder - Choose: C:\\Users\\Joel\\Documents\\Oblixel\nCreate a new folder there, then New File inside it.'); }; });
+    winBody.querySelectorAll('[data-vs-open-file]').forEach(function(b){ b.onclick=function(){ alert('Open File - No files yet. Create one first with New File...'); }; });
+    winBody.querySelectorAll('[data-vs]').forEach(function(b){ b.onclick=function(){ var v=b.getAttribute('data-vs'); var side=winBody.querySelector('#ebVSSide'); if(!side) return; if(v==='Explorer'){ side.innerHTML='<div style="padding:10px;"><b>EXPLORER</b><p style="color:#999;">NO FOLDER OPENED<br>Open a folder to start.</p><button style="width:100%;background:#007acc;color:#fff;border:0;border-radius:4px;padding:8px;">Open Folder</button></div>'; } else if(v==='Search'){ side.innerHTML='<div style="padding:10px;"><b>SEARCH</b><p style="color:#999;">Search across files - Ctrl+Shift+F<br>No files to search yet.</p><input placeholder="Search" style="width:100%;padding:8px;background:#2b2b2b;border:1px solid #3a3a3a;color:#fff;border-radius:4px;"></div>'; } else if(v==='Source Control'){ side.innerHTML='<div style="padding:10px;"><b>SOURCE CONTROL</b><p style="color:#999;">No Git repo yet.<br>Open a folder, then Initialize Repository.</p><button style="width:100%;background:#007acc;color:#fff;border:0;border-radius:4px;padding:8px;">Initialize Repository</button></div>'; } else if(v==='Run'){ side.innerHTML='<div style="padding:10px;"><b>RUN AND DEBUG</b><p style="color:#999;">No file to run yet.<br>Create hello.py, then Run.</p></div>'; } else if(v==='Extensions'){ side.innerHTML='<div style="padding:10px;"><b>EXTENSIONS</b><p style="color:#999;">Search extensions<br>Recommended: Python, Pylance</p><input placeholder="Search Extensions" style="width:100%;padding:8px;background:#2b2b2b;border:1px solid #3a3a3a;color:#fff;border-radius:4px;"><div style="margin-top:10px;">Python - 【entity-Microsoft¦canonical_name=Microsoft】 - Install</div><div>Pylance - 【entity-Microsoft¦canonical_name=Microsoft】 - Install</div></div>'; } }; });
+  }
+  setInterval(function(){
+    fixThisPC();
+    // Find VS Code window - look for window containing OBLIXEL-ACADEMY or variables.py or calculator.py - that is the WRONG preloaded one
+    var all = document.querySelectorAll('div');
+    for(var i=0;i<all.length;i++){
+      var el = all[i];
+      if(el.textContent && el.textContent.indexOf('OBLIXEL-ACADEMY')!==-1 && el.textContent.indexOf('variables.py')!==-1 && el.textContent.indexOf('calculator.py')!==-1){
+        // Find the VS Code window body - closest container with that content, but not too big
+        // Use parent that has EXPLORER in it
+        var cur = el;
+        for(var d=0; d<6 && cur; d++){ if(cur.textContent.indexOf('EXPLORER')!==-1 && cur.querySelector){ break; } cur = cur.parentElement; }
+        if(cur && !cur.getAttribute('data-vs-exact')){
+          cur.setAttribute('data-vs-exact','1');
+          // Replace only the inner content area - find the largest child that contains EXPLORER
+          // Simpler: replace cur innerHTML if it looks like VS Code window
+          if(cur.innerHTML.length > 2000){
+            buildEmptyVSCode(cur);
+            console.log('EB-VS-EXACT: replaced preloaded VS Code with EMPTY exact 2026');
+          }
+        }
+        break;
+      }
+    }
+  }, 800);
+})();
