@@ -14039,3 +14039,35 @@ setInterval(function(){
   if(toast1) toast1.style.display='none';
 }, 700);
 })();
+/* THISPC-ICON-FIX - correct Windows 11 This PC icon everywhere */
+(function(){
+if(window.__thisPcIconFix) return; window.__thisPcIconFix = true;
+var PCICON = 'https://img.icons8.com/fluency/96/my-computer.png';
+function fix(){
+  var all = document.querySelectorAll('div,span');
+  for(var i=0;i<all.length;i++){
+    var el = all[i];
+    var t = (el.textContent||'').trim();
+    if(t==='This PC' || t.indexOf('Oblixel PC')!==-1){
+      var parent = el.parentElement;
+      if(parent){
+        var img = parent.querySelector('img');
+        if(img && img.src.indexOf('my-computer')===-1 && img.src.indexOf('fluency')===-1){
+          img.src = PCICON;
+          img.style.width='48px'; img.style.height='48px'; img.style.objectFit='contain';
+        }
+        if(img && img.src.indexOf('my-computer')!==-1 && img.src.indexOf('fluency')===-1){
+          img.src = PCICON;
+        }
+      }
+    }
+  }
+  var imgs = document.querySelectorAll('img');
+  for(var j=0;j<imgs.length;j++){
+    var im = imgs[j];
+    var alt = (im.alt||'').toLowerCase();
+    if(alt.indexOf('this pc')!==-1 && im.src.indexOf('fluency')===-1){ im.src = PCICON; }
+  }
+}
+setInterval(fix, 600);
+})();
