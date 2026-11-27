@@ -14197,26 +14197,7 @@ document.addEventListener('click', function(e){
   if(window.__adaEBVSReal) return;
   window.__adaEBVSReal = true;
   // REAL CODICON SVGs - thin line icons like real VS Code, 16x16, stroke currentColor
-  var I = {
-    files: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2h5l2 2h5v10H2z"/><path d="M2 6h12"/></svg>',
-    search: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="7" r="4"/><path d="M10.5 10.5L14 14"/></svg>',
-    git: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="5" cy="4" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="11" cy="8" r="1.5"/><path d="M5 5.5V10.5M6.5 4.5C8 4.5 9.5 5.5 9.8 7M6.5 11.5C8 11.5 9.5 10.5 9.8 9"/></svg>',
-    run: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l9 6-9 6z"/></svg>',
-    ext: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>',
-    account: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="5" r="2.5"/><path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5"/></svg>',
-    gear: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4"/></svg>',
-    back: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2L4 8l6 6"/></svg>',
-    fwd: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2l6 6-6 6"/></svg>',
-    layout: '[STRIPPED 11 bytes]"16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="13" height="13" rx="1"/><path d="M1.5 5h13M5 5v9"/></svg>',
-    close: '[STRIPPED 11 bytes]"12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"/></svg>',
-    chev: '[STRIPPED 11 bytes]"10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg>',
-    plus: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg>',
-    folder: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 3h5l2 2h6v8h-13z"/></svg>',
-    file: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 1h5l3 3v11H4z"/><path d="M9 1v4h4"/></svg>',
-    terminal: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M4 6l2.5 2.5L4 11M8.5 11h3"/></svg>',
-    bell: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 2a5 5 0 0 1 5 5c0 2 .5 3 1 3.5H2c.5-.5 1-1.5 1-3.5a5 5 0 0 1 5-5z"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0"/></svg>',
-    check: '[STRIPPED 11 bytes]"12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.5l4 4 8-9"/></svg>'
-  };
+  var I={files:'F',search:'S',git:'G',run:'R',ext:'E',account:'A',gear:'M',back:'<',fwd:'>',layout:'L',close:'X',chev:'v',plus:'+',folder:'D',file:'f',terminal:'T',bell:'B',check:'v'};
   function btn(html, title){ return '<button title="'+title+'" style="background:none;border:0;color:#cccccc;cursor:pointer;padding:5px 6px;border-radius:4px;display:flex;align-items:center;justify-content:center;">'+html+'</button>'; }
   function menuItem(label, hint){ return '<div data-vs-menuitem style="padding:7px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:13px;color:#cccccc;"><span>'+label+'</span><span style="color:#888;font-size:11px;">'+(hint||'')+'</span></div>'; }
   function closeMenus(win){ win.querySelectorAll('[data-vs-dropdown]').forEach(function(m){ m.remove(); }); }
