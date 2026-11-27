@@ -13067,3 +13067,118 @@ document.addEventListener('click', function(e){
     if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; }
   }, true);
 })();
+/* ===== PROF ADA PRO - TAILWIND STYLE + FUNCTIONAL BOARD ===== */
+(function(){
+  function newOpenAda(){
+    var old=document.getElementById('adaBoardOverlay'); if(old) old.remove();
+    var div=document.createElement('div'); div.id='adaBoardOverlay';
+    div.style.cssText='position:fixed;inset:0;z-index:10001;background:#0f1115;display:flex;flex-direction:column;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#111827;overflow-y:auto';
+    div.innerHTML = `
+      <div style="height:56px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:10;">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:32px;height:32px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;">N</div><div><div style="font-weight:800;font-size:15px;line-height:1;">Professor Nova</div><div style="font-size:12px;color:#6b7280;">Python • Module 3: Variables • 25 min</div></div><span style="background:#eef2ff;color:#4338ca;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">Module 3 / 15</span></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span style="background:#ecfdf5;color:#047857;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">● Live Lesson</span><button id="adaBoardExit" style="background:#111827;color:#fff;border:0;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;">Exit →</button></div>
+      </div>
+      <div style="max-width:1240px;width:100%;margin:0 auto;padding:20px;display:grid;gap:20px;" id="adaGrid">
+        <section style="background:#111827;color:#fff;border-radius:16px;padding:24px;border:1px solid #1f2937;box-shadow:0 10px 30px rgba(0,0,0,.3);">
+          <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;letter-spacing:.14em;color:#9ca3af;font-weight:700;">BLACKBOARD</span><span style="font-size:11px;color:#9ca3af;">Step 1 of 4 • Variables</span></div>
+          <h2 id="adaBoardTitle2" style="font-size:28px;line-height:1.2;margin:16px 0 8px;font-weight:800;letter-spacing:-.02em;">A variable is like a box.</h2>
+          <p id="adaBoardSub" style="color:#d1d5db;font-size:15px;line-height:1.6;margin:0;">You give the box a name. Inside the box, you store a value. When you use the name later, Python looks inside the box.</p>
+          <div style="display:grid;gap:12px;margin-top:20px;">
+            <div style="background:#1f2937;border:1px solid #374151;border-radius:12px;padding:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:220px;"><div style="font-size:11px;color:#9ca3af;letter-spacing:.1em;">VARIABLE</div><div id="adaBoardBox" style="font-family:ui-monospace,monospace;font-size:20px;font-weight:700;margin-top:6px;"><span style="color:#93c5fd;">name</span> <span style="color:#9ca3af;">=</span> <span style="color:#fde68a;">"Joe"</span></div><div style="font-size:12px;color:#9ca3af;margin-top:6px;">name → label on the box • "Joe" → value inside</div></div>
+              <div style="width:56px;height:56px;border-radius:12px;background:#fde68a;color:#111827;display:grid;place-items:center;font-weight:800;font-size:18px;" id="adaBoardValue">Joe</div>
+            </div>
+            <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;color:#94a3b8;">OUTPUT</span><span id="adaBoardOutput" style="font-family:ui-monospace,monospace;font-size:15px;font-weight:700;color:#fff;">Joe</span><span id="adaBoardLive" style="font-size:12px;color:#34d399;font-weight:700;">● LIVE</span></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;"><button data-board-step="0" class="adaStepBtn" style="background:#fff;color:#111827;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px;">1 • Box</button><button data-board-step="1" class="adaStepBtn" style="background:#374151;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px;">2 • Name</button><button data-board-step="2" class="adaStepBtn" style="background:#374151;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px;">3 • Value</button><button data-board-step="3" class="adaStepBtn" style="background:#374151;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px;">4 • Print</button></div>
+          <p id="adaBoardTalk" style="color:#d1d5db;font-size:14px;margin:16px 0 0;">“Watch — when I change the code, this board changes too.”</p>
+        </section>
+        <section style="background:#1e1e1e;color:#d4d4d4;border-radius:16px;overflow:hidden;border:1px solid #2d2d2d;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:10px;background:#252526;padding:8px 12px;border-bottom:1px solid #1e1e1e;"><span style="display:flex;gap:6px;"><i style="display:block;width:11px;height:11px;border-radius:50%;background:#ff5f57;"></i><i style="display:block;width:11px;height:11px;border-radius:50%;background:#febc2e;"></i><i style="display:block;width:11px;height:11px;border-radius:50%;background:#28c840;"></i></span><div id="adaTabs" style="display:flex;gap:4px;"></div><span style="font-size:11px;color:#858585;margin-left:8px;">Visual Studio Code</span><button id="adaRunTop" style="margin-left:auto;background:#0e8a3e;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer;">▶ Run</button></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 12px;font-size:12px;color:#969696;border-bottom:1px solid #1e1e1e;"><span>src &gt; <b id="adaCrumb" style="color:#fff;">variables.py</b></span><span><button id="adaFormatBtn" style="background:none;border:0;color:#ccc;cursor:pointer;">Format</button> • <button id="adaResetBtn" style="background:none;border:0;color:#ccc;cursor:pointer;">Reset</button></span></div>
+          <div style="display:flex;min-height:280px;">
+            <div style="width:48px;background:#333333;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:16px;"><span style="width:28px;height:28px;display:grid;place-items:center;background:#1e1e1e;border-radius:6px;border-left:2px solid #fff;">▣</span><span style="opacity:.6;">⌕</span><span style="opacity:.6;">⑂</span><span style="opacity:.6;">▶</span><span style="opacity:.6;">▦</span></div>
+            <div style="width:168px;background:#252526;padding:12px;border-right:1px solid #1e1e1e;"><div style="font-size:11px;letter-spacing:.1em;color:#bbb;font-weight:700;">EXPLORER</div><div style="font-size:12px;color:#fff;font-weight:700;margin:10px 0 6px;">PYTHON COURSE</div><div id="adaFileList"></div><div style="font-size:11px;color:#777;line-height:1.5;margin-top:14px;">OUTLINE<br><span style="color:#aaa;">• name: variable<br>• print(): function</span></div></div>
+            <div style="flex:1;min-width:0;position:relative;"><div id="adaHighlight" style="position:absolute;inset:0;padding:14px 12px 14px 48px;font-family:ui-monospace,SFMono,monospace;font-size:13px;line-height:22px;white-space:pre;pointer-events:none;overflow:hidden;"></div><div id="adaGutter" style="position:absolute;left:0;top:0;bottom:0;width:36px;padding:14px 0;text-align:right;font-family:ui-monospace,monospace;font-size:13px;line-height:22px;color:#6a6a6a;pointer-events:none;"></div><textarea id="adaCodeEditor" spellcheck="false" style="position:relative;width:100%;height:260px;background:transparent;color:transparent;caret-color:#fff;padding:14px 12px 14px 48px;font-family:ui-monospace,SFMono,monospace;font-size:13px;line-height:22px;outline:none;border:0;resize:none;white-space:pre;overflow:auto;">name = "Joe"\nprint(name)</textarea><div id="adaMinimap" style="position:absolute;top:14px;right:8px;width:44px;pointer-events:none;"></div></div>
+          </div>
+          <div style="border-top:1px solid #1e1e1e;background:#1e1e1e;"><div style="display:flex;gap:4px;padding:6px 10px 0;"><button data-term="TERMINAL" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid #fff;color:#fff;padding:6px 8px;font-size:11px;font-weight:700;">TERMINAL</button><button data-term="OUTPUT" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid transparent;color:#777;padding:6px 8px;font-size:11px;font-weight:700;">OUTPUT</button><button data-term="PROBLEMS" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid transparent;color:#777;padding:6px 8px;font-size:11px;font-weight:700;">PROBLEMS <span id="adaProbCount" style="background:#333;color:#fff;padding:1px 6px;border-radius:999px;">0</span></button><button id="adaClearTerm" style="margin-left:auto;background:none;border:0;color:#aaa;cursor:pointer;font-size:11px;">Clear</button></div><div id="adaTerm" style="min-height:92px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;line-height:19px;white-space:pre-wrap;">PS C:\\Oblixel\\Python&gt; python variables.py\n&gt; Joe</div></div>
+          <div style="display:flex;gap:14px;background:#007acc;color:#fff;padding:7px 12px;font-size:12px;align-items:center;"><span>main*</span><span>Python 3.11.0</span><span id="adaStatusPos">Ln 2, Col 12</span><span style="margin-left:auto;">UTF-8 • Spaces: 2 • Python</span><button id="adaRunBtn2" style="background:#fff;color:#007acc;border:0;border-radius:6px;padding:5px 10px;font-weight:800;cursor:pointer;">▶ Run Code</button></div>
+        </section>
+      </div>
+      <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.06);"><div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:15px;">Your turn — try it yourself</b><span style="font-size:12px;color:#6b7280;">Step 2 • Practice</span></div><p style="color:#4b5563;font-size:14px;margin:8px 0 0;">Create a variable for your age and print it. Edit the code above — the board will update live as you type.</p><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;"><input id="adaAnswerInput" placeholder="e.g. age = 25" style="flex:1;min-width:200px;border:1px solid #d1d5db;border-radius:10px;padding:13px 14px;font-size:14px;"><button id="adaApplyAnswer" style="background:#111827;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;">Insert into editor →</button><button id="adaRunBtn2b" style="background:#fff;color:#111827;border:1px solid #111827;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;">▶ Run</button><button id="adaCheckBtn" style="background:#111827;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;">✓ Check</button></div><p id="adaCheckMsg" style="font-weight:700;margin:12px 0 0;"></p></div>
+    `;
+    document.body.appendChild(div); document.body.style.overflow='hidden';
+    var grid=div.querySelector('#adaGrid'); function layout(){ grid.style.gridTemplateColumns=window.innerWidth>=1024?'1fr 1fr':'1fr'; } layout(); window.addEventListener('resize',layout);
+    var FILES={'variables.py':'name = "Joe"\nprint(name)\n','main.py':'greeting = "Hello, Ada"\nprint(greeting)\n','age.py':'age = 25\nprint(age)\n'};
+    var cur='variables.py';
+    var STEPS=[
+      {t:'A variable is like a box.', s:'You give the box a name. Inside the box, you store a value. When you use the name later, Python looks inside the box.'},
+      {t:'The name is the label.', s:'In name = "Joe", the word name is the label. You choose it. It should describe what is inside.'},
+      {t:'The value is inside.', s:'"Joe" is the value. Text goes in quotes. Numbers do not need quotes: age = 25.'},
+      {t:'print() opens the box.', s:'print(name) tells Python: show me what is inside the box called name. Output: Joe.'}
+    ];
+    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function hl(line){ var out='',re=/(#.*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b([A-Za-z_][A-Za-z0-9_]*)\\b|(\\b\\d+(?:\\.\\d+)?\\b)/g,last=0,m; while((m=re.exec(line))!==null){ if(m.index>last) out+='<span style="color:#d4d4d4">'+esc(line.slice(last,m.index))+'</span>'; if(m[1]) out+='<span style="color:#6a9955">'+esc(m[1])+'</span>'; else if(m[2]) out+='<span style="color:#ce9178">'+esc(m[2])+'</span>'; else if(m[3]){ if(m[3]==='print') out+='<span style="color:#dcdcaa">'+m[3]+'</span>'; else if(['def','if','else','for','while','import','return','True','False','None'].indexOf(m[3])!==-1) out+='<span style="color:#c586c0">'+m[3]+'</span>'; else out+='<span style="color:#9cdcfe">'+m[3]+'</span>'; } else if(m[4]) out+='<span style="color:#b5cea8">'+m[4]+'</span>'; last=m.index+m[0].length; } if(last<line.length) out+='<span style="color:#d4d4d4">'+esc(line.slice(last))+'</span>'; return out||' '; }
+    function parseVars(code){
+      var vars={}; var re=/([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|(\\d+(?:\\.\\d+)?))/g, m; while((m=re.exec(code))!==null) vars[m[1]]=m[2]!==undefined?m[2]:(m[3]!==undefined?m[3]:m[4]);
+      return vars;
+    }
+    function updateBoardLive(){
+      var code=document.getElementById('adaCodeEditor').value; var vars=parseVars(code);
+      var keys=Object.keys(vars);
+      if(keys.length){
+        var k=keys[keys.length-1]; var v=vars[k];
+        var isNum=/^\\d/.test(v);
+        document.getElementById('adaBoardBox').innerHTML='<span style="color:#93c5fd;">'+esc(k)+'</span> <span style="color:#9ca3af;">=</span> <span style="color:#fde68a;">'+(isNum?esc(v):'"'+esc(v)+'"')+'</span>';
+        document.getElementById('adaBoardValue').textContent=v;
+        document.getElementById('adaBoardTitle2').textContent='Now the box is called '+k+'.';
+        document.getElementById('adaBoardSub').textContent='You changed the code. The board changed too. The box '+k+' now holds: '+v;
+      }
+      // problems
+      var probs=0; if(code.indexOf('print')===-1) probs=1; if(code.trim()==='') probs=1;
+      document.getElementById('adaProbCount').textContent=probs;
+    }
+    function renderEditor(){
+      var ed=document.getElementById('adaCodeEditor'); var code=ed.value; var lines=code.split('\n');
+      var pos={line:1,col:1}; try{ var upto=code.slice(0,ed.selectionStart||0); var parts=upto.split('\n'); pos={line:parts.length,col:upto.length-upto.lastIndexOf('\n')}; }catch(e){}
+      document.getElementById('adaHighlight').innerHTML=lines.map(function(l,i){ return '<div style="'+(i+1===pos.line?'background:#2a2d2e;':'')+'">'+hl(l)+'</div>'; }).join('');
+      document.getElementById('adaGutter').innerHTML=lines.map(function(_,i){ return '<div style="'+(i+1===pos.line?'color:#fff;':'')+'">'+(i+1)+'</div>'; }).join('');
+      document.getElementById('adaStatusPos').textContent='Ln '+pos.line+', Col '+pos.col;
+      document.getElementById('adaMinimap').innerHTML=lines.map(function(l){ var w=Math.max(18,Math.min(100,l.length*5)); return '<div style="height:3px;border-radius:999px;margin-bottom:3px;width:'+w+'%;background:#4a4a4a;"></div>'; }).join('');
+      updateBoardLive();
+    }
+    function renderTabs(){
+      document.getElementById('adaTabs').innerHTML=Object.keys(FILES).map(function(f){ return '<button data-f="'+f+'" style="background:'+(f===cur?'#1e1e1e':'#2d2d2d')+';color:#fff;border:0;border-radius:6px 6px 0 0;padding:6px 10px;font-size:12px;cursor:pointer;">'+f+(f===cur?' ×':'')+'</button>'; }).join('');
+      document.getElementById('adaTabs').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ FILES[cur]=document.getElementById('adaCodeEditor').value; cur=b.getAttribute('data-f'); document.getElementById('adaCodeEditor').value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); runAda(); }; });
+      document.getElementById('adaFileList').innerHTML=Object.keys(FILES).map(function(f){ return '<button data-f="'+f+'" style="display:block;width:100%;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:12px;">'+f+'</button>'; }).join('');
+      document.getElementById('adaFileList').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ FILES[cur]=document.getElementById('adaCodeEditor').value; cur=b.getAttribute('data-f'); document.getElementById('adaCodeEditor').value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); runAda(); }; });
+    }
+    function runAda(){
+      var code=document.getElementById('adaCodeEditor').value; FILES[cur]=code; var vars=parseVars(code);
+      var outs=[]; code.split('\n').forEach(function(line){ var pm=line.match(/print\\(\\s*([^)]*)\\s*\\)/); if(!pm) return; var arg=pm[1].trim(); if((arg.charAt(0)==='"'&&arg.slice(-1)==='"')||(arg.charAt(0)==="'"&&arg.slice(-1)==="'")) outs.push(arg.slice(1,-1)); else if(arg in vars) outs.push(vars[arg]); else if(arg) outs.push('NameError: '+arg+' not defined'); });
+      var out=outs.length?outs.join('\n> '):'(no output — add print())';
+      document.getElementById('adaTerm').textContent='PS C:\\Oblixel\\Python> python '+cur+'\n> '+out;
+      if(outs.length) document.getElementById('adaBoardOutput').textContent=outs[0];
+      updateBoardLive();
+    }
+    var ed=document.getElementById('adaCodeEditor');
+    ed.addEventListener('input',function(){ renderEditor(); });
+    ed.addEventListener('click',renderEditor); ed.addEventListener('keyup',renderEditor);
+    ed.addEventListener('scroll',function(){ document.getElementById('adaHighlight').scrollTop=ed.scrollTop; document.getElementById('adaHighlight').scrollLeft=ed.scrollLeft; document.getElementById('adaGutter').scrollTop=ed.scrollTop; });
+    ed.addEventListener('keydown',function(e){ if(e.key==='Tab'){ e.preventDefault(); var s=ed.selectionStart,en=ed.selectionEnd; ed.value=ed.value.slice(0,s)+'  '+ed.value.slice(en); ed.selectionStart=ed.selectionEnd=s+2; renderEditor(); } if(e.key==='Enter'){ e.preventDefault(); var s2=ed.selectionStart; var ls=ed.value.lastIndexOf('\n',s2-1)+1; var ind=(ed.value.slice(ls,s2).match(/^\\s*/)||[''])[0]; ed.value=ed.value.slice(0,s2)+'\n'+ind+ed.value.slice(ed.selectionEnd); ed.selectionStart=ed.selectionEnd=s2+1+ind.length; renderEditor(); } });
+    document.querySelectorAll('.adaStepBtn').forEach(function(b){ b.onclick=function(){ var i=parseInt(b.getAttribute('data-board-step')); document.getElementById('adaBoardTitle2').textContent=STEPS[i].t; document.getElementById('adaBoardSub').textContent=STEPS[i].s; document.querySelectorAll('.adaStepBtn').forEach(function(x){ x.style.background='#374151'; x.style.color='#fff'; }); b.style.background='#fff'; b.style.color='#111827'; }; });
+    document.getElementById('adaRunTop').onclick=runAda; document.getElementById('adaRunBtn2').onclick=runAda; document.getElementById('adaRunBtn2b').onclick=runAda;
+    document.getElementById('adaResetBtn').onclick=function(){ document.getElementById('adaCodeEditor').value=FILES['variables.py']='name = "Joe"\nprint(name)\n'; cur='variables.py'; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); runAda(); };
+    document.getElementById('adaFormatBtn').onclick=function(){ var e2=document.getElementById('adaCodeEditor'); e2.value=e2.value.split('\n').map(function(l){return l.trim();}).join('\n'); renderEditor(); };
+    document.getElementById('adaClearTerm').onclick=function(){ document.getElementById('adaTerm').textContent='PS C:\\Oblixel\\Python> '; };
+    document.querySelectorAll('.adaTermTab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.adaTermTab').forEach(function(x){ x.style.color='#777'; x.style.borderBottom='2px solid transparent'; }); t.style.color='#fff'; t.style.borderBottom='2px solid #fff'; var term=document.getElementById('adaTerm'); if(t.getAttribute('data-term')==='PROBLEMS') term.textContent=document.getElementById('adaProbCount').textContent==='0'?'No problems detected.':'1 problem: missing print() — add print() to see output.'; else if(t.getAttribute('data-term')==='OUTPUT') term.textContent='Ready. Run your code to see output here.'; else runAda(); }; });
+    document.getElementById('adaApplyAnswer').onclick=function(){ var ans=document.getElementById('adaAnswerInput').value.trim(); if(!ans) return; var e3=document.getElementById('adaCodeEditor'); e3.value += (e3.value.endsWith('\n')?'':'\n')+ans+'\nprint('+ans.split('=')[0].trim()+')'; renderEditor(); runAda(); };
+    document.getElementById('adaCheckBtn').onclick=function(){ var ans=document.getElementById('adaAnswerInput').value; var code=document.getElementById('adaCodeEditor').value; var msg=document.getElementById('adaCheckMsg'); var ok=ans.indexOf('age =')!==-1||code.indexOf('age =')!==-1; msg.textContent=ok?'Correct — age box created and printed.':'Try: age = 25 then print(age) — or type it below and click Insert.'; msg.style.color=ok?'#047857':'#b45309'; };
+    document.getElementById('adaBoardExit').onclick=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
+    renderTabs(); renderEditor(); runAda();
+  }
+  window.openAdaBoard=newOpenAda;
+  window.closeAdaBoard=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
+  setInterval(function(){ if(window.openAdaBoard!==newOpenAda) window.openAdaBoard=newOpenAda; },500);
+  document.addEventListener('click',function(e){ var isAda=false; var el=e.target; while(el&&el!==document.body){ if(el.textContent&&el.textContent.indexOf('Learn from our Tutor')!==-1&&el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; } el=el.parentElement; } if(!isAda&&e.target&&e.target.closest){ var p=e.target.closest('div'); if(p&&p.textContent&&p.textContent.indexOf('Learn from our Tutor')!==-1&&p.textContent.length<300) isAda=true; } if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; } },true);
+})();
