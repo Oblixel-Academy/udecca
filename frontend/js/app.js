@@ -14710,3 +14710,40 @@ setInterval(function(){
   });
 }, 1000);
 })();
+/* EB-ADA-SILENT - NCP says NOTHING about Ada, no writing, no toast */
+(function(){
+if(window.__adaSilent) return; window.__adaSilent = true;
+var _orig = window.openAdaBoard;
+window.openAdaBoard = function(courseId, moduleId){
+  var id = String(courseId||'').toLowerCase();
+  var page = (document.body.innerText||'').toLowerCase();
+  var isPy = (id.indexOf('pyt')!==-1 || id.indexOf('python')!==-1) || page.indexOf('python programming')!==-1;
+  if(!isPy && courseId){
+    // NCP / CCP / WDP etc - do NOTHING, no toast, no writing, just go to normal course
+    return;
+  }
+  if(_orig) return _orig(courseId, moduleId);
+};
+setInterval(function(){
+  var page = (document.body.innerText||'').toLowerCase();
+  var isPy = page.indexOf('python programming')!==-1;
+  if(isPy) return;
+  // On NCP and other non-Python pages - remove ANY Ada element, silently
+  document.querySelectorAll('div,button,span,section').forEach(function(el){
+    if(el.textContent && el.textContent.indexOf('Prof. Ada')!==-1 && el.textContent.length < 500){
+      // Only remove small Ada cards/buttons, not whole page
+      if(el.querySelector && el.textContent.indexOf('Ada')!==-1){
+        var t = el.textContent;
+        if(t.indexOf('Classroom')!==-1 || t.indexOf('Learn with')!==-1 || t.indexOf('Prof.')!==-1){
+          el.style.display='none';
+        }
+      }
+    }
+  });
+  // Remove my old toast if it is showing
+  var oldToast = document.getElementById('ebAdaToast');
+  if(oldToast) oldToast.style.display='none';
+  var oldToast2 = document.getElementById('ebToast');
+  if(oldToast2 && oldToast2.textContent.indexOf('Prof. Ada is only')!==-1) oldToast2.style.display='none';
+}, 800);
+})();
