@@ -13771,3 +13771,123 @@ document.addEventListener('click', function(e){
     }
   }, false);
 })();
+/* EB-FIX-SOFT - Kill old soft Edge page, force full Edge */
+(function(){
+  if(window.__adaEBFixSoft) return;
+  window.__adaEBFixSoft = true;
+  setInterval(function(){
+    var body = document.getElementById('adaEdgeBody');
+    if(!body) return;
+    var html = body.innerHTML || '';
+    // Old soft Edge = has Download for Windows OR VS Code page OR soft layout, and NOT our full Edge marker
+    var isOld = (html.indexOf('Download for Windows') !== -1 || html.indexOf('Download VS Code') !== -1 || html.indexOf('By downloading, you agree') !== -1);
+    var isFull = body.getAttribute('data-eb-full') === '1';
+    if(isOld && !isFull){
+      // Mark it so FULL-REAL patch will rebuild it on next tick
+      // Clear old content so FULL-REAL sees empty + rebuilds
+      body.removeAttribute('data-eb-full');
+      // Force FULL-REAL to run: set a fake New Tab content that it detects
+      body.innerHTML = '<div style="padding:20px;">Search the web</div>';
+      body.setAttribute('data-eb-fix-soft','1');
+      console.log('EB-FIX-SOFT: old soft Edge detected, forcing rebuild');
+    }
+    // If FULL-REAL already rebuilt but old code wiped it again, the loop above will catch it again
+  }, 500);
+})();
+/* EB-INSTALL-V2 - Hijack by TEXT: Download for Windows / Install Now on old page */
+(function(){
+  if(window.__adaEBInstallV2) return;
+  window.__adaEBInstallV2 = true;
+  var VS_ICON = 'https://img.icons8.com/color/96/visual-studio-code-2019.png';
+  function startRealDownload(){
+    // Close any old fake "Download complete" message
+    var edgeBody = document.getElementById('adaEdgeBody'); if(!edgeBody) return;
+    var oldBar = document.getElementById('ebDlBarV2'); if(oldBar) oldBar.remove();
+    var bar = document.createElement('div'); bar.id='ebDlBarV2';
+    bar.style.cssText='position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #007acc;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:9999;font-size:12px;color:#111;box-shadow:0 -4px 20px rgba(0,0,0,.2);';
+    bar.innerHTML = '<img src="'+VS_ICON+'" style="width:32px;height:32px;"><div style="flex:1;"><div style="font-weight:700;">VSCodeUserSetup-x64-1.95.0.exe - Downloading...</div><div id="ebV2Info">0.0 MB of 98.7 MB - Starting...</div><div style="background:#eee;border-radius:999px;height:8px;margin-top:5px;"><div id="ebV2Fill" style="width:0%;height:100%;background:#007acc;border-radius:999px;"></div></div></div><div id="ebV2Pct" style="font-weight:800;font-size:14px;">0%</div><button id="ebV2Cancel" style="border:1px solid #ccc;background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;">Cancel</button>';
+    edgeBody.appendChild(bar);
+    var fill=bar.querySelector('#ebV2Fill'), info=bar.querySelector('#ebV2Info'), pct=bar.querySelector('#ebV2Pct'), cancel=bar.querySelector('#ebV2Cancel');
+    var total=98.7, cancelled=false;
+    cancel.onclick=function(){ cancelled=true; info.textContent='Download cancelled'; bar.style.opacity='.6'; };
+    var t0=Date.now();
+    var iv=setInterval(function(){
+      if(cancelled){ clearInterval(iv); return; }
+      var elapsed=(Date.now()-t0)/1000;
+      var done=Math.min(total,(elapsed/10.5)*total);
+      var p=Math.round((done/total)*100);
+      fill.style.width=p+'%'; pct.textContent=p+'%';
+      var speed=(9.2+Math.random()*1.8).toFixed(1);
+      var left=Math.max(0,10.5-elapsed).toFixed(0);
+      info.textContent=done.toFixed(1)+' MB of '+total+' MB - '+speed+' MB/s - '+left+'s left';
+      if(done>=total){
+        clearInterval(iv);
+        info.textContent='Download complete - 98.7 MB - Ready to install';
+        pct.textContent='Done';
+        cancel.textContent='Open file';
+        cancel.style.background='#007acc'; cancel.style.color='#fff'; cancel.style.border='0';
+        cancel.onclick=function(){ bar.remove(); showUACV2(); };
+      }
+    },200);
+  }
+  function showUACV2(){
+    var o=document.createElement('div'); o.id='ebUACV2';
+    o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Arial;';
+    o.innerHTML='<div style="width:430px;background:#fff;border-radius:8px;overflow:hidden;color:#111;"><div style="padding:18px 20px 0;"><div style="display:flex;gap:12px;"><div style="width:46px;height:46px;background:#0078d4;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;">🛡</div><div><div style="font-size:19px;">User Account Control</div><div style="font-size:13px;color:#555;margin-top:4px;">Do you want to allow this app to make changes to your device?</div></div></div><div style="margin-top:14px;border-top:1px solid #eee;padding-top:10px;font-size:13px;"><b>Visual Studio Code Setup</b><div style="color:#666;">Verified publisher: 【entity-Microsoft Corporation¦canonical_name=Microsoft Corporation】</div><div style="color:#666;">File: VSCodeUserSetup-x64-1.95.0.exe</div><div style="color:#0067c0;margin-top:6px;">Show more details</div></div></div><div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;background:#f3f3f3;"><button id="ebUACNo2" style="padding:8px 22px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;">No</button><button id="ebUACYes2" style="padding:8px 22px;border:0;background:#0067c0;color:#fff;border-radius:4px;cursor:pointer;">Yes</button></div></div>';
+    document.body.appendChild(o);
+    o.querySelector('#ebUACNo2').onclick=function(){ o.remove(); };
+    o.querySelector('#ebUACYes2').onclick=function(){ o.remove(); showWizardV2(0); };
+  }
+  function showWizardV2(step){
+    var old=document.getElementById('ebWizardV2'); if(old) old.remove();
+    var o=document.createElement('div'); o.id='ebWizardV2';
+    o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Arial;';
+    var steps=['License Agreement','Select Destination Location','Select Start Menu Folder','Select Additional Tasks','Ready to Install','Installing','Completing'];
+    var left=steps.map(function(s,i){ return '<div style="padding:7px 10px;border-radius:6px;'+(i===step?'background:#e8f0fe;font-weight:700;':'color:#555;')+'">'+(i+1)+'. '+s+'</div>'; }).join('');
+    var bodyHTML='';
+    if(step===0) bodyHTML='<h2 style="margin:0;">License Agreement</h2><p style="font-size:13px;color:#555;">Please read the following License Agreement.</p><div style="border:1px solid #ddd;height:170px;overflow:auto;padding:10px;font-size:12px;line-height:1.5;">MICROSOFT SOFTWARE LICENSE TERMS - Visual Studio Code<br><br>By using Visual Studio Code, you agree to these terms.<br>1. Use rights. You may use VS Code for development.<br>2. Data. The software may collect usage data.<br>3. Updates. The software may check for updates.</div><label style="display:block;margin-top:12px;"><input type="radio" name="ebLicV2" value="accept" checked> <b>I accept the agreement</b></label><label style="display:block;margin-top:6px;"><input type="radio" name="ebLicV2" value="decline"> I do not accept the agreement</label>';
+    if(step===1) bodyHTML='<h2 style="margin:0;">Select Destination Location</h2><p style="font-size:13px;color:#555;">Where should Visual Studio Code be installed?</p><div style="display:flex;gap:8px;margin-top:12px;"><input value="C:\\Users\\Joel\\AppData\\Local\\Programs\\【entity-Microsoft VS Code¦canonical_name=Microsoft Corporation】" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:4px;"><button style="padding:10px 14px;border:1px solid #ccc;background:#fff;border-radius:4px;">Browse...</button></div><div style="font-size:12px;color:#666;margin-top:8px;">At least 385.4 MB free disk space required - Available: 128.4 GB</div>';
+    if(step===2) bodyHTML='<h2 style="margin:0;">Select Start Menu Folder</h2><p style="font-size:13px;color:#555;">Where should Setup place shortcuts?</p><input value="Visual Studio Code" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;margin-top:10px;"><label style="display:block;margin-top:10px;font-size:13px;"><input type="checkbox"> Don\'t create a Start Menu folder</label>';
+    if(step===3) bodyHTML='<h2 style="margin:0;">Select Additional Tasks</h2><p style="font-size:13px;color:#555;">Which additional tasks should be performed?</p><div style="display:flex;flex-direction:column;gap:10px;font-size:13px;margin-top:12px;"><label><input type="checkbox" checked> Create a desktop icon</label><label><input type="checkbox" checked> Add &quot;Open with Code&quot; to Windows Explorer file context menu</label><label><input type="checkbox" checked> Add &quot;Open with Code&quot; to Windows Explorer directory context menu</label><label><input type="checkbox" checked> Register Code as an editor for supported file types</label><label><input type="checkbox" checked> <b>Add to PATH</b></label></div>';
+    if(step===4) bodyHTML='<h2 style="margin:0;">Ready to Install</h2><p style="font-size:13px;color:#555;">Setup is now ready to begin installing.</p><div style="background:#f8f9fa;border:1px solid #eee;border-radius:8px;padding:12px;font-size:13px;line-height:1.7;"><b>Destination:</b> C:\\Users\\Joel\\AppData\\Local\\Programs\\【entity-Microsoft VS Code¦canonical_name=Microsoft Corporation】<br><b>Start Menu:</b> Visual Studio Code<br><b>Tasks:</b> Desktop icon, Open with Code, Register editor, Add to PATH</div>';
+    if(step===5) bodyHTML='<h2 style="margin:0;">Installing</h2><p style="font-size:13px;color:#555;">Please wait while Setup installs VS Code.</p><div style="margin-top:16px;"><div style="background:#eee;border-radius:999px;height:14px;"><div id="ebV2InstFill" style="width:0%;height:100%;background:#007acc;border-radius:999px;"></div></div><div id="ebV2InstTxt" style="margin-top:8px;font-size:13px;">Extracting files... 0%</div><div id="ebV2InstFile" style="font-size:12px;color:#888;">Code.exe</div></div>';
+    if(step===6) bodyHTML='<h2 style="margin:0;">Completing the Setup Wizard</h2><p style="font-size:13px;color:#555;">Setup has finished installing VS Code.</p><label style="display:block;margin-top:14px;"><input type="checkbox" checked> <b>Launch Visual Studio Code</b></label><p style="font-size:12px;color:#666;">Click Finish. VS Code will open EMPTY - no files yet.</p>';
+    o.innerHTML='<div style="width:690px;max-width:94vw;background:#fff;border-radius:8px;overflow:hidden;color:#111;"><div style="display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid #eee;"><img src="'+VS_ICON+'" style="width:28px;height:28px;"><div><b>Setup - Visual Studio Code</b><div style="font-size:12px;color:#666;">Step '+(step+1)+' of 7 - '+steps[step]+'</div></div><button id="ebWizXV2" style="margin-left:auto;border:0;background:transparent;font-size:18px;cursor:pointer;">x</button></div><div style="display:flex;min-height:320px;"><div style="width:195px;background:#f8f9fa;padding:12px;border-right:1px solid #eee;font-size:13px;">'+left+'</div><div style="flex:1;padding:18px;">'+bodyHTML+'</div></div><div style="display:flex;justify-content:space-between;padding:12px 16px;background:#f3f3f3;"><button id="ebWizBackV2" style="padding:8px 18px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;" '+(step===0?'disabled':'')+'>&lt; Back</button><div style="display:flex;gap:8px;"><button id="ebWizCancelV2" style="padding:8px 18px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;">Cancel</button><button id="ebWizNextV2" style="padding:8px 22px;border:0;background:#0067c0;color:#fff;border-radius:4px;cursor:pointer;font-weight:700;">'+(step===6?'Finish':step===4?'Install':step===5?'Installing...':'Next >')+'</button></div></div></div>';
+    document.body.appendChild(o);
+    o.querySelector('#ebWizXV2').onclick=function(){ o.remove(); };
+    o.querySelector('#ebWizCancelV2').onclick=function(){ o.remove(); };
+    o.querySelector('#ebWizBackV2').onclick=function(){ if(step>0){ o.remove(); showWizardV2(step-1); } };
+    o.querySelector('#ebWizNextV2').onclick=function(){
+      if(step===0){ var lic=o.querySelector('input[name="ebLicV2"]:checked'); if(lic && lic.value==='decline'){ alert('You must accept the license to install.'); return; } }
+      if(step===5) return;
+      if(step===6){ o.remove(); try{localStorage.setItem('adaVSC','1');}catch(e){} var icons=document.getElementById('adaDesktopIcons'); if(icons && !document.querySelector('[data-eb-vs-icon-v2]')){ var d=document.createElement('div'); d.setAttribute('data-eb-vs-icon-v2','1'); d.style.cssText='width:88px;text-align:center;cursor:pointer;padding:8px 4px;'; d.innerHTML='<img src="'+VS_ICON+'" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;margin-top:4px;">Visual Studio Code</div>'; d.onclick=function(){ if(window.openVS) window.openVS(); else alert('VS Code opened - EMPTY.'); }; icons.appendChild(d); } if(window.openVS) window.openVS(); else alert('VS Code opened - EMPTY. File > New File to start.'); return; }
+      o.remove(); showWizardV2(step+1);
+      if(step+1===5){ setTimeout(function(){ var fill=document.getElementById('ebV2InstFill'), txt=document.getElementById('ebV2InstTxt'), file=document.getElementById('ebV2InstFile'); if(!fill) return; var files=['Code.exe','resources\\app\\out\\main.js','resources\\app\\extensions\\python\\extension.js','workbench.desktop.main.js']; var p=0; var iv2=setInterval(function(){ p+=7; fill.style.width=Math.min(100,p)+'%'; txt.textContent='Extracting files... '+Math.min(100,p)+'%'; if(file) file.textContent=files[Math.floor(Math.random()*files.length)]; if(p>=100){ clearInterval(iv2); setTimeout(function(){ var w=document.getElementById('ebWizardV2'); if(w) w.remove(); showWizardV2(6); },600); } },560); },200); }
+    };
+  }
+  // CAPTURE - by TEXT, catches old soft page buttons
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t) return;
+    var txt = (t.textContent || '') + ' ' + ((t.closest && t.closest('button')) ? t.closest('button').textContent : '');
+    var low = txt.toLowerCase();
+    // Download button on old page
+    if(low.indexOf('download for windows') !== -1){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      startRealDownload();
+      return false;
+    }
+    // Install Now on old page - goes to UAC, NOT instant
+    if(low.indexOf('install now') !== -1){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      showUACV2();
+      return false;
+    }
+    // Open Downloads on old page - also go to real download bar
+    if(low.indexOf('open downloads') !== -1){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      alert('Downloads folder: VSCodeUserSetup-x64-1.95.0.exe is there. Click Download for Windows first if you have not downloaded yet - it takes 10 sec.');
+      return false;
+    }
+  }, true);
+})();
