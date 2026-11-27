@@ -13086,3 +13086,60 @@ document.addEventListener('click', function(e){
   window.closeAdaBoard=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
   document.addEventListener('click',function(e){ var isAda=false; var el=e.target; while(el&&el!==document.body){ if(el.textContent&&el.textContent.indexOf('Learn from our Tutor')!==-1&&el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; } el=el.parentElement; } if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; } },true);
 })();
+
+/* MODERN-PC-STEP1 - icons + CMD + Terminal - APPEND ONLY */
+(function(){
+  if(window.__adaStep1) return; window.__adaStep1=true;
+  document.addEventListener('click', function(){
+    setTimeout(function(){
+      var overlay = document.getElementById('adaBoardOverlay');
+      if(!overlay) return;
+      overlay.querySelectorAll('img').forEach(function(img){
+        var s = img.getAttribute('src') || '';
+        if(s.indexOf('fluency')!==-1) img.src = s.replace('fluency','color');
+        if(s.indexOf('ms-edge.png')!==-1) img.src = 'https://img.icons8.com/color/96/ms-edge-new.png';
+        if(s.indexOf('chrome-original')!==-1) img.src = 'https://img.icons8.com/color/96/chrome--v1.png';
+        if(s.indexOf('my-computer')!==-1) img.src = 'https://img.icons8.com/color/96/monitor--v1.png';
+        img.onerror = function(){ this.style.display='none'; };
+      });
+      var icons = document.getElementById('adaDesktopIcons');
+      if(icons && !document.getElementById('adaStep1CMD')){
+        var d1 = document.createElement('div'); d1.id='adaStep1CMD';
+        d1.style.cssText='width:92px;text-align:center;cursor:pointer;padding:6px 4px;';
+        d1.innerHTML='<img src="https://img.icons8.com/color/96/console.png" style="width:44px;height:44px;"><div style="font-size:11px;color:#fff;">Command Prompt</div>';
+        d1.ondblclick = function(){ openStep1CMD(); };
+        icons.appendChild(d1);
+        var d2 = document.createElement('div'); d2.id='adaStep1TERM';
+        d2.style.cssText='width:92px;text-align:center;cursor:pointer;padding:6px 4px;';
+        d2.innerHTML='<img src="https://img.icons8.com/color/96/windows-terminal.png" style="width:44px;height:44px;"><div style="font-size:11px;color:#fff;">Terminal</div>';
+        d2.ondblclick = function(){ openStep1Terminal(); };
+        icons.appendChild(d2);
+      }
+    }, 400);
+  }, true);
+  window.openStep1CMD = function(){
+    var layer = document.getElementById('adaWinLayer'); if(!layer) return;
+    var w = document.createElement('div');
+    w.style.cssText='position:absolute;left:40px;top:40px;width:640px;height:420px;background:#000;color:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;pointer-events:auto;border:1px solid #444;z-index:999;';
+    w.innerHTML='<div style="height:36px;background:#323233;display:flex;align-items:center;padding:0 10px;font-size:12px;">Command Prompt - cmd.exe <span style="margin-left:auto;"><button data-close style="background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">X</button></span></div><div id="adaStep1CMDOut" style="flex:1;overflow-y:auto;padding:12px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;">Windows [Version 10.0.26100.1]\nC:\\Users\\Admin&gt; </div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #222;"><span>C:\\&gt;</span><input id="adaStep1CMDIn" placeholder="Try: help, dir, python --version, pip install requests" style="flex:1;background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaStep1CMDGo" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;">Enter</button></div>';
+    layer.appendChild(w);
+    var out = w.querySelector('#adaStep1CMDOut'); var inp = w.querySelector('#adaStep1CMDIn');
+    function cmd(raw){ var c=raw.trim(); var lc=c.toLowerCase(); var res=''; if(lc==='help') res='\nCommands: help, dir, echo hello, python --version, pip install X, cls'; else if(lc==='dir') res='\nDesktop Documents Downloads variables.py calculator.py'; else if(lc.indexOf('echo')===0) res='\n'+c.slice(5); else if(lc==='python --version') res='\nPython 3.11.0'; else if(lc.indexOf('pip install')===0) res='\nCollecting '+c.split(' ').pop()+'\nSuccessfully installed '+c.split(' ').pop(); else if(lc==='cls'){ out.textContent='C:\\Users\\Admin> '; inp.value=''; return; } else if(c!=='') res='\nNot recognized. Try: help'; out.textContent+='C:\\> '+c+res+'\nC:\\> '; out.scrollTop=out.scrollHeight; inp.value=''; }
+    w.querySelector('[data-close]').onclick=function(){ w.remove(); };
+    w.querySelector('#adaStep1CMDGo').onclick=function(){ cmd(inp.value); };
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter') cmd(e.target.value); });
+    setTimeout(function(){ inp.focus(); },100);
+  };
+  window.openStep1Terminal = function(){
+    var layer = document.getElementById('adaWinLayer'); if(!layer) return;
+    var w = document.createElement('div');
+    w.style.cssText='position:absolute;left:60px;top:60px;width:640px;height:420px;background:#0c0c0c;color:#eee;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;pointer-events:auto;border:1px solid #444;z-index:999;';
+    w.innerHTML='<div style="height:36px;background:#1a1a1a;display:flex;align-items:center;padding:0 10px;font-size:12px;">Windows Terminal - PowerShell <span style="margin-left:auto;"><button data-close style="background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">X</button></span></div><div id="adaStep1TermOut" style="flex:1;overflow-y:auto;padding:12px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;">Windows PowerShell\nPS C:\\Users\\Admin> </div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #222;"><span>PS&gt;</span><input id="adaStep1TermIn" placeholder="Try: help, ls, pip install requests" style="flex:1;background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaStep1TermGo" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;">Enter</button></div>';
+    layer.appendChild(w);
+    var out = w.querySelector('#adaStep1TermOut'); var inp = w.querySelector('#adaStep1TermIn');
+    function cmd(raw){ var c=raw.trim(); var lc=c.toLowerCase(); var res=''; if(lc==='help') res='\nCommands: help, ls, echo hello, python, pip install X, clear'; else if(lc==='ls') res='\nDesktop Documents Downloads variables.py'; else if(lc.indexOf('echo')===0) res='\n'+c.slice(5); else if(lc.indexOf('pip install')===0) res='\nSuccessfully installed '+c.split(' ').pop(); else if(lc==='clear'){ out.textContent='PS> '; inp.value=''; return; } else if(c!=='') res='\nNot recognized. Try: help'; out.textContent+='PS> '+c+res+'\nPS> '; out.scrollTop=out.scrollHeight; inp.value=''; }
+    w.querySelector('[data-close]').onclick=function(){ w.remove(); };
+    w.querySelector('#adaStep1TermGo').onclick=function(){ cmd(inp.value); };
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter') cmd(e.target.value); });
+  };
+})();
