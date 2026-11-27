@@ -13418,3 +13418,87 @@ document.addEventListener('click', function(e){
     }
   }
 })();
+/* EB-NEWS-RECALL - Full Edge with news images, uses real adaEdgeBody */
+(function(){
+  if(window.__adaEBNewsRecall) return;
+  window.__adaEBNewsRecall = true;
+  var P1 = 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80';
+  var P2 = 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80';
+  var P3 = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80';
+  var P4 = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80';
+  var P5 = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80';
+  var P6 = 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800&q=80';
+  var P7 = 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&q=80';
+  var P8 = 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80';
+  var P9 = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80';
+  var P10 = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80';
+  setInterval(function(){
+    var body = document.getElementById('adaEdgeBody');
+    if(!body) return;
+    if(body.getAttribute('data-eb-news')) return;
+    // Only rebuild if this is the old small Edge, not already modern
+    if(body.innerHTML.indexOf('Search the web') !== -1 && body.innerHTML.indexOf('Discover') === -1){
+      body.setAttribute('data-eb-news','1');
+      var hist = [];
+      var origHTML = body.innerHTML;
+      // Keep the top toolbar from original - we only replace the content below it
+      // Build full NTP with news images
+      var ntp = document.createElement('div');
+      ntp.id = 'ebNewsNTP';
+      ntp.style.cssText = 'background:#cfd8dc;padding:18px;';
+      ntp.innerHTML = ''
+            + '<div style="display:flex;justify-content:space-between;"><span></span><div style="display:flex;gap:12px;align-items:center;font-size:13px;color:#111;"><span>Harare - 27 C</span><span style="border:1px solid #999;border-radius:6px;padding:4px 10px;background:#fff;">Sign in</span><span>Page settings</span></div></div>'
+            + '<div style="max-width:520px;margin:14px auto;text-align:center;"><input id="ebNewsSearch" placeholder="Search the web" style="width:100%;padding:14px 18px;border-radius:999px;border:0;font-size:15px;box-shadow:0 2px 12px rgba(0,0,0,.15);outline:none;"></div>'
+            + '<div style="display:flex;justify-content:center;gap:14px;margin:14px 0;flex-wrap:wrap;text-align:center;font-size:11px;color:#111;">'
+            + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">W</div>WA</div>'
+            + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">O</div>Oblixel</div>'
+            + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">D</div>DeepSeek</div>'
+            + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">B</div>BK</div>'
+            + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">K</div>KY</div>'
+            + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">+</div>Add shortcut</div></div>'
+            + '<div style="background:#fff;border-radius:12px;padding:14px;max-width:820px;margin:auto;">'
+            + '<div style="display:flex;gap:12px;font-size:13px;border-bottom:1px solid #eee;padding-bottom:8px;color:#111;"><b style="background:#e8f0fe;border-radius:999px;padding:4px 12px;">Discover</b><span>Sports</span><span>Play</span><span>Money</span><span>Weather</span><span>Watch</span><span style="margin-left:auto;color:#666;">Feed layout | Personalize</span></div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">'
+            + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P1+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-Daily Mail¦canonical_name=Daily Mail】 - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P2+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-GoPro¦canonical_name=GoPro】 - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with 【entity-GoPro¦canonical_name=GoPro】 footage</b></div></div>'
+            + '</div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
+            + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;color:#111;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27 C</b><div style="font-size:26px;">27 C</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28 27 25 23 22</div></div></div>'
+            + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;color:#111;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
+            + '</div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
+            + '<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P5+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;color:#111;"><b style="font-size:12px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P6+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;color:#111;"><b style="font-size:12px;">World News</b><p style="font-size:12px;">What is happening around the world today</p></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P7+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;color:#111;"><b style="font-size:12px;">Money</b><p style="font-size:12px;">Markets today: what moved and why it matters</p></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P8+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;color:#111;"><b style="font-size:12px;">Tech</b><p style="font-size:12px;">AI tools every student should know in 2026</p></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P9+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;color:#111;"><b style="font-size:12px;">Business</b><p style="font-size:12px;">Small businesses in Harare are going digital fast</p></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P10+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;color:#111;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27 C - perfect day to code outside</p></div></div>'
+            + '</div></div><div id="ebNewsResults" style="max-width:820px;margin:14px auto;"></div>';
+      body.appendChild(ntp);
+      var sInp = ntp.querySelector('#ebNewsSearch');
+      if(sInp){
+        sInp.addEventListener('keydown', function(e){
+          if(e.key !== 'Enter') return;
+          var q = sInp.value.toLowerCase();
+          var res = ntp.querySelector('#ebNewsResults');
+          if(q.indexOf('vs code') !== -1 || q.indexOf('vscode') !== -1){
+            res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;color:#111;"><div style="font-size:12px;color:#888;">About 12,400,000 results (0.42 seconds)</div><h3 style="color:#1a0dab;">Visual Studio Code - Code Editing. Redefined</h3><div style="font-size:13px;color:#006621;">https://code.visualstudio.com</div><p>Free code editor. Download for Windows.</p><div id="ebNewsOpen" style="background:#007acc;color:#fff;border-radius:8px;padding:12px;text-align:center;cursor:pointer;font-weight:700;">Open code.visualstudio.com</div></div>';
+            res.querySelector('#ebNewsOpen').onclick = function(){
+              res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:20px;text-align:center;color:#111;"><h1>Visual Studio Code</h1><p>Code editing. Redefined. Free.</p><div id="ebNewsDL" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;">Download for Windows - Stable 1.95.0</div><div id="ebNewsMsg" style="margin-top:12px;"></div></div>';
+              res.querySelector('#ebNewsDL').onclick = function(){
+                var msg = res.querySelector('#ebNewsMsg'); var pr = 0;
+                msg.innerHTML = '<div style="background:#eee;border-radius:999px;height:10px;"><div id="ebNewsBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="ebNewsTxt">Downloading - 0%</div>';
+                var iv = setInterval(function(){
+                  pr += 18; var b = res.querySelector('#ebNewsBar'); if(b) b.style.width = Math.min(100,pr) + '%';
+                  var t = res.querySelector('#ebNewsTxt'); if(t) t.textContent = 'Downloading - ' + Math.min(100,pr) + '%';
+                  if(pr >= 100){ clearInterval(iv); msg.innerHTML = '<div style="background:#e6f4ea;border-radius:8px;padding:12px;color:#111;">Download complete!<br><button id="ebNewsInst" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;">Install Now</button></div>'; res.querySelector('#ebNewsInst').onclick = function(){ localStorage.setItem('adaVSC','1'); alert('Installed! VSC is EMPTY. Open it, New File, type your first code.'); }; }
+                },240);
+              };
+            };
+          } else if(q !== ''){ res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;color:#111;"><h3>Results for: ' + q + '</h3><p>Try: download VS Code</p></div>'; }
+        });
+      }
+    }
+  }, 800);
+})();
