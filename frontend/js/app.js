@@ -13143,3 +13143,88 @@ document.addEventListener('click', function(e){
     inp.addEventListener('keydown',function(e){ if(e.key==='Enter') cmd(e.target.value); });
   };
 })();
+/* MODERN-PC-STEP2-GAME - Start From Zero - Edge empty, VS Code empty, search to install */
+(function(){
+  if(window.__adaStep2Game) return; window.__adaStep2Game=true;
+  // Game state - saved in memory only, resets on refresh = new game
+  window.__adaGame = { vsInstalled:false, pyInstalled:false, vsFiles:[], searched:false };
+  // When Ada opens, show Start From Zero screen first
+  var _origClick = document.addEventListener;
+  document.addEventListener('click', function(){
+    setTimeout(function(){
+      var overlay = document.getElementById('adaBoardOverlay');
+      if(!overlay || document.getElementById('adaGameStart')) return;
+      // Only show once per Ada open
+      if(overlay.getAttribute('data-game-shown')) return;
+      overlay.setAttribute('data-game-shown','1');
+      var start = document.createElement('div');
+      start.id='adaGameStart';
+      start.style.cssText='position:absolute;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;';
+      start.innerHTML='<div style="font-size:48px;">GAME - LEVEL 1</div><div style="font-size:22px;font-weight:800;">Start From Zero</div><div style="font-size:14px;color:#aaa;line-height:1.6;max-width:420px;">Your PC is empty.<br>No VS Code. No files. No code written for you.<br><br>Your mission:<br>1. Open Edge or Chrome<br>2. Search for VS Code<br>3. Download it<br>4. Install it<br>5. Create your first file yourself</div><button id="adaGameBegin" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:800;font-size:15px;cursor:pointer;">START GAME - Open My Empty PC</button><div style="font-size:11px;color:#666;">Tip: In Edge, type in the search box - dont wait for a download button</div>';
+      overlay.appendChild(start);
+      document.getElementById('adaGameBegin').onclick=function(){ start.remove(); };
+      // Clear VS Code file list in DOM - make it look empty
+      setTimeout(function(){
+        var lists = overlay.querySelectorAll('#adaVSFileList, #adaExpFiles');
+        lists.forEach(function(l){
+          // Keep it - game logic will clear on next open via DOM observer below
+        });
+      }, 500);
+    }, 500);
+  }, true);
+  // Intercept Edge / Chrome windows - force them to start on SEARCH, not VS Code page
+  var _obs = new MutationObserver(function(){
+    var overlay = document.getElementById('adaBoardOverlay'); if(!overlay) return;
+    // Find Edge/Chrome bodies and replace pre-loaded VS Code page with search page if not searched yet
+    overlay.querySelectorAll('#adaEdgeBody, #adaBBody, #adaChromeBody').forEach(function(body){
+      if(body.getAttribute('data-game-fixed')) return;
+      var html = body.innerHTML || '';
+      // If body already shows VS Code download page without search, replace with search
+      if(html.indexOf('Download for Windows')!==-1 && !window.__adaGame.searched){
+        body.setAttribute('data-game-fixed','1');
+        body.innerHTML = '<div style="max-width:560px;margin:30px auto;text-align:center;color:#111;"><div style="font-size:42px;">Search</div><h2 style="color:#111;">New Tab - Empty Browser</h2><p style="color:#666;">What do you want to search for?</p><input id="adaGameSearch" placeholder="Search the web - try: download VS Code" style="width:100%;padding:14px 18px;border-radius:999px;border:1px solid #ddd;font-size:15px;outline:none;"><div style="display:flex;gap:10px;margin-top:16px;justify-content:center;"><button id="adaGameSearchBtn" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;">Search</button></div><div style="margin-top:20px;font-size:12px;color:#888;">Your browser is empty. You must search to find tools.<br>Try: <b>download VS Code</b> or <b>python download</b></div></div>';
+        var inp = body.querySelector('#adaGameSearch');
+        var btn = body.querySelector('#adaGameSearchBtn');
+        function doSearch(){
+          var q = (inp.value||'').toLowerCase();
+          window.__adaGame.searched = true;
+          if(q.indexOf('vs code')!==-1 || q.indexOf('vscode')!==-1 || q.indexOf('visual studio')!==-1){
+            body.innerHTML = '<div style="max-width:600px;margin:0 auto;color:#111;"><div style="font-size:12px;color:#888;">About 12,400,000 results (0.42 seconds)</div><h3 style="color:#1a0dab;cursor:pointer;text-decoration:underline;">Visual Studio Code - Code Editing. Redefined</h3><div style="font-size:13px;color:#006621;">https://code.visualstudio.com</div><p style="font-size:14px;color:#333;">Visual Studio Code is a free code editor. Download VS Code for Windows, Mac, Linux. Code editing redefined with AI.</p><div id="adaGameResultVS" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;text-align:center;margin-top:12px;">Click to open code.visualstudio.com</div><div style="margin-top:16px;border-top:1px solid #eee;padding-top:12px;"><h4 style="color:#1a0dab;">How to install VS Code on Windows - YouTube</h4><p style="font-size:13px;color:#555;">Step by step install guide...</p></div></div>';
+            body.querySelector('#adaGameResultVS').onclick=function(){
+              body.innerHTML = '<div style="max-width:600px;margin:0 auto;text-align:center;color:#111;"><h1>Visual Studio Code</h1><p>Code editing. Redefined.</p><div id="adaGameDL" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;">Download for Windows - Stable 1.95.0 - Free</div><p style="font-size:12px;color:#888;margin-top:10px;">You found it by searching. Now download it.</p><div id="adaGameDLMsg" style="margin-top:12px;"></div></div>';
+              body.querySelector('#adaGameDL').onclick=function(){
+                var msg = body.querySelector('#adaGameDLMsg');
+                msg.innerHTML = '<div style="background:#f1f1f1;border-radius:999px;height:12px;overflow:hidden;"><div id="adaGameBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="adaGameTxt" style="font-size:12px;margin-top:6px;">Downloading VSCodeSetup.exe - 0%</div>';
+                var pr=0; var iv=setInterval(function(){ pr+=16; var bar=body.querySelector('#adaGameBar'); if(bar) bar.style.width=Math.min(100,pr)+'%'; var t=body.querySelector('#adaGameTxt'); if(t) t.textContent='Downloading VSCodeSetup.exe - '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); msg.innerHTML='<div style="background:#e6f4ea;border-radius:8px;padding:12px;color:#111;">Download complete! <b>VSCodeSetup.exe</b> in Downloads.<br><button id="adaGameInstall" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">Install Now - Walk Through Setup</button> <button id="adaGameOpenDL" style="margin-top:8px;background:#333;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">Open Downloads</button></div>'; body.querySelector('#adaGameInstall').onclick=function(){ runGameInstaller('VSCodeSetup.exe'); }; body.querySelector('#adaGameOpenDL').onclick=function(){ alert('Open File Explorer - Downloads - double-click VSCodeSetup.exe'); }; } },260);
+              };
+            };
+          } else if(q.indexOf('python')!==-1){
+            body.innerHTML = '<div style="max-width:600px;margin:0 auto;color:#111;"><div style="font-size:12px;color:#888;">About 8,200,000 results</div><h3 style="color:#1a0dab;">Download Python - python.org</h3><div style="font-size:13px;color:#006621;">https://www.python.org/downloads/</div><p>Download Python 3.11 for Windows.</p><div id="adaGameResultPY" style="background:#3776ab;color:#fff;border-radius:8px;padding:12px;cursor:pointer;text-align:center;">Open python.org</div></div>';
+            body.querySelector('#adaGameResultPY').onclick=function(){ body.innerHTML='<div style="text-align:center;color:#111;"><h1>Download Python</h1><button id="adaGameDLPY" style="background:#3776ab;color:#fff;border:0;border-radius:8px;padding:12px 20px;cursor:pointer;">Download Python 3.11</button><div id="adaGameDLMsg"></div></div>'; body.querySelector('#adaGameDLPY').onclick=function(){ body.querySelector('#adaGameDLMsg').innerHTML='Downloading Python-Installer.exe - 100% Done. Open Downloads to install.'; }; };
+          } else {
+            body.innerHTML = '<div style="color:#111;"><h3>Search results for: '+q+'</h3><p>No exact tool found. Try: <b>download VS Code</b></p><button id="adaGameBack" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;">Back to Search</button></div>'; body.querySelector('#adaGameBack').onclick=function(){ body.removeAttribute('data-game-fixed'); };
+          }
+        };
+        btn.onclick=doSearch;
+        inp.addEventListener('keydown',function(e){ if(e.key==='Enter') doSearch(); });
+      }
+    });
+  });
+  _obs.observe(document.body, {childList:true, subtree:true});
+  function runGameInstaller(fname){
+    var layer = document.getElementById('adaWinLayer'); if(!layer) return;
+    var w = document.createElement('div');
+    w.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:480px;background:#fff;color:#111;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:9999;padding:24px;';
+    var step=1;
+    function render(){
+      if(step===1) w.innerHTML='<h2>Setup - VS Code</h2><p>Welcome to Visual Studio Code Setup Wizard</p><p style="font-size:13px;color:#555;">This will install VS Code on your PC.</p><div style="display:flex;justify-content:space-between;margin-top:20px;"><button data-act="cancel" style="background:#eee;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;">Cancel</button><button data-act="next" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;">Next &gt;</button></div>';
+      else if(step===2) w.innerHTML='<h2>License Agreement</h2><p style="font-size:13px;background:#f5f5f5;padding:12px;border-radius:8px;">Please read the license... (simulated)</p><label><input type="checkbox" id="adaAgree"> I accept the agreement</label><div style="display:flex;justify-content:space-between;margin-top:20px;"><button data-act="back" style="background:#eee;border:0;border-radius:6px;padding:9px 16px;">Back</button><button data-act="next" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 16px;">Next &gt;</button></div>';
+      else if(step===3) w.innerHTML='<h2>Select Destination</h2><p>Install to: C:\\Users\\Admin\\AppData\\Local\\Programs\\VS Code</p><div style="display:flex;justify-content:space-between;margin-top:20px;"><button data-act="back" style="background:#eee;border:0;border-radius:6px;padding:9px 16px;">Back</button><button data-act="install" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 16px;">Install</button></div>';
+      else if(step===4) w.innerHTML='<h2>Installing...</h2><div style="background:#eee;border-radius:999px;height:12px;overflow:hidden;"><div id="adaGameInstBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="adaGameInstTxt" style="font-size:12px;margin-top:8px;">Installing... 0%</div>';
+      else if(step===5) w.innerHTML='<h2>Setup Complete!</h2><p>VS Code is now installed.</p><p style="font-size:13px;color:#555;">Your VS Code is EMPTY - you will create your first file yourself.</p><button data-act="finish" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:10px 20px;cursor:pointer;">Finish - Open VS Code</button>';
+      w.querySelectorAll('[data-act]').forEach(function(b){ b.onclick=function(){ var a=b.getAttribute('data-act'); if(a==='cancel'){ w.remove(); } else if(a==='next'){ step++; render(); } else if(a==='back'){ step--; render(); } else if(a==='install'){ step=4; render(); var pr=0; var iv=setInterval(function(){ pr+=14; var bar=w.querySelector('#adaGameInstBar'); if(bar) bar.style.width=Math.min(100,pr)+'%'; var t=w.querySelector('#adaGameInstTxt'); if(t) t.textContent='Installing... '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); step=5; render(); } },220); } else if(a==='finish'){ window.__adaGame.vsInstalled=true; w.remove(); alert('VS Code installed! Now open VS Code - it will be EMPTY. Click New File and type your first code yourself.'); } }; });
+    }
+    render(); layer.appendChild(w);
+  }
+  window.runGameInstaller = runGameInstaller;
+})();
