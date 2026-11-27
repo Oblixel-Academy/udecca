@@ -13274,3 +13274,85 @@ document.addEventListener('click', function(e){
     });
   },800);
 })();
+/* EB-FIX-CLOSE-BUG - Fix: close only EB window, never classroom */
+(function(){
+  if(window.__adaEBFixClose) return; window.__adaEBFixClose=true;
+  // 1. Remove the old broken overlay controls that closed the whole classroom
+  setInterval(function(){
+    document.querySelectorAll('[data-eb-close]').forEach(function(btn){
+      var win = btn.closest('div');
+      // If this button is on the big classroom overlay, remove it - it is the bug
+      var overlay = document.getElementById('adaBoardOverlay');
+      if(overlay && (btn.closest('#adaBoardOverlay')===overlay || win===overlay)){
+        // Check if win is huge = classroom, not EB window
+        if(win && win.offsetWidth > 900){ btn.parentElement.remove(); }
+      }
+    });
+    // 2. Make sure classroom can never be hidden by EB code
+    var overlay2 = document.getElementById('adaBoardOverlay');
+    if(overlay2 && overlay2.style.display==='none'){
+      // Only restore if user did NOT click Back to Course on purpose
+      // EB close should never hide overlay, so restore it
+      if(window.__adaEBJustClosed){
+        overlay2.style.display='';
+        window.__adaEBJustClosed=false;
+      }
+    }
+  },500);
+  // 3. Correct close/min/max - only for the REAL small EB window
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t.getAttribute) return;
+    // Our new controls will have these attrs
+    if(t.getAttribute('data-eb2-close')){
+      e.stopPropagation();
+      var ebWin = t.closest('[data-real-eb]');
+      if(ebWin){
+        // Find the inner EB window - smallest box that holds EB, not classroom
+        // Hide ONLY that box
+        ebWin.style.display='none';
+        window.__adaEBJustClosed=true;
+      }
+      return;
+    }
+    if(t.getAttribute('data-eb2-min')){
+      e.stopPropagation();
+      var ebWin2 = t.closest('[data-real-eb]');
+      if(ebWin2){
+        var body = ebWin2.children[1];
+        if(body){ var isHidden = body.style.display==='none'; body.style.display=isHidden?'':'none'; }
+      }
+      return;
+    }
+    if(t.getAttribute('data-eb2-max')){
+      e.stopPropagation();
+      var ebWin3 = t.closest('[data-real-eb]');
+      if(ebWin3){
+        var isMax = ebWin3.getAttribute('data-eb-maxed')==='1';
+        if(!isMax){ ebWin3.setAttribute('data-eb-maxed','1'); ebWin3.style.left='0px'; ebWin3.style.top='0px'; ebWin3.style.width='100%'; ebWin3.style.height='100%'; }
+        else { ebWin3.setAttribute('data-eb-maxed','0'); ebWin3.style.width=''; ebWin3.style.height=''; ebWin3.style.left=''; ebWin3.style.top=''; }
+      }
+      return;
+    }
+  },true);
+  // 4. When EB is built next time, use the NEW safe controls, not old ones
+  var _oldBuild = window.__adaRealEB;
+  setInterval(function(){
+    document.querySelectorAll('[data-real-eb]').forEach(function(win){
+      if(win.getAttribute('data-eb2-fixed')) return;
+      // Only fix if this is NOT the classroom overlay itself
+      if(win.id==='adaBoardOverlay') return;
+      if(win.offsetWidth>900 && win.id==='adaBoardOverlay') return;
+      win.setAttribute('data-eb2-fixed','1');
+      // Remove any old broken ctrl on this win
+      win.querySelectorAll('[data-eb-close]').forEach(function(b){ if(b.parentElement) b.parentElement.remove(); });
+      // Add NEW safe controls - positioned inside EB window only
+      var ctrl=document.createElement('div');
+      ctrl.style.cssText='position:absolute;top:6px;right:8px;display:flex;gap:8px;z-index:9999;';
+      ctrl.innerHTML='<span data-eb2-min style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.85);border-radius:4px;">-</span><span data-eb2-max style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.85);border-radius:4px;">□</span><span data-eb2-close style="cursor:pointer;padding:2px 8px;background:#e81123;color:#fff;border-radius:4px;">X</span>';
+      // Only add if win is positioned
+      if(getComputedStyle(win).position==='static') win.style.position='relative';
+      win.appendChild(ctrl);
+    });
+  },800);
+})();
