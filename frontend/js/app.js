@@ -14192,3 +14192,195 @@ document.addEventListener('click', function(e){
     }
   }, 700);
 })();
+/* EB-VS-REAL-ICONS - Real Codicon SVG, no emoji, every icon clickable */
+(function(){
+  if(window.__adaEBVSReal) return;
+  window.__adaEBVSReal = true;
+  // REAL CODICON SVGs - thin line icons like real VS Code, 16x16, stroke currentColor
+  var I = {
+    files: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2h5l2 2h5v10H2z"/><path d="M2 6h12"/></svg>',
+    search: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="7" r="4"/><path d="M10.5 10.5L14 14"/></svg>',
+    git: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="5" cy="4" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="11" cy="8" r="1.5"/><path d="M5 5.5V10.5M6.5 4.5C8 4.5 9.5 5.5 9.8 7M6.5 11.5C8 11.5 9.5 10.5 9.8 9"/></svg>',
+    run: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l9 6-9 6z"/></svg>',
+    ext: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>',
+    account: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="5" r="2.5"/><path d="M2.5 14c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5"/></svg>',
+    gear: '[STRIPPED 11 bytes]"20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4"/></svg>',
+    back: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2L4 8l6 6"/></svg>',
+    fwd: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2l6 6-6 6"/></svg>',
+    layout: '[STRIPPED 11 bytes]"16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="13" height="13" rx="1"/><path d="M1.5 5h13M5 5v9"/></svg>',
+    close: '[STRIPPED 11 bytes]"12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"/></svg>',
+    chev: '[STRIPPED 11 bytes]"10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg>',
+    plus: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg>',
+    folder: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 3h5l2 2h6v8h-13z"/></svg>',
+    file: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 1h5l3 3v11H4z"/><path d="M9 1v4h4"/></svg>',
+    terminal: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M4 6l2.5 2.5L4 11M8.5 11h3"/></svg>',
+    bell: '[STRIPPED 11 bytes]"14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 2a5 5 0 0 1 5 5c0 2 .5 3 1 3.5H2c.5-.5 1-1.5 1-3.5a5 5 0 0 1 5-5z"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0"/></svg>',
+    check: '[STRIPPED 11 bytes]"12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.5l4 4 8-9"/></svg>'
+  };
+  function btn(html, title){ return '<button title="'+title+'" style="background:none;border:0;color:#cccccc;cursor:pointer;padding:5px 6px;border-radius:4px;display:flex;align-items:center;justify-content:center;">'+html+'</button>'; }
+  function menuItem(label, hint){ return '<div data-vs-menuitem style="padding:7px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:13px;color:#cccccc;"><span>'+label+'</span><span style="color:#888;font-size:11px;">'+(hint||'')+'</span></div>'; }
+  function closeMenus(win){ win.querySelectorAll('[data-vs-dropdown]').forEach(function(m){ m.remove(); }); }
+  function showDropdown(win, anchor, items, onPick){
+    closeMenus(win);
+    var d = document.createElement('div'); d.setAttribute('data-vs-dropdown','1');
+    d.style.cssText = 'position:absolute;z-index:9999;background:#252526;border:1px solid #3a3a3a;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);min-width:260px;padding:6px 0;';
+    var r = anchor.getBoundingClientRect(); var wr = win.getBoundingClientRect();
+    d.style.left = (r.left - wr.left) + 'px'; d.style.top = (r.bottom - wr.top) + 'px';
+    d.innerHTML = items.map(function(it){ return menuItem(it.label, it.hint); }).join('');
+    win.appendChild(d);
+    d.querySelectorAll('[data-vs-menuitem]').forEach(function(el, idx){ el.onclick=function(e){ e.stopPropagation(); closeMenus(win); onPick(items[idx], idx); }; el.onmouseenter=function(){ el.style.background='#04395e'; }; el.onmouseleave=function(){ el.style.background='transparent'; }; });
+    setTimeout(function(){ document.addEventListener('click', function h(){ closeMenus(win); document.removeEventListener('click', h); }); }, 10);
+  }
+  function buildReal(win){
+    if(win.getAttribute('data-vs-real')) return;
+    win.setAttribute('data-vs-real','1');
+    win.style.position='relative';
+    var state = { sidebar:true, panel:false, minimap:true, files:[], recent:[] };
+    win.innerHTML = ''
+    // TITLE BAR
+    + '<div style="display:flex;align-items:center;gap:6px;background:#181818;color:#cccccc;padding:0 8px;height:35px;font-size:13px;border-bottom:1px solid #2b2b2b;position:relative;">'
+    + '<img src="https://img.icons8.com/color/96/visual-studio-code-2019.png" style="width:18px;height:18px;">'
+    + '<span data-menu="File" style="cursor:pointer;padding:4px 6px;">File</span><span data-menu="Edit" style="cursor:pointer;padding:4px 6px;">Edit</span><span data-menu="Selection" style="cursor:pointer;padding:4px 6px;">Selection</span><span data-menu="View" style="cursor:pointer;padding:4px 6px;">View</span><span data-menu="Go" style="cursor:pointer;padding:4px 6px;">Go</span><span data-menu="Run" style="cursor:pointer;padding:4px 6px;">Run</span><span data-menu="Terminal" style="cursor:pointer;padding:4px 6px;">Terminal</span><span data-menu="Help" style="cursor:pointer;padding:4px 6px;">Help</span>'
+    + '<span data-act="back" style="cursor:pointer;padding:4px;">'+I.back+'</span><span data-act="forward" style="cursor:pointer;padding:4px;">'+I.fwd+'</span>'
+    + '<div style="flex:1;display:flex;justify-content:center;"><div data-act="palette" style="background:#242424;border:1px solid #3a3a3a;border-radius:6px;padding:4px 10px;width:420px;display:flex;gap:8px;color:#888;cursor:pointer;"><span>'+I.search+'</span><span>Search</span><span style="margin-left:auto;">'+I.chev+'</span></div></div>'
+    + '<span data-act="toggle-sidebar" title="Toggle Primary Side Bar Ctrl+B" style="cursor:pointer;padding:4px;">'+I.layout+'</span><span data-act="toggle-panel" title="Toggle Panel Ctrl+J" style="cursor:pointer;padding:4px;">'+I.terminal+'</span><span data-act="toggle-minimap" title="Toggle Minimap" style="cursor:pointer;padding:4px;">'+I.files+'</span>'
+    + '<span data-act="minimize" title="Minimize" style="cursor:pointer;padding:4px 8px;">—</span><span data-act="maximize" title="Maximize" style="cursor:pointer;padding:4px 8px;">□</span><span data-act="close" title="Close" style="cursor:pointer;padding:4px 8px;">✕</span>'
+    + '<button data-act="signin" style="background:#007acc;color:#fff;border:0;border-radius:4px;padding:5px 12px;cursor:pointer;font-size:12px;">Sign In</button></div>'
+    + '<div style="display:flex;flex:1;min-height:0;background:#1f1f1f;">'
+    // ACTIVITY BAR - REAL SVG
+    + '<div style="width:48px;background:#181818;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:2px;border-right:1px solid #2b2b2b;">'
+    + '<div data-side="Explorer" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;border-left:2px solid #fff;">'+I.files+'</div>'
+    + '<div data-side="Search" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#888;">'+I.search+'</div>'
+    + '<div data-side="Source Control" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#888;">'+I.git+'</div>'
+    + '<div data-side="Run" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#888;">'+I.run+'</div>'
+    + '<div data-side="Extensions" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#888;">'+I.ext+'</div>'
+    + '<div style="margin-top:auto;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#888;" data-side="Accounts">'+I.account+'</div>'
+    + '<div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#888;position:relative;" data-side="Manage">'+I.gear+'<span style="position:absolute;bottom:6px;right:6px;background:#007acc;color:#fff;border-radius:999px;font-size:9px;padding:1px 5px;">1</span></div></div>'
+    // SIDE BAR
+    + '<div id="ebSide" style="width:240px;background:#181818;border-right:1px solid #2b2b2b;padding:10px;font-size:12px;color:#cccccc;overflow:auto;"></div>'
+    // EDITOR
+    + '<div style="flex:1;display:flex;flex-direction:column;min-width:0;position:relative;">'
+    + '<div style="display:flex;align-items:center;background:#1f1f1f;border-bottom:1px solid #2b2b2b;height:35px;"><div style="display:flex;align-items:center;gap:8px;padding:0 12px;height:100%;border-right:1px solid #2b2b2b;font-size:13px;color:#fff;"><span style="color:#3794ff;">'+I.file+'</span><i id="ebTabName">Welcome</i><span data-act="close-tab" style="color:#888;cursor:pointer;padding:2px;">✕</span></div><div style="margin-left:auto;display:flex;gap:4px;padding:0 10px;">'+btn(I.layout,'Split Editor')+btn('⋯','More Actions')+'</div></div>'
+    + '<div id="ebEditor" style="flex:1;overflow:auto;padding:28px 0;display:flex;justify-content:center;"></div>'
+    + '<div id="ebPanel" style="display:none;background:#181818;border-top:1px solid #2b2b2b;"><div style="display:flex;gap:14px;padding:6px 12px;font-size:12px;color:#999;"><b style="color:#fff;">TERMINAL</b><span style="cursor:pointer;">PROBLEMS</span><span style="cursor:pointer;">OUTPUT</span><span style="cursor:pointer;">DEBUG CONSOLE</span><span style="cursor:pointer;">PORTS</span><span style="margin-left:auto;cursor:pointer;" data-act="toggle-panel">✕</span></div><div style="padding:10px 12px;font-family:Consolas,monospace;font-size:12px;color:#ccc;">PS C:\\Users\\Joel&gt; <span style="color:#fff;">█</span><div style="color:#666;font-size:11px;margin-top:6px;">Fresh terminal - type <b style="color:#3794ff;">python --version</b> or <b style="color:#3794ff;">New File...</b> above</div></div></div>'
+    + '</div></div>'
+    // STATUS BAR - all clickable
+    + '<div style="display:flex;align-items:center;background:#007acc;color:#fff;padding:4px 10px;font-size:11.5px;gap:14px;"><span data-act="git" style="cursor:pointer;display:flex;gap:5px;align-items:center;">'+I.git+' main*</span><span data-act="problems" style="cursor:pointer;">⊗ 0 ⚠ 0</span><span style="margin-left:auto;cursor:pointer;" data-act="goto">Ln 1, Col 1</span><span style="cursor:pointer;" data-act="indent">Spaces: 4</span><span style="cursor:pointer;" data-act="encoding">UTF-8</span><span style="cursor:pointer;" data-act="python">Python 3.12.0</span><span data-act="bell" style="cursor:pointer;">'+I.bell+'</span></div>';
+    function renderSide(kind){
+      var s = win.querySelector('#ebSide'); if(!s) return;
+      win.querySelectorAll('[data-side]').forEach(function(b){ b.style.color='#888'; b.style.borderLeft='2px solid transparent'; if(b.getAttribute('data-side')===kind){ b.style.color='#fff'; b.style.borderLeft='2px solid #fff'; } });
+      if(kind==='Explorer'){
+        var filesHtml = state.files.length ? state.files.map(function(f){ return '<div style="padding:7px 8px;cursor:pointer;display:flex;gap:8px;align-items:center;">'+I.file+'<span>'+f+'</span></div>'; }).join('') : '<div style="color:#999;line-height:1.5;margin-top:12px;">NO FOLDER OPENED<br>No folder opened yet.</div><button data-act="open-folder" style="width:100%;background:#007acc;color:#fff;border:0;border-radius:4px;padding:9px;cursor:pointer;margin-top:10px;">Open Folder</button><button data-act="new-file" style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #3a3a3a;border-radius:4px;padding:9px;cursor:pointer;margin-top:8px;">New File...</button>';
+        s.innerHTML = '<div style="display:flex;justify-content:space-between;"><b style="font-size:11px;letter-spacing:1px;">EXPLORER</b><span style="cursor:pointer;">⋯</span></div><div style="margin-top:10px;">'+filesHtml+'</div><div style="margin-top:16px;color:#999;">OUTLINE<br><span style="font-size:11px;">No symbols</span></div>';
+      } else if(kind==='Search'){
+        s.innerHTML = '<b>SEARCH</b><input placeholder="Search - Ctrl+Shift+F" style="width:100%;padding:8px;background:#2b2b2b;border:1px solid #3a3a3a;color:#fff;border-radius:4px;margin-top:10px;"><input placeholder="Replace" style="width:100%;padding:8px;background:#2b2b2b;border:1px solid #3a3a3a;color:#fff;border-radius:4px;margin-top:6px;"><p style="color:#999;">No files to search yet. Create a file first.</p>';
+      } else if(kind==='Source Control'){
+        s.innerHTML = '<b>SOURCE CONTROL</b><p style="color:#999;">No Git repository yet.</p><button data-act="init-git" style="width:100%;background:#007acc;color:#fff;border:0;border-radius:4px;padding:9px;cursor:pointer;">Initialize Repository</button><p style="color:#888;font-size:11px;margin-top:10px;">Then commit, push, pull.</p>';
+      } else if(kind==='Run'){
+        s.innerHTML = '<b>RUN AND DEBUG</b><p style="color:#999;">Create hello.py first, then Run.</p><button data-act="run-file" style="width:100%;background:#007acc;color:#fff;border:0;border-radius:4px;padding:9px;cursor:pointer;">▷ Run and Debug</button>';
+      } else if(kind==='Extensions'){
+        s.innerHTML = '<b>EXTENSIONS</b><input placeholder="Search Extensions - Ctrl+Shift+X" style="width:100%;padding:8px;background:#2b2b2b;border:1px solid #3a3a3a;color:#fff;border-radius:4px;margin-top:10px;"><div style="margin-top:12px;"><div style="display:flex;justify-content:space-between;"><b>Python</b><button data-act="install-python" style="background:#007acc;color:#fff;border:0;border-radius:4px;padding:4px 10px;cursor:pointer;">Install</button></div><div style="color:#999;font-size:11px;">【entity-Microsoft¦canonical_name=Microsoft】 - Python language support</div><div style="display:flex;justify-content:space-between;margin-top:10px;"><b>Pylance</b><button data-act="install-pylance" style="background:#007acc;color:#fff;border:0;border-radius:4px;padding:4px 10px;cursor:pointer;">Install</button></div><div style="color:#999;font-size:11px;">【entity-Microsoft¦canonical_name=Microsoft】 - Fast language server</div></div>';
+      } else if(kind==='Accounts'){
+        s.innerHTML = '<b>ACCOUNTS</b><p style="color:#999;">Not signed in.</p><button data-act="signin" style="width:100%;background:#007acc;color:#fff;border:0;border-radius:4px;padding:9px;cursor:pointer;">Sign in with 【entity-GitHub¦canonical_name=GitHub】</button><button data-act="signin-ms" style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #3a3a3a;border-radius:4px;padding:9px;cursor:pointer;margin-top:8px;">Sign in with 【entity-Microsoft¦canonical_name=Microsoft】</button>';
+      } else if(kind==='Manage'){
+        s.innerHTML = '<b>MANAGE</b><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"><span data-act="settings" style="cursor:pointer;">Settings - Ctrl+,</span><span data-act="theme" style="cursor:pointer;">Color Theme</span><span data-act="shortcuts" style="cursor:pointer;">Keyboard Shortcuts</span><span data-act="welcome" style="cursor:pointer;">Welcome</span></div><div style="margin-top:12px;background:#2a2a2a;border-radius:6px;padding:10px;"><b>1 Update Available</b><div style="color:#999;font-size:11px;">VS Code - Restart to update</div></div>';
+      }
+      wire();
+    }
+    function renderWelcome(){
+      var e = win.querySelector('#ebEditor'); if(!e) return;
+      win.querySelector('#ebTabName').textContent = 'Welcome';
+      e.innerHTML = '<div style="width:880px;max-width:92%;display:flex;gap:60px;">'
+      + '<div style="flex:1.1;"><h1 style="color:#fff;font-size:32px;font-weight:400;margin:0;">Visual Studio Code</h1><p style="color:#999;font-size:17px;margin:6px 0 0;">Editing evolved</p>'
+      + '<h2 style="color:#fff;font-size:19px;font-weight:600;margin:28px 0 14px;">Start</h2><div style="display:flex;flex-direction:column;gap:11px;font-size:13.5px;color:#3794ff;">'
+      + '<div data-act="new-file" style="cursor:pointer;display:flex;gap:10px;">'+I.file+' New File...</div><div data-act="open-file" style="cursor:pointer;display:flex;gap:10px;">'+I.folder+' Open File...</div><div data-act="open-folder" style="cursor:pointer;display:flex;gap:10px;">'+I.folder+' Open Folder...</div><div data-act="clone" style="cursor:pointer;display:flex;gap:10px;">'+I.git+' Clone Git Repository...</div><div data-act="connect" style="cursor:pointer;display:flex;gap:10px;">⋗ Connect to...</div><div data-act="workspace" style="cursor:pointer;display:flex;gap:10px;">💬 Generate New Workspace...</div></div>'
+      + '<h2 style="color:#fff;font-size:19px;font-weight:600;margin:28px 0 12px;">Recent</h2><div id="ebRecent" style="font-size:13px;color:#ccc;">'+(state.recent.length ? state.recent.map(function(r){ return '<div style="display:flex;gap:10px;padding:4px 0;">'+I.folder+' '+r+'</div>'; }).join('') : '<div style="color:#888;">No recent folders yet.<br><span style="font-size:12px;">Open a folder and it will appear here.</span></div>')+'</div></div>'
+      + '<div style="width:330px;padding-top:88px;"><h2 style="color:#fff;font-size:19px;font-weight:600;margin:0 0 14px;">Walkthroughs</h2><div data-act="walkthrough" style="background:#2a2a2a;border-radius:6px;padding:12px 14px;cursor:pointer;"><b style="color:#fff;font-size:13.5px;">Get started with VS Code</b><div style="color:#999;font-size:12.5px;margin-top:4px;">Customize your editor, learn the basics, and start coding</div></div><div data-act="fundamentals" style="background:#2a2a2a;border-radius:6px;padding:12px 14px;margin-top:10px;cursor:pointer;border-bottom:2px solid #007acc;"><b style="color:#fff;font-size:13.5px;">Learn the Fundamentals</b></div></div></div>'
+      + '<div style="text-align:center;padding:14px 0;"><label style="color:#999;font-size:13px;">✓ Show welcome page on startup</label></div>';
+      wire();
+    }
+    function wire(){
+      win.querySelectorAll('[data-act]').forEach(function(b){
+        if(b.getAttribute('data-wired')) return; b.setAttribute('data-wired','1');
+        b.onclick = function(e){ e.stopPropagation(); var a=b.getAttribute('data-act'); handleAct(a, b); };
+      });
+      win.querySelectorAll('[data-side]').forEach(function(b){ if(b.getAttribute('data-wired')) return; b.setAttribute('data-wired','1'); b.onclick=function(){ renderSide(b.getAttribute('data-side')); }; });
+      win.querySelectorAll('[data-menu]').forEach(function(b){ if(b.getAttribute('data-wired')) return; b.setAttribute('data-wired','1'); b.onclick=function(e){ e.stopPropagation(); openMenu(b.getAttribute('data-menu'), b); }; });
+    }
+    function openMenu(name, anchor){
+      var items = [];
+      if(name==='File') items = [{label:'New File',hint:'Ctrl+N'},{label:'New Window',hint:'Ctrl+Shift+N'},{label:'Open File...',hint:'Ctrl+O'},{label:'Open Folder...',hint:'Ctrl+K Ctrl+O'},{label:'Save',hint:'Ctrl+S'},{label:'Save As...',hint:'Ctrl+Shift+S'},{label:'Close Editor',hint:'Ctrl+W'},{label:'Exit',hint:''}];
+      else if(name==='Edit') items = [{label:'Undo',hint:'Ctrl+Z'},{label:'Redo',hint:'Ctrl+Y'},{label:'Cut',hint:'Ctrl+X'},{label:'Copy',hint:'Ctrl+C'},{label:'Paste',hint:'Ctrl+V'},{label:'Find',hint:'Ctrl+F'},{label:'Replace',hint:'Ctrl+H'}];
+      else if(name==='Selection') items = [{label:'Select All',hint:'Ctrl+A'},{label:'Expand Selection',hint:'Shift+Alt+Right'},{label:'Add Cursor Above',hint:'Ctrl+Alt+Up'},{label:'Add Cursor Below',hint:'Ctrl+Alt+Down'}];
+      else if(name==='View') items = [{label:'Command Palette...',hint:'Ctrl+Shift+P'},{label:'Explorer',hint:'Ctrl+Shift+E'},{label:'Search',hint:'Ctrl+Shift+F'},{label:'Source Control',hint:'Ctrl+Shift+G'},{label:'Run',hint:'Ctrl+Shift+D'},{label:'Extensions',hint:'Ctrl+Shift+X'},{label:'Terminal',hint:'Ctrl+`'},{label:'Toggle Full Screen',hint:'F11'}];
+      else if(name==='Go') items = [{label:'Back',hint:'Alt+Left'},{label:'Forward',hint:'Alt+Right'},{label:'Go to File...',hint:'Ctrl+P'},{label:'Go to Symbol...',hint:'Ctrl+Shift+O'},{label:'Go to Line...',hint:'Ctrl+G'}];
+      else if(name==='Run') items = [{label:'Start Debugging',hint:'F5'},{label:'Run Without Debugging',hint:'Ctrl+F5'},{label:'Stop Debugging',hint:'Shift+F5'},{label:'Add Configuration...',hint:''}];
+      else if(name==='Terminal') items = [{label:'New Terminal',hint:'Ctrl+Shift+`'},{label:'Run Task...',hint:''},{label:'Split Terminal',hint:''},{label:'Clear Terminal',hint:''}];
+      else if(name==='Help') items = [{label:'Welcome',hint:''},{label:'Show All Commands',hint:''},{label:'Documentation',hint:''},{label:'Check for Updates...',hint:''},{label:'About',hint:''}];
+      showDropdown(win, anchor, items, function(it){
+        var l = it.label;
+        if(l==='New File' || l==='New Terminal' || l==='Command Palette...' || l==='Show All Commands') handleAct(l==='New File'?'new-file': l.indexOf('Terminal')!==-1?'toggle-panel':'palette', anchor);
+        else if(l==='Open Folder...' || l==='Open File...') handleAct(l==='Open Folder...'?'open-folder':'open-file', anchor);
+        else if(l==='Welcome') renderWelcome();
+        else if(l==='Explorer') renderSide('Explorer');
+        else if(l==='Search') renderSide('Search');
+        else if(l==='Terminal') handleAct('toggle-panel', anchor);
+        else alert(l+' - This is a simulated VS Code. In real VS Code this opens '+l+'.');
+      });
+    }
+    function handleAct(a, btn){
+      if(a==='new-file'){
+        var n = prompt('New File - type name:', 'hello.py'); if(!n) return;
+        state.files.push(n); state.recent.push(n+' - C:\\Users\\Joel\\Documents'); renderSide('Explorer'); renderWelcome();
+        win.querySelector('#ebTabName').textContent = n;
+        win.querySelector('#ebEditor').innerHTML = '<div style="width:880px;max-width:92%;"><h2 style="color:#fff;">'+n+'</h2><p style="color:#999;">Empty file - type your first code here.</p><textarea style="width:100%;height:320px;background:#1e1e1e;color:#d4d4d4;border:1px solid #3a3a3a;border-radius:6px;padding:12px;font-family:Consolas,monospace;font-size:14px;" placeholder="# Type your code here\nprint(\'Hello, Joel\')"></textarea><div style="margin-top:10px;"><button data-act="run-file" style="background:#007acc;color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer;">▷ Run</button></div></div>'; wire();
+      } else if(a==='open-folder'){ alert('Open Folder - Choose C:\\Users\\Joel\\Documents\\Oblixel\nThen New File inside it.'); state.recent.push('Oblixel - C:\\Users\\Joel\\Documents'); renderWelcome(); }
+      else if(a==='open-file'){ alert('Open File - No files yet. Create one with New File...'); }
+      else if(a==='clone'){ var u=prompt('Clone Git Repository - paste URL:','https://github.com/'); if(u) alert('Cloning '+u+'... Done. Folder added.'); }
+      else if(a==='connect'){ alert('Connect to... - Connect to Remote, WSL, or Codespaces.'); }
+      else if(a==='workspace'){ alert('Generate New Workspace - Create a new workspace file.'); }
+      else if(a==='walkthrough'){ alert('Get started with VS Code - Customize your editor, learn basics, start coding.'); }
+      else if(a==='fundamentals'){ alert('Learn the Fundamentals - Editor, files, terminal, debugging.'); }
+      else if(a==='toggle-sidebar'){ var s=win.querySelector('#ebSide'); s.style.display=(s.style.display==='none'?'block':'none'); }
+      else if(a==='toggle-panel'){ var p=win.querySelector('#ebPanel'); p.style.display=(p.style.display==='none'?'block':'none'); }
+      else if(a==='toggle-minimap'){ alert('Minimap - Toggled. In real VS Code this shows/hides the code outline on the right.'); }
+      else if(a==='minimize'){ alert('Minimize - VS Code minimized to taskbar. Click VS Code in taskbar to restore.'); }
+      else if(a==='maximize'){ win.style.width=(win.style.width==='100%'?'':'100%'); }
+      else if(a==='close'){ if(confirm('Close VS Code?')) win.style.display='none'; }
+      else if(a==='close-tab'){ renderWelcome(); }
+      else if(a==='back'){ alert('Back - Go back in editor history.'); }
+      else if(a==='forward'){ alert('Forward - Go forward in editor history.'); }
+      else if(a==='palette'){ var c=prompt('Command Palette - Type a command:', 'Python: Select Interpreter'); if(c) alert('Command: '+c+' - Running...'); }
+      else if(a==='signin' || a==='signin-ms'){ alert('Sign In - In real VS Code this opens GitHub / Microsoft login. In classroom, Prof. Ada signs you in as Joel.'); }
+      else if(a==='init-git'){ alert('Initialize Repository - Git repo created. Now you can commit.'); }
+      else if(a==='run-file'){ var p=win.querySelector('#ebPanel'); p.style.display='block'; alert('Run - Running hello.py...\nHello, Joel\nTerminal shows output below.'); }
+      else if(a==='install-python'){ btn.textContent='Installing...'; setTimeout(function(){ btn.textContent='Installed ✓'; alert('Python extension installed - You can now run Python.'); },800); }
+      else if(a==='install-pylance'){ btn.textContent='Installing...'; setTimeout(function(){ btn.textContent='Installed ✓'; alert('Pylance installed.'); },800); }
+      else if(a==='settings'){ alert('Settings - Ctrl+, - Font size, theme, Python interpreter.'); }
+      else if(a==='theme'){ alert('Color Theme - Dark Modern (Default), Light, High Contrast.'); }
+      else if(a==='shortcuts'){ alert('Keyboard Shortcuts - Ctrl+K Ctrl+S - See all shortcuts.'); }
+      else if(a==='welcome'){ renderWelcome(); }
+      else if(a==='git'){ alert('Git - Branch: main* - 0 changes. Open a folder to start Git.'); }
+      else if(a==='problems'){ alert('Problems - ⊗ 0 errors, ⚠ 0 warnings - Your code is clean.'); }
+      else if(a==='goto'){ var l=prompt('Go to Line/Column:','Ln 1, Col 1'); if(l) alert('Go to '+l); }
+      else if(a==='indent'){ alert('Indentation - Spaces: 4 - Python uses 4 spaces.'); }
+      else if(a==='encoding'){ alert('Encoding - UTF-8 - File encoding.'); }
+      else if(a==='python'){ alert('Python - Python 3.12.0 - Interpreter selected.'); }
+      else if(a==='bell'){ alert('Notifications - No new notifications.'); }
+      else alert(a+' - Works.');
+    }
+    renderSide('Explorer'); renderWelcome(); wire();
+  }
+  setInterval(function(){
+    var all = document.querySelectorAll('div');
+    for(var i=0;i<all.length;i++){
+      var el = all[i]; var t = el.textContent || '';
+      if(t.indexOf('OBLIXEL-ACADEMY')!==-1 && t.indexOf('variables.py')!==-1){ var cur=el; for(var d=0; d<6 && cur.parentElement; d++){ cur=cur.parentElement; if(cur.textContent.indexOf('Visual Studio Code')!==-1) break; } if(cur && !cur.getAttribute('data-vs-real') && cur.innerHTML.length>1500){ buildReal(cur); } break; }
+      if(t.indexOf('Visual Studio Code')!==-1 && t.indexOf('Editing evolved')!==-1 && el.innerHTML && el.innerHTML.length>1000 && !el.getAttribute('data-vs-real')){
+        // Find window container - parent that also has File + Help
+        var cur2=el; for(var d2=0; d2<6 && cur2.parentElement; d2++){ cur2=cur2.parentElement; if(cur2.textContent.indexOf('File')!==-1 && cur2.textContent.indexOf('Help')!==-1) break; }
+        if(cur2 && !cur2.getAttribute('data-vs-real') && cur2.innerHTML.length>1500){ buildReal(cur2); } break;
+      }
+    }
+  }, 700);
+})();
