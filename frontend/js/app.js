@@ -14422,3 +14422,75 @@ var parent = document.querySelector('[data-vs-real]') || document.querySelector(
 if(parent && bar.parentElement!==parent){ parent.appendChild(bar); bar.style.position='absolute'; bar.style.bottom='0'; bar.style.left='0'; bar.style.right='0'; }
 }, 1000);
 })();
+/* EB-VS-HOME - Real image icons + Close VS goes to Virtual PC Home, no white */
+(function(){
+if(window.__adaEBVSHome) return; window.__adaEBVSHome = true;
+var ICONS = {
+  files: 'https://img.icons8.com/color/48/folder.png',
+  search: 'https://img.icons8.com/color/48/search.png',
+  git: 'https://img.icons8.com/color/48/git.png',
+  run: 'https://img.icons8.com/color/48/play.png',
+  ext: 'https://img.icons8.com/color/48/puzzle.png',
+  account: 'https://img.icons8.com/color/48/user.png',
+  gear: 'https://img.icons8.com/color/48/settings.png',
+  file: 'https://img.icons8.com/color/48/document.png',
+  folder: 'https://img.icons8.com/color/48/folder.png',
+  terminal: 'https://img.icons8.com/color/48/console.png',
+  bell: 'https://img.icons8.com/color/48/bell.png'
+};
+var WALL = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80';
+function goHome(){
+  document.querySelectorAll('[data-vs-real]').forEach(function(w){ w.style.display='none'; });
+  document.querySelectorAll('[data-vs-image]').forEach(function(w){ w.style.display='none'; });
+  // Kill white state - any white div covering PC
+  document.querySelectorAll('div').forEach(function(d){
+    var bg = window.getComputedStyle(d).backgroundColor;
+    if(bg==='rgb(255, 255, 255)' && d.textContent.trim()===''){ d.style.display='none'; }
+  });
+  document.body.style.background = '#000 url('+WALL+') center/cover no-repeat fixed';
+  var desk = document.getElementById('adaDesktopIcons');
+  if(!desk){ desk=document.createElement('div'); desk.id='adaDesktopIcons'; desk.style.cssText='position:fixed;top:10px;left:10px;display:flex;flex-direction:column;gap:12px;z-index:100;'; document.body.appendChild(desk); }
+  desk.style.display='flex'; desk.style.zIndex='100';
+  if(desk.innerHTML.indexOf('This PC')===-1){
+    desk.innerHTML = '<div data-home-ic="pc" style="width:88px;text-align:center;cursor:pointer;padding:8px;"><img src="https://img.icons8.com/color/96/my-computer.png" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;">This PC</div></div>'
+    + '<div data-home-ic="bin" style="width:88px;text-align:center;cursor:pointer;padding:8px;"><img src="https://img.icons8.com/color/96/recycle-bin.png" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;">Recycle Bin</div></div>'
+    + '<div data-home-ic="edge" style="width:88px;text-align:center;cursor:pointer;padding:8px;"><img src="https://img.icons8.com/color/96/ms-edge-new.png" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;">Edge</div></div>'
+    + '<div data-home-ic="vs" style="width:88px;text-align:center;cursor:pointer;padding:8px;"><img src="https://img.icons8.com/color/96/visual-studio-code-2019.png" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;">VS Code</div></div>'
+    + '<div data-home-ic="exp" style="width:88px;text-align:center;cursor:pointer;padding:8px;"><img src="https://img.icons8.com/color/96/folder.png" style="width:48px;height:48px;"><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;">File Explorer</div></div>';
+    desk.querySelector('[data-home-ic="vs"]').onclick=function(){ document.querySelectorAll('[data-vs-real]').forEach(function(w){ w.style.display='flex'; }); };
+    desk.querySelector('[data-home-ic="pc"]').onclick=function(){ alert('This PC - Local Disk (C:) - Downloads - Documents'); };
+    desk.querySelector('[data-home-ic="edge"]').onclick=function(){ if(window.openEdge) window.openEdge(); };
+  }
+}
+window.__adaGoHome = goHome;
+setInterval(function(){
+  // Fix icons - replace single-letter placeholders and broken icons with real images
+  var vs = document.querySelector('[data-vs-real]'); if(!vs) return;
+  // Activity bar - first 5 divs with data-side
+  var sides = vs.querySelectorAll('[data-side]');
+  var keys = ['Explorer','Search','Source Control','Run','Extensions','Accounts','Manage'];
+  var imgs = ['files','search','git','run','ext','account','gear'];
+  sides.forEach(function(el, idx){
+    var k = el.getAttribute('data-side');
+    var pos = keys.indexOf(k); if(pos===-1) return;
+    var imgKey = imgs[pos];
+    if(el.innerHTML.indexOf('<img')===-1 && el.innerHTML.trim().length < 10){
+      el.innerHTML = '<img src="'+ICONS[imgKey]+'" style="width:24px;height:24px;">';
+    }
+    if(el.innerHTML.indexOf('F')!==-1 && el.innerHTML.trim()==='F'){ el.innerHTML='<img src="'+ICONS[imgKey]+'" style="width:24px;height:24px;">'; }
+  });
+  // Fix any remaining single-letter icons in VS Code
+  vs.querySelectorAll('div,span,button').forEach(function(el){
+    if(el.children.length===0 && el.textContent.trim()==='F' && el.closest('[data-vs-real]')){ el.innerHTML='<img src="'+ICONS.files+'" style="width:20px;height:20px;">'; }
+    if(el.children.length===0 && el.textContent.trim()==='S' && el.closest('[data-vs-real]')){ el.innerHTML='<img src="'+ICONS.search+'" style="width:20px;height:20px;">'; }
+  });
+  // Fix white background inside VS Code
+  vs.style.background='#1f1f1f';
+  vs.querySelectorAll('div').forEach(function(d){ if(window.getComputedStyle(d).backgroundColor==='rgb(255, 255, 255)' && d.id!=='ebToast'){ d.style.background='#1f1f1f'; } });
+  // Fix Close / Minimize to go Home, not white
+  vs.querySelectorAll('[data-act="close"], [data-act="minimize"]').forEach(function(b){
+    if(b.getAttribute('data-home-fixed')) return; b.setAttribute('data-home-fixed','1');
+    b.onclick=function(e){ e.stopPropagation(); goHome(); };
+  });
+}, 600);
+})();
