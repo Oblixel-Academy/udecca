@@ -12844,180 +12844,232 @@ document.addEventListener('click', function(e){
     if (txt.indexOf('See all') !== -1 || txt.indexOf('See More') !== -1) window.__lastCoursesFrom = 'home-see-more';
     if (t.textContent && t.textContent.trim() === 'Courses') window.__lastCoursesFrom = 'courses-tab';
   }, true);
-})();/* ===== PROF ADA - BLANK BLACK BOARD + REAL VS CODE ===== */
+})();/* ===== PROF ADA - FULL WINDOWS PC + REAL VS CODE ===== */
 (function(){
   function newOpenAda(){
     var old=document.getElementById('adaBoardOverlay'); if(old) old.remove();
     var div=document.createElement('div'); div.id='adaBoardOverlay';
-    div.style.cssText='position:fixed;inset:0;z-index:10001;background:#1e1e1e;display:flex;flex-direction:column;font-family:"Segoe UI",Inter,system-ui,sans-serif;color:#cccccc;overflow:hidden;';
+    div.style.cssText='position:fixed;inset:0;z-index:10001;background:#000;display:flex;font-family:"Segoe UI",system-ui,sans-serif;color:#fff;overflow:hidden;';
     div.innerHTML = `
-      <div style="height:35px;background:#323233;display:flex;align-items:center;padding:0 12px;gap:14px;font-size:12px;flex-shrink:0;user-select:none;">
-        <span style="display:flex;gap:6px;"><i style="display:block;width:11px;height:11px;border-radius:50%;background:#ff5f57;"></i><i style="display:block;width:11px;height:11px;border-radius:50%;background:#febc2e;"></i><i style="display:block;width:11px;height:11px;border-radius:50%;background:#28c840;"></i></span>
-        <span style="color:#fff;font-weight:600;">Oblixel Academy — Python</span>
-        <span style="margin:0 auto;display:flex;gap:20px;color:#ccc;"><span style="cursor:pointer;">File</span><span style="cursor:pointer;">Edit</span><span style="cursor:pointer;">Selection</span><span style="cursor:pointer;">View</span><span style="cursor:pointer;">Go</span><span style="cursor:pointer;">Run</span><span style="cursor:pointer;">Terminal</span><span style="cursor:pointer;">Help</span></span>
-        <span style="display:flex;gap:10px;align-items:center;"><span>🔍</span><span>⚙️</span><button id="adaBoardExit" style="cursor:pointer;background:#fff;color:#000;padding:3px 12px;border-radius:6px;font-weight:700;border:0;">✕ Exit</button></span>
+      <!-- BLACK BOARD - BLANK FOR AI LATER -->
+      <div id="adaBlackBoard" style="width:240px;min-width:180px;background:#000;border-right:1px solid #222;display:flex;flex-direction:column;position:relative;flex-shrink:0;">
+        <div style="padding:12px 14px;border-bottom:1px solid #1a1a1a;font-size:11px;letter-spacing:.14em;color:#666;font-weight:700;">AI TEACHER • LIVE</div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:12px;">
+          <div style="width:64px;height:64px;border-radius:50%;border:1px dashed #333;display:grid;place-items:center;font-size:24px;color:#444;">◉</div>
+          <div style="font-size:13px;color:#888;">AI Teacher will appear here</div>
+          <div style="font-size:11px;color:#555;line-height:1.6;">Black board reserved<br>for AI teacher later.<br>For now perfect the PC.</div>
+        </div>
+        <div style="padding:10px;"><button id="adaBackHome" style="width:100%;background:#fff;color:#000;border:0;border-radius:8px;padding:10px;font-weight:800;cursor:pointer;">← Back to Oblixel Home</button></div>
+        <div id="adaResizerX" style="position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:ew-resize;z-index:5;"></div>
       </div>
-      <div style="display:flex;flex:1;min-height:0;">
-        <!-- BLACK BOARD - BLANK FOR AI LATER -->
-        <div id="adaBlackBoard" style="width:260px;min-width:200px;background:#000;color:#fff;display:flex;flex-direction:column;border-right:1px solid #2b2b2b;position:relative;flex-shrink:0;">
-          <div style="padding:12px 16px;border-bottom:1px solid #1a1a1a;"><span style="font-size:11px;letter-spacing:.14em;color:#666;font-weight:700;">AI TEACHER • LIVE</span></div>
-          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px;">
-            <div style="width:72px;height:72px;border-radius:50%;border:1px dashed #333;display:grid;place-items:center;font-size:28px;color:#444;">◉</div>
-            <div style="font-size:14px;color:#888;">AI Teacher will appear here</div>
-            <div style="font-size:12px;color:#555;line-height:1.6;">This black board is reserved<br>for the AI teacher.<br>We will connect it later.</div>
-            <div style="font-size:11px;color:#333;border:1px solid #222;padding:6px 10px;border-radius:999px;">Module 3: Variables • Blank for now</div>
-          </div>
-          <div id="adaResizerX" style="position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:ew-resize;"></div>
-        </div>
-        <!-- REAL VS CODE -->
-        <div style="flex:1;display:flex;flex-direction:column;min-width:0;background:#1e1e1e;">
-          <div style="display:flex;align-items:center;background:#252526;flex-shrink:0;min-height:35px;"><div id="adaTabs" style="display:flex;overflow-x:auto;"></div><button id="adaNewTabBtn" title="New File" style="background:none;border:0;color:#aaa;padding:6px 10px;cursor:pointer;font-size:16px;">+</button><span style="margin-left:auto;display:flex;gap:6px;padding-right:10px;"><button id="adaRunTop" style="background:#0e8a3e;color:#fff;border:0;border-radius:5px;padding:5px 12px;font-weight:700;cursor:pointer;">▷ Run</button><button id="adaStopBtn" style="background:#333;color:#fff;border:0;border-radius:5px;padding:5px 10px;cursor:pointer;">■ Stop</button></span></div>
-          <div style="display:flex;font-size:12px;color:#969696;padding:6px 12px;border-bottom:1px solid #1e1e1e;align-items:center;gap:10px;"><span>src &gt; <b id="adaCrumb" style="color:#fff;">variables.py</b></span><span style="color:#666;">•</span><span id="adaCursorInfo" style="color:#888;">Ln 2, Col 12 • 2 lines</span><span style="margin-left:auto;display:flex;gap:8px;"><input id="adaFindInput" placeholder="⌕ Find in file... (Ctrl+F)" style="background:#333;border:1px solid #444;border-radius:5px;padding:5px 8px;color:#fff;width:180px;outline:none;"><button id="adaWrapBtn" style="background:#333;color:#fff;border:1px solid #444;border-radius:5px;padding:5px 8px;cursor:pointer;font-size:11px;">↩ Wrap: Off</button><button id="adaFormatBtn" style="background:none;border:0;color:#ccc;cursor:pointer;">Format</button><button id="adaSplitBtn" style="background:none;border:0;color:#ccc;cursor:pointer;">Split ⇥</button><button id="adaResetBtn" style="background:none;border:0;color:#ccc;cursor:pointer;">Reset</button></span></div>
-          <div style="display:flex;flex:1;min-height:0;">
-            <div style="width:48px;background:#333333;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex-shrink:0;"><button data-panel="explorer" class="adaActBtn" style="width:40px;height:40px;background:#1e1e1e;border:0;border-left:2px solid #fff;color:#fff;cursor:pointer;">🗂️</button><button data-panel="search" class="adaActBtn" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">🔍</button><button data-panel="git" class="adaActBtn" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">⑂</button><button data-panel="run" class="adaActBtn" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">▶</button><button data-panel="ext" class="adaActBtn" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">▦</button><div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;"><span style="opacity:.7;">👤</span><span>⚙️</span></div></div>
-            <div id="adaSidebar" style="width:240px;background:#252526;border-right:1px solid #1e1e1e;flex-shrink:0;display:flex;flex-direction:column;">
-              <div id="adaSidebarHead" style="padding:10px 12px;font-size:11px;color:#bbb;font-weight:700;letter-spacing:.08em;">EXPLORER</div>
-              <div id="adaSidebarBody" style="flex:1;overflow-y:auto;padding:0 8px 10px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;"><span style="font-size:12px;color:#fff;font-weight:700;">⌄ OBLIXEL-PYTHON</span><span style="display:flex;gap:4px;"><button id="adaNewFileBtn" title="New File" style="background:none;border:0;color:#aaa;cursor:pointer;">📄+</button><button id="adaNewFolderBtn" title="New Folder" style="background:none;border:0;color:#aaa;cursor:pointer;">📁+</button><button id="adaRefreshBtn" title="Refresh" style="background:none;border:0;color:#aaa;cursor:pointer;">↻</button><button id="adaCollapseBtn" title="Collapse" style="background:none;border:0;color:#aaa;cursor:pointer;">–</button></span></div>
-                <div style="padding-left:14px;font-size:12px;color:#ccc;padding:4px 6px;">⌄ src</div>
-                <div id="adaFileList"></div>
-                <div style="margin-top:14px;padding:8px 6px;border-top:1px solid #333;"><div style="font-size:11px;color:#bbb;font-weight:700;">OUTLINE</div><div id="adaOutline" style="font-size:12px;color:#aaa;line-height:1.8;margin-top:6px;">• name — variable<br>• print() — function</div></div>
-                <div style="padding:8px 6px;border-top:1px solid #333;"><div style="font-size:11px;color:#bbb;font-weight:700;">TIMELINE</div><div style="font-size:11px;color:#777;margin-top:4px;">• Just now — edited</div></div>
-                <div id="adaSearchPanel" style="display:none;padding:8px 6px;border-top:1px solid #333;"><div style="font-size:11px;color:#bbb;">SEARCH</div><input id="adaSearchInput" placeholder="Search in files..." style="width:100%;background:#333;border:1px solid #444;border-radius:5px;padding:7px;color:#fff;margin-top:6px;"><div id="adaSearchResults" style="font-size:12px;color:#aaa;margin-top:8px;"></div></div>
-                <div id="adaGitPanel" style="display:none;padding:8px 6px;border-top:1px solid #333;"><div style="font-size:11px;color:#bbb;">SOURCE CONTROL</div><div style="font-size:12px;color:#aaa;margin-top:6px;">0 changes<br>✓ main* — up to date</div><button id="adaCommitBtn" style="margin-top:8px;background:#0e8a3e;color:#fff;border:0;border-radius:5px;padding:6px 10px;cursor:pointer;width:100%;">✓ Commit (simulated)</button></div>
-                <div id="adaExtPanel" style="display:none;padding:8px 6px;border-top:1px solid #333;"><div style="font-size:11px;color:#bbb;">EXTENSIONS</div><div style="font-size:12px;color:#aaa;margin-top:6px;">✓ Python<br>✓ Pylance<br>✓ Jupyter<br>✓ Prettier</div></div>
-              </div>
+
+      <!-- WINDOWS PC -->
+      <div id="adaPC" style="flex:1;position:relative;overflow:hidden;background:#ff8fb8;">
+        <!-- WALLPAPER - POPULAR PINK FLOWER -->
+        <div id="adaDesktop" style="position:absolute;inset:0;bottom:40px;background:radial-gradient(ellipse at 75% 45%, #ffd1e0 0%, #ff9ec2 30%, #ff7eb0 55%, #f75a9e 100%);overflow:hidden;">
+          <!-- Flower - SVG high graphics -->
+          <svg style="position:absolute;right:-40px;top:8%;width:62%;height:85%;opacity:0.98;pointer-events:none;" viewBox="0 0 500 500"><defs><radialGradient id="petal" cx="50%" cy="50%"><stop offset="0%" stop-color="#fff2c9"/><stop offset="45%" stop-color="#ffcc6a"/><stop offset="100%" stop-color="#ff8a00"/></radialGradient><radialGradient id="center" cx="50%" cy="50%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#ff9d00"/></radialGradient></defs><g transform="translate(250,250)">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="0" cy="-110" rx="58" ry="115" fill="url(#petal)" transform="rotate(${a})" stroke="#ff6a00" stroke-width="1" opacity="0.95"/>`).join('')}<circle r="52" fill="url(#center)"/><circle r="38" fill="#ff7a00" opacity="0.3"/></g><path d="M120 500 Q180 380 260 360 Q280 430 220 500 Z" fill="#2f9e44"/><path d="M340 500 Q300 400 200 390 Q240 460 340 500 Z" fill="#2f9e44"/></svg>
+          <div style="position:absolute;left:18px;top:14px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);">Oblixel PC • 【entity-Windows 11¦canonical_name=Windows】</div>
+          <!-- DESKTOP ICONS -->
+          <div id="adaDesktopIcons" style="position:absolute;left:10px;top:36px;display:flex;flex-direction:column;gap:14px;z-index:2;"></div>
+          <!-- VS CODE WINDOW -->
+          <div id="adaVSWindow" style="display:none;position:absolute;inset:8px 8px 8px 8px;background:#1e1e1e;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;flex-direction:column;z-index:10;">
+            <div style="height:36px;background:#323233;display:flex;align-items:center;padding:0 10px;gap:10px;font-size:12px;flex-shrink:0;">
+              <span style="display:flex;gap:6px;"><i style="width:11px;height:11px;border-radius:50%;background:#ff5f57;display:block;"></i><i style="width:11px;height:11px;border-radius:50%;background:#febc2e;display:block;"></i><i style="width:11px;height:11px;border-radius:50%;background:#28c840;display:block;"></i></span>
+              <span style="color:#fff;font-weight:600;">Visual Studio Code</span>
+              <span style="margin:0 auto;display:flex;gap:16px;color:#ccc;"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span></span>
+              <span style="display:flex;gap:8px;align-items:center;"><span style="background:#1e1e1e;border:1px solid #444;padding:3px 10px;border-radius:4px;color:#aaa;">🔍 Search</span><button id="adaVSSignIn" style="background:#007acc;color:#fff;border:0;border-radius:4px;padding:5px 10px;cursor:pointer;">Sign in</button><button id="adaVSMin" style="background:none;border:0;color:#fff;font-size:16px;cursor:pointer;padding:2px 8px;">—</button><button id="adaVSClose" style="background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">✕</button></span>
             </div>
-            <div style="flex:1;display:flex;flex-direction:column;min-width:0;position:relative;">
-              <div id="adaEditorWrap" style="flex:1;position:relative;min-height:200px;background:#1e1e1e;">
-                <div id="adaHighlight" style="position:absolute;inset:0;padding:14px 12px 14px 52px;font-family:Consolas,'Courier New',monospace;font-size:14px;line-height:22px;white-space:pre;pointer-events:none;overflow:hidden;"></div>
-                <div id="adaGutter" style="position:absolute;left:0;top:0;bottom:0;width:40px;padding:14px 0;text-align:right;font-family:Consolas,monospace;font-size:14px;line-height:22px;color:#6a6a6a;pointer-events:none;"></div>
-                <textarea id="adaCodeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" style="position:relative;width:100%;height:100%;background:transparent;color:transparent;caret-color:#fff;padding:14px 12px 14px 52px;font-family:Consolas,'Courier New',monospace;font-size:14px;line-height:22px;outline:none;border:0;resize:none;white-space:pre;overflow:auto;">name = "Joe"\nprint(name)</textarea>
-                <div id="adaMinimap" style="position:absolute;top:14px;right:8px;width:62px;pointer-events:none;opacity:.9;"></div>
-                <div id="adaSuggest" style="display:none;position:absolute;background:#252526;border:1px solid #444;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:20;min-width:200px;overflow:hidden;"></div>
-                <div id="adaSplitPane" style="display:none;position:absolute;top:0;right:0;bottom:0;width:50%;background:#1e1e1e;border-left:1px solid #333;padding:14px;font-family:Consolas,monospace;font-size:13px;color:#aaa;overflow:auto;"># Split Editor — Preview\n# Right side preview\nname = "Joe"\nprint(name)</div>
-              </div>
-              <div id="adaResizerY" style="height:5px;background:#007acc;cursor:ns-resize;flex-shrink:0;"></div>
-              <div id="adaPanel" style="height:190px;background:#1e1e1e;border-top:1px solid #1e1e1e;display:flex;flex-direction:column;flex-shrink:0;">
-                <div style="display:flex;gap:4px;padding:4px 10px 0;align-items:center;flex-shrink:0;"><button data-term="TERMINAL" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid #fff;color:#fff;padding:6px 8px;font-size:11px;font-weight:700;">TERMINAL</button><button data-term="OUTPUT" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid transparent;color:#777;padding:6px 8px;font-size:11px;font-weight:700;">OUTPUT</button><button data-term="PROBLEMS" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid transparent;color:#777;padding:6px 8px;font-size:11px;font-weight:700;">PROBLEMS <span id="adaProbCount" style="background:#333;padding:1px 6px;border-radius:999px;">0</span></button><button data-term="DEBUG" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid transparent;color:#777;padding:6px 8px;font-size:11px;font-weight:700;">DEBUG CONSOLE</button><span style="margin-left:auto;display:flex;gap:6px;"><button id="adaTermPlus" style="background:none;border:0;color:#ccc;cursor:pointer;">+ New</button><button id="adaClearTerm" style="background:none;border:0;color:#aaa;cursor:pointer;">Clear</button><button id="adaMaxTerm" style="background:none;border:0;color:#aaa;cursor:pointer;">⛶</button></span></div>
-                <div style="display:flex;gap:8px;padding:8px 10px;flex-shrink:0;"><span style="font-family:monospace;font-size:12px;color:#888;padding:8px 0;">PS C:\\Oblixel\\Python&gt;</span><input id="adaTermInput" placeholder="pip install requests  •  python variables.py  •  ls  •  mkdir myfolder  •  echo hello" style="flex:1;background:#252526;border:1px solid #333;border-radius:6px;padding:8px 10px;color:#fff;font-family:Consolas,monospace;"><button id="adaTermRun" style="background:#0e8a3e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;">Run</button></div>
-                <div id="adaTerm" style="flex:1;overflow-y:auto;padding:6px 12px 10px;font-family:Consolas,monospace;font-size:12.5px;line-height:19px;white-space:pre-wrap;">PS C:\\Oblixel\\Python&gt; python variables.py\n&gt; Joe</div>
+            <div style="display:flex;flex:1;min-height:0;">
+              <div style="width:48px;background:#333;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:6px;flex-shrink:0;"><button data-vsact="explorer" class="adaVSAct" style="width:40px;height:40px;background:#1e1e1e;border:0;border-left:2px solid #fff;color:#fff;cursor:pointer;">🗂️</button><button data-vsact="search" class="adaVSAct" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">🔍</button><button data-vsact="git" class="adaVSAct" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">⑂</button><button data-vsact="run" class="adaVSAct" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">▶</button><button data-vsact="ext" class="adaVSAct" style="width:40px;height:40px;background:transparent;border:0;color:#aaa;cursor:pointer;">▦</button><div style="margin-top:auto;color:#aaa;">👤<br><br>⚙️</div></div>
+              <div id="adaVSSidebar" style="width:230px;background:#252526;flex-shrink:0;overflow-y:auto;padding:10px 8px;"><div style="font-size:11px;color:#bbb;font-weight:700;">EXPLORER</div><div style="font-size:12px;color:#fff;font-weight:700;margin-top:10px;">⌄ OBLIXEL-ACADEMY</div><div id="adaVSFileList" style="margin-top:6px;"></div><div style="margin-top:16px;border-top:1px solid #333;padding-top:10px;"><div style="font-size:11px;color:#bbb;">OUTLINE</div><div id="adaVSOutline" style="font-size:12px;color:#aaa;margin-top:6px;line-height:1.7;">• name — variable<br>• print() — function</div></div></div>
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+                <div style="display:flex;background:#252526;align-items:center;"><div id="adaVSTabs" style="display:flex;"></div><button id="adaVSNewFileTop" style="background:none;border:0;color:#aaa;padding:6px 10px;cursor:pointer;">+</button><span style="margin-left:auto;display:flex;gap:6px;padding-right:10px;"><button id="adaVSRunTop" style="background:#0e8a3e;color:#fff;border:0;border-radius:5px;padding:5px 12px;font-weight:700;cursor:pointer;">▷ Run</button></span></div>
+                <div id="adaVSContent" style="flex:1;overflow-y:auto;background:#1e1e1e;position:relative;"></div>
+                <div id="adaVSResizerY" style="height:5px;background:#007acc;cursor:ns-resize;"></div>
+                <div id="adaVSPanel" style="height:180px;background:#1e1e1e;border-top:1px solid #1e1e1e;display:flex;flex-direction:column;flex-shrink:0;">
+                  <div style="display:flex;gap:8px;padding:4px 10px;"><span style="color:#fff;font-size:11px;border-bottom:2px solid #fff;padding:6px;">TERMINAL</span><span style="color:#777;font-size:11px;padding:6px;">OUTPUT</span><span style="color:#777;font-size:11px;padding:6px;">PROBLEMS</span><span style="margin-left:auto;display:flex;gap:8px;"><button id="adaVSTermPlus" style="background:none;border:0;color:#ccc;cursor:pointer;">+ New</button><button id="adaVSClear" style="background:none;border:0;color:#aaa;cursor:pointer;">Clear</button><button id="adaVSMax" style="background:none;border:0;color:#aaa;cursor:pointer;">⛶</button></span></div>
+                  <div style="display:flex;gap:8px;padding:6px 10px;"><span style="font-family:monospace;font-size:12px;color:#888;padding:8px 0;">PS C:\\Oblixel\\Python&gt;</span><input id="adaVSTermInput" placeholder="pip install requests • python variables.py • ls • mkdir test" style="flex:1;background:#252526;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaVSTermRun" style="background:#0e8a3e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;">Run</button></div>
+                  <div id="adaVSTerm" style="flex:1;overflow-y:auto;padding:6px 12px;font-family:Consolas,monospace;font-size:12.5px;white-space:pre-wrap;">PS C:\\Oblixel\\Python&gt; Ready — open a file and press Run</div>
+                </div>
+                <div style="height:26px;background:#007acc;color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px;font-size:12px;">⎇ main* <span id="adaVSPos">Ln 1, Col 1</span><span style="margin-left:auto;">UTF-8 • Python 3.11 • Oblixel PC</span></div>
               </div>
             </div>
           </div>
-          <div style="height:28px;background:#007acc;color:#fff;display:flex;align-items:center;gap:14px;padding:0 12px;font-size:12px;flex-shrink:0;"><span>⎇ main*</span><span>◉ 0 ⚠ <span id="adaWarnCount">0</span></span><span id="adaStatusPos">Ln 2, Col 12</span><span id="adaLangMode" style="margin-left:auto;">UTF-8 • LF • Spaces: 2 • Python</span><button id="adaRunBtn2" style="background:#fff;color:#007acc;border:0;border-radius:5px;padding:3px 10px;font-weight:800;cursor:pointer;">▶ Run Code</button><span>🔔</span></div>
+          <!-- FAKE CHROME / EXPLORER WINDOW -->
+          <div id="adaFakeApp" style="display:none;position:absolute;left:60px;top:50px;width:560px;height:380px;background:#fff;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden;z-index:11;color:#111;">
+            <div style="height:36px;background:#202124;display:flex;align-items:center;padding:0 10px;gap:10px;color:#fff;font-size:12px;"><span id="adaFakeTitle">Google Chrome</span><button id="adaFakeClose" style="margin-left:auto;background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">✕</button></div>
+            <div id="adaFakeBody" style="padding:18px;font-size:14px;line-height:1.6;"></div>
+          </div>
+          <!-- START MENU -->
+          <div id="adaStartMenu" style="display:none;position:absolute;left:0;bottom:40px;width:340px;height:420px;background:#1f1f1f;border-radius:10px 10px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.4);z-index:30;padding:16px;color:#fff;">
+            <input placeholder="Type here to search" style="width:100%;background:#333;border:0;border-radius:6px;padding:10px;color:#fff;box-sizing:border-box;">
+            <div style="margin-top:14px;font-size:12px;color:#aaa;">PINNED</div>
+            <div id="adaStartApps" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;"></div>
+            <div style="margin-top:14px;font-size:12px;color:#aaa;">RECOMMENDED</div><div style="font-size:12px;margin-top:8px;color:#ccc;">📄 Oblixel-Academy — variables.py<br>📁 Trading_AI — bot.py<br>📄 Welcome to VS Code</div>
+            <div style="margin-top:16px;display:flex;justify-content:space-between;"><span>👤 Admin</span><span>⏻ Power</span></div>
+          </div>
+          <!-- RIGHT CLICK MENU -->
+          <div id="adaCtx" style="display:none;position:absolute;background:#2b2b2b;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:40;padding:6px 0;width:200px;color:#fff;font-size:13px;"><div class="adaCtxItem" data-act="refresh" style="padding:8px 14px;cursor:pointer;">↻ Refresh</div><div class="adaCtxItem" data-act="newfile" style="padding:8px 14px;cursor:pointer;">📄 New File</div><div class="adaCtxItem" data-act="vscode" style="padding:8px 14px;cursor:pointer;">💙 Open VS Code</div><div class="adaCtxItem" data-act="personalize" style="padding:8px 14px;cursor:pointer;">🎨 Personalize</div></div>
         </div>
+        <!-- TASKBAR -->
+        <div style="position:absolute;left:0;right:0;bottom:0;height:40px;background:#1b1b1b;display:flex;align-items:center;padding:0 8px;gap:6px;z-index:20;">
+          <button id="adaStartBtn" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px 10px;">⊞</button>
+          <span style="background:#2b2b2b;border-radius:6px;padding:6px 10px;font-size:12px;color:#ddd;display:flex;gap:6px;">🔍 Type here to search</span>
+          <button data-task="vscode" class="adaTaskBtn" style="background:#2b2b2b;border:0;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;">💙 VS Code</button>
+          <button data-task="chrome" class="adaTaskBtn" style="background:none;border:0;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;">🌐 Chrome</button>
+          <button data-task="explorer" class="adaTaskBtn" style="background:none;border:0;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;">📁 Explorer</button>
+          <button data-task="store" class="adaTaskBtn" style="background:none;border:0;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;">🛍 Store</button>
+          <span style="margin-left:auto;display:flex;gap:10px;align-items:center;font-size:12px;color:#ddd;"><span>☀️ 20°C</span><span>📶 🔊 🔋</span><span id="adaClock" style="text-align:right;line-height:1.2;">11:51 AM<br><span style="font-size:10px;color:#aaa;">27/11/2026</span></span></span>
+        </div>
+        <!-- TOAST -->
+        <div id="adaToast" style="display:none;position:absolute;right:14px;bottom:52px;background:#222;border:1px solid #444;border-radius:10px;padding:12px 14px;z-index:50;width:280px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4);"></div>
       </div>
     `;
     document.body.appendChild(div); document.body.style.overflow='hidden';
-    var board=document.getElementById('adaBlackBoard'); var panel=document.getElementById('adaPanel');
-    function makeResize(handle, fn){ var sx=0,sy=0,sw=0,ph=0,drag=false; handle.addEventListener('mousedown',function(e){ drag=true; sx=e.clientX; sy=e.clientY; sw=board.offsetWidth; ph=panel.offsetHeight; document.body.style.userSelect='none'; }); document.addEventListener('mousemove',function(e){ if(!drag) return; fn(e,sx,sy,sw,ph); }); document.addEventListener('mouseup',function(){ drag=false; document.body.style.userSelect=''; }); }
-    makeResize(document.getElementById('adaResizerX'),function(e,sx,sy,sw){ board.style.width=Math.max(180,Math.min(window.innerWidth*0.6, sw+(e.clientX-sx)))+'px'; });
-    makeResize(document.getElementById('adaResizerY'),function(e,sx,sy,sw,ph){ panel.style.height=Math.max(110,Math.min(450, ph+(sy-e.clientY)))+'px'; });
-    var FILES={'variables.py':'name = "Joe"\nprint(name)\n','main.py':'greeting = "Hello, Ada"\nprint(greeting)\n','age.py':'age = 25\nprint(age)\n','user.py':'username = "Tari"\nage = 19\nprint(username)\nprint(age)\n','calculator.py':'a = 10\nb = 5\nprint(a + b)\n','shopping.py':'item = "book"\nprice = 12\nprint(item)\nprint(price)\n','hello.py':'print("Hello Oblixel!")\n','notes.md':'# Python notes\n# A variable stores a value.\n'};
-    var cur='variables.py'; var wrap=false; var running=false;
+    // Resize board
+    var board=document.getElementById('adaBlackBoard'); var drag=false,sx=0,sw=0;
+    document.getElementById('adaResizerX').addEventListener('mousedown',function(e){ drag=true; sx=e.clientX; sw=board.offsetWidth; });
+    document.addEventListener('mousemove',function(e){ if(!drag) return; board.style.width=Math.max(180,Math.min(window.innerWidth*0.5, sw+(e.clientX-sx)))+'px'; });
+    document.addEventListener('mouseup',function(){ drag=false; });
+    function toast(msg){ var t=document.getElementById('adaToast'); t.innerHTML=msg; t.style.display='block'; setTimeout(function(){ t.style.display='none'; },3500); }
+    function clock(){ var d=new Date(); var h=d.getHours(); var m=('0'+d.getMinutes()).slice(-2); var ap=h>=12?'PM':'AM'; h=h%12||12; document.getElementById('adaClock').innerHTML=h+':'+m+' '+ap+'<br><span style="font-size:10px;color:#aaa;">'+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</span>'; } clock(); setInterval(clock,30000);
+    // FILES - REAL PROJECTS
+    var FILES={'variables.py':'name = "Joe"\nprint(name)\n','main.py':'greeting = "Hello, Ada"\nprint(greeting)\n','calculator.py':'a = 10\nb = 5\nprint(a + b)\n','bot.py':'# Trading AI\nprint("Bot ready")\n','shopping.py':'item = "book"\nprice = 12\nprint(item)\nprint(price)\n','hello.py':'print("Hello Oblixel!")\n'};
+    var cur='variables.py'; var vsOpen=false; var vsMinimized=false;
+    // DESKTOP ICONS
+    var ICONS=[{name:'This PC',icon:'🖥️',act:'explorer'},{name:'Recycle Bin',icon:'🗑️',act:'explorer'},{name:'Visual Studio Code',icon:'💙',act:'vscode'},{name:'Google Chrome',icon:'🌐',act:'chrome'},{name:'File Explorer',icon:'📁',act:'explorer'},{name:'Oblixel Academy',icon:'🎓',act:'chrome'},{name:'【entity-WhatsApp¦canonical_name=WhatsApp】',icon:'💬',act:'chrome'},{name:'Trading_AI',icon:'📊',act:'vscode'}];
+    document.getElementById('adaDesktopIcons').innerHTML=ICONS.map(function(ic){ return '<div data-icon="'+ic.act+'" data-name="'+ic.name+'" style="width:76px;text-align:center;cursor:pointer;padding:6px 4px;border-radius:6px;"><div style="font-size:30px;">'+ic.icon+'</div><div style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;margin-top:2px;">'+ic.name+'</div></div>'; }).join('');
+    document.querySelectorAll('#adaDesktopIcons > div').forEach(function(el){
+      el.addEventListener('click',function(){ document.querySelectorAll('#adaDesktopIcons > div').forEach(function(x){ x.style.background='transparent'; }); el.style.background='rgba(255,255,255,.25)'; });
+      el.addEventListener('dblclick',function(){ openApp(el.getAttribute('data-icon'), el.getAttribute('data-name')); });
+    });
+    function openApp(act, name){
+      if(act==='vscode'){ openVS(); }
+      else if(act==='chrome'){ var f=document.getElementById('adaFakeApp'); f.style.display='block'; document.getElementById('adaFakeTitle').textContent='Google Chrome — '+name; document.getElementById('adaFakeBody').innerHTML='<h2 style="margin:0;">'+name+'</h2><p>This is a simulated app inside your Oblixel PC.<br><br>Fake Chrome — for learning only.<br>Real VS Code is where you code.</p><button onclick="document.getElementById(\'adaFakeApp\').style.display=\'none\'" style="background:#1a73e8;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;">Close</button>'; }
+      else if(act==='explorer'){ var f=document.getElementById('adaFakeApp'); f.style.display='block'; document.getElementById('adaFakeTitle').textContent='File Explorer'; document.getElementById('adaFakeBody').innerHTML='<h3 style="margin:0;">📁 This PC &gt; Documents &gt; Oblixel-Academy</h3><div style="margin-top:12px;">'+Object.keys(FILES).map(function(fn){ return '<div style="padding:8px;border-bottom:1px solid #eee;">🐍 '+fn+' <button onclick="document.getElementById(\'adaFakeApp\').style.display=\'none\'" style="float:right;background:#007acc;color:#fff;border:0;border-radius:4px;padding:4px 8px;cursor:pointer;">Open in VS Code</button></div>'; }).join('')+'</div>'; }
+      else if(act==='store'){ toast('🛍️ <b>Microsoft Store</b><br>Simulated store — coming soon.'); }
+    }
+    document.getElementById('adaFakeClose').onclick=function(){ document.getElementById('adaFakeApp').style.display='none'; };
+    // START MENU
+    document.getElementById('adaStartBtn').onclick=function(e){ e.stopPropagation(); var m=document.getElementById('adaStartMenu'); m.style.display=m.style.display==='block'?'none':'block'; };
+    document.getElementById('adaDesktop').addEventListener('click',function(){ document.getElementById('adaStartMenu').style.display='none'; document.getElementById('adaCtx').style.display='none'; });
+    document.getElementById('adaStartApps').innerHTML=[['💙','VS Code','vscode'],['🌐','Chrome','chrome'],['📁','Explorer','explorer'],['🛍','Store','store'],['🎓','Oblixel','chrome'],['💬','【entity-WhatsApp¦canonical_name=WhatsApp】','chrome'],['📊','Trading AI','vscode'],['⚙️','Settings','chrome']].map(function(a){ return '<div data-start="'+a[2]+'" style="text-align:center;cursor:pointer;padding:8px 4px;border-radius:8px;background:#2b2b2b;"><div style="font-size:24px;">'+a[0]+'</div><div style="font-size:11px;margin-top:4px;">'+a[1]+'</div></div>'; }).join('');
+    document.querySelectorAll('#adaStartApps > div').forEach(function(el){ el.onclick=function(){ document.getElementById('adaStartMenu').style.display='none'; openApp(el.getAttribute('data-start'),'Start App'); }; });
+    // TASKBAR
+    document.querySelectorAll('.adaTaskBtn').forEach(function(b){ b.onclick=function(){ openApp(b.getAttribute('data-task'), b.textContent); }; });
+    // RIGHT CLICK
+    document.getElementById('adaDesktop').addEventListener('contextmenu',function(e){ e.preventDefault(); var c=document.getElementById('adaCtx'); c.style.display='block'; c.style.left=(e.clientX-10)+'px'; c.style.top=(e.clientY-10)+'px'; });
+    document.querySelectorAll('.adaCtxItem').forEach(function(it){ it.onclick=function(){ var a=it.getAttribute('data-act'); document.getElementById('adaCtx').style.display='none'; if(a==='vscode') openVS(); else if(a==='refresh') toast('↻ Desktop refreshed'); else if(a==='newfile') { openVS(); setTimeout(function(){ newFile(); },300); } else toast('🎨 Personalize — wallpaper is already the popular pink flower.'); }; });
+    // VS CODE
+    function openVS(){
+      var w=document.getElementById('adaVSWindow'); w.style.display='flex'; vsOpen=true; vsMinimized=false;
+      renderVSTabs(); renderVSFiles(); renderWelcome();
+      toast('💙 <b>Visual Studio Code opened</b><br>Welcome back! Pick a Recent project to continue.');
+    }
+    function closeVS(){ document.getElementById('adaVSWindow').style.display='none'; vsOpen=false; toast('VS Code closed — click its icon on desktop or taskbar to open again.'); }
+    function minimizeVS(){ document.getElementById('adaVSWindow').style.display='none'; vsMinimized=true; toast('VS Code minimized — click VS Code in taskbar to bring it back.'); }
+    document.getElementById('adaVSClose').onclick=closeVS; document.getElementById('adaVSMin').onclick=minimizeVS;
+    document.getElementById('adaVSSignIn').onclick=function(){ toast('👤 Sign in — simulated.<br>You are signed in as Admin (Oblixel).'); };
     function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-    function hl(line){ var out='',re=/(#.*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b([A-Za-z_][A-Za-z0-9_]*)\\b|(\\b\\d+(?:\\.\\d+)?\\b)/g,last=0,m; while((m=re.exec(line))!==null){ if(m.index>last) out+='<span style="color:#d4d4d4">'+esc(line.slice(last,m.index))+'</span>'; if(m[1]) out+='<span style="color:#6a9955">'+esc(m[1])+'</span>'; else if(m[2]) out+='<span style="color:#ce9178">'+esc(m[2])+'</span>'; else if(m[3]){ if(m[3]==='print') out+='<span style="color:#dcdcaa">'+m[3]+'</span>'; else if(['def','class','if','elif','else','for','while','import','from','return','True','False','None','and','or','not','in'].indexOf(m[3])!==-1) out+='<span style="color:#c586c0">'+m[3]+'</span>'; else out+='<span style="color:#9cdcfe">'+m[3]+'</span>'; } else if(m[4]) out+='<span style="color:#b5cea8">'+m[4]+'</span>'; last=m.index+m[0].length; } if(last<line.length) out+='<span style="color:#d4d4d4">'+esc(line.slice(last))+'</span>'; return out||' '; }
+    function hl(line){ var out='',re=/(#.*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b([A-Za-z_][A-Za-z0-9_]*)\\b|(\\b\\d+(?:\\.\\d+)?\\b)/g,last=0,m; while((m=re.exec(line))!==null){ if(m.index>last) out+='<span style="color:#d4d4d4">'+esc(line.slice(last,m.index))+'</span>'; if(m[1]) out+='<span style="color:#6a9955">'+esc(m[1])+'</span>'; else if(m[2]) out+='<span style="color:#ce9178">'+esc(m[2])+'</span>'; else if(m[3]){ if(m[3]==='print') out+='<span style="color:#dcdcaa">'+m[3]+'</span>'; else if(['def','class','if','elif','else','for','while','import','from','return'].indexOf(m[3])!==-1) out+='<span style="color:#c586c0">'+m[3]+'</span>'; else out+='<span style="color:#9cdcfe">'+m[3]+'</span>'; } else if(m[4]) out+='<span style="color:#b5cea8">'+m[4]+'</span>'; last=m.index+m[0].length; } if(last<line.length) out+='<span style="color:#d4d4d4">'+esc(line.slice(last))+'</span>'; return out||' '; }
     function parseVars(code){ var vars={}; var re=/([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|(\\d+(?:\\.\\d+)?))/g,m; while((m=re.exec(code))!==null) vars[m[1]]=m[2]!==undefined?m[2]:(m[3]!==undefined?m[3]:m[4]); return vars; }
+    function renderVSTabs(){
+      document.getElementById('adaVSTabs').innerHTML='<button data-tab="welcome" style="background:#1e1e1e;color:#fff;border:0;padding:8px 14px;font-size:12px;cursor:pointer;">Welcome ✕</button>'+Object.keys(FILES).map(function(f){ return '<button data-tab="'+f+'" style="background:'+(f===cur?'#1e1e1e':'#2d2d2d')+';color:#fff;border:0;border-right:1px solid #1e1e1e;padding:8px 12px;font-size:12px;cursor:pointer;">🐍 '+f+(f===cur?' ✕':'')+'</button>'; }).join('');
+      document.querySelectorAll('#adaVSTabs button').forEach(function(b){ b.onclick=function(){ var t=b.getAttribute('data-tab'); if(t==='welcome') renderWelcome(); else { cur=t; renderVSTabs(); renderVSFiles(); renderEditor(); } }; });
+    }
+    function renderVSFiles(){
+      document.getElementById('adaVSFileList').innerHTML=Object.keys(FILES).map(function(f){ return '<div style="display:flex;align-items:center;"><button data-f="'+f+'" style="flex:1;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:12px;">🐍 '+f+'</button><button data-del="'+f+'" style="background:none;border:0;color:#888;cursor:pointer;">🗑</button></div>'; }).join('');
+      document.querySelectorAll('#adaVSFileList [data-f]').forEach(function(b){ b.onclick=function(){ cur=b.getAttribute('data-f'); renderVSTabs(); renderVSFiles(); renderEditor(); }; });
+      document.querySelectorAll('#adaVSFileList [data-del]').forEach(function(b){ b.onclick=function(){ var f=b.getAttribute('data-del'); if(Object.keys(FILES).length<=1) return; delete FILES[f]; if(cur===f) cur=Object.keys(FILES)[0]; renderVSTabs(); renderVSFiles(); renderEditor(); }; });
+    }
+    function renderWelcome(){
+      var c=document.getElementById('adaVSContent');
+      c.innerHTML = `
+        <div style="max-width:720px;margin:0 auto;padding:28px 24px;color:#cccccc;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><h1 style="font-size:32px;color:#fff;margin:0;font-weight:300;">Visual Studio Code</h1><p style="font-size:14px;color:#999;margin:6px 0 0;">Editing evolved</p></div><div style="font-size:42px;">💙</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;">
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Start</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                <a data-act="newfile" style="color:#3794ff;cursor:pointer;">New File...</a>
+                <a data-act="openfile" style="color:#3794ff;cursor:pointer;">Open File...</a>
+                <a data-act="openfolder" style="color:#3794ff;cursor:pointer;">Open Folder...</a>
+                <a data-act="clone" style="color:#3794ff;cursor:pointer;">Clone Git Repository...</a>
+                <a data-act="connect" style="color:#3794ff;cursor:pointer;">Connect to...</a>
+                <a data-act="workspace" style="color:#3794ff;cursor:pointer;">Generate New Workspace...</a>
+              </div>
+            </div>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Recent</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                <a data-recent="variables.py" style="color:#3794ff;cursor:pointer;">Oblixel-Academy <span style="color:#888;">~/Documents</span></a>
+                <a data-recent="bot.py" style="color:#3794ff;cursor:pointer;">Trading_AI <span style="color:#888;">~/Projects</span></a>
+                <a data-recent="main.py" style="color:#3794ff;cursor:pointer;">omnixra-ai <span style="color:#888;">~/Projects</span></a>
+                <a data-recent="calculator.py" style="color:#3794ff;cursor:pointer;">calculator <span style="color:#888;">~/Oblixel</span></a>
+                <a data-recent="hello.py" style="color:#3794ff;cursor:pointer;">Hello-Oblixel <span style="color:#888;">~/Oblixel</span></a>
+                <a data-act="more" style="color:#3794ff;cursor:pointer;">More...</a>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px;"><div style="font-size:13px;font-weight:700;color:#fff;">Walkthroughs</div>
+            <div style="display:flex;gap:12px;margin-top:10px;">
+              <div data-walk="start" style="flex:1;background:#252526;border:1px solid #333;border-radius:8px;padding:14px;cursor:pointer;"><div style="font-size:20px;">🚀</div><div style="font-weight:700;color:#fff;margin-top:6px;">Get started with VS Code</div><div style="font-size:12px;color:#999;margin-top:4px;">Discover the best customizations to make this editor yours.</div></div>
+              <div data-walk="learn" style="flex:1;background:#252526;border:1px solid #333;border-radius:8px;padding:14px;cursor:pointer;"><div style="font-size:20px;">📚</div><div style="font-weight:700;color:#fff;margin-top:6px;">Learn the Fundamentals</div><div style="font-size:12px;color:#999;margin-top:4px;">Jump right into VS Code and get an overview of the must-have features.</div></div>
+            </div>
+          </div>
+          <label style="display:flex;gap:8px;align-items:center;margin-top:22px;font-size:12px;color:#999;"><input type="checkbox" checked> Show welcome page on startup</label>
+          <div style="margin-top:14px;background:#252526;border-radius:8px;padding:12px;font-size:12px;color:#aaa;">💡 <b style="color:#fff;">Tip:</b> Double-click a file in Explorer to open it. Press <b style="color:#fff;">▷ Run</b> to run your Python code. Close VS Code and double-click its desktop icon to open it again — just like a real PC.</div>
+        </div>`;
+      c.querySelectorAll('[data-act]').forEach(function(a){ a.onclick=function(){ var act=a.getAttribute('data-act'); if(act==='newfile') newFile(); else if(act==='openfile'){ cur='variables.py'; renderVSTabs(); renderVSFiles(); renderEditor(); } else if(act==='openfolder'){ toast('📁 Folder opened: <b>Oblixel-Academy</b><br>Files loaded in Explorer.'); } else if(act==='clone') toast('⑂ Clone — simulated.<br>Cloning https://github.com/oblixel/academy...'); else if(act==='connect') toast('🔌 Connect — simulated remote.'); else if(act==='workspace') toast('Workspace generated — Oblixel.code-workspace'); else toast('More projects — Oblixel-Academy, Trading_AI, omnixra-ai'); }; });
+      c.querySelectorAll('[data-recent]').forEach(function(a){ a.onclick=function(){ cur=a.getAttribute('data-recent'); renderVSTabs(); renderVSFiles(); renderEditor(); toast('📂 Opened <b>'+cur+'</b> from Recent'); }; });
+      c.querySelectorAll('[data-walk]').forEach(function(a){ a.onclick=function(){ toast('📚 <b>Walkthrough</b><br>1. Open a file from Explorer<br>2. Edit code<br>3. Press Run<br>4. See output in terminal'); }; });
+    }
+    function newFile(){
+      var n=prompt('New file name:', 'new_file.py'); if(!n) return; if(FILES[n]){ alert('File exists'); return; } FILES[n]=''; cur=n; renderVSTabs(); renderVSFiles(); renderEditor(); toast('📄 Created <b>'+n+'</b>');
+    }
     function renderEditor(){
-      var ed=document.getElementById('adaCodeEditor'); var code=ed.value; var lines=code.split('\n');
-      var pos={line:1,col:1}; try{ var upto=code.slice(0,ed.selectionStart||0); var parts=upto.split('\n'); pos={line:parts.length,col:upto.length-upto.lastIndexOf('\n')}; }catch(e){}
-      var find=document.getElementById('adaFindInput').value.trim();
-      document.getElementById('adaHighlight').innerHTML=lines.map(function(l,i){
-        var h=hl(l); if(find && l.toLowerCase().indexOf(find.toLowerCase())!==-1){ h='<span style="background:#515c6a;color:#fff;border-radius:3px;">'+h+'</span>'; }
-        return '<div style="'+(i+1===pos.line?'background:#2a2d2e;':'')+'">'+h+'</div>';
-      }).join('');
-      document.getElementById('adaGutter').innerHTML=lines.map(function(_,i){ return '<div style="'+(i+1===pos.line?'color:#fff;':'')+'">'+(i+1)+'</div>'; }).join('');
-      document.getElementById('adaStatusPos').textContent='Ln '+pos.line+', Col '+pos.col;
-      document.getElementById('adaCursorInfo').textContent='Ln '+pos.line+', Col '+pos.col+' • '+lines.length+' lines';
-      document.getElementById('adaMinimap').innerHTML=lines.map(function(l){ return '<div style="height:3px;margin-bottom:3px;width:'+Math.max(18,Math.min(100,l.length*5))+'%;background:#555;border-radius:2px;"></div>'; }).join('');
-      var probs=code.indexOf('print')===-1?1:0; document.getElementById('adaProbCount').textContent=probs; document.getElementById('adaWarnCount').textContent=probs;
-      // outline
-      var vars=parseVars(code); var out=Object.keys(vars).map(function(k){ return '• '+k+' — variable'; }).join('<br>'); if(code.indexOf('print')!==-1) out+='<br>• print() — function'; document.getElementById('adaOutline').innerHTML=out||'• (empty file)';
+      var c=document.getElementById('adaVSContent'); var code=FILES[cur]||'';
+      c.innerHTML = '<div style="position:relative;height:100%;background:#1e1e1e;"><div id="adaCodeHl" style="position:absolute;inset:0;padding:14px 12px 14px 52px;font-family:Consolas,monospace;font-size:14px;line-height:22px;white-space:pre;pointer-events:none;"></div><div id="adaCodeGutter" style="position:absolute;left:0;top:0;bottom:0;width:40px;padding:14px 0;text-align:right;font-family:Consolas,monospace;font-size:14px;line-height:22px;color:#6a6a6a;"></div><textarea id="adaCodeEd" spellcheck="false" style="position:relative;width:100%;height:100%;background:transparent;color:transparent;caret-color:#fff;padding:14px 12px 14px 52px;font-family:Consolas,monospace;font-size:14px;line-height:22px;outline:none;border:0;resize:none;white-space:pre;overflow:auto;">'+esc(code)+'</textarea><div id="adaCodeMini" style="position:absolute;top:14px;right:8px;width:60px;pointer-events:none;"></div></div>';
+      var ed=document.getElementById('adaCodeEd');
+      function rend(){ var lines=ed.value.split('\n'); var upto=ed.value.slice(0,ed.selectionStart||0); var parts=upto.split('\n'); var pos={line:parts.length,col:upto.length-upto.lastIndexOf('\n')}; document.getElementById('adaCodeHl').innerHTML=lines.map(function(l,i){ return '<div style="'+(i+1===pos.line?'background:#2a2d2e;':'')+'">'+hl(l)+'</div>'; }).join(''); document.getElementById('adaCodeGutter').innerHTML=lines.map(function(_,i){ return '<div>'+(i+1)+'</div>'; }).join(''); document.getElementById('adaCodeMini').innerHTML=lines.map(function(l){ return '<div style="height:3px;margin-bottom:3px;width:'+Math.max(18,Math.min(100,l.length*5))+'%;background:#555;"></div>'; }).join(''); document.getElementById('adaVSPos').textContent='Ln '+pos.line+', Col '+pos.col; var vars=parseVars(ed.value); var o=Object.keys(vars).map(function(k){ return '• '+k+' — variable'; }).join('<br>'); document.getElementById('adaVSOutline').innerHTML=(o||'• (empty)')+'<br>• print() — function'; }
+      ed.addEventListener('input',function(){ FILES[cur]=ed.value; rend(); });
+      ed.addEventListener('click',rend); ed.addEventListener('keyup',rend);
+      ed.addEventListener('scroll',function(){ document.getElementById('adaCodeHl').scrollTop=ed.scrollTop; document.getElementById('adaCodeHl').scrollLeft=ed.scrollLeft; document.getElementById('adaCodeGutter').scrollTop=ed.scrollTop; });
+      ed.addEventListener('keydown',function(e){ if(e.key==='Tab'){ e.preventDefault(); var s=ed.selectionStart,en=ed.selectionEnd; ed.value=ed.value.slice(0,s)+'  '+ed.value.slice(en); ed.selectionStart=ed.selectionEnd=s+2; FILES[cur]=ed.value; rend(); } if(e.key==='Enter'){ e.preventDefault(); var s2=ed.selectionStart; var ls=ed.value.lastIndexOf('\n',s2-1)+1; var ind=(ed.value.slice(ls,s2).match(/^\\s*/)||[''])[0]; if(ed.value.slice(ls,s2).trim().endsWith(':')) ind+='  '; ed.value=ed.value.slice(0,s2)+'\n'+ind+ed.value.slice(ed.selectionEnd); ed.selectionStart=ed.selectionEnd=s2+1+ind.length; FILES[cur]=ed.value; rend(); } if(e.key==='('||e.key==='['||e.key==='"'||e.key==="'"){ var pairs={'(' :')','[':']','"':'"',"'":"'"}; var cl=pairs[e.key]; var s3=ed.selectionStart; ed.value=ed.value.slice(0,s3)+e.key+cl+ed.value.slice(ed.selectionEnd); ed.selectionStart=ed.selectionEnd=s3+1; e.preventDefault(); FILES[cur]=ed.value; rend(); } });
+      rend(); runVS();
     }
-    function renderTabs(){
-      document.getElementById('adaTabs').innerHTML=Object.keys(FILES).map(function(f){ return '<button data-f="'+f+'" style="background:'+(f===cur?'#1e1e1e':'#2d2d2d')+';color:#fff;border:0;border-right:1px solid #1e1e1e;padding:8px 12px;font-size:12px;cursor:pointer;display:flex;gap:6px;align-items:center;">'+(f.endsWith('.md')?'📄':'🐍')+' '+f+(f===cur?' <span style="color:#aaa;">✕</span>':'')+'</button>'; }).join('');
-      document.getElementById('adaTabs').querySelectorAll('button').forEach(function(b){ b.onclick=function(e){ if(e.target.textContent.indexOf('✕')!==-1){ var f=b.getAttribute('data-f'); if(Object.keys(FILES).length<=1) return; delete FILES[f]; if(cur===f) cur=Object.keys(FILES)[0]; document.getElementById('adaCodeEditor').value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); return; } FILES[cur]=document.getElementById('adaCodeEditor').value; cur=b.getAttribute('data-f'); document.getElementById('adaCodeEditor').value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); runAda(); }; });
-      document.getElementById('adaFileList').innerHTML=Object.keys(FILES).map(function(f){ return '<div style="display:flex;align-items:center;gap:4px;"><button data-f="'+f+'" style="flex:1;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:12px;">'+(f.endsWith('.md')?'📄':'🐍')+' '+f+'</button><button data-del="'+f+'" style="background:none;border:0;color:#888;cursor:pointer;">🗑</button><button data-ren="'+f+'" style="background:none;border:0;color:#888;cursor:pointer;">✎</button></div>'; }).join('');
-      document.getElementById('adaFileList').querySelectorAll('[data-f]').forEach(function(b){ b.onclick=function(){ FILES[cur]=document.getElementById('adaCodeEditor').value; cur=b.getAttribute('data-f'); document.getElementById('adaCodeEditor').value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); runAda(); }; });
-      document.getElementById('adaFileList').querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var f=b.getAttribute('data-del'); if(Object.keys(FILES).length<=1) return; delete FILES[f]; if(cur===f) cur=Object.keys(FILES)[0]; document.getElementById('adaCodeEditor').value=FILES[cur]; renderTabs(); renderEditor(); }; });
-      document.getElementById('adaFileList').querySelectorAll('[data-ren]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var f=b.getAttribute('data-ren'); var nf=prompt('Rename '+f+' to:', f); if(!nf||nf===f) return; FILES[nf]=FILES[f]; delete FILES[f]; if(cur===f) cur=nf; document.getElementById('adaCodeEditor').value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); }; });
-    }
-    function runAda(){
-      if(running) return; running=true;
-      var code=document.getElementById('adaCodeEditor').value; FILES[cur]=code; var vars=parseVars(code);
-      var outs=[]; var hasErr=false;
-      code.split('\n').forEach(function(line){
-        var pm=line.match(/print\\(\\s*([^)]*)\\s*\\)/); if(!pm) return; var arg=pm[1].trim();
-        if(arg.indexOf('+')!==-1){ var parts=arg.split('+').map(function(p){ p=p.trim(); if(p in vars) return vars[p]; if(!isNaN(p)) return Number(p); return p.replace(/["']/g,''); }); var isNum=parts.every(function(p){ return !isNaN(p); }); if(isNum){ outs.push(String(parts.reduce(function(a,b){ return Number(a)+Number(b); },0))); } else { outs.push(parts.join('')); } return; }
-        if((arg.charAt(0)==='"'&&arg.slice(-1)==='"')||(arg.charAt(0)==="'"&&arg.slice(-1)==="'")) outs.push(arg.slice(1,-1));
-        else if(arg in vars) outs.push(vars[arg]);
-        else if(arg){ outs.push('NameError: name "'+arg+'" is not defined'); hasErr=true; }
-      });
-      var term=document.getElementById('adaTerm'); var out=outs.length?outs.join('\n> '):'(no output — add print())';
-      term.textContent='PS C:\\Oblixel\\Python> python '+cur+'\n> '+out+(hasErr?'':'')+'\n[Done] exited with code '+(hasErr?1:0)+' in 0.42s';
-      setTimeout(function(){ running=false; }, 300);
+    function runVS(){
+      var code=FILES[cur]||''; var vars=parseVars(code); var outs=[]; var hasErr=false;
+      code.split('\n').forEach(function(line){ var pm=line.match(/print\\(\\s*([^)]*)\\s*\\)/); if(!pm) return; var arg=pm[1].trim(); if(arg.indexOf('+')!==-1){ var parts=arg.split('+').map(function(p){ p=p.trim(); if(p in vars) return vars[p]; if(!isNaN(p)) return Number(p); return p.replace(/["']/g,''); }); if(parts.every(function(p){ return !isNaN(p); })) outs.push(String(parts.reduce(function(a,b){ return Number(a)+Number(b); },0))); else outs.push(parts.join('')); return; } if((arg.charAt(0)==='"'&&arg.slice(-1)==='"')||(arg.charAt(0)==="'"&&arg.slice(-1)==="'")) outs.push(arg.slice(1,-1)); else if(arg in vars) outs.push(vars[arg]); else if(arg){ outs.push('NameError: name "'+arg+'" is not defined'); hasErr=true; } });
+      var term=document.getElementById('adaVSTerm'); if(term) term.textContent='PS C:\\Oblixel\\Python> python '+cur+'\n> '+(outs.length?outs.join('\n> '):'(no output — add print())')+'\n[Done] exited with code '+(hasErr?1:0)+' in 0.42s';
     }
     function termCmd(raw){
-      var term=document.getElementById('adaTerm'); var cmd=raw.trim(); var c=cmd.toLowerCase();
-      if(c.indexOf('pip install')===0){ var lib=cmd.split(' ').pop(); var steps=['Collecting '+lib,'  Downloading '+lib+'-1.0.0-py3-none-any.whl (18 kB)','Installing collected packages: '+lib,'Successfully installed '+lib+'-1.0.0']; var i=0; term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n'; (function next(){ if(i<steps.length){ term.textContent+=steps[i]+'\n'; term.scrollTop=term.scrollHeight; i++; setTimeout(next, 350); } else { term.textContent+='PS C:\\Oblixel\\Python> '; term.scrollTop=term.scrollHeight; } })(); return; }
-      if(c==='ls'||c==='dir'||c==='ls -la'){ term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n'+Object.keys(FILES).join('   ')+'\nPS C:\\Oblixel\\Python> '; }
-      else if(c.indexOf('mkdir')===0){ var d=cmd.split(' ')[1]||'new-folder'; term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\nCreated folder: '+d+'\nPS C:\\Oblixel\\Python> '; }
+      var term=document.getElementById('adaVSTerm'); var cmd=raw.trim(); var c=cmd.toLowerCase();
+      if(c.indexOf('pip install')===0){ var lib=cmd.split(' ').pop(); term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\nCollecting '+lib+'\n  Downloading '+lib+'-1.0.0-py3-none-any.whl\nInstalling collected packages: '+lib+'\nSuccessfully installed '+lib+'-1.0.0\nPS C:\\Oblixel\\Python> '; }
+      else if(c==='ls'||c==='dir'){ term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n'+Object.keys(FILES).join('   ')+'\nPS C:\\Oblixel\\Python> '; }
+      else if(c.indexOf('mkdir')===0){ term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\nCreated folder: '+(cmd.split(' ')[1]||'new-folder')+'\nPS C:\\Oblixel\\Python> '; }
       else if(c.indexOf('echo ')===0){ term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n'+cmd.slice(5)+'\nPS C:\\Oblixel\\Python> '; }
-      else if(c.indexOf('cat ')===0){ var f=cmd.split(' ')[1]; term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n'+(FILES[f]||'File not found: '+f)+'\nPS C:\\Oblixel\\Python> '; }
-      else if(c.indexOf('python')===0){ runAda(); term.textContent+='\nPS C:\\Oblixel\\Python> '; }
+      else if(c.indexOf('cat ')===0){ var f=cmd.split(' ')[1]; term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n'+(FILES[f]||'File not found')+'\nPS C:\\Oblixel\\Python> '; }
+      else if(c.indexOf('python')===0){ runVS(); term.textContent+='\nPS C:\\Oblixel\\Python> '; }
       else if(c==='clear'||c==='cls'){ term.textContent='PS C:\\Oblixel\\Python> '; }
-      else if(c==='pwd'){ term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\nC:\\Oblixel\\Python\nPS C:\\Oblixel\\Python> '; }
-      else if(c===''){ term.textContent+='\nPS C:\\Oblixel\\Python> '; }
-      else { term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n"'+cmd+'" — simulated. Try: pip install requests, ls, cat '+cur+', mkdir test, echo hello, python '+cur+'\nPS C:\\Oblixel\\Python> '; }
+      else { term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\nSimulated — try: pip install requests, ls, python '+cur+'\nPS C:\\Oblixel\\Python> '; }
       term.scrollTop=term.scrollHeight;
     }
-    function showSuggest(){
-      var ed=document.getElementById('adaCodeEditor'); var upto=ed.value.slice(0,ed.selectionStart||0); var lastWord=(upto.match(/[A-Za-z_][A-Za-z0-9_]*$/)||[''])[0];
-      var box=document.getElementById('adaSuggest');
-      if(lastWord.length<2){ box.style.display='none'; return; }
-      var opts=['print','input','len','str','int','range','for','if','def','name','age','username'].filter(function(o){ return o.indexOf(lastWord)===0 && o!==lastWord; });
-      if(!opts.length){ box.style.display='none'; return; }
-      box.innerHTML=opts.map(function(o){ return '<div data-sug="'+o+'" style="padding:8px 12px;cursor:pointer;font-size:12px;display:flex;gap:8px;"><span style="color:#c586c0;">ƒ</span>'+o+'</div>'; }).join('');
-      var rect=ed.getBoundingClientRect(); box.style.display='block'; box.style.left='60px'; box.style.top='80px';
-      box.querySelectorAll('[data-sug]').forEach(function(d){ d.onclick=function(){ var s=ed.selectionStart; ed.value=ed.value.slice(0,s-lastWord.length)+d.getAttribute('data-sug')+ed.value.slice(s); ed.selectionStart=ed.selectionEnd=s-lastWord.length+d.getAttribute('data-sug').length; box.style.display='none'; renderEditor(); }; d.onmouseenter=function(){ d.style.background='#094771'; }; d.onmouseleave=function(){ d.style.background='transparent'; }; });
-    }
-    var ed=document.getElementById('adaCodeEditor');
-    ed.addEventListener('input',function(){ renderEditor(); showSuggest(); });
-    ed.addEventListener('click',function(){ renderEditor(); document.getElementById('adaSuggest').style.display='none'; });
-    ed.addEventListener('keyup',function(e){ if(e.key==='Escape') document.getElementById('adaSuggest').style.display='none'; renderEditor(); });
-    ed.addEventListener('scroll',function(){ document.getElementById('adaHighlight').scrollTop=ed.scrollTop; document.getElementById('adaHighlight').scrollLeft=ed.scrollLeft; document.getElementById('adaGutter').scrollTop=ed.scrollTop; });
-    ed.addEventListener('keydown',function(e){
-      if(e.key==='Tab'){ e.preventDefault(); var s=ed.selectionStart,en=ed.selectionEnd; ed.value=ed.value.slice(0,s)+'  '+ed.value.slice(en); ed.selectionStart=ed.selectionEnd=s+2; renderEditor(); }
-      if(e.key==='Enter'){ e.preventDefault(); var s2=ed.selectionStart; var ls=ed.value.lastIndexOf('\n',s2-1)+1; var ind=(ed.value.slice(ls,s2).match(/^\\s*/)||[''])[0]; var prev=ed.value.slice(ls,s2); if(prev.trim().endsWith(':')) ind+='  '; ed.value=ed.value.slice(0,s2)+'\n'+ind+ed.value.slice(ed.selectionEnd); ed.selectionStart=ed.selectionEnd=s2+1+ind.length; renderEditor(); }
-      if(e.key==='('||e.key==='['||e.key==='"'||e.key==="'"){ var pairs={'(' :')','[':']','"':'"',"'":"'"}; var close=pairs[e.key]; var s3=ed.selectionStart; ed.value=ed.value.slice(0,s3)+e.key+close+ed.value.slice(ed.selectionEnd); ed.selectionStart=ed.selectionEnd=s3+1; e.preventDefault(); renderEditor(); }
-      if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); document.getElementById('adaTerm').textContent+='\n✓ Saved '+cur; }
-      if((e.ctrlKey||e.metaKey)&&e.key==='f'){ e.preventDefault(); document.getElementById('adaFindInput').focus(); }
-      if((e.ctrlKey||e.metaKey)&&e.key==='/'){ e.preventDefault(); var s4=ed.selectionStart; var ls2=ed.value.lastIndexOf('\n',s4-1)+1; var le=ed.value.indexOf('\n',s4); if(le===-1) le=ed.value.length; var line=ed.value.slice(ls2,le); if(line.trim().startsWith('#')){ ed.value=ed.value.slice(0,ls2)+line.replace('# ','').replace('#','')+ed.value.slice(le); } else { ed.value=ed.value.slice(0,ls2)+'# '+line+ed.value.slice(le); } renderEditor(); }
-    });
-    document.getElementById('adaFindInput').addEventListener('input',renderEditor);
-    document.getElementById('adaWrapBtn').onclick=function(){ wrap=!wrap; var e2=document.getElementById('adaCodeEditor'); var h=document.getElementById('adaHighlight'); e2.style.whiteSpace=wrap?'pre-wrap':'pre'; h.style.whiteSpace=wrap?'pre-wrap':'pre'; this.textContent='↩ Wrap: '+(wrap?'On':'Off'); };
-    document.getElementById('adaNewFileBtn').onclick=function(){ var n=prompt('New file name:', 'new_file.py'); if(!n) return; if(FILES[n]){ alert('File already exists'); return; } FILES[n]=''; FILES[cur]=document.getElementById('adaCodeEditor').value; cur=n; document.getElementById('adaCodeEditor').value=''; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); };
-    document.getElementById('adaNewTabBtn').onclick=function(){ document.getElementById('adaNewFileBtn').click(); };
-    document.getElementById('adaNewFolderBtn').onclick=function(){ alert('Folder created (simulated) — src/new-folder'); };
-    document.getElementById('adaRefreshBtn').onclick=function(){ renderTabs(); renderEditor(); };
-    document.getElementById('adaCollapseBtn').onclick=function(){ document.getElementById('adaFileList').style.display=document.getElementById('adaFileList').style.display==='none'?'block':'none'; };
-    document.getElementById('adaCommitBtn').onclick=function(){ document.getElementById('adaTerm').textContent+='\n✓ Committed (simulated) — all changes saved'; };
-    document.getElementById('adaRunTop').onclick=runAda; document.getElementById('adaRunBtn2').onclick=runAda;
-    document.getElementById('adaStopBtn').onclick=function(){ running=false; document.getElementById('adaTerm').textContent+='\n■ Stopped'; };
-    document.getElementById('adaResetBtn').onclick=function(){ document.getElementById('adaCodeEditor').value=FILES['variables.py']='name = "Joe"\nprint(name)\n'; cur='variables.py'; renderTabs(); renderEditor(); runAda(); };
-    document.getElementById('adaFormatBtn').onclick=function(){ var e2=document.getElementById('adaCodeEditor'); e2.value=e2.value.split('\n').map(function(l){return l.trim();}).join('\n'); renderEditor(); };
-    document.getElementById('adaSplitBtn').onclick=function(){ var sp=document.getElementById('adaSplitPane'); sp.style.display=sp.style.display==='none'?'block':'none'; };
-    document.getElementById('adaMaxTerm').onclick=function(){ var p=document.getElementById('adaPanel'); p.style.height=p.style.height==='420px'?'190px':'420px'; };
-    document.getElementById('adaTermPlus').onclick=function(){ document.getElementById('adaTerm').textContent+='\nPS C:\\Oblixel\\Python> [new terminal] '; };
-    document.getElementById('adaClearTerm').onclick=function(){ document.getElementById('adaTerm').textContent='PS C:\\Oblixel\\Python> '; };
-    document.getElementById('adaTermRun').onclick=function(){ var inp=document.getElementById('adaTermInput'); termCmd(inp.value); inp.value=''; };
-    document.getElementById('adaTermInput').addEventListener('keydown',function(e){ if(e.key==='Enter'){ termCmd(e.target.value); e.target.value=''; } });
-    document.querySelectorAll('.adaTermTab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.adaTermTab').forEach(function(x){ x.style.color='#777'; x.style.borderBottom='2px solid transparent'; }); t.style.color='#fff'; t.style.borderBottom='2px solid #fff'; var term=document.getElementById('adaTerm'); var tt=t.getAttribute('data-term'); if(tt==='OUTPUT') term.textContent='[OUTPUT] Ready — run code to see output.'; else if(tt==='PROBLEMS') term.textContent=document.getElementById('adaProbCount').textContent==='0'?'No problems detected.':'1 problem: missing print()'; else if(tt==='DEBUG') term.textContent='Debug console ready.'; else runAda(); }; });
-    document.querySelectorAll('.adaActBtn').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('.adaActBtn').forEach(function(x){ x.style.background='transparent'; x.style.borderLeft='none'; x.style.color='#aaa'; }); b.style.background='#1e1e1e'; b.style.borderLeft='2px solid #fff'; b.style.color='#fff'; var p=b.getAttribute('data-panel'); document.getElementById('adaSidebarHead').textContent=p==='explorer'?'EXPLORER':p==='search'?'SEARCH':p==='git'?'SOURCE CONTROL':'EXTENSIONS'; document.getElementById('adaSearchPanel').style.display=p==='search'?'block':'none'; document.getElementById('adaGitPanel').style.display=p==='git'?'block':'none'; document.getElementById('adaExtPanel').style.display=p==='ext'?'block':'none'; }; });
-    document.getElementById('adaSearchInput').addEventListener('input',function(){ var q=this.value.trim().toLowerCase(); var res=document.getElementById('adaSearchResults'); if(!q){ res.innerHTML=''; return; } var hits=[]; Object.keys(FILES).forEach(function(f){ FILES[f].split('\n').forEach(function(line,i){ if(line.toLowerCase().indexOf(q)!==-1) hits.push(f+':'+(i+1)+' — '+line.trim()); }); }); res.innerHTML=hits.length?hits.join('<br>'):'No results'; });
-    document.getElementById('adaBoardExit').onclick=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
-    renderTabs(); renderEditor(); runAda();
+    document.getElementById('adaVSRunTop').onclick=runVS;
+    document.getElementById('adaVSNewFileTop').onclick=newFile;
+    document.getElementById('adaVSTermRun').onclick=function(){ var inp=document.getElementById('adaVSTermInput'); termCmd(inp.value); inp.value=''; };
+    document.getElementById('adaVSTermInput').addEventListener('keydown',function(e){ if(e.key==='Enter'){ termCmd(e.target.value); e.target.value=''; } });
+    document.getElementById('adaVSClear').onclick=function(){ document.getElementById('adaVSTerm').textContent='PS C:\\Oblixel\\Python> '; };
+    document.getElementById('adaVSTermPlus').onclick=function(){ document.getElementById('adaVSTerm').textContent+='\nPS C:\\Oblixel\\Python> [new terminal] '; };
+    document.getElementById('adaVSMax').onclick=function(){ var p=document.getElementById('adaVSPanel'); p.style.height=p.style.height==='380px'?'180px':'380px'; };
+    document.querySelectorAll('.adaVSAct').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('.adaVSAct').forEach(function(x){ x.style.background='transparent'; x.style.borderLeft='none'; }); b.style.background='#1e1e1e'; b.style.borderLeft='2px solid #fff'; var p=b.getAttribute('data-vsact'); if(p==='search') toast('🔍 Search — use Explorer files for now.<br>All files are searchable in terminal: ls'); else if(p==='git') toast('⑂ Source Control — 0 changes<br>main* up to date (simulated)'); else if(p==='ext') toast('▦ Extensions — Python, Pylance, Jupyter installed'); else if(p==='run') runVS(); }; });
+    // Panel resize
+    var panel=document.getElementById('adaVSPanel'); var pDrag=false,psy=0,ph=0;
+    document.getElementById('adaVSResizerY').addEventListener('mousedown',function(e){ pDrag=true; psy=e.clientY; ph=panel.offsetHeight; });
+    document.addEventListener('mousemove',function(e){ if(!pDrag) return; panel.style.height=Math.max(110,Math.min(400, ph+(psy-e.clientY)))+'px'; });
+    document.addEventListener('mouseup',function(){ pDrag=false; });
+    document.getElementById('adaBackHome').onclick=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
+    // Auto open VS Code first time so user sees it - but can close and reopen
+    setTimeout(function(){ openVS(); }, 400);
   }
   window.openAdaBoard=newOpenAda;
   window.closeAdaBoard=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
