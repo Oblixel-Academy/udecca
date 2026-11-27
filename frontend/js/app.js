@@ -13502,3 +13502,149 @@ document.addEventListener('click', function(e){
     }
   }, 800);
 })();
+/* EB-FULL-REAL - Real 【entity-Edge¦canonical_name=Microsoft Edge】 all details, scoped to adaEdgeBody only */
+(function(){
+  if(window.__adaEBFull) return;
+  window.__adaEBFull = true;
+  function img(id){ return 'https://images.unsplash.com/photo-'+id+'?w=800&q=80'; }
+  var P = {
+    vaping: img('1512941937669-90a1b58e7e9c'),
+    skate: img('1461896836934-ffe607ba8211'),
+    news: img('1504711434969-e33886168f5c'),
+    mountain: img('1506905925346-21bda4d32df4'),
+    gaming: img('1550745165-9bc0b252726f'),
+    world: img('1495020689067-958852a7765e'),
+    money: img('1526304640581-d334cdbbf45e'),
+    tech: img('1519389950473-47ba0277781c'),
+    biz: img('1486406146926-c627a92ad1ab'),
+    travel: img('1507525428034-b723cf961d3e'),
+    bg: img('1470071459604-3b5ec3a7fe05')
+  };
+  var EDGE_ICON = 'https://img.icons8.com/color/96/ms-edge-new.png';
+  setInterval(function(){
+    var body = document.getElementById('adaEdgeBody');
+    if(!body || body.getAttribute('data-eb-full')) return;
+    // Only rebuild once 【entity-Edge¦canonical_name=Microsoft Edge】 window is open
+    if(!body.innerHTML) return;
+    body.setAttribute('data-eb-full','1');
+    body.style.cssText = 'display:flex;flex-direction:column;flex:1;min-height:0;background:#fff;color:#111;overflow:hidden;';
+    body.innerHTML = ''
+    // 1. TAB BAR - + new tab, tab groups, close
+    + '<div style="display:flex;align-items:flex-end;gap:4px;background:#e8eaed;padding:6px 8px 0;font-size:13px;">'
+    + '<div style="display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px 10px 0 0;padding:7px 10px;max-width:220px;"><img src="'+EDGE_ICON+'" style="width:16px;height:16px;"><span style="white-space:nowrap;overflow:hidden;">New Tab</span><span data-eb="closeTab" style="cursor:pointer;padding:0 4px;">x</span></div>'
+    + '<div id="ebTab2" style="display:none;align-items:center;gap:6px;background:#fff;border-radius:10px 10px 0 0;padding:7px 10px;max-width:220px;"><span>Visual Studio Code</span><span data-eb="closeTab2" style="cursor:pointer;">x</span></div>'
+    + '<button data-eb="newTab" style="border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 8px;">+</button>'
+    + '<div style="margin-left:auto;display:flex;gap:4px;"><button data-eb="tabGroups" title="Tab groups" style="border:0;background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">Tab groups</button><button data-eb="vertical" title="Vertical tabs" style="border:0;background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">Vertical tabs</button></div></div>'
+    // 2. TOOLBAR - Back Forward Refresh Home Address Padlock Star Copilot Profile ...
+    + '<div style="display:flex;gap:6px;align-items:center;padding:7px 8px;background:#fff;border-bottom:1px solid #e5e5e5;">'
+    + '<button data-eb="back" title="Back - hold for history" style="border:0;background:#f1f3f4;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#8592;</button>'
+    + '<button data-eb="forward" title="Forward" style="border:0;background:#f1f3f4;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;opacity:.5;">&#8594;</button>'
+    + '<button data-eb="refresh" title="Refresh (F5)" style="border:0;background:#f1f3f4;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#8635;</button>'
+    + '<button data-eb="home" title="Home (Alt+Home)" style="border:0;background:transparent;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#8962;</button>'
+    + '<div style="flex:1;display:flex;align-items:center;gap:8px;background:#f1f3f4;border-radius:999px;padding:7px 12px;"><span title="View site information" style="cursor:pointer;">&#128275;</span><input id="ebAddr" value="【entity-edge¦canonical_name=Microsoft Edge】://newtab" style="flex:1;border:0;background:transparent;outline:none;font-size:13px;"><button data-eb="favStar" title="Add to favorites - star" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#9734;</button><button data-eb="reading" title="Reading view" style="border:0;background:transparent;font-size:14px;cursor:pointer;">A</button></div>'
+    + '<button data-eb="extensions" title="Extensions - puzzle" style="border:0;background:transparent;font-size:18px;cursor:pointer;">&#129513;</button>'
+    + '<button data-eb="copilotBtn" title="Copilot" style="border:0;background:#e8f0fe;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#10024;</button>'
+    + '<button data-eb="split" title="Split screen" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#8865;</button>'
+    + '<button data-eb="collections" title="Collections" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#128214;</button>'
+    + '<button data-eb="profile" title="Profile - Joel" style="border:0;background:#7c3aed;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-weight:700;">J</button>'
+    + '<button data-eb="menu" title="Settings and more (...)" style="border:0;background:transparent;font-size:20px;cursor:pointer;padding:0 6px;">&#8942;</button></div>'
+    // 3. FAVORITES BAR
+    + '<div style="display:flex;gap:14px;align-items:center;padding:5px 12px;background:#f8f9fa;font-size:12px;border-bottom:1px solid #eee;"><span>&#9733; Favorites bar</span><span data-eb="fav" data-url="newtab" style="cursor:pointer;">Oblixel Academy</span><span data-eb="fav" data-url="vscode" style="cursor:pointer;">Visual Studio Code</span><span data-eb="fav" data-url="deepseek" style="cursor:pointer;">DeepSeek</span><span data-eb="fav" data-url="bing" style="cursor:pointer;">Bing</span><span style="margin-left:auto;cursor:pointer;" data-eb="manageFav">Manage favorites &gt;</span></div>'
+    // 4. MAIN ROW - Content + Right Sidebar
+    + '<div style="display:flex;flex:1;min-height:0;">'
+    + '<div id="ebMain" style="flex:1;overflow:auto;background:#cfd8dc;"></div>'
+    // RIGHT SIDEBAR - Search Tools Games Office
+    + '<div style="width:48px;background:#f1f3f4;border-left:1px solid #e5e5e5;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;font-size:18px;">'
+    + '<span data-eb="side" data-t="Search" style="cursor:pointer;" title="Search">&#128269;</span><span data-eb="side" data-t="Tools" style="cursor:pointer;" title="Tools">&#128295;</span><span data-eb="side" data-t="Games" style="cursor:pointer;" title="Games">&#127918;</span>'
+    + '<div style="width:28px;height:1px;background:#ccc;"></div>'
+    + '<span data-eb="side" data-t="Word" style="cursor:pointer;font-size:12px;font-weight:800;color:#2b579a;" title="Word">W</span><span data-eb="side" data-t="Excel" style="cursor:pointer;font-size:12px;font-weight:800;color:#217346;" title="Excel">X</span><span data-eb="side" data-t="PowerPoint" style="cursor:pointer;font-size:12px;font-weight:800;color:#d24726;" title="PowerPoint">P</span><span data-eb="side" data-t="OneNote" style="cursor:pointer;font-size:12px;font-weight:800;color:#7719aa;" title="OneNote">N</span><span data-eb="side" data-t="To Do" style="cursor:pointer;font-size:12px;" title="To Do">&#10003;</span><span data-eb="side" data-t="Calendar" style="cursor:pointer;font-size:12px;" title="Calendar">&#128197;</span><span data-eb="side" data-t="OneDrive" style="cursor:pointer;font-size:12px;" title="OneDrive">&#9729;</span>'
+    + '<span style="margin-top:auto;cursor:pointer;" data-eb="side" data-t="Sidebar settings" title="Sidebar settings">&#9881;</span></div></div>'
+    // 5. STATUS BAR - like real browser bottom
+    + '<div style="display:flex;justify-content:space-between;padding:4px 10px;background:#f1f3f4;font-size:11px;color:#666;"><span id="ebStatus">Done | edge://newtab</span><span>100% | Harare | 27 C</span></div>'
+    // 6. POPUPS - ... menu + 【entity-Copilot¦canonical_name=Copilot】 + History + Downloads
+    + '<div id="ebPopup" style="display:none;position:absolute;top:96px;right:60px;width:280px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:99;padding:8px;color:#111;font-size:13px;"></div>';
+    var main = body.querySelector('#ebMain');
+    function renderNTP(){
+      body.querySelector('#ebAddr').value = 'edge://newtab';
+      body.querySelector('#ebStatus').textContent = 'Done | edge://newtab';
+      main.innerHTML = ''
+      + '<div style="position:relative;"><img src="'+P.bg+'" style="width:100%;height:220px;object-fit:cover;"><button data-eb="pageSettings" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border:0;border-radius:8px;padding:6px 10px;cursor:pointer;">&#9881; Page settings</button><div style="position:absolute;top:10px;left:10px;background:rgba(255,255,255,.9);border-radius:8px;padding:6px 10px;font-size:12px;">Harare - 27 C &#9728; Sunny</div></div>'
+      + '<div style="max-width:620px;margin:-40px auto 0;position:relative;text-align:center;padding:0 12px;"><div style="background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:14px;"><div style="font-weight:800;font-size:15px;">&#10024; 【entity-Copilot¦canonical_name=Copilot】 - Ask me anything</div><input id="ebCopilotInput" placeholder="Ask 【entity-Copilot¦canonical_name=Copilot】, or search the web..." style="width:100%;margin-top:8px;padding:12px;border-radius:999px;border:1px solid #ddd;outline:none;"><div style="display:flex;gap:8px;justify-content:center;margin-top:8px;font-size:11px;"><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Search</span><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Chat</span><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Work</span></div></div></div>'
+      + '<div style="max-width:620px;margin:16px auto;text-align:center;"><input id="ebSearch" placeholder="Search the web" style="width:100%;padding:13px 16px;border-radius:999px;border:0;box-shadow:0 2px 12px rgba(0,0,0,.15);outline:none;"></div>'
+      + '<div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;font-size:11px;"><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">W</div>WA</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">O</div>Oblixel</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">D</div>DeepSeek</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">B</div>Bing</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">K</div>KY</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">+</div>Add shortcut</div></div>'
+      + '<div style="background:#fff;border-radius:12px;padding:14px;max-width:860px;margin:16px auto;">'
+      + '<div style="display:flex;gap:10px;font-size:13px;border-bottom:1px solid #eee;padding-bottom:8px;flex-wrap:wrap;"><b style="background:#e8f0fe;border-radius:999px;padding:4px 12px;">Discover</b><span>Sports</span><span>Play</span><span>Money</span><span>Weather</span><span>Watch</span><span style="margin-left:auto;color:#666;">Feed layout | Personalize</span></div>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;"><div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P.vaping+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-Daily Mail¦canonical_name=Daily Mail】 - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b><div style="font-size:11px;margin-top:6px;">&#128077; 1.2k &#128172; 84 - Share - Save</div></div></div><div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P.skate+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-GoPro¦canonical_name=GoPro】 - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with 【entity-GoPro¦canonical_name=GoPro】 footage</b><div style="font-size:11px;margin-top:6px;">&#128077; 3.4k &#128172; 112</div></div></div></div>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;"><div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P.news+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving, disrupting flights</p></div></div><div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P.mountain+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27 C</b><div style="font-size:26px;">27 C</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28 27 25 23 22</div></div></div><div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VS Code in the search bar above to get your editor.</p></div></div>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;"><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.gaming+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.world+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">World News</b><p style="font-size:12px;">What is happening around the world today</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.money+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Money</b><p style="font-size:12px;">Markets today: what moved and why it matters</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.tech+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Tech</b><p style="font-size:12px;">AI tools every student should know in 2026</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.biz+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Business</b><p style="font-size:12px;">Small businesses in Harare are going digital fast</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.travel+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27 C - perfect day to code outside</p></div></div></div>'
+      + '<div style="margin-top:14px;background:#fff8e1;border-radius:10px;padding:10px;font-size:12px;color:#111;">Sponsored - Learn Python at Oblixel Academy - Start Module 1 free today</div></div><div id="ebResults" style="max-width:860px;margin:14px auto;"></div>';
+      bindSearch();
+    }
+    function bindSearch(){
+      var s = main.querySelector('#ebSearch');
+      var c = main.querySelector('#ebCopilotInput');
+      function doSearch(v){
+        var q = (v||'').toLowerCase();
+        var res = main.querySelector('#ebResults'); if(!res) return;
+        body.querySelector('#ebAddr').value = 'https://www.bing.com/search?q=' + encodeURIComponent(v);
+        if(q.indexOf('vs code')!==-1 || q.indexOf('vscode')!==-1){
+          document.getElementById('ebTab2').style.display='flex';
+          res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;"><div style="font-size:12px;color:#888;">About 12,400,000 results (0.42 seconds) - Bing</div><h3 style="color:#1a0dab;">Visual Studio Code - Code Editing. Redefined</h3><div style="font-size:13px;color:#006621;">https://code.visualstudio.com</div><p>Free code editor. Download for Windows.</p><div id="ebOpen" style="background:#007acc;color:#fff;border-radius:8px;padding:12px;text-align:center;cursor:pointer;font-weight:700;">Open code.visualstudio.com</div></div>';
+          res.querySelector('#ebOpen').onclick = function(){
+            body.querySelector('#ebAddr').value = 'https://code.visualstudio.com';
+            res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:20px;text-align:center;"><h1>Visual Studio Code</h1><p>Code editing. Redefined. Free.</p><div id="ebDL" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;">Download for Windows - Stable 1.95.0</div><div id="ebMsg" style="margin-top:12px;"></div></div>';
+            res.querySelector('#ebDL').onclick = function(){
+              var msg = res.querySelector('#ebMsg'); var pr = 0;
+              msg.innerHTML = '<div style="background:#eee;border-radius:999px;height:10px;"><div id="ebBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="ebTxt">Downloading - 0%</div>';
+              var iv = setInterval(function(){ pr+=18; var b=res.querySelector('#ebBar'); if(b) b.style.width=Math.min(100,pr)+'%'; var t=res.querySelector('#ebTxt'); if(t) t.textContent='Downloading - '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); msg.innerHTML='<div style="background:#e6f4ea;border-radius:8px;padding:12px;">Download complete!<br><button id="ebInst" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;">Install Now</button></div>'; res.querySelector('#ebInst').onclick=function(){ try{localStorage.setItem('adaVSC','1');}catch(e){} alert('Installed! VS Code is EMPTY. Open it, New File, type your first code.'); }; } },240);
+            };
+          };
+        } else if(q!==''){ res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;"><h3>Results for: '+v+'</h3><p>Try: download VS Code</p></div>'; }
+      }
+      if(s) s.addEventListener('keydown', function(e){ if(e.key==='Enter') doSearch(s.value); });
+      if(c) c.addEventListener('keydown', function(e){ if(e.key==='Enter') doSearch(c.value); });
+      var ps = main.querySelector('[data-eb="pageSettings"]');
+      if(ps) ps.onclick = function(){
+        var res = main.querySelector('#ebResults');
+        res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;"><h3>Page settings - New Tab Page</h3><p><b>Layout:</b> <button data-layout="Focused">Focused</button> <button data-layout="Inspirational">Inspirational</button> <button data-layout="Informational">Informational</button> <button data-layout="Custom">Custom</button></p><p><b>Content / Feed:</b> <button data-content="on">Content visible</button> <button data-content="off">Content off</button></p><p><b>Background:</b> Daily image / Solid color</p><p><b>Quick links:</b> Show up to 10 shortcuts - ON</p><div id="ebLayoutMsg"></div></div>';
+        res.querySelectorAll('[data-layout]').forEach(function(b){ b.onclick=function(){ res.querySelector('#ebLayoutMsg').textContent='Layout set to: '+b.getAttribute('data-layout'); }; });
+        res.querySelectorAll('[data-content]').forEach(function(b){ b.onclick=function(){ if(b.getAttribute('data-content')==='off'){ main.querySelectorAll('div').forEach(function(d){}); alert('Feed hidden - Content off. Refresh to show again.'); } else { res.querySelector('#ebLayoutMsg').textContent='Feed shown - Content visible'; } }; });
+      };
+    }
+    function showPopup(html){ var p=body.querySelector('#ebPopup'); p.style.display='block'; p.innerHTML=html; }
+    function hidePopup(){ var p=body.querySelector('#ebPopup'); if(p) p.style.display='none'; }
+    body.addEventListener('click', function(e){
+      var t = e.target.closest('[data-eb]'); if(!t) return;
+      var a = t.getAttribute('data-eb');
+      if(a==='back'){ renderNTP(); }
+      if(a==='forward'){ alert('No forward page yet.'); }
+      if(a==='refresh'){ renderNTP(); }
+      if(a==='home'){ renderNTP(); }
+      if(a==='newTab'){ renderNTP(); }
+      if(a==='closeTab'){ /* keep Edge open */ }
+      if(a==='closeTab2'){ document.getElementById('ebTab2').style.display='none'; }
+      if(a==='tabGroups'){ alert('Tab groups: New Tab is in Group 1 - Learning'); }
+      if(a==='vertical'){ alert('Vertical tabs: tabs would move to left side. Turned ON in real Edge - here tabs stay on top so layout does not break.'); }
+      if(a==='favStar'){ alert('Added to Favorites! Star is now filled. Find it in Favorites bar.'); t.textContent='★'; }
+      if(a==='reading'){ alert('Reading view: clean text mode - like real Edge Immersive Reader.'); }
+      if(a==='extensions'){ showPopup('<b>Extensions</b><p>No extensions installed.</p><p>Get extensions from Edge Add-ons store.</p><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'">Close</button>'); }
+      if(a==='copilotBtn'){ showPopup('<b>Copilot</b><p>Ask me anything - type in Copilot box on New Tab.</p><p>Try: What is Python?</p><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'">Close</button>'); }
+      if(a==='split'){ showPopup('<b>Split screen</b><p>Split is ON - New Tab on left, VS Code page on right.</p><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'">Close</button>'); }
+      if(a==='collections'){ showPopup('<b>Collections</b><p>Save pages here. Your VS Code page is saved.</p><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'">Close</button>'); }
+      if(a==='profile'){ showPopup('<b>Joel</b><p>joel@oblixel.academy</p><p>Sync: Favorites, History, Passwords - ON</p><p>Manage profile settings</p><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'">Close</button>'); }
+      if(a==='menu'){ showPopup('<b>Settings and more (...)</b><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;"><span>New tab - Ctrl+T</span><span>New window</span><span>History - Ctrl+H</span><span>Downloads - Ctrl+J</span><span>Apps</span><span>Extensions</span><span>Print - Ctrl+P</span><span>Find on page - Ctrl+F</span><span>More tools</span><span>Settings - edge://settings</span></div><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'" style="margin-top:10px;">Close</button>'); }
+      if(a==='fav'){ if(t.getAttribute('data-url')==='vscode'){ var s=main.querySelector('#ebSearch'); if(s){ s.value='download VS Code'; s.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'})); } } else { renderNTP(); } }
+      if(a==='manageFav'){ alert('Manage favorites: Oblixel Academy, VS Code, DeepSeek, Bing'); }
+      if(a==='side'){ alert(a==='side' ? t.getAttribute('data-t')+' sidebar opened. In real Edge this opens '+t.getAttribute('data-t')+' on the right.' : ''); }
+    });
+    // Address bar Enter
+    body.querySelector('#ebAddr').addEventListener('keydown', function(e){
+      if(e.key!=='Enter') return;
+      var v=this.value.toLowerCase();
+      if(v.indexOf('vscode')!==-1 || v.indexOf('code.visualstudio')!==-1){ var s=main.querySelector('#ebSearch'); if(s){ s.value='download VS Code'; s.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'})); } }
+      else if(v.indexOf('newtab')!==-1 || v.indexOf('edge://')!==-1){ renderNTP(); }
+      else { var s2=main.querySelector('#ebSearch'); if(s2){ s2.value=this.value; s2.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'})); } }
+    });
+    renderNTP();
+  }, 800);
+})();
