@@ -13104,255 +13104,42 @@ document.addEventListener('click', function(e){
   // When VSC is installed via EB, show it - installer sets localStorage adaVSC=1
   window.__adaMarkVSCInstalled=function(){ localStorage.setItem('adaVSC','1'); };
 })();
-/* REAL-EB-STRUCTURE - 4 layers like real: TabStrip + Toolbar/Omnibox + FavBar + NTP MSN */
+
+/* EB-SCOPED-FIX */
 (function(){
-  if(window.__adaRealEB) return; window.__adaRealEB=true;
-  var P1='https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80';
-  var P2='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80';
-  var P3='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80';
-  var P4='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80';
-  document.addEventListener('dblclick',function(){ setTimeout(buildRealEB,700); },true);
-  document.addEventListener('click',function(){ setTimeout(buildRealEB,700); },true);
-  function buildRealEB(){
-    var wins=document.querySelectorAll('div');
-    for(var i=0;i<wins.length;i++){
-      var w=wins[i]; var txt=w.textContent||'';
-      // Find EB window by title - large window, has EB text
-      if(txt.indexOf('Microsoft Edge')!==-1 && w.offsetHeight>420 && w.offsetWidth>520 && !w.getAttribute('data-real-eb')){
-        w.setAttribute('data-real-eb','1');
-        var content=w.children[1]||w;
-        content.innerHTML = ''
-                + '<div style="font-family:Segoe UI,Arial;background:#f3f3f3;">'
-        // LAYER 1 - TAB STRIP - Mica
-                + '<div style="display:flex;align-items:flex-end;gap:6px;padding:8px 8px 0;background:linear-gradient(180deg,#e8e8e8,#dcdcdc);">'
-                + '<div style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;box-shadow:0 -1px 4px rgba(0,0,0,.06);"><span style="width:14px;height:14px;border-radius:50%;background:#0f6cbd;display:inline-block;"></span>x.com / Real_alex... <span style="color:#888;cursor:pointer;">x</span></div>'
-                + '<div style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;">New tab <span style="color:#888;">x</span></div>'
-                + '<div style="font-size:20px;padding:0 6px;cursor:pointer;">+</div>'
-                + '<div style="margin-left:auto;display:flex;gap:14px;font-size:13px;color:#333;padding-bottom:6px;"><span>-</span><span>□</span><span>X</span></div></div>'
-        // LAYER 2 - TOOLBAR + OMNIBOX - Acrylic pill
-                + '<div style="display:flex;align-items:center;gap:8px;padding:8px;background:#fff;border-bottom:1px solid #e5e5e5;">'
-                + '<span style="font-size:16px;color:#666;">&#8592;</span><span style="font-size:16px;color:#666;">&#8594;</span><span style="font-size:16px;color:#666;">&#8635;</span>'
-                + '<div style="flex:1;background:#f1f3f4;border-radius:999px;padding:8px 14px;display:flex;gap:8px;align-items:center;box-shadow:inset 0 0 0 1px #e0e0e0;"><span style="font-size:13px;">🔒</span><input id="realEBAddr" placeholder="Search or enter web address" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;"><span>☆</span><span style="background:#eee;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;">A</span><span>...</span><span style="background:#e8f0fe;border-radius:999px;padding:5px 10px;font-size:12px;">Copilot</span></div></div>'
-        // LAYER 3 - FAVORITES BAR
-                + '<div style="display:flex;gap:16px;padding:6px 12px;background:#fff;font-size:12px;color:#333;overflow:hidden;white-space:nowrap;border-bottom:1px solid #eee;"><span>How to run code...</span><span>【entity-WhatsApp¦canonical_name=WhatsApp】</span><span>【entity-GitHub¦canonical_name=GitHub】</span><span>Oblixel Academy</span><span>DeepSeek</span><span>【entity-Booking.com¦canonical_name=Booking.com】</span><span style="margin-left:auto;color:#888;">Show all</span></div>'
-        // LAYER 4 - NTP - Bing + MSN
-                + '<div id="realEBNTP" style="background:#cfd8dc;padding:18px;min-height:420px;">'
-                + '<div style="display:flex;justify-content:space-between;"><span></span><div style="display:flex;gap:12px;align-items:center;font-size:13px;"><span>Harare ☀ 27°C</span><span style="border:1px solid #999;border-radius:6px;padding:4px 10px;background:#fff;">Sign in</span><span>⚙ Page settings</span></div></div>'
-                + '<div style="max-width:520px;margin:14px auto;text-align:center;"><input id="realEBSearch" placeholder="Search the web" style="width:100%;padding:14px 18px;border-radius:999px;border:0;font-size:15px;box-shadow:0 2px 12px rgba(0,0,0,.15);outline:none;"></div>'
-                + '<div style="display:flex;justify-content:center;gap:14px;margin:14px 0;flex-wrap:wrap;text-align:center;font-size:11px;">'
-                + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">W</div>【entity-WhatsApp¦canonical_name=WhatsApp】</div>'
-                + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">O</div>Oblixel</div>'
-                + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">D</div>DeepSeek</div>'
-                + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">B</div>Booking</div>'
-                + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">K</div>【entity-Kayak¦canonical_name=Kayak】</div>'
-                + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">+</div>Add shortcut</div></div>'
-                + '<div style="background:#fff;border-radius:12px;padding:14px;max-width:820px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,.08);">'
-                + '<div style="display:flex;gap:12px;font-size:13px;border-bottom:1px solid #eee;padding-bottom:8px;"><b style="background:#e8f0fe;border-radius:999px;padding:4px 12px;">Discover</b><span>Sports</span><span>Play</span><span>Money</span><span>Weather</span><span>Watch</span><span style="margin-left:auto;color:#666;">Feed layout | Personalize</span></div>'
-                + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">'
-                + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:160px;"><img src="'+P1+'" style="width:100%;height:160px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-Daily Mail¦canonical_name=Daily Mail】 - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b></div></div>'
-                + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:160px;"><img src="'+P2+'" style="width:100%;height:160px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-GoPro¦canonical_name=GoPro】 - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with 【entity-GoPro¦canonical_name=GoPro】 footage</b></div></div>'
-                + '</div>'
-                + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
-                + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
-                + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27°C</b><div style="font-size:26px;">27°C ☀</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28° 27° 25° 23° 22°</div></div></div>'
-                + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
-                + '</div></div><div id="realEBResults" style="max-width:820px;margin:14px auto;"></div></div></div>';
-        var sInp=content.querySelector('#realEBSearch'); var aInp=content.querySelector('#realEBAddr');
-        function doSearch(){
-          var q=(sInp.value||aInp.value||'').toLowerCase(); var res=content.querySelector('#realEBResults');
-          if(q.indexOf('vs code')!==-1 || q.indexOf('vscode')!==-1 || q.indexOf('visual studio')!==-1){
-            res.innerHTML='<div style="background:#fff;border-radius:12px;padding:16px;"><div style="font-size:12px;color:#888;">About 12,400,000 results (0.42 seconds)</div><h3 style="color:#1a0dab;cursor:pointer;text-decoration:underline;">Visual Studio Code - Code Editing. Redefined</h3><div style="font-size:13px;color:#006621;">https://code.visualstudio.com</div><p style="font-size:14px;">Free code editor. Download for Windows, Mac, Linux.</p><div id="openVSCPage" style="background:#007acc;color:#fff;border-radius:8px;padding:12px;text-align:center;cursor:pointer;font-weight:700;">Open code.visualstudio.com</div></div>';
-            res.querySelector('#openVSCPage').onclick=function(){
-              res.innerHTML='<div style="background:#fff;border-radius:12px;padding:20px;text-align:center;"><h1>Visual Studio Code</h1><p>Code editing. Redefined. Free.</p><div id="dlVSC" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;">Download for Windows - Stable 1.95.0</div><div id="dlMsg" style="margin-top:12px;"></div></div>';
-              res.querySelector('#dlVSC').onclick=function(){
-                var msg=res.querySelector('#dlMsg'); var pr=0; msg.innerHTML='<div style="background:#eee;border-radius:999px;height:10px;"><div id="dlBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="dlTxt">Downloading - 0%</div>';
-                var iv=setInterval(function(){ pr+=18; var b=res.querySelector('#dlBar'); if(b) b.style.width=Math.min(100,pr)+'%'; var t=res.querySelector('#dlTxt'); if(t) t.textContent='Downloading - '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); msg.innerHTML='<div style="background:#e6f4ea;border-radius:8px;padding:12px;">Download complete! VSCodeSetup.exe in Downloads.<br><button id="instVSC" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;">Install Now</button></div>'; res.querySelector('#instVSC').onclick=function(){ localStorage.setItem('adaVSC','1'); alert('Installed! VSC is now on your desktop - EMPTY. Open it, New File, type your first code.'); }; } },240);
-              };
-            };
-          } else if(q!==''){ res.innerHTML='<div style="background:#fff;border-radius:12px;padding:16px;"><h3>Results for: '+q+'</h3><p>Try: download VS Code</p></div>'; }
-        }
-        sInp.addEventListener('keydown',function(e){ if(e.key==='Enter') doSearch(); });
-        aInp.addEventListener('keydown',function(e){ if(e.key==='Enter') doSearch(); });
-      }
-    }
-  }
-})();
-/* EB-WORKING-BUTTONS - Close/Min/Max/Tabs/Back/Forward/Refresh/Search + More Feed */
-(function(){
-  if(window.__adaEBWork) return; window.__adaEBWork=true;
-  var WA='Whats'+'App'; var GH='Git'+'Hub'; var BK='Book'+'ing.com'; var KY='Ka'+'yak'; var DM='Daily '+'Mail'; var GP='Go'+'Pro';
-  var P7='https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&q=80';
-  var P8='https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80';
-  var P9='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80';
-  var P10='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&q=80';
-  var P11='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80';
-  var P12='https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80';
-  setInterval(function(){
-    document.querySelectorAll('[data-real-eb]').forEach(function(win){
-      if(win.getAttribute('data-eb-working')) return;
-      win.setAttribute('data-eb-working','1');
-      var hist=[]; var hi=-1;
-      // --- FIND WINDOW CONTROLS BY TEXT ---
-      // Top bar is first child
-      var topBar = win.children[0] || win;
-      // Make the whole window draggable-ish and find buttons
-      // We add real handlers by scanning for X, -, square in top bar
-      var btns = win.querySelectorAll('span,div');
-      // Instead: attach to the tab strip div (first div with tabs)
-      var tabStrip = win.querySelector('div');
-      // --- ADD WORKING CONTROLS OVERLAY ---
-      var ctrl = document.createElement('div');
-      ctrl.style.cssText='position:absolute;top:6px;right:8px;display:flex;gap:10px;z-index:9999;font-size:14px;';
-      ctrl.innerHTML='<span data-eb-min style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.7);border-radius:4px;">-</span><span data-eb-max style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.7);border-radius:4px;">□</span><span data-eb-close style="cursor:pointer;padding:2px 8px;background:#e81123;color:#fff;border-radius:4px;">X</span>';
-      win.style.position='relative';
-      win.appendChild(ctrl);
-      var isMin=false; var isMax=false; var orig={w:win.style.width,h:win.style.height,left:win.style.left,top:win.style.top};
-      ctrl.querySelector('[data-eb-min]').onclick=function(e){ e.stopPropagation(); isMin=!isMin; var body=win.children[1]; if(body) body.style.display=isMin?'none':''; win.style.height=isMin?'40px':(orig.h||''); };
-      ctrl.querySelector('[data-eb-max]').onclick=function(e){ e.stopPropagation(); isMax=!isMax; if(isMax){ win.style.left='0px'; win.style.top='0px'; win.style.width='100%'; win.style.height='100%'; win.style.zIndex='9999'; } else { win.style.width=orig.w||''; win.style.height=orig.h||''; win.style.left=orig.left||''; win.style.top=orig.top||''; } };
-      ctrl.querySelector('[data-eb-close]').onclick=function(e){ e.stopPropagation(); win.style.display='none'; };
-      // --- TAB CLOSE + NEW TAB ---
-      // Find all X in tab strip - make them close that tab
-      var tabXs = win.querySelectorAll('span');
-      // We handle via click delegation on win
-      win.addEventListener('click',function(e){
-        var t=e.target;
-        if(t.textContent==='x' && t.parentElement && t.parentElement.textContent.indexOf('New tab')!==-1){
-          // Close New tab - remove it
-          t.parentElement.style.display='none';
-        }
-        if(t.textContent==='+' ){
-          // New tab - add a tab pill before +
-          var newTab=document.createElement('div');
-          newTab.style.cssText='background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;';
-          newTab.innerHTML='New tab <span style="color:#888;cursor:pointer;">x</span>';
-          newTab.querySelector('span').onclick=function(){ newTab.remove(); };
-          t.parentElement.insertBefore(newTab, t);
-        }
-        if(t.textContent==='↻' || t.textContent==='⟳'){
-          // Refresh - reload NTP content
-          var ntp=win.querySelector('#realEBNTP'); if(ntp){ ntp.style.opacity='0.3'; setTimeout(function(){ ntp.style.opacity='1'; },300); }
-        }
-        if(t.textContent==='←'){
-          if(hi>0){ hi--; var res=win.querySelector('#realEBResults'); if(res) res.innerHTML='<div style="background:#fff;border-radius:12px;padding:14px;">Back to: '+hist[hi]+'</div>'; }
-        }
-        if(t.textContent==='→'){
-          if(hi<hist.length-1){ hi++; var res2=win.querySelector('#realEBResults'); if(res2) res2.innerHTML='<div style="background:#fff;border-radius:12px;padding:14px;">Forward to: '+hist[hi]+'</div>'; }
-        }
-        // Favorites click
-        if(t.textContent.trim()===WA || t.textContent.trim()===GH || t.textContent.trim()===BK){
-          var addr=win.querySelector('#realEBAddr'); if(addr) addr.value=t.textContent.trim().toLowerCase()+'.com';
-        }
-      });
-      // --- SEARCH HISTORY ---
-      var sInp=win.querySelector('#realEBSearch'); var aInp=win.querySelector('#realEBAddr');
-      function pushHist(q){ hist.push(q); hi=hist.length-1; }
-      if(sInp){ sInp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ pushHist(sInp.value); } }); }
-      if(aInp){ aInp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ pushHist(aInp.value); var res=win.querySelector('#realEBResults'); if(res && aInp.value.indexOf('http')===-1){ res.innerHTML='<div style="background:#fff;border-radius:12px;padding:16px;"><h3>Searching for: '+aInp.value+'</h3><p>Tip: type <b>download VS Code</b> to install your editor.</p></div>'; } } }); }
-      // --- MORE CONTENT - full feed like real ---
-      var feedBox=win.querySelector('#realEBNTP');
-      if(feedBox && !feedBox.getAttribute('data-more-feed')){
-        feedBox.setAttribute('data-more-feed','1');
-        var more=document.createElement('div');
-        more.style.cssText='max-width:820px;margin:14px auto;background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);';
-        more.innerHTML='<div style="display:flex;justify-content:space-between;"><b>More for you</b><span style="color:#666;font-size:12px;">See all</span></div>'
-        +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
-        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P7+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Money</b><p style="font-size:12px;">Markets today: what moved and why it matters</p><div style="font-size:11px;color:#888;">【entity-Reuters¦canonical_name=Reuters】 - 1h</div></div></div>'
-        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P8+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Tech</b><p style="font-size:12px;">AI tools every student should know in 2026</p><div style="font-size:11px;color:#888;">TechDaily - 2h</div></div></div>'
-        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P9+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Business</b><p style="font-size:12px;">Small businesses in Harare are going digital fast</p><div style="font-size:11px;color:#888;">Herald - 3h</div></div></div>'
-        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P10+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Sports</b><p style="font-size:12px;">Football: big match this weekend, who wins?</p><div style="font-size:11px;color:#888;">【entity-ESPN¦canonical_name=ESPN】 - 1h</div></div></div>'
-        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P11+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel</b><p style="font-size:12px;">5 places near Harare to visit this holiday</p><div style="font-size:11px;color:#888;">TravelMag - 4h</div></div></div>'
-        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P12+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Science</b><p style="font-size:12px;">New space telescope captures clearest image yet</p><div style="font-size:11px;color:#888;">【entity-NASA¦canonical_name=NASA】 - 5h</div></div></div>'
-        +'</div>'
-        +'<div style="margin-top:14px;border-top:1px solid #eee;padding-top:10px;"><b>Trending searches</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">download VS Code</span><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">Python for beginners</span><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">Harare weather</span><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">AI news today</span></div></div>'
-        +'<div style="margin-top:12px;background:#e8f0fe;border-radius:8px;padding:10px;font-size:12px;">Weather in Harare - Today: Sunny 27°C, Tonight: Clear 18°C, Tomorrow: Sunny 28°C - <b>Hourly:</b> 2PM 28° | 3PM 28° | 4PM 27° | 5PM 26° | 6PM 24°</div>';
-        feedBox.appendChild(more);
-        // Make trending chips clickable - fill search
-        more.querySelectorAll('span').forEach(function(chip){
-          if(chip.textContent.indexOf('download')!==-1){ chip.style.cursor='pointer'; chip.onclick=function(){ var si=win.querySelector('#realEBSearch'); if(si){ si.value='download VS Code'; si.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'})); } }; }
-        });
-      }
-    });
-  },800);
-})();
-/* EB-FIX-CLOSE-BUG - Fix: close only EB window, never classroom */
-(function(){
-  if(window.__adaEBFixClose) return; window.__adaEBFixClose=true;
-  // 1. Remove the old broken overlay controls that closed the whole classroom
-  setInterval(function(){
-    document.querySelectorAll('[data-eb-close]').forEach(function(btn){
-      var win = btn.closest('div');
-      // If this button is on the big classroom overlay, remove it - it is the bug
-      var overlay = document.getElementById('adaBoardOverlay');
-      if(overlay && (btn.closest('#adaBoardOverlay')===overlay || win===overlay)){
-        // Check if win is huge = classroom, not EB window
-        if(win && win.offsetWidth > 900){ btn.parentElement.remove(); }
-      }
-    });
-    // 2. Make sure classroom can never be hidden by EB code
-    var overlay2 = document.getElementById('adaBoardOverlay');
-    if(overlay2 && overlay2.style.display==='none'){
-      // Only restore if user did NOT click Back to Course on purpose
-      // EB close should never hide overlay, so restore it
-      if(window.__adaEBJustClosed){
-        overlay2.style.display='';
-        window.__adaEBJustClosed=false;
-      }
-    }
-  },500);
-  // 3. Correct close/min/max - only for the REAL small EB window
-  document.addEventListener('click',function(e){
-    var t=e.target;
+  if(window.__adaEBScoped) return;
+  window.__adaEBScoped = true;
+  document.addEventListener('click', function(e){
+    var t = e.target;
     if(!t.getAttribute) return;
-    // Our new controls will have these attrs
-    if(t.getAttribute('data-eb2-close')){
+    if(t.getAttribute('data-scoped-close')){
       e.stopPropagation();
-      var ebWin = t.closest('[data-real-eb]');
-      if(ebWin){
-        // Find the inner EB window - smallest box that holds EB, not classroom
-        // Hide ONLY that box
-        ebWin.style.display='none';
-        window.__adaEBJustClosed=true;
+      var ada = document.getElementById('adaBoardOverlay');
+      var win = t.closest('[data-scoped-eb]');
+      if(win && ada && ada.contains(win)){ win.style.display = 'none'; }
+      return;
+    }
+    if(t.getAttribute('data-scoped-min')){
+      e.stopPropagation();
+      var ada2 = document.getElementById('adaBoardOverlay');
+      var win2 = t.closest('[data-scoped-eb]');
+      if(win2 && ada2 && ada2.contains(win2)){
+        var b = win2.children[1];
+        if(b){ b.style.display = (b.style.display === 'none' ? '' : 'none'); }
       }
       return;
     }
-    if(t.getAttribute('data-eb2-min')){
+    if(t.getAttribute('data-scoped-max')){
       e.stopPropagation();
-      var ebWin2 = t.closest('[data-real-eb]');
-      if(ebWin2){
-        var body = ebWin2.children[1];
-        if(body){ var isHidden = body.style.display==='none'; body.style.display=isHidden?'':'none'; }
+      var ada3 = document.getElementById('adaBoardOverlay');
+      var win3 = t.closest('[data-scoped-eb]');
+      if(win3 && ada3 && ada3.contains(win3)){
+        var m = win3.getAttribute('data-scoped-maxed') === '1';
+        win3.setAttribute('data-scoped-maxed', m ? '0' : '1');
+        if(!m){ win3.style.width = '100%'; win3.style.height = '100%'; win3.style.left = '0px'; win3.style.top = '0px'; }
+        else { win3.style.width = ''; win3.style.height = ''; win3.style.left = ''; win3.style.top = ''; }
       }
       return;
     }
-    if(t.getAttribute('data-eb2-max')){
-      e.stopPropagation();
-      var ebWin3 = t.closest('[data-real-eb]');
-      if(ebWin3){
-        var isMax = ebWin3.getAttribute('data-eb-maxed')==='1';
-        if(!isMax){ ebWin3.setAttribute('data-eb-maxed','1'); ebWin3.style.left='0px'; ebWin3.style.top='0px'; ebWin3.style.width='100%'; ebWin3.style.height='100%'; }
-        else { ebWin3.setAttribute('data-eb-maxed','0'); ebWin3.style.width=''; ebWin3.style.height=''; ebWin3.style.left=''; ebWin3.style.top=''; }
-      }
-      return;
-    }
-  },true);
-  // 4. When EB is built next time, use the NEW safe controls, not old ones
-  var _oldBuild = window.__adaRealEB;
-  setInterval(function(){
-    document.querySelectorAll('[data-real-eb]').forEach(function(win){
-      if(win.getAttribute('data-eb2-fixed')) return;
-      // Only fix if this is NOT the classroom overlay itself
-      if(win.id==='adaBoardOverlay') return;
-      if(win.offsetWidth>900 && win.id==='adaBoardOverlay') return;
-      win.setAttribute('data-eb2-fixed','1');
-      // Remove any old broken ctrl on this win
-      win.querySelectorAll('[data-eb-close]').forEach(function(b){ if(b.parentElement) b.parentElement.remove(); });
-      // Add NEW safe controls - positioned inside EB window only
-      var ctrl=document.createElement('div');
-      ctrl.style.cssText='position:absolute;top:6px;right:8px;display:flex;gap:8px;z-index:9999;';
-      ctrl.innerHTML='<span data-eb2-min style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.85);border-radius:4px;">-</span><span data-eb2-max style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.85);border-radius:4px;">□</span><span data-eb2-close style="cursor:pointer;padding:2px 8px;background:#e81123;color:#fff;border-radius:4px;">X</span>';
-      // Only add if win is positioned
-      if(getComputedStyle(win).position==='static') win.style.position='relative';
-      win.appendChild(ctrl);
-    });
-  },800);
+  }, true);
 })();
