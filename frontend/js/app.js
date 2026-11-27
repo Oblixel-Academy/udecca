@@ -14098,3 +14098,97 @@ document.addEventListener('click', function(e){
     }
   }, 800);
 })();
+/* EB-VS-IMAGE-EXACT - VS Code exactly like screenshot: Welcome layout, dark theme */
+(function(){
+  if(window.__adaEBVSImage) return;
+  window.__adaEBVSImage = true;
+  var VS_ICON = 'https://img.icons8.com/color/96/visual-studio-code-2019.png';
+  function buildFromImage(win){
+    if(win.getAttribute('data-vs-image')) return;
+    win.setAttribute('data-vs-image','1');
+    win.innerHTML = ''
+    // TITLE BAR - exactly like image: File Edit... + Search + Sign In + layout icons
+    + '<div style="display:flex;align-items:center;gap:14px;background:#181818;color:#cccccc;padding:0 10px;height:35px;font-size:13px;font-family:Segoe UI,Arial;border-bottom:1px solid #2b2b2b;">'
+    + '<img src="'+VS_ICON+'" style="width:18px;height:18px;"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span>'
+    + '<span style="margin-left:18px;color:#888;">←</span><span style="color:#888;">→</span>'
+    + '<div style="flex:1;display:flex;justify-content:center;"><div style="background:#242424;border:1px solid #3a3a3a;border-radius:6px;padding:4px 10px;width:420px;display:flex;gap:8px;color:#888;"><span>🔍</span><span>Search</span><span style="margin-left:auto;">⇧</span></div></div>'
+    + '<span style="color:#888;">⊞</span><span style="color:#888;">⊞</span><span style="color:#888;">⊞</span><span style="color:#888;">⊞</span>'
+    + '<span style="color:#888;">—</span><span style="color:#888;">□</span><span style="color:#888;">✕</span>'
+    + '<button style="background:#007acc;color:#fff;border:0;border-radius:4px;padding:5px 12px;cursor:pointer;font-size:12px;">Sign In</button></div>'
+    + '<div style="display:flex;flex:1;min-height:0;background:#1f1f1f;">'
+    // ACTIVITY BAR - exactly like image: thin left, icons
+    + '<div style="width:48px;background:#181818;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:2px;border-right:1px solid #2b2b2b;">'
+    + '<div data-vsimg="Explorer" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border-left:2px solid #fff;">📄</div>'
+    + '<div data-vsimg="Search" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#888;">🔍</div>'
+    + '<div data-vsimg="Source Control" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#888;">⎇</div>'
+    + '<div data-vsimg="Run" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#888;">▶</div>'
+    + '<div data-vsimg="Extensions" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#888;">▦</div>'
+    + '<div style="margin-top:auto;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#888;">👤</div>'
+    + '<div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#888;">⚙<span style="font-size:9px;background:#007acc;color:#fff;border-radius:999px;padding:0 4px;margin-left:-6px;margin-top:12px;">1</span></div></div>'
+    // MAIN AREA
+    + '<div style="flex:1;display:flex;flex-direction:column;min-width:0;">'
+    // TAB BAR - Welcome ✕ + split + ...
+    + '<div style="display:flex;align-items:center;background:#1f1f1f;border-bottom:1px solid #2b2b2b;height:35px;"><div style="display:flex;align-items:center;gap:8px;padding:0 14px;height:100%;background:#1f1f1f;border-right:1px solid #2b2b2b;font-size:13px;color:#fff;"><img src="'+VS_ICON+'" style="width:14px;height:14px;"><i>Welcome</i><span style="color:#888;cursor:pointer;">✕</span></div><div style="margin-left:auto;display:flex;gap:10px;padding:0 12px;color:#888;"><span>□</span><span>⋯</span></div></div>'
+    // WELCOME CONTENT - 2 columns like image
+    + '<div style="flex:1;overflow:auto;padding:32px 0 0 0;display:flex;justify-content:center;">'
+    + '<div style="width:880px;max-width:92%;display:flex;gap:60px;">'
+    // LEFT COLUMN - Visual Studio Code + Start + Recent
+    + '<div style="flex:1.1;">'
+    + '<h1 style="color:#fff;font-size:32px;font-weight:400;margin:0;">Visual Studio Code</h1><p style="color:#999;font-size:17px;margin:6px 0 0;">Editing evolved</p>'
+    + '<h2 style="color:#fff;font-size:19px;font-weight:600;margin:28px 0 14px;">Start</h2>'
+    + '<div style="display:flex;flex-direction:column;gap:11px;font-size:13.5px;">'
+    + '<div data-vsimg-new style="cursor:pointer;color:#3794ff;display:flex;gap:10px;"><span>📄</span><span>New File...</span></div>'
+    + '<div data-vsimg-openfile style="cursor:pointer;color:#3794ff;display:flex;gap:10px;"><span>📂</span><span>Open File...</span></div>'
+    + '<div data-vsimg-openfolder style="cursor:pointer;color:#3794ff;display:flex;gap:10px;"><span>📁</span><span>Open Folder...</span></div>'
+    + '<div style="cursor:pointer;color:#3794ff;display:flex;gap:10px;"><span>⎇</span><span>Clone Git Repository...</span></div>'
+    + '<div style="cursor:pointer;color:#3794ff;display:flex;gap:10px;"><span>⋗</span><span>Connect to...</span></div>'
+    + '<div style="cursor:pointer;color:#3794ff;display:flex;gap:10px;"><span>💬</span><span>Generate New Workspace...</span></div></div>'
+    + '<h2 style="color:#fff;font-size:19px;font-weight:600;margin:28px 0 12px;">Recent</h2>'
+    + '<div id="ebVSRecent" style="display:flex;flex-direction:column;gap:9px;font-size:13px;color:#ccc;"><div style="color:#888;line-height:1.5;">No recent folders yet.<br><span style="font-size:12px;">Open a folder and it will appear here, like in your screenshot.</span></div></div>'
+    + '</div>'
+    // RIGHT COLUMN - Walkthroughs
+    + '<div style="width:330px;padding-top:88px;">'
+    + '<h2 style="color:#fff;font-size:19px;font-weight:600;margin:0 0 14px;">Walkthroughs</h2>'
+    + '<div style="background:#2a2a2a;border-radius:6px;padding:12px 14px;display:flex;gap:10px;cursor:pointer;"><span style="background:#007acc;color:#fff;border-radius:4px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;">★</span><div><div style="color:#fff;font-size:13.5px;font-weight:600;">Get started with VS Code</div><div style="color:#999;font-size:12.5px;margin-top:4px;line-height:1.4;">Customize your editor, learn the basics, and start coding</div></div></div>'
+    + '<div style="background:#2a2a2a;border-radius:6px;padding:12px 14px;display:flex;gap:10px;margin-top:10px;cursor:pointer;border-bottom:2px solid #007acc;"><span style="font-size:16px;">💡</span><div><div style="color:#fff;font-size:13.5px;font-weight:600;">Learn the Fundamentals</div></div></div>'
+    + '</div></div></div>'
+    // BOTTOM - Show welcome page on startup
+    + '<div style="display:flex;justify-content:center;padding:14px 0 18px;"><label style="color:#999;font-size:13px;display:flex;gap:8px;align-items:center;"><span style="width:16px;height:16px;border:1px solid #888;border-radius:3px;background:#007acc;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;">✓</span> Show welcome page on startup</label></div>'
+    // PANEL - Terminal collapsed like image (hidden), but Ctrl+J opens it
+    + '<div id="ebVSPanel" style="display:none;background:#181818;border-top:1px solid #2b2b2b;"><div style="display:flex;gap:14px;padding:6px 12px;font-size:12px;color:#999;"><b style="color:#fff;">TERMINAL</b><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span>PORTS</span></div><div style="padding:10px 12px;font-family:Consolas,monospace;font-size:12px;color:#ccc;">PS C:\\Users\\Joel&gt; <span style="color:#fff;">█</span><div style="color:#666;font-size:11px;margin-top:6px;">Fresh terminal - no commands yet.</div></div></div>'
+    + '</div></div>'
+    // STATUS BAR - exactly like image: dark, 0 0, icons right
+    + '<div style="display:flex;align-items:center;background:#181818;color:#888;padding:4px 10px;font-size:11.5px;border-top:1px solid #2b2b2b;"><span>✕</span><span style="margin-left:10px;">⊗ 0</span><span style="margin-left:6px;">⚠ 0</span><span style="margin-left:auto;">⚙</span><span style="margin-left:10px;">👤</span><span style="margin-left:10px;">🔔</span></div>';
+    // Wire
+    win.querySelectorAll('[data-vsimg-new]').forEach(function(b){ b.onclick=function(){ var n=prompt('New File - type name:', 'hello.py'); if(n){ var r=win.querySelector('#ebVSRecent'); if(r && r.textContent.indexOf('No recent')!==-1) r.innerHTML=''; var d=document.createElement('div'); d.style.cssText='display:flex;gap:10px;color:#3794ff;cursor:pointer;'; d.innerHTML='<span>📄</span><span>'+n+' - C:\\Users\\Joel\\Documents</span>'; r.appendChild(d); alert('Created '+n+' - EMPTY. Now type your first code inside it.'); } }; });
+    win.querySelectorAll('[data-vsimg-openfolder]').forEach(function(b){ b.onclick=function(){ alert('Open Folder - Choose C:\\Users\\Joel\\Documents\\Oblixel\nThen New File inside it.'); }; });
+    win.querySelectorAll('[data-vsimg-openfile]').forEach(function(b){ b.onclick=function(){ alert('Open File - No files yet. Create one with New File...'); }; });
+    win.querySelectorAll('[data-vsimg]').forEach(function(b){ b.onclick=function(){ var v=b.getAttribute('data-vsimg'); if(v==='Search') alert('Search - Ctrl+Shift+F - No files to search yet.'); else if(v==='Source Control') alert('Source Control - No Git repo yet. Open a folder first.'); else if(v==='Run') alert('Run and Debug - Create hello.py first, then Run.'); else if(v==='Extensions') alert('Extensions - Search: Python, Pylance - Install to run Python.'); }; });
+    // Ctrl+J toggles terminal
+    win.tabIndex=0; win.addEventListener('keydown', function(e){ if(e.ctrlKey && e.key.toLowerCase()==='j'){ var p=win.querySelector('#ebVSPanel'); if(p) p.style.display=(p.style.display==='none'?'block':'none'); } });
+  }
+  setInterval(function(){
+    // Find VS Code window: it has Welcome + Visual Studio Code + Editing evolved, OR old preloaded files
+    var all = document.querySelectorAll('div');
+    for(var i=0;i<all.length;i++){
+      var el = all[i];
+      var t = el.textContent || '';
+      // Old preloaded VS Code - has OBLIXEL-ACADEMY + variables.py
+      var isOld = (t.indexOf('OBLIXEL-ACADEMY')!==-1 && t.indexOf('variables.py')!==-1);
+      // New VS Code window from openVS - has Visual Studio Code + Welcome but not yet our image layout
+      var isVS = (t.indexOf('Visual Studio Code')!==-1 && t.indexOf('Editing evolved')!==-1 && el.querySelector && el.innerHTML.length>1000);
+      if(isOld || isVS){
+        // Find topmost VS window container - walk up 5 levels to get window body
+        var cur = el;
+        for(var d=0; d<5 && cur.parentElement; d++){ cur = cur.parentElement; if(cur.textContent.indexOf('File')!==-1 && cur.textContent.indexOf('Help')!==-1) break; }
+        if(cur && !cur.getAttribute('data-vs-image') && cur.innerHTML.length>1500){
+          // Only rebuild if it is NOT already our image layout (check for Get started with VS Code card + Show welcome)
+          if(cur.innerHTML.indexOf('Get started with VS Code')===-1 || isOld){
+            buildFromImage(cur);
+          }
+        }
+        break;
+      }
+    }
+  }, 700);
+})();
