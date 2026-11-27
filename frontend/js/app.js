@@ -12913,3 +12913,57 @@ document.addEventListener('click', function(e){
   window.closeAdaBoard = function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.classList.remove('open'); document.body.style.overflow=''; };
   document.addEventListener('click',function(e){ if(e.target&&e.target.id==='adaBoardExit') window.closeAdaBoard(); });
 })();
+/* ===== PROF ADA FORCE OVERRIDE - CAPTURE CLICK, OLD CODE CANNOT WIN ===== */
+(function(){
+  function newOpenAda(){
+    // Remove ANY old Ada overlay first - old or new
+    var old = document.getElementById('adaBoardOverlay');
+    if(old) old.remove();
+    var div = document.createElement('div');
+    div.id = 'adaBoardOverlay';
+    div.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#f4f4f5;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#0a0a0a;overflow-y:auto';
+    div.innerHTML = `
+      <div style="min-height:60px;background:#fff;border-bottom:1px solid #000;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;position:sticky;top:0;"><b>🎓 Professor Nova &nbsp; <span style="font-weight:600;color:#525252;">Module 3: Variables</span></b><button id="adaBoardExit" style="background:#000;color:#fff;border:0;padding:8px 16px;border-radius:999px;font-weight:800;cursor:pointer;">✕ Exit</button></div>
+      <div style="display:grid;background:#fff;border:1px solid #000;border-radius:16px;margin:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.12);grid-template-columns:1fr 1fr;">
+        <section style="background:#111;color:#fff;padding:20px;min-height:360px;"><p style="font-size:11px;letter-spacing:.14em;color:#a3a3a3;font-weight:700;">[ BLACKBOARD / CHALKBOARD ]</p><p style="font-family:'Segoe Print',cursive;font-size:28px;margin:24px 0 0;">✍ “A variable is like a box.”</p><div style="margin:24px auto 0;max-width:420px;border:2px dashed rgba(255,255,255,.9);border-radius:10px;padding:16px;text-align:center;font-size:18px;font-family:'Segoe Print',cursive;">[ name ] = “Joe”</div><p style="text-align:center;font-size:18px;margin:16px 0 0;">▼</p><div id="adaBoardOutput" style="margin:8px auto 0;max-width:420px;border:1px solid rgba(255,255,255,.7);border-radius:8px;padding:12px;text-align:center;font-family:'Segoe Print',cursive;">[ Output: Joe ]</div><p style="text-align:center;color:#d4d4d4;margin:24px 0 0;font-family:'Segoe Print',cursive;">🗣 “Watch me run this.”</p></section>
+        <section style="background:#1e1e1e;color:#d4d4d4;display:flex;flex-direction:column;border-left:1px solid #000;"><div style="display:flex;align-items:center;gap:8px;background:#323233;padding:6px 8px;"><span>🔴🟡🟢</span><div style="background:#1e1e1e;border-radius:6px 6px 0 0;padding:6px 10px;font-size:12px;color:#fff;">🐍 variables.py</div><button id="adaRunTop" style="margin-left:auto;background:#2ea043;color:#fff;border:0;border-radius:6px;padding:6px 10px;font-weight:700;cursor:pointer;">▶ Run</button></div><div style="display:flex;flex:1;min-height:220px;"><div id="adaLineNums" style="width:36px;padding:12px 0;text-align:right;font-family:monospace;font-size:12px;line-height:24px;color:#858585;"></div><textarea id="adaCodeEditor" spellcheck="false" style="flex:1;background:transparent;color:#fff;padding:12px 8px;font-family:monospace;font-size:12px;line-height:24px;outline:none;border:0;resize:none;">name = "Joe"\nprint(name)</textarea></div><div style="padding:10px 12px;display:flex;gap:8px;border-top:1px solid #000;"><button id="adaRunBtn2" style="background:#2ea043;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:800;cursor:pointer;">▶ RUN CODE</button><button id="adaResetBtn" style="background:#333;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:800;cursor:pointer;">🔄 Reset</button></div><div id="adaTerm" style="border-top:1px solid #000;padding:12px;font-family:monospace;font-size:12px;min-height:70px;">> Joe</div></section>
+      </div>
+      <div style="background:#fff;padding:16px;margin:0 16px 16px;border:1px solid #000;border-radius:16px;"><p style="font-weight:700;margin:0;">💬 “Your turn! Create a variable for your age and print it.”</p><div style="display:flex;gap:8px;margin-top:12px;"><input id="adaAnswerInput" placeholder="Type your answer here... e.g. age = 25" style="flex:1;border:1px solid #a3a3a3;border-radius:10px;padding:14px;"><button id="adaRunBtn2b" style="background:#000;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;">▶ Run</button><button id="adaCheckBtn" style="background:#fff;color:#000;border:2px solid #000;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;">✓ Check</button></div><p id="adaCheckMsg" style="font-weight:800;margin:12px 0 0;"></p></div>
+    `;
+    document.body.appendChild(div);
+    document.body.style.overflow='hidden';
+    function renderNums(){ var c=document.getElementById('adaCodeEditor').value; document.getElementById('adaLineNums').innerHTML=c.split('\n').map(function(_,i){return '<div>'+(i+1)+'</div>'}).join(''); }
+    function runAda(){ var code=document.getElementById('adaCodeEditor').value; var out='(no output yet)'; var m=code.match(/print\(\s*([^)]*)\)/); if(m){ var a=m[1].trim(); if((a.charAt(0)==='"'&&a.slice(-1)==='"')||(a.charAt(0)==="'"&&a.slice(-1)==="'")) out=a.slice(1,-1); else { var vm=code.match(new RegExp(a+'\\s*=\\s*"([^"]*)"')); if(vm) out=vm[1]; } } document.getElementById('adaTerm').textContent='> '+out; document.getElementById('adaBoardOutput').textContent='[ Output: '+out+' ]'; }
+    document.getElementById('adaCodeEditor').addEventListener('input',renderNums);
+    document.getElementById('adaRunTop').onclick=runAda; document.getElementById('adaRunBtn2').onclick=runAda; document.getElementById('adaRunBtn2b').onclick=runAda;
+    document.getElementById('adaResetBtn').onclick=function(){ document.getElementById('adaCodeEditor').value='name = "Joe"\nprint(name)'; renderNums(); runAda(); };
+    document.getElementById('adaCheckBtn').onclick=function(){ var ans=document.getElementById('adaAnswerInput').value; var msg=document.getElementById('adaCheckMsg'); var ok=ans.indexOf('age =')!==-1; msg.textContent=ok?'Exactly! Well done':'Good try — try age = 25 then print(age)'; msg.style.color=ok?'#15803d':'#92400e'; };
+    document.getElementById('adaBoardExit').onclick=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
+    renderNums();
+  }
+  // 1. Override the function, keep overriding so old init cannot win
+  window.openAdaBoard = newOpenAda;
+  window.closeAdaBoard = function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
+  setInterval(function(){ if(window.openAdaBoard!==newOpenAda) window.openAdaBoard=newOpenAda; }, 500);
+  // 2. Capture the Prof Ada card click BEFORE old code sees it
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('div') : null;
+    var txt = (e.target.innerText||'') + ' ' + (document.body.innerText||'');
+    var isAda = false;
+    var el = e.target;
+    while(el && el!==document.body){
+      if(el.textContent && el.textContent.indexOf('Learn from our Tutor')!==-1 && el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; }
+      if(el.className && typeof el.className==='string' && el.className.indexOf('tutor')!==-1) break;
+      el = el.parentElement;
+    }
+    // Check if clicked element is inside the Prof Ada card - card contains that text
+    var card = e.target.closest ? e.target.closest('[onclick*="Ada"], [onclick*="ada"]') : null;
+    if(card) isAda = true;
+    // Fallback: if click is on element whose parent chain has the Ada card text and is near top of module card
+    if(!isAda && e.target && e.target.closest){
+      var p = e.target.closest('div');
+      if(p && p.textContent && p.textContent.indexOf('Learn from our Tutor')!==-1 && p.textContent.length < 300) isAda = true;
+    }
+    if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; }
+  }, true);
+})();
