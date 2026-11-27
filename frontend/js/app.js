@@ -14387,3 +14387,38 @@ document.querySelectorAll('[data-act="minimize"]').forEach(function(b){ if(b.get
 document.querySelectorAll('[data-act="close"]').forEach(function(b){ if(b.getAttribute('data-fixed')) return; b.setAttribute('data-fixed','1'); b.onclick=function(e){e.stopPropagation(); var w=b.closest('[data-vs-real]'); if(w) w.style.display='none'; toast('VS Code closed - Click VS Code in taskbar to reopen.');}; });
 },500);
 })();
+/* EB-UNDO-GLOBAL - Remove global taskbar, restore site, taskbar only in Ada classroom */
+(function(){
+if(window.__adaEBUndoGlobal) return; window.__adaEBUndoGlobal = true;
+// 1. Restore native popups for whole site - only use toast inside VS Code
+try{ if(window.__adaOrigAlert) window.alert = window.__adaOrigAlert; }catch(e){}
+var _nativeAlert = window.alert;
+var _nativeConfirm = window.confirm;
+var _nativePrompt = window.prompt;
+window.__adaOrigAlert = _nativeAlert;
+function inAda(){ return !!document.querySelector('[data-vs-real]') || (window.location.hash && window.location.hash.indexOf('ada')!==-1) || !!document.querySelector('#adaBoard') || !!document.querySelector('.ada-classroom'); }
+function toast(m){ var t=document.getElementById('ebToast'); if(!t){ t=document.createElement('div'); t.id='ebToast'; t.style.cssText='position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#252526;color:#fff;padding:10px 18px;border-radius:6px;border:1px solid #3a3a3a;z-index:999999;font-size:13px;max-width:80%;text-align:center;'; document.body.appendChild(t);} t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},2500); }
+window.alert=function(m){ if(inAda()){ toast(String(m)); return true; } return _nativeAlert(m); };
+window.confirm=function(m){ if(inAda()){ toast(String(m)); return true; } return _nativeConfirm(m); };
+window.prompt=function(m,d){ if(inAda()){ toast(String(m)); return d||''; } return _nativePrompt(m,d); };
+// 2. Remove global overflow:hidden that broke scrolling
+document.querySelectorAll('style').forEach(function(s){ if(s.textContent && s.textContent.indexOf('html,body{margin:0')!==-1){ s.remove(); } });
+document.documentElement.style.overflow=''; document.body.style.overflow=''; document.body.style.height=''; document.documentElement.style.height='';
+// 3. Remove global taskbar NOW, only show it when VS Code is open
+function syncTaskbar(){
+var bar=document.getElementById('ebTaskbar');
+var vsOpen = !!document.querySelector('[data-vs-real]');
+var vsVisible = false;
+document.querySelectorAll('[data-vs-real]').forEach(function(w){ if(w.style.display!=='none') vsVisible=true; });
+if(!vsOpen || !vsVisible){ if(bar) bar.style.display='none'; return; }
+if(bar) bar.style.display='flex';
+}
+setInterval(syncTaskbar, 500);
+// 4. Remove old broken taskbar style that was fixed to whole site - replace with classroom-only
+setInterval(function(){
+var bar=document.getElementById('ebTaskbar'); if(!bar) return;
+bar.style.position='absolute';
+var parent = document.querySelector('[data-vs-real]') || document.querySelector('#adaBoard') || document.querySelector('.ada-classroom');
+if(parent && bar.parentElement!==parent){ parent.appendChild(bar); bar.style.position='absolute'; bar.style.bottom='0'; bar.style.left='0'; bar.style.right='0'; }
+}, 1000);
+})();
