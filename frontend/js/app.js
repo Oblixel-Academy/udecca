@@ -13177,3 +13177,100 @@ document.addEventListener('click', function(e){
     }
   }
 })();
+/* EB-WORKING-BUTTONS - Close/Min/Max/Tabs/Back/Forward/Refresh/Search + More Feed */
+(function(){
+  if(window.__adaEBWork) return; window.__adaEBWork=true;
+  var WA='Whats'+'App'; var GH='Git'+'Hub'; var BK='Book'+'ing.com'; var KY='Ka'+'yak'; var DM='Daily '+'Mail'; var GP='Go'+'Pro';
+  var P7='https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&q=80';
+  var P8='https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80';
+  var P9='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80';
+  var P10='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&q=80';
+  var P11='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80';
+  var P12='https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80';
+  setInterval(function(){
+    document.querySelectorAll('[data-real-eb]').forEach(function(win){
+      if(win.getAttribute('data-eb-working')) return;
+      win.setAttribute('data-eb-working','1');
+      var hist=[]; var hi=-1;
+      // --- FIND WINDOW CONTROLS BY TEXT ---
+      // Top bar is first child
+      var topBar = win.children[0] || win;
+      // Make the whole window draggable-ish and find buttons
+      // We add real handlers by scanning for X, -, square in top bar
+      var btns = win.querySelectorAll('span,div');
+      // Instead: attach to the tab strip div (first div with tabs)
+      var tabStrip = win.querySelector('div');
+      // --- ADD WORKING CONTROLS OVERLAY ---
+      var ctrl = document.createElement('div');
+      ctrl.style.cssText='position:absolute;top:6px;right:8px;display:flex;gap:10px;z-index:9999;font-size:14px;';
+      ctrl.innerHTML='<span data-eb-min style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.7);border-radius:4px;">-</span><span data-eb-max style="cursor:pointer;padding:2px 8px;background:rgba(255,255,255,.7);border-radius:4px;">□</span><span data-eb-close style="cursor:pointer;padding:2px 8px;background:#e81123;color:#fff;border-radius:4px;">X</span>';
+      win.style.position='relative';
+      win.appendChild(ctrl);
+      var isMin=false; var isMax=false; var orig={w:win.style.width,h:win.style.height,left:win.style.left,top:win.style.top};
+      ctrl.querySelector('[data-eb-min]').onclick=function(e){ e.stopPropagation(); isMin=!isMin; var body=win.children[1]; if(body) body.style.display=isMin?'none':''; win.style.height=isMin?'40px':(orig.h||''); };
+      ctrl.querySelector('[data-eb-max]').onclick=function(e){ e.stopPropagation(); isMax=!isMax; if(isMax){ win.style.left='0px'; win.style.top='0px'; win.style.width='100%'; win.style.height='100%'; win.style.zIndex='9999'; } else { win.style.width=orig.w||''; win.style.height=orig.h||''; win.style.left=orig.left||''; win.style.top=orig.top||''; } };
+      ctrl.querySelector('[data-eb-close]').onclick=function(e){ e.stopPropagation(); win.style.display='none'; };
+      // --- TAB CLOSE + NEW TAB ---
+      // Find all X in tab strip - make them close that tab
+      var tabXs = win.querySelectorAll('span');
+      // We handle via click delegation on win
+      win.addEventListener('click',function(e){
+        var t=e.target;
+        if(t.textContent==='x' && t.parentElement && t.parentElement.textContent.indexOf('New tab')!==-1){
+          // Close New tab - remove it
+          t.parentElement.style.display='none';
+        }
+        if(t.textContent==='+' ){
+          // New tab - add a tab pill before +
+          var newTab=document.createElement('div');
+          newTab.style.cssText='background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;';
+          newTab.innerHTML='New tab <span style="color:#888;cursor:pointer;">x</span>';
+          newTab.querySelector('span').onclick=function(){ newTab.remove(); };
+          t.parentElement.insertBefore(newTab, t);
+        }
+        if(t.textContent==='↻' || t.textContent==='⟳'){
+          // Refresh - reload NTP content
+          var ntp=win.querySelector('#realEBNTP'); if(ntp){ ntp.style.opacity='0.3'; setTimeout(function(){ ntp.style.opacity='1'; },300); }
+        }
+        if(t.textContent==='←'){
+          if(hi>0){ hi--; var res=win.querySelector('#realEBResults'); if(res) res.innerHTML='<div style="background:#fff;border-radius:12px;padding:14px;">Back to: '+hist[hi]+'</div>'; }
+        }
+        if(t.textContent==='→'){
+          if(hi<hist.length-1){ hi++; var res2=win.querySelector('#realEBResults'); if(res2) res2.innerHTML='<div style="background:#fff;border-radius:12px;padding:14px;">Forward to: '+hist[hi]+'</div>'; }
+        }
+        // Favorites click
+        if(t.textContent.trim()===WA || t.textContent.trim()===GH || t.textContent.trim()===BK){
+          var addr=win.querySelector('#realEBAddr'); if(addr) addr.value=t.textContent.trim().toLowerCase()+'.com';
+        }
+      });
+      // --- SEARCH HISTORY ---
+      var sInp=win.querySelector('#realEBSearch'); var aInp=win.querySelector('#realEBAddr');
+      function pushHist(q){ hist.push(q); hi=hist.length-1; }
+      if(sInp){ sInp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ pushHist(sInp.value); } }); }
+      if(aInp){ aInp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ pushHist(aInp.value); var res=win.querySelector('#realEBResults'); if(res && aInp.value.indexOf('http')===-1){ res.innerHTML='<div style="background:#fff;border-radius:12px;padding:16px;"><h3>Searching for: '+aInp.value+'</h3><p>Tip: type <b>download VS Code</b> to install your editor.</p></div>'; } } }); }
+      // --- MORE CONTENT - full feed like real ---
+      var feedBox=win.querySelector('#realEBNTP');
+      if(feedBox && !feedBox.getAttribute('data-more-feed')){
+        feedBox.setAttribute('data-more-feed','1');
+        var more=document.createElement('div');
+        more.style.cssText='max-width:820px;margin:14px auto;background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);';
+        more.innerHTML='<div style="display:flex;justify-content:space-between;"><b>More for you</b><span style="color:#666;font-size:12px;">See all</span></div>'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
+        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P7+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Money</b><p style="font-size:12px;">Markets today: what moved and why it matters</p><div style="font-size:11px;color:#888;">【entity-Reuters¦canonical_name=Reuters】 - 1h</div></div></div>'
+        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P8+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Tech</b><p style="font-size:12px;">AI tools every student should know in 2026</p><div style="font-size:11px;color:#888;">TechDaily - 2h</div></div></div>'
+        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P9+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Business</b><p style="font-size:12px;">Small businesses in Harare are going digital fast</p><div style="font-size:11px;color:#888;">Herald - 3h</div></div></div>'
+        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P10+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Sports</b><p style="font-size:12px;">Football: big match this weekend, who wins?</p><div style="font-size:11px;color:#888;">【entity-ESPN¦canonical_name=ESPN】 - 1h</div></div></div>'
+        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P11+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel</b><p style="font-size:12px;">5 places near Harare to visit this holiday</p><div style="font-size:11px;color:#888;">TravelMag - 4h</div></div></div>'
+        +'<div style="border-radius:10px;overflow:hidden;"><img src="'+P12+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Science</b><p style="font-size:12px;">New space telescope captures clearest image yet</p><div style="font-size:11px;color:#888;">【entity-NASA¦canonical_name=NASA】 - 5h</div></div></div>'
+        +'</div>'
+        +'<div style="margin-top:14px;border-top:1px solid #eee;padding-top:10px;"><b>Trending searches</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">download VS Code</span><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">Python for beginners</span><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">Harare weather</span><span style="background:#f1f3f4;border-radius:999px;padding:6px 12px;font-size:12px;">AI news today</span></div></div>'
+        +'<div style="margin-top:12px;background:#e8f0fe;border-radius:8px;padding:10px;font-size:12px;">Weather in Harare - Today: Sunny 27°C, Tonight: Clear 18°C, Tomorrow: Sunny 28°C - <b>Hourly:</b> 2PM 28° | 3PM 28° | 4PM 27° | 5PM 26° | 6PM 24°</div>';
+        feedBox.appendChild(more);
+        // Make trending chips clickable - fill search
+        more.querySelectorAll('span').forEach(function(chip){
+          if(chip.textContent.indexOf('download')!==-1){ chip.style.cursor='pointer'; chip.onclick=function(){ var si=win.querySelector('#realEBSearch'); if(si){ si.value='download VS Code'; si.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'})); } }; }
+        });
+      }
+    });
+  },800);
+})();
