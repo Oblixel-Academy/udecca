@@ -13891,3 +13891,111 @@ document.addEventListener('click', function(e){
     }
   }, true);
 })();
+/* EB-EXACT-NOW - Exact Edge now: Downloads flyout top-right + toolbar Downloads button */
+(function(){
+  if(window.__adaEBExactNow) return;
+  window.__adaEBExactNow = true;
+  window.__ebDlState = { active:false, done:0, total:98.7, pct:0, speed:'0', left:'', status:'idle', file:'VSCodeUserSetup-x64-1.95.0.exe' };
+  var VS_ICON = 'https://img.icons8.com/color/96/visual-studio-code-2019.png';
+  function ensureToolbar(){
+    var body = document.getElementById('adaEdgeBody'); if(!body) return null;
+    // Find toolbar: first row with back/forward buttons - look for container with ←
+    var btns = body.querySelectorAll('button');
+    var toolbar = null;
+    for(var i=0;i<btns.length;i++){ var p = btns[i].parentElement; if(p && p.textContent.indexOf('←')!==-1){ toolbar = p; break; } }
+    if(!toolbar) return null;
+    if(!body.querySelector('#ebDlToolbarBtn')){
+      var dlBtn = document.createElement('button'); dlBtn.id='ebDlToolbarBtn';
+      dlBtn.title='Downloads - Ctrl+J - Show downloads menu when a download starts';
+      dlBtn.style.cssText='border:0;background:transparent;font-size:18px;cursor:pointer;position:relative;padding:4px 8px;';
+      dlBtn.innerHTML='↓<span id="ebDlBadge" style="display:none;position:absolute;top:-2px;right:-2px;background:#0067c0;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px;">1</span>';
+      dlBtn.onclick=function(e){ e.stopPropagation(); toggleFlyout(); };
+      toolbar.appendChild(dlBtn);
+      // Also add Home + Favorites + Profile if missing - exact toolbar
+      if(!body.querySelector('#ebHomeBtn')){ var h=document.createElement('button'); h.id='ebHomeBtn'; h.title='Home'; h.style.cssText='border:0;background:transparent;font-size:16px;cursor:pointer;padding:4px 6px;'; h.textContent='⌂'; h.onclick=function(){ var b=document.getElementById('adaEdgeBody'); if(b) b.innerHTML=''; }; toolbar.appendChild(h); }
+    }
+    return toolbar;
+  }
+  function ensureFlyout(){
+    var body = document.getElementById('adaEdgeBody'); if(!body) return null;
+    var f = document.getElementById('ebDlFlyout');
+    if(f) return f;
+    f = document.createElement('div'); f.id='ebDlFlyout';
+    f.style.cssText='display:none;position:absolute;top:52px;right:12px;width:340px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:9999;color:#111;font-family:Segoe UI,Arial;overflow:hidden;';
+    f.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;"><b style="font-size:14px;">Downloads</b><div style="display:flex;gap:8px;font-size:12px;"><span id="ebFlyoutSettings" style="cursor:pointer;">⚙</span><span id="ebFlyoutOpenPage" style="cursor:pointer;">Open downloads page - Ctrl+J</span><span id="ebFlyoutClose" style="cursor:pointer;">✕</span></div></div>'
+    + '<div id="ebFlyoutBody" style="padding:12px 14px;"><div style="font-size:13px;color:#666;">No downloads yet.<br>Download VS Code to see it here.</div></div>'
+    + '<div style="padding:10px 14px;background:#f8f9fa;border-top:1px solid #eee;font-size:12px;color:#666;display:flex;justify-content:space-between;"><span>Location: C:\\Users\\Joel\\Downloads</span><span style="cursor:pointer;color:#0067c0;">Change</span></div>';
+    body.appendChild(f);
+    f.querySelector('#ebFlyoutClose').onclick=function(){ f.style.display='none'; };
+    f.querySelector('#ebFlyoutSettings').onclick=function(){ alert('Downloads settings - 【entity-edge¦canonical_name=Microsoft Edge】://settings/downloads\n✓ Show downloads menu when a download starts - ON\nAsk where to save each file - OFF\nLocation: C:\\Users\\Joel\\Downloads'); };
+    f.querySelector('#ebFlyoutOpenPage').onclick=function(){ alert('Downloads page - edge://downloads\n1 file: VSCodeUserSetup-x64-1.95.0.exe'); };
+    return f;
+  }
+  function toggleFlyout(){
+    var f = ensureFlyout(); if(!f) return;
+    f.style.display = (f.style.display==='block' ? 'none' : 'block');
+    renderFlyout();
+  }
+  function renderFlyout(){
+    var f = document.getElementById('ebDlFlyout'); if(!f) return;
+    var bodyEl = f.querySelector('#ebFlyoutBody'); if(!bodyEl) return;
+    var s = window.__ebDlState;
+    if(s.status==='idle'){
+      bodyEl.innerHTML='<div style="font-size:13px;color:#666;">No downloads yet.<br>Download VS Code to see it here.</div>';
+    } else if(s.status==='downloading'){
+      bodyEl.innerHTML='<div style="display:flex;gap:10px;"><img src="'+VS_ICON+'" style="width:36px;height:36px;"><div style="flex:1;"><div style="font-weight:700;font-size:13px;">'+s.file+'</div><div style="font-size:12px;color:#666;">'+s.done.toFixed(1)+' MB of '+s.total+' MB - '+s.speed+' MB/s - '+s.left+'s left</div><div style="background:#eee;border-radius:999px;height:6px;margin-top:6px;"><div style="width:'+s.pct+'%;height:100%;background:#007acc;border-radius:999px;"></div></div><div style="display:flex;gap:10px;margin-top:8px;font-size:12px;"><span id="ebFlyPause" style="cursor:pointer;color:#0067c0;">⏸ Pause</span><span id="ebFlyCancel" style="cursor:pointer;color:#c00;">Cancel</span><span style="color:#666;">'+s.pct+'%</span></div></div></div>';
+      var pause = bodyEl.querySelector('#ebFlyPause'); if(pause) pause.onclick=function(){ window.__ebDlPaused = !window.__ebDlPaused; this.textContent = window.__ebDlPaused ? '▶ Resume' : '⏸ Pause'; };
+      var canc = bodyEl.querySelector('#ebFlyCancel'); if(canc) canc.onclick=function(){ window.__ebDlCancelled = true; s.status='cancelled'; renderFlyout(); };
+    } else if(s.status==='done'){
+      bodyEl.innerHTML='<div style="display:flex;gap:10px;"><img src="'+VS_ICON+'" style="width:36px;height:36px;"><div style="flex:1;"><div style="font-weight:700;font-size:13px;">✓ '+s.file+'</div><div style="font-size:12px;color:#666;">98.7 MB - Download complete - Just now</div><div style="display:flex;gap:10px;margin-top:8px;font-size:12px;"><button id="ebFlyOpen" style="background:#0067c0;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;">Open file</button><button id="ebFlyFolder" style="border:1px solid #ccc;background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;">Show in folder</button></div><div style="display:flex;gap:12px;margin-top:8px;font-size:11px;color:#666;"><span style="cursor:pointer;">Copy download link</span><span style="cursor:pointer;">Delete file</span><span style="cursor:pointer;">Remove from list</span></div></div></div>';
+      var openBtn = bodyEl.querySelector('#ebFlyOpen'); if(openBtn) openBtn.onclick=function(){ f.style.display='none'; var ev = new MouseEvent('click',{bubbles:true}); document.dispatchEvent(ev); if(window.__ebDlOnOpen) window.__ebDlOnOpen(); };
+      var folderBtn = bodyEl.querySelector('#ebFlyFolder'); if(folderBtn) folderBtn.onclick=function(){ alert('File Explorer - Downloads\n> VSCodeUserSetup-x64-1.95.0.exe  98.7 MB  - Selected\nC:\\Users\\Joel\\Downloads'); };
+    } else if(s.status==='cancelled'){
+      bodyEl.innerHTML='<div style="font-size:13px;">Download cancelled.<br><span style="color:#0067c0;cursor:pointer;" id="ebFlyRetry">Retry download</span></div>';
+      var r = bodyEl.querySelector('#ebFlyRetry'); if(r) r.onclick=function(){ s.status='idle'; renderFlyout(); };
+    }
+  }
+  // Watch download state - auto-open flyout when download starts, like real Edge
+  setInterval(function(){
+    ensureToolbar(); ensureFlyout();
+    var badge = document.getElementById('ebDlBadge');
+    var s = window.__ebDlState;
+    if(badge){ badge.style.display = (s.status==='downloading' || s.status==='done') ? 'block' : 'none'; badge.textContent = s.status==='downloading' ? '1' : '✓'; }
+    // Auto-open flyout when download starts
+    if(s.status==='downloading' && !window.__ebFlyAutoOpened){
+      window.__ebFlyAutoOpened = true;
+      var f = document.getElementById('ebDlFlyout'); if(f){ f.style.display='block'; }
+    }
+    if(s.status==='idle'){ window.__ebFlyAutoOpened = false; }
+    renderFlyout();
+  }, 500);
+  // Hook into V2 download - V2 sets __ebDlState? If V2 not setting it, we patch V2 by listening to its bar
+  setInterval(function(){
+    var v2Info = document.getElementById('ebV2Info');
+    if(v2Info){
+      var txt = v2Info.textContent || '';
+      // Parse "12.3 MB of 98.7 MB - 9.4 MB/s - 7s left"
+      var m = txt.match(/([0-9.]+) MB of ([0-9.]+) MB - ([0-9.]+) MB\/s - ([0-9]+)s left/);
+      if(m){
+        window.__ebDlState.status='downloading';
+        window.__ebDlState.done=parseFloat(m[1]); window.__ebDlState.total=parseFloat(m[2]); window.__ebDlState.speed=m[3]; window.__ebDlState.left=m[4];
+        window.__ebDlState.pct=Math.round((window.__ebDlState.done/window.__ebDlState.total)*100);
+      } else if(txt.indexOf('Download complete')!==-1){
+        window.__ebDlState.status='done'; window.__ebDlState.pct=100; window.__ebDlState.done=98.7;
+        window.__ebDlOnOpen = function(){
+          // Trigger UAC by simulating click on Open file button in V2 bar
+          var cancel = document.getElementById('ebV2Cancel'); if(cancel) cancel.click();
+        };
+      }
+    }
+    // Also handle pause/cancel from flyout
+    if(window.__ebDlPaused){ /* V2 does not support pause - show toast */ }
+  }, 300);
+  // Ctrl+J opens flyout
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='j'){
+      var body = document.getElementById('adaEdgeBody'); if(!body) return;
+      e.preventDefault(); toggleFlyout();
+    }
+  });
+})();
