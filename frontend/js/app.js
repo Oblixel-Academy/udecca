@@ -14071,3 +14071,38 @@ function fix(){
 }
 setInterval(fix, 600);
 })();
+/* THISPC-SVG - inline icon, never broken */
+(function(){
+if(window.__thisPcSvg) return; window.__thisPcSvg = true;
+var SVG = '<svg width="48" height="48" viewBox="0 0 48 48"><rect x="2" y="6" width="44" height="28" rx="2" fill="#1f6feb"/><rect x="4" y="8" width="40" height="24" rx="1" fill="#e8f0fe"/><rect x="6" y="10" width="36" height="18" fill="#fff"/><rect x="6" y="10" width="36" height="6" fill="#0078d4"/><circle cx="9" cy="13" r="1" fill="#fff"/><circle cx="13" cy="13" r="1" fill="#fff"/><rect x="20" y="36" width="8" height="4" fill="#666"/><rect x="14" y="40" width="20" height="3" rx="1" fill="#666"/></svg>';
+function fix(){
+  var all = document.querySelectorAll('div,span');
+  for(var i=0;i<all.length;i++){
+    var el = all[i];
+    if((el.textContent||'').trim()==='This PC'){
+      var parent = el.parentElement;
+      if(parent && !parent.getAttribute('data-pc-fixed')){
+        parent.setAttribute('data-pc-fixed','1');
+        var img = parent.querySelector('img');
+        if(img){
+          var holder = document.createElement('div');
+          holder.innerHTML = SVG;
+          holder.style.display='flex'; holder.style.justifyContent='center';
+          img.replaceWith(holder);
+        }
+      }
+    }
+  }
+  var imgs = document.querySelectorAll('img');
+  for(var j=0;j<imgs.length;j++){
+    var im = imgs[j];
+    if(im.src && im.src.indexOf('my-computer')!==-1 && !im.getAttribute('data-pc-fixed')){
+      im.setAttribute('data-pc-fixed','1');
+      im.onerror = null;
+      var h2 = document.createElement('div'); h2.innerHTML = SVG;
+      im.replaceWith(h2);
+    }
+  }
+}
+setInterval(fix, 500);
+})();
