@@ -14193,3 +14193,90 @@ setInterval(function(){
 }, 800);
 setTimeout(function(){ ensureUI(); teachLesson(); }, 1500);
 })();
+/* AI-TEACHER-LIVE - board writes + speaks + answers, browser TTS, DS API */
+(function(){
+if(window.__aiTeacherLive) return; window.__aiTeacherLive = true;
+var API_BASE = 'https://api.' + 'deepseek' + '.com/chat/completions';
+var MODEL = 'deepseek-chat';
+var speaking = true;
+var typing = false;
+function boardEl(){
+  var all = document.querySelectorAll('div');
+  for(var i=0;i<all.length;i++){ if((all[i].textContent||'').indexOf('Black board reserved')!==-1) return all[i]; }
+  return null;
+}
+function ensureUI(){
+  var b = boardEl(); if(!b) return;
+  if(document.getElementById('aiTeacherUI')) return;
+  var wrap = document.createElement('div'); wrap.id='aiTeacherUI';
+  wrap.style.cssText='margin-top:10px;background:#111;border:1px solid #333;border-radius:10px;padding:10px;';
+  wrap.innerHTML = ''
+    + '<div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#fff;font-size:13px;">AI TEACHER - LIVE</b><button id="aiSpeakBtn" style="background:#0e639c;color:#fff;border:0;border-radius:20px;padding:5px 12px;cursor:pointer;font-size:12px;">Speak: ON</button></div>'
+    + '<div id="aiBoardText" style="background:#000;color:#fff;min-height:120px;border-radius:8px;padding:12px;margin-top:8px;font-family:Consolas,monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;">Welcome, Joel. I am Prof. Nova.\nToday: Variables.\nA variable is like a box.\nname = \"Joe\"\nprint(name)  -> Joe</div>'
+    + '<div style="display:flex;gap:6px;margin-top:8px;"><input id="aiKey" placeholder="Paste DS API key here (saved in your browser only)" style="flex:1;padding:9px;background:#222;border:1px solid #444;color:#fff;border-radius:6px;font-size:12px;"><button id="aiSaveKey" style="background:#0e639c;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Save Key</button></div>'
+    + '<div style="display:flex;gap:6px;margin-top:6px;"><input id="aiAsk" placeholder="Ask Prof. Nova anything... e.g. What is a variable?" style="flex:1;padding:10px;background:#222;border:1px solid #444;color:#fff;border-radius:6px;"><button id="aiAskBtn" style="background:#0e639c;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;">Ask</button><button id="aiTeachBtn" style="background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:10px 12px;cursor:pointer;">Teach Lesson</button></div>'
+    + '<div id="aiStatus" style="color:#888;font-size:11px;margin-top:6px;">Ready - Type a question, I will write + speak on the board.</div>';
+  b.parentElement.insertBefore(wrap, b.nextSibling);
+  var saved = localStorage.getItem('aiTeacherKey')||'';
+  wrap.querySelector('#aiKey').value = saved;
+  wrap.querySelector('#aiSaveKey').onclick = function(){ localStorage.setItem('aiTeacherKey', wrap.querySelector('#aiKey').value.trim()); setStatus('Key saved in this browser.'); speak('Key saved. Now ask me anything.'); };
+  wrap.querySelector('#aiSpeakBtn').onclick = function(){ speaking=!speaking; this.textContent='Speak: '+(speaking?'ON':'OFF'); if(!speaking && window.speechSynthesis) window.speechSynthesis.cancel(); };
+  wrap.querySelector('#aiAskBtn').onclick = function(){ askTeacher(wrap.querySelector('#aiAsk').value); };
+  wrap.querySelector('#aiAsk').onkeydown = function(e){ if(e.key==='Enter') askTeacher(this.value); };
+  wrap.querySelector('#aiTeachBtn').onclick = function(){ teachLesson(); };
+  function setStatus(m){ var s=document.getElementById('aiStatus'); if(s) s.textContent=m; }
+  window.__aiSetStatus = setStatus;
+}
+function speak(text){
+  if(!speaking) return;
+  try{
+    if(!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    var clean = String(text||'').replace(/[#*`_>]/g,' ').replace(/print\(/g,'print ').slice(0,600);
+    var u = new SpeechSynthesisUtterance(clean);
+    u.rate = 0.95; u.pitch = 1.05;
+    var voices = window.speechSynthesis.getVoices();
+    var en = voices.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf('en')===0; });
+    if(en.length) u.voice = en[0];
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function typeOnBoard(text){
+  var el = document.getElementById('aiBoardText'); if(!el) return;
+  typing = true; el.textContent=''; var i=0;
+  var iv = setInterval(function(){
+    el.textContent += text.charAt(i); i++;
+    if(i>=text.length){ clearInterval(iv); typing=false; }
+  }, 14);
+}
+function setStatus(m){ if(window.__aiSetStatus) window.__aiSetStatus(m); }
+function teachLesson(){
+  var lesson = 'Module 3: Variables\n\nA variable is like a box.\nIt holds a value.\n\nname = \"Joe\"\nprint(name)\nOutput: Joe\n\nYour turn:\nage = 15\nprint(age)\nTry it in VS Code on the right.';
+  typeOnBoard(lesson); speak('Module 3, Variables. A variable is like a box. It holds a value. Name equals Joe. Print name, output Joe. Your turn, create age and print it.'); setStatus('Teaching: Variables');
+}
+async function askTeacher(q){
+  if(!q || !q.trim()){ setStatus('Type a question first.'); return; }
+  var key = localStorage.getItem('aiTeacherKey')||'';
+  if(!key){ typeOnBoard('To answer live, paste your DS API key above and click Save Key.\n\nFor now, here is the lesson:\n\nA variable is like a box.\nname = \"Joe\"\nprint(name) -> Joe\n\nAsk me: What is a variable? How do I print age?'); speak('Paste your API key above to get live answers. For now, here is the lesson on variables.'); setStatus('No key yet - showing offline lesson.'); return; }
+  setStatus('Prof. Nova is thinking...'); typeOnBoard('Thinking...\n'+q);
+  try{
+    var res = await fetch(API_BASE, {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+key}, body: JSON.stringify({model: MODEL, messages:[{role:'system', content:'You are Prof. Nova, a friendly coding teacher for beginners in Harare. Teach Python simply. Keep answers short, max 8 lines. Always give a tiny code example and what it prints. Use simple words.'},{role:'user', content: q}], temperature:0.7, max_tokens:500})});
+    var data = await res.json();
+    if(data.error){ typeOnBoard('Key error: '+(data.error.message||'Check key')); setStatus('Key error - check key'); return; }
+    var ans = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content ? data.choices[0].message.content : 'Try again.';
+    typeOnBoard(ans); speak(ans); setStatus('Answered - Ask another.');
+  }catch(e){ typeOnBoard('Could not reach AI. Check internet / key.\n\nOffline lesson:\nname = \"Joe\"\nprint(name) -> Joe'); setStatus('Offline - check internet / key'); }
+}
+setInterval(function(){
+  ensureUI();
+  var backBtns = document.querySelectorAll('button,span,a,div');
+  for(var i=0;i<backBtns.length;i++){
+    var el = backBtns[i];
+    if((el.textContent||'').trim()==='Back to Oblixel Home' && el.style && !el.getAttribute('data-back-top')){
+      el.setAttribute('data-back-top','1');
+      el.style.cssText='position:fixed;top:10px;left:10px;z-index:9999;background:#0e639c;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.4);';
+    }
+  }
+}, 800);
+setTimeout(function(){ ensureUI(); teachLesson(); }, 1500);
+})();
