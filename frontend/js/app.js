@@ -14314,3 +14314,30 @@ setInterval(function(){
   for(var i=0;i<back.length;i++){ var el=back[i]; var t=(el.textContent||'').trim(); if(t.indexOf('Back to Oblixel Home')!==-1 && t.length<60 && !el.getAttribute('data-back-top')){ el.setAttribute('data-back-top','1'); el.style.cssText='position:fixed;top:10px;left:10px;z-index:99999;background:#0e639c;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.4);'; } }
 }, 500);
 })();
+/* ADA-STAY-OPEN - stop Python-Only hider from closing Ada board */
+(function(){
+if(window.__adaStayOpen) return; window.__adaStayOpen = true;
+var adaClickedAt = 0;
+document.addEventListener('click', function(e){
+  var t = (e.target && e.target.textContent)||'';
+  var p = e.target && e.target.closest ? e.target.closest('div') : null;
+  var all = (t + ' ' + (p?p.textContent:''))||'';
+  if(all.indexOf('Ada')!==-1 || all.indexOf('Prof.')!==-1){ adaClickedAt = Date.now(); }
+}, true);
+setInterval(function(){
+  if(Date.now() - adaClickedAt > 30000) return;
+  var all = document.querySelectorAll('div,section');
+  for(var i=0;i<all.length;i++){
+    var el = all[i];
+    var t = el.textContent||'';
+    if(t.indexOf('Prof. Ada')!==-1 || t.indexOf('Prof. Nova')!==-1 || t.indexOf('AI TEACHER')!==-1){
+      if(el.style && el.style.display==='none'){ el.style.display=''; }
+    }
+    if(el.id && el.id.toLowerCase().indexOf('ada')!==-1){
+      if(el.style && el.style.display==='none'){ el.style.display='flex'; }
+    }
+  }
+  var board = document.querySelector('[data-ai-live]');
+  if(board && board.style.display==='none'){ board.style.display='block'; }
+}, 300);
+})();
