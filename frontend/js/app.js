@@ -12844,4 +12844,72 @@ document.addEventListener('click', function(e){
     if (txt.indexOf('See all') !== -1 || txt.indexOf('See More') !== -1) window.__lastCoursesFrom = 'home-see-more';
     if (t.textContent && t.textContent.trim() === 'Courses') window.__lastCoursesFrom = 'courses-tab';
   }, true);
+})();/* ===== PROF ADA NEW CLASSROOM - AUTO-REPLACE - OVERRIDES OLD SVG BOARD ===== */
+(function(){
+  if(document.getElementById('adaBoardStyleNew')) return;
+  var style = document.createElement('style');
+  style.id = 'adaBoardStyleNew';
+  style.textContent = `
+  #adaBoardOverlay{position:fixed;inset:0;z-index:10001;background:#f4f4f5;display:none;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#0a0a0a;overflow-y:auto}
+  #adaBoardOverlay.open{display:flex}
+  #adaBoardHeader{min-height:60px;background:#fff;border-bottom:1px solid #000;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px;position:sticky;top:0;z-index:5}
+  #adaBoardTitle{font-weight:900;font-size:16px}
+  #adaBoardExit{background:#000;color:#fff;border:0;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:800}
+  #adaClassGrid{display:grid;background:#fff;border:1px solid #000;border-radius:16px;margin:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+  @media(min-width:1024px){#adaClassGrid{grid-template-columns:1fr 1fr}#adaClassGrid>section+section{border-left:1px solid #000}}
+  #adaBoard{background:#111;color:#fff;padding:20px;min-height:360px}
+  #adaBoard .kick{font-size:11px;letter-spacing:.14em;color:#a3a3a3;font-weight:700}
+  #adaChalkBig{font-family:"Segoe Print","Bradley Hand",cursive;font-size:28px;line-height:1.4;margin:24px 0 0}
+  #adaChalkBox{margin:24px auto 0;max-width:420px;border:2px dashed rgba(255,255,255,.9);background:rgba(255,255,255,.04);border-radius:10px;padding:16px;text-align:center;font-size:18px;font-family:"Segoe Print",cursive}
+  #adaChalkArrow{text-align:center;font-size:18px;color:rgba(255,255,255,.9);margin:16px 0 0}
+  #adaBoardOutput{margin:8px auto 0;max-width:420px;border:1px solid rgba(255,255,255,.7);border-radius:8px;padding:12px 16px;text-align:center;font-size:16px;font-family:"Segoe Print",cursive}
+  #adaChalkTalk{text-align:center;font-size:18px;color:#d4d4d4;margin:24px 0 0;font-family:"Segoe Print",cursive}
+  #adaEditor{background:#1e1e1e;color:#d4d4d4;display:flex;flex-direction:column}
+  #adaVsTop{display:flex;align-items:center;gap:8px;background:#323233;padding:6px 8px}
+  .adaDots{display:flex;gap:6px}.adaDots i{display:block;width:12px;height:12px;border-radius:50%}.adaDots .r{background:#ff5f57}.adaDots .y{background:#febc2e}.adaDots .g{background:#28c840}
+  #adaTab{background:#1e1e1e;border-radius:6px 6px 0 0;padding:6px 10px;font-size:12px;color:#fff}
+  #adaRunTop{margin-left:auto;background:#2ea043;color:#fff;border:0;border-radius:6px;padding:6px 10px;font-weight:700;cursor:pointer}
+  #adaCodeWrap{display:flex;flex:1;min-height:220px}
+  #adaLineNums{width:36px;padding:12px 0;text-align:right;font-family:monospace;font-size:12px;line-height:24px;color:#858585;flex-shrink:0}
+  #adaCodeEditor{flex:1;min-width:0;width:100%;resize:none;background:transparent;color:#fff;padding:12px 8px;font-family:monospace;font-size:12px;line-height:24px;outline:none;border:0}
+  #adaTerm{border-top:1px solid #000;padding:12px;font-family:monospace;font-size:12px;min-height:70px;white-space:pre-wrap;background:#1e1e1e}
+  #adaRunBar{padding:10px 12px;display:flex;gap:8px;background:#1e1e1e;border-top:1px solid #000}
+  #adaRunBar button{border:0;border-radius:6px;padding:8px 14px;font-weight:800;cursor:pointer}
+  #adaRunBtn2{background:#2ea043;color:#fff}#adaResetBtn{background:#333;color:#fff}
+  #adaYourTurn{background:#fff;padding:16px;margin:0 16px 16px;border:1px solid #000;border-radius:16px}
+  #adaYourTurn p{font-weight:700;margin:0}
+  #adaTurnRow{display:flex;gap:8px;margin-top:12px}
+  #adaAnswerInput{flex:1;border:1px solid #a3a3a3;border-radius:10px;padding:14px;font-size:14px}
+  #adaCheckBtn{background:#fff;color:#000;border:2px solid #000;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}
+  #adaCheckMsg{margin:12px 0 0;font-weight:800}
+  `;
+  document.head.appendChild(style);
+  window.openAdaBoard = function(moduleId){
+    var existing = document.getElementById('adaBoardOverlay');
+    if(existing){ existing.classList.add('open'); document.body.style.overflow='hidden'; return; }
+    var div = document.createElement('div');
+    div.id = 'adaBoardOverlay';
+    div.innerHTML = `
+      <div id="adaBoardHeader"><div id="adaBoardTitle">🎓 Professor Nova &nbsp; <span style="font-weight:600;color:#525252;">Module 3: Variables</span></div><button id="adaBoardExit">✕ Exit</button></div>
+      <div id="adaClassGrid">
+        <section id="adaBoard"><p class="kick">[ BLACKBOARD / CHALKBOARD ]</p><p id="adaChalkBig">✍ “A variable is like a box.”</p><div id="adaChalkBox">[ name ] = “Joe”</div><p id="adaChalkArrow">▼</p><div id="adaBoardOutput">[ Output: Joe ]</div><p id="adaChalkTalk">🗣 “Watch me run this.”</p></section>
+        <section id="adaEditor"><div id="adaVsTop"><span class="adaDots"><i class="r"></i><i class="y"></i><i class="g"></i></span><div id="adaTab">🐍 variables.py</div><button id="adaRunTop">▶ Run</button></div><div id="adaCodeWrap"><div id="adaLineNums"></div><textarea id="adaCodeEditor" spellcheck="false">name = "Joe"\nprint(name)</textarea></div><div id="adaRunBar"><button id="adaRunBtn2">▶ RUN CODE</button><button id="adaResetBtn">🔄 Reset</button></div><div id="adaTerm">> Joe</div></section>
+      </div>
+      <div id="adaYourTurn"><p>💬 “Your turn! Create a variable for your age and print it.”</p><div id="adaTurnRow"><input id="adaAnswerInput" placeholder="Type your answer here... e.g. age = 25"><button id="adaRunBtn2b" style="background:#000;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;">▶ Run</button><button id="adaCheckBtn">✓ Check</button></div><p id="adaCheckMsg"></p></div>
+    `;
+    document.body.appendChild(div);
+    div.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    function renderNums(){ var code=document.getElementById('adaCodeEditor').value; var lines=code.split('\n'); document.getElementById('adaLineNums').innerHTML=lines.map(function(_,i){return '<div>'+(i+1)+'</div>'}).join(''); }
+    function runAda(){ var code=document.getElementById('adaCodeEditor').value; var out='(no output yet)'; var m=code.match(/print\(\s*([^)]*)\)/); if(m){ var a=m[1].trim(); if((a.charAt(0)==='"'&&a.slice(-1)==='"')||(a.charAt(0)==="'"&&a.slice(-1)==="'")) out=a.slice(1,-1); else { var vm=code.match(new RegExp(a+'\\s*=\\s*"([^"]*)"')); if(vm) out=vm[1]; } } document.getElementById('adaTerm').textContent='> '+out; document.getElementById('adaBoardOutput').textContent='[ Output: '+out+' ]'; }
+    document.getElementById('adaCodeEditor').addEventListener('input',renderNums);
+    document.getElementById('adaRunTop').onclick=runAda;
+    document.getElementById('adaRunBtn2').onclick=runAda;
+    document.getElementById('adaRunBtn2b').onclick=runAda;
+    document.getElementById('adaResetBtn').onclick=function(){ document.getElementById('adaCodeEditor').value='name = "Joe"\nprint(name)'; renderNums(); runAda(); };
+    document.getElementById('adaCheckBtn').onclick=function(){ var ans=document.getElementById('adaAnswerInput').value; var msg=document.getElementById('adaCheckMsg'); var ok=ans.indexOf('age =')!==-1; msg.textContent=ok?'Exactly! Well done':'Good try — try age = 25 then print(age)'; msg.style.color=ok?'#15803d':'#92400e'; };
+    renderNums();
+  };
+  window.closeAdaBoard = function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.classList.remove('open'); document.body.style.overflow=''; };
+  document.addEventListener('click',function(e){ if(e.target&&e.target.id==='adaBoardExit') window.closeAdaBoard(); });
 })();
