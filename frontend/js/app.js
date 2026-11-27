@@ -14973,3 +14973,45 @@ setInterval(function(){
   }
 },400);
 })();
+/* VS-MINIMIZE-FIX2 - no white, real desktop inside board, taskbar restore - NO file edit */
+(function(){
+if(window.__vsMinFix2) return; window.__vsMinFix2 = true;
+var WALL = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80';
+var VSIMG = 'https://img.icons8.com/color/96/visual-studio-code-2019.png';
+function findBoard(win){
+  var cur = win; for(var i=0;i<8 && cur.parentElement; i++){ cur = cur.parentElement; if(cur.id && cur.id.toLowerCase().indexOf('ada')!==-1) return cur; if(cur.className && String(cur.className).toLowerCase().indexOf('ada')!==-1) return cur; }
+  return win.parentElement || win;
+}
+function ensureDesktop(){
+  var vs = document.querySelector('[data-vs-restart]');
+  if(!vs) return;
+  if(vs.style.display !== 'none') return;
+  var board = findBoard(vs);
+  if(board){ board.style.background = '#000 url('+WALL+') center/cover no-repeat'; board.style.backgroundColor = '#000'; }
+  document.body.style.background = '#000 url('+WALL+') center/cover no-repeat fixed';
+  var desk = document.getElementById('adaDesktopIcons');
+  if(desk){ desk.style.display='flex'; desk.style.zIndex='5000'; desk.style.position='fixed'; }
+  var bar = document.getElementById('vsTaskbar');
+  if(!bar){
+    bar = document.createElement('div'); bar.id='vsTaskbar';
+    bar.style.cssText='position:fixed;bottom:0;left:0;right:0;height:48px;background:rgba(20,20,20,.92);display:flex;align-items:center;justify-content:center;gap:10px;z-index:6000;border-top:1px solid #333;';
+    bar.innerHTML = '<span style="color:#fff;font-size:12px;">Start</span><span id="vsTaskVs" style="display:flex;align-items:center;gap:6px;background:#2b2b2b;border:1px solid #444;border-radius:6px;padding:5px 12px;cursor:pointer;color:#fff;font-size:12px;"><img src="'+VSIMG+'" style="width:20px;height:20px;"> VS Code</span><span style="color:#ccc;font-size:12px;">Prof. Ada - Virtual PC</span><span id="vsTaskClock" style="margin-left:auto;margin-right:14px;color:#fff;font-size:12px;">--:--</span>';
+    document.body.appendChild(bar);
+    bar.querySelector('#vsTaskVs').onclick = function(){
+      var w = document.querySelector('[data-vs-restart]'); if(w){ w.style.display='flex'; }
+      var d = document.getElementById('adaDesktopIcons'); if(d) d.style.display='none';
+      bar.style.display='none';
+    };
+    setInterval(function(){ var c=document.getElementById('vsTaskClock'); if(c) c.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }, 1000);
+  }
+  bar.style.display='flex';
+}
+setInterval(function(){
+  try{ ensureDesktop(); }catch(e){}
+  var vs = document.querySelector('[data-vs-restart]');
+  if(vs && vs.style.display==='none'){
+    var b = findBoard(vs);
+    if(b && (b.style.backgroundColor==='white' || b.style.background==='' )){ b.style.background = '#000 url('+WALL+') center/cover no-repeat'; }
+  }
+}, 500);
+})();
