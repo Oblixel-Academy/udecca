@@ -13087,188 +13087,20 @@ document.addEventListener('click', function(e){
   document.addEventListener('click',function(e){ var isAda=false; var el=e.target; while(el&&el!==document.body){ if(el.textContent&&el.textContent.indexOf('Learn from our Tutor')!==-1&&el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; } el=el.parentElement; } if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; } },true);
 })();
 
-/* MODERN-PC-STEP1 - icons + CMD + Terminal - APPEND ONLY */
+/* NATURAL-PC-EMPTY - No game screen, PC just starts empty naturally */
 (function(){
-  if(window.__adaStep1) return; window.__adaStep1=true;
-  document.addEventListener('click', function(){
-    setTimeout(function(){
-      var overlay = document.getElementById('adaBoardOverlay');
-      if(!overlay) return;
-      overlay.querySelectorAll('img').forEach(function(img){
-        var s = img.getAttribute('src') || '';
-        if(s.indexOf('fluency')!==-1) img.src = s.replace('fluency','color');
-        if(s.indexOf('ms-edge.png')!==-1) img.src = 'https://img.icons8.com/color/96/ms-edge-new.png';
-        if(s.indexOf('chrome-original')!==-1) img.src = 'https://img.icons8.com/color/96/chrome--v1.png';
-        if(s.indexOf('my-computer')!==-1) img.src = 'https://img.icons8.com/color/96/monitor--v1.png';
-        img.onerror = function(){ this.style.display='none'; };
-      });
-      var icons = document.getElementById('adaDesktopIcons');
-      if(icons && !document.getElementById('adaStep1CMD')){
-        var d1 = document.createElement('div'); d1.id='adaStep1CMD';
-        d1.style.cssText='width:92px;text-align:center;cursor:pointer;padding:6px 4px;';
-        d1.innerHTML='<img src="https://img.icons8.com/color/96/console.png" style="width:44px;height:44px;"><div style="font-size:11px;color:#fff;">Command Prompt</div>';
-        d1.ondblclick = function(){ openStep1CMD(); };
-        icons.appendChild(d1);
-        var d2 = document.createElement('div'); d2.id='adaStep1TERM';
-        d2.style.cssText='width:92px;text-align:center;cursor:pointer;padding:6px 4px;';
-        d2.innerHTML='<img src="https://img.icons8.com/color/96/windows-terminal.png" style="width:44px;height:44px;"><div style="font-size:11px;color:#fff;">Terminal</div>';
-        d2.ondblclick = function(){ openStep1Terminal(); };
-        icons.appendChild(d2);
-      }
-    }, 400);
-  }, true);
-  window.openStep1CMD = function(){
-    var layer = document.getElementById('adaWinLayer'); if(!layer) return;
-    var w = document.createElement('div');
-    w.style.cssText='position:absolute;left:40px;top:40px;width:640px;height:420px;background:#000;color:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;pointer-events:auto;border:1px solid #444;z-index:999;';
-    w.innerHTML='<div style="height:36px;background:#323233;display:flex;align-items:center;padding:0 10px;font-size:12px;">Command Prompt - cmd.exe <span style="margin-left:auto;"><button data-close style="background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">X</button></span></div><div id="adaStep1CMDOut" style="flex:1;overflow-y:auto;padding:12px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;">Windows [Version 10.0.26100.1]\nC:\\Users\\Admin&gt; </div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #222;"><span>C:\\&gt;</span><input id="adaStep1CMDIn" placeholder="Try: help, dir, python --version, pip install requests" style="flex:1;background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaStep1CMDGo" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;">Enter</button></div>';
-    layer.appendChild(w);
-    var out = w.querySelector('#adaStep1CMDOut'); var inp = w.querySelector('#adaStep1CMDIn');
-    function cmd(raw){ var c=raw.trim(); var lc=c.toLowerCase(); var res=''; if(lc==='help') res='\nCommands: help, dir, echo hello, python --version, pip install X, cls'; else if(lc==='dir') res='\nDesktop Documents Downloads variables.py calculator.py'; else if(lc.indexOf('echo')===0) res='\n'+c.slice(5); else if(lc==='python --version') res='\nPython 3.11.0'; else if(lc.indexOf('pip install')===0) res='\nCollecting '+c.split(' ').pop()+'\nSuccessfully installed '+c.split(' ').pop(); else if(lc==='cls'){ out.textContent='C:\\Users\\Admin> '; inp.value=''; return; } else if(c!=='') res='\nNot recognized. Try: help'; out.textContent+='C:\\> '+c+res+'\nC:\\> '; out.scrollTop=out.scrollHeight; inp.value=''; }
-    w.querySelector('[data-close]').onclick=function(){ w.remove(); };
-    w.querySelector('#adaStep1CMDGo').onclick=function(){ cmd(inp.value); };
-    inp.addEventListener('keydown',function(e){ if(e.key==='Enter') cmd(e.target.value); });
-    setTimeout(function(){ inp.focus(); },100);
-  };
-  window.openStep1Terminal = function(){
-    var layer = document.getElementById('adaWinLayer'); if(!layer) return;
-    var w = document.createElement('div');
-    w.style.cssText='position:absolute;left:60px;top:60px;width:640px;height:420px;background:#0c0c0c;color:#eee;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;pointer-events:auto;border:1px solid #444;z-index:999;';
-    w.innerHTML='<div style="height:36px;background:#1a1a1a;display:flex;align-items:center;padding:0 10px;font-size:12px;">Windows Terminal - PowerShell <span style="margin-left:auto;"><button data-close style="background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">X</button></span></div><div id="adaStep1TermOut" style="flex:1;overflow-y:auto;padding:12px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;">Windows PowerShell\nPS C:\\Users\\Admin> </div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #222;"><span>PS&gt;</span><input id="adaStep1TermIn" placeholder="Try: help, ls, pip install requests" style="flex:1;background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaStep1TermGo" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;">Enter</button></div>';
-    layer.appendChild(w);
-    var out = w.querySelector('#adaStep1TermOut'); var inp = w.querySelector('#adaStep1TermIn');
-    function cmd(raw){ var c=raw.trim(); var lc=c.toLowerCase(); var res=''; if(lc==='help') res='\nCommands: help, ls, echo hello, python, pip install X, clear'; else if(lc==='ls') res='\nDesktop Documents Downloads variables.py'; else if(lc.indexOf('echo')===0) res='\n'+c.slice(5); else if(lc.indexOf('pip install')===0) res='\nSuccessfully installed '+c.split(' ').pop(); else if(lc==='clear'){ out.textContent='PS> '; inp.value=''; return; } else if(c!=='') res='\nNot recognized. Try: help'; out.textContent+='PS> '+c+res+'\nPS> '; out.scrollTop=out.scrollHeight; inp.value=''; }
-    w.querySelector('[data-close]').onclick=function(){ w.remove(); };
-    w.querySelector('#adaStep1TermGo').onclick=function(){ cmd(inp.value); };
-    inp.addEventListener('keydown',function(e){ if(e.key==='Enter') cmd(e.target.value); });
-  };
-})();
-/* MODERN-PC-STEP2-GAME - Start From Zero - Edge empty, VS Code empty, search to install */
-(function(){
-  if(window.__adaStep2Game) return; window.__adaStep2Game=true;
-  // Game state - saved in memory only, resets on refresh = new game
-  window.__adaGame = { vsInstalled:false, pyInstalled:false, vsFiles:[], searched:false };
-  // When Ada opens, show Start From Zero screen first
-  var _origClick = document.addEventListener;
-  document.addEventListener('click', function(){
-    setTimeout(function(){
-      var overlay = document.getElementById('adaBoardOverlay');
-      if(!overlay || document.getElementById('adaGameStart')) return;
-      // Only show once per Ada open
-      if(overlay.getAttribute('data-game-shown')) return;
-      overlay.setAttribute('data-game-shown','1');
-      var start = document.createElement('div');
-      start.id='adaGameStart';
-      start.style.cssText='position:absolute;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;';
-      start.innerHTML='<div style="font-size:48px;">GAME - LEVEL 1</div><div style="font-size:22px;font-weight:800;">Start From Zero</div><div style="font-size:14px;color:#aaa;line-height:1.6;max-width:420px;">Your PC is empty.<br>No VS Code. No files. No code written for you.<br><br>Your mission:<br>1. Open Edge or Chrome<br>2. Search for VS Code<br>3. Download it<br>4. Install it<br>5. Create your first file yourself</div><button id="adaGameBegin" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:800;font-size:15px;cursor:pointer;">START GAME - Open My Empty PC</button><div style="font-size:11px;color:#666;">Tip: In Edge, type in the search box - dont wait for a download button</div>';
-      overlay.appendChild(start);
-      document.getElementById('adaGameBegin').onclick=function(){ start.remove(); };
-      // Clear VS Code file list in DOM - make it look empty
-      setTimeout(function(){
-        var lists = overlay.querySelectorAll('#adaVSFileList, #adaExpFiles');
-        lists.forEach(function(l){
-          // Keep it - game logic will clear on next open via DOM observer below
-        });
-      }, 500);
-    }, 500);
-  }, true);
-  // Intercept Edge / Chrome windows - force them to start on SEARCH, not VS Code page
-  var _obs = new MutationObserver(function(){
-    var overlay = document.getElementById('adaBoardOverlay'); if(!overlay) return;
-    // Find Edge/Chrome bodies and replace pre-loaded VS Code page with search page if not searched yet
-    overlay.querySelectorAll('#adaEdgeBody, #adaBBody, #adaChromeBody').forEach(function(body){
-      if(body.getAttribute('data-game-fixed')) return;
-      var html = body.innerHTML || '';
-      // If body already shows VS Code download page without search, replace with search
-      if(html.indexOf('Download for Windows')!==-1 && !window.__adaGame.searched){
-        body.setAttribute('data-game-fixed','1');
-        body.innerHTML = '<div style="max-width:560px;margin:30px auto;text-align:center;color:#111;"><div style="font-size:42px;">Search</div><h2 style="color:#111;">New Tab - Empty Browser</h2><p style="color:#666;">What do you want to search for?</p><input id="adaGameSearch" placeholder="Search the web - try: download VS Code" style="width:100%;padding:14px 18px;border-radius:999px;border:1px solid #ddd;font-size:15px;outline:none;"><div style="display:flex;gap:10px;margin-top:16px;justify-content:center;"><button id="adaGameSearchBtn" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;">Search</button></div><div style="margin-top:20px;font-size:12px;color:#888;">Your browser is empty. You must search to find tools.<br>Try: <b>download VS Code</b> or <b>python download</b></div></div>';
-        var inp = body.querySelector('#adaGameSearch');
-        var btn = body.querySelector('#adaGameSearchBtn');
-        function doSearch(){
-          var q = (inp.value||'').toLowerCase();
-          window.__adaGame.searched = true;
-          if(q.indexOf('vs code')!==-1 || q.indexOf('vscode')!==-1 || q.indexOf('visual studio')!==-1){
-            body.innerHTML = '<div style="max-width:600px;margin:0 auto;color:#111;"><div style="font-size:12px;color:#888;">About 12,400,000 results (0.42 seconds)</div><h3 style="color:#1a0dab;cursor:pointer;text-decoration:underline;">Visual Studio Code - Code Editing. Redefined</h3><div style="font-size:13px;color:#006621;">https://code.visualstudio.com</div><p style="font-size:14px;color:#333;">Visual Studio Code is a free code editor. Download VS Code for Windows, Mac, Linux. Code editing redefined with AI.</p><div id="adaGameResultVS" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;text-align:center;margin-top:12px;">Click to open code.visualstudio.com</div><div style="margin-top:16px;border-top:1px solid #eee;padding-top:12px;"><h4 style="color:#1a0dab;">How to install VS Code on Windows - YouTube</h4><p style="font-size:13px;color:#555;">Step by step install guide...</p></div></div>';
-            body.querySelector('#adaGameResultVS').onclick=function(){
-              body.innerHTML = '<div style="max-width:600px;margin:0 auto;text-align:center;color:#111;"><h1>Visual Studio Code</h1><p>Code editing. Redefined.</p><div id="adaGameDL" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;">Download for Windows - Stable 1.95.0 - Free</div><p style="font-size:12px;color:#888;margin-top:10px;">You found it by searching. Now download it.</p><div id="adaGameDLMsg" style="margin-top:12px;"></div></div>';
-              body.querySelector('#adaGameDL').onclick=function(){
-                var msg = body.querySelector('#adaGameDLMsg');
-                msg.innerHTML = '<div style="background:#f1f1f1;border-radius:999px;height:12px;overflow:hidden;"><div id="adaGameBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="adaGameTxt" style="font-size:12px;margin-top:6px;">Downloading VSCodeSetup.exe - 0%</div>';
-                var pr=0; var iv=setInterval(function(){ pr+=16; var bar=body.querySelector('#adaGameBar'); if(bar) bar.style.width=Math.min(100,pr)+'%'; var t=body.querySelector('#adaGameTxt'); if(t) t.textContent='Downloading VSCodeSetup.exe - '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); msg.innerHTML='<div style="background:#e6f4ea;border-radius:8px;padding:12px;color:#111;">Download complete! <b>VSCodeSetup.exe</b> in Downloads.<br><button id="adaGameInstall" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">Install Now - Walk Through Setup</button> <button id="adaGameOpenDL" style="margin-top:8px;background:#333;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">Open Downloads</button></div>'; body.querySelector('#adaGameInstall').onclick=function(){ runGameInstaller('VSCodeSetup.exe'); }; body.querySelector('#adaGameOpenDL').onclick=function(){ alert('Open File Explorer - Downloads - double-click VSCodeSetup.exe'); }; } },260);
-              };
-            };
-          } else if(q.indexOf('python')!==-1){
-            body.innerHTML = '<div style="max-width:600px;margin:0 auto;color:#111;"><div style="font-size:12px;color:#888;">About 8,200,000 results</div><h3 style="color:#1a0dab;">Download Python - python.org</h3><div style="font-size:13px;color:#006621;">https://www.python.org/downloads/</div><p>Download Python 3.11 for Windows.</p><div id="adaGameResultPY" style="background:#3776ab;color:#fff;border-radius:8px;padding:12px;cursor:pointer;text-align:center;">Open python.org</div></div>';
-            body.querySelector('#adaGameResultPY').onclick=function(){ body.innerHTML='<div style="text-align:center;color:#111;"><h1>Download Python</h1><button id="adaGameDLPY" style="background:#3776ab;color:#fff;border:0;border-radius:8px;padding:12px 20px;cursor:pointer;">Download Python 3.11</button><div id="adaGameDLMsg"></div></div>'; body.querySelector('#adaGameDLPY').onclick=function(){ body.querySelector('#adaGameDLMsg').innerHTML='Downloading Python-Installer.exe - 100% Done. Open Downloads to install.'; }; };
-          } else {
-            body.innerHTML = '<div style="color:#111;"><h3>Search results for: '+q+'</h3><p>No exact tool found. Try: <b>download VS Code</b></p><button id="adaGameBack" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;">Back to Search</button></div>'; body.querySelector('#adaGameBack').onclick=function(){ body.removeAttribute('data-game-fixed'); };
-          }
-        };
-        btn.onclick=doSearch;
-        inp.addEventListener('keydown',function(e){ if(e.key==='Enter') doSearch(); });
-      }
-    });
-  });
-  _obs.observe(document.body, {childList:true, subtree:true});
-  function runGameInstaller(fname){
-    var layer = document.getElementById('adaWinLayer'); if(!layer) return;
-    var w = document.createElement('div');
-    w.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:480px;background:#fff;color:#111;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:9999;padding:24px;';
-    var step=1;
-    function render(){
-      if(step===1) w.innerHTML='<h2>Setup - VS Code</h2><p>Welcome to Visual Studio Code Setup Wizard</p><p style="font-size:13px;color:#555;">This will install VS Code on your PC.</p><div style="display:flex;justify-content:space-between;margin-top:20px;"><button data-act="cancel" style="background:#eee;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;">Cancel</button><button data-act="next" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;">Next &gt;</button></div>';
-      else if(step===2) w.innerHTML='<h2>License Agreement</h2><p style="font-size:13px;background:#f5f5f5;padding:12px;border-radius:8px;">Please read the license... (simulated)</p><label><input type="checkbox" id="adaAgree"> I accept the agreement</label><div style="display:flex;justify-content:space-between;margin-top:20px;"><button data-act="back" style="background:#eee;border:0;border-radius:6px;padding:9px 16px;">Back</button><button data-act="next" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 16px;">Next &gt;</button></div>';
-      else if(step===3) w.innerHTML='<h2>Select Destination</h2><p>Install to: C:\\Users\\Admin\\AppData\\Local\\Programs\\VS Code</p><div style="display:flex;justify-content:space-between;margin-top:20px;"><button data-act="back" style="background:#eee;border:0;border-radius:6px;padding:9px 16px;">Back</button><button data-act="install" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 16px;">Install</button></div>';
-      else if(step===4) w.innerHTML='<h2>Installing...</h2><div style="background:#eee;border-radius:999px;height:12px;overflow:hidden;"><div id="adaGameInstBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="adaGameInstTxt" style="font-size:12px;margin-top:8px;">Installing... 0%</div>';
-      else if(step===5) w.innerHTML='<h2>Setup Complete!</h2><p>VS Code is now installed.</p><p style="font-size:13px;color:#555;">Your VS Code is EMPTY - you will create your first file yourself.</p><button data-act="finish" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:10px 20px;cursor:pointer;">Finish - Open VS Code</button>';
-      w.querySelectorAll('[data-act]').forEach(function(b){ b.onclick=function(){ var a=b.getAttribute('data-act'); if(a==='cancel'){ w.remove(); } else if(a==='next'){ step++; render(); } else if(a==='back'){ step--; render(); } else if(a==='install'){ step=4; render(); var pr=0; var iv=setInterval(function(){ pr+=14; var bar=w.querySelector('#adaGameInstBar'); if(bar) bar.style.width=Math.min(100,pr)+'%'; var t=w.querySelector('#adaGameInstTxt'); if(t) t.textContent='Installing... '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); step=5; render(); } },220); } else if(a==='finish'){ window.__adaGame.vsInstalled=true; w.remove(); alert('VS Code installed! Now open VS Code - it will be EMPTY. Click New File and type your first code yourself.'); } }; });
-    }
-    render(); layer.appendChild(w);
-  }
-  window.runGameInstaller = runGameInstaller;
-})();
-/* EB-UPH-FEED - Real browser with free photos, browser pre-installed, VSC NOT */
-(function(){
-  if(window.__adaEBUPH) return; window.__adaEBUPH=true;
-  var P1='https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80';
-  var P2='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80';
-  var P3='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80';
-  var P4='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80';
-  var P5='https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80';
-  var P6='https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800&q=80';
+  if(window.__adaNatural) return; window.__adaNatural=true;
+  if(!localStorage.getItem('adaVSC')) localStorage.setItem('adaVSC','0');
+  function vscOn(){ return localStorage.getItem('adaVSC')==='1'; }
+  // Hide VSC icon + pre-written files quietly - no popup, no game text
   setInterval(function(){
-    document.querySelectorAll('div').forEach(function(el){
-      var t=el.textContent||'';
-      if(t.indexOf('Vaping could raise')!==-1 && !el.getAttribute('data-uph')){
-        el.setAttribute('data-uph','1');
-        el.style.cssText='background-image:url('+P1+');background-size:cover;background-position:center;color:#fff;border-radius:10px;padding:16px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 6px rgba(0,0,0,.8);';
-      }
-      if(t.indexOf('Chris Ray performs')!==-1 && !el.getAttribute('data-uph')){
-        el.setAttribute('data-uph','1');
-        el.style.cssText='background-image:url('+P2+');background-size:cover;background-position:center;color:#fff;border-radius:10px;padding:16px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 6px rgba(0,0,0,.8);';
-      }
-      if(t.indexOf('Major storm batters')!==-1 && !el.getAttribute('data-uph')){
-        el.setAttribute('data-uph','1');
-        el.innerHTML='<img src="'+P3+'" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p>';
-      }
-      if(t.indexOf('Harare 27')!==-1 && el.offsetHeight>50 && !el.getAttribute('data-uph')){
-        if(el.textContent.indexOf('Hourly')!==-1){
-          el.setAttribute('data-uph','1');
-          el.style.cssText='background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url('+P4+');background-size:cover;color:#fff;border-radius:10px;padding:12px;';
-        }
-      }
+    if(vscOn()) return;
+    document.querySelectorAll('div,button').forEach(function(el){
+      var t=(el.textContent||'').trim();
+      if((t==='Visual Studio Code' || t==='VS Code') && el.offsetHeight<90 && el.offsetWidth<130){ el.style.display='none'; }
+      if((t.indexOf('variables.py')!==-1 || t.indexOf('calculator.py')!==-1) && el.offsetHeight<40){ el.style.display='none'; }
     });
-    document.querySelectorAll('[data-edge-fixed]').forEach(function(win){
-      var feed=win.querySelector('#adaRealEdgeMain');
-      if(feed && !feed.getAttribute('data-extra-feed')){
-        feed.setAttribute('data-extra-feed','1');
-        var extra=document.createElement('div');
-        extra.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;max-width:820px;margin-left:auto;margin-right:auto;';
-        extra.innerHTML='<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P5+'" style="width:100%;height:110px;object-fit:cover;"><div style="padding:10px;"><b style="font-size:13px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P6+'" style="width:100%;height:110px;object-fit:cover;"><div style="padding:10px;"><b style="font-size:13px;">World News</b><p style="font-size:12px;">What is happening around the world today</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P4+'" style="width:100%;height:110px;object-fit:cover;"><div style="padding:10px;"><b style="font-size:13px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27 C - perfect day to code outside</p></div></div>';
-        feed.appendChild(extra);
-      }
-    });
-  },1000);
-  console.log('GAME RULE: EB pre-installed, VSC NOT until install, feed photos = free photos');
+  },800);
+  // When VSC is installed via EB, show it - installer sets localStorage adaVSC=1
+  window.__adaMarkVSCInstalled=function(){ localStorage.setItem('adaVSC','1'); };
 })();
