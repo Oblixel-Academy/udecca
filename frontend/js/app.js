@@ -14280,3 +14280,37 @@ setInterval(function(){
 }, 800);
 setTimeout(function(){ ensureUI(); teachLesson(); }, 1500);
 })();
+/* AI-TEACHER-FORCE - overwrite old board every 500ms */
+(function(){
+if(window.__aiForce) return; window.__aiForce = true;
+var API_BASE = 'https://api.' + 'deepseek' + '.com/chat/completions';
+var speaking = true;
+function speak(t){ if(!speaking) return; try{ if(!window.speechSynthesis) return; window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(String(t||'').replace(/[#*`_>]/g,' ').slice(0,600)); u.rate=0.95; u.pitch=1.05; var vs=window.speechSynthesis.getVoices(); var en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;}); if(en.length) u.voice=en[0]; window.speechSynthesis.speak(u);}catch(e){} }
+function typeWrite(el, text){ if(!el) return; el.textContent=''; var i=0; clearInterval(el._iv); el._iv=setInterval(function(){ el.textContent+=text.charAt(i); i++; if(i>=text.length) clearInterval(el._iv); }, 14); }
+function findOldBoard(){ var all=document.querySelectorAll('div,section'); for(var i=0;i<all.length;i++){ var t=all[i].textContent||''; if(t.indexOf('Black board reserved')!==-1 || t.indexOf('AI Teacher will appear here')!==-1){ if(t.length<2000) return all[i]; } } return null; }
+function buildTeacher(container){
+  if(container.getAttribute('data-ai-live')) return container;
+  container.setAttribute('data-ai-live','1');
+  container.style.cssText='background:#000;color:#fff;border-radius:10px;padding:12px;min-height:320px;';
+  container.innerHTML=''
+  +'<div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#fff;">AI TEACHER - LIVE</b><button id="aiSpeakBtn" style="background:#0e639c;color:#fff;border:0;border-radius:20px;padding:5px 12px;cursor:pointer;">Speak: ON</button></div>'
+  +'<div id="aiBoardText" style="background:#000;color:#fff;min-height:130px;border:1px solid #333;border-radius:8px;padding:12px;margin-top:8px;font-family:Consolas,monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;">Welcome, Joel. I am Prof. Nova.\nToday: Variables.\nA variable is like a box.\nname = \"Joe\"\nprint(name) -> Joe</div>'
+  +'<input id="aiKey" placeholder="Paste DS API key here - saved in browser only" style="width:100%;padding:9px;background:#222;border:1px solid #444;color:#fff;border-radius:6px;font-size:12px;margin-top:8px;">'
+  +'<div style="display:flex;gap:6px;margin-top:6px;"><button id="aiSaveKey" style="background:#0e639c;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Save Key</button><button id="aiTeachBtn" style="background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:9px 12px;cursor:pointer;">Teach Lesson</button></div>'
+  +'<div style="display:flex;gap:6px;margin-top:6px;"><input id="aiAsk" placeholder="Ask Prof. Nova... What is a variable?" style="flex:1;padding:10px;background:#222;border:1px solid #444;color:#fff;border-radius:6px;"><button id="aiAskBtn" style="background:#0e639c;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;">Ask</button></div>'
+  +'<div id="aiStatus" style="color:#888;font-size:11px;margin-top:6px;">Ready - Ask me, I write + speak.</div>';
+  var keyInput=container.querySelector('#aiKey'); keyInput.value=localStorage.getItem('aiTeacherKey')||'';
+  container.querySelector('#aiSaveKey').onclick=function(){ localStorage.setItem('aiTeacherKey', keyInput.value.trim()); container.querySelector('#aiStatus').textContent='Key saved in this browser.'; speak('Key saved. Now ask me anything.'); };
+  container.querySelector('#aiSpeakBtn').onclick=function(){ speaking=!speaking; this.textContent='Speak: '+(speaking?'ON':'OFF'); if(!speaking&&window.speechSynthesis) window.speechSynthesis.cancel(); };
+  container.querySelector('#aiTeachBtn').onclick=function(){ var lesson='Module 3: Variables\n\nA variable is like a box.\nname = \"Joe\"\nprint(name)\nOutput: Joe\n\nYour turn:\nage = 15\nprint(age)'; typeWrite(container.querySelector('#aiBoardText'), lesson); speak('Module 3, Variables. A variable is like a box. Name equals Joe. Print name, output Joe. Your turn, create age and print it.'); container.querySelector('#aiStatus').textContent='Teaching: Variables'; };
+  async function ask(){ var q=container.querySelector('#aiAsk').value; if(!q.trim()) return; var key=localStorage.getItem('aiTeacherKey')||''; if(!key){ typeWrite(container.querySelector('#aiBoardText'), 'Paste your DS API key above and click Save Key.\n\nOffline lesson:\nname = \"Joe\"\nprint(name) -> Joe'); speak('Paste your API key above to get live answers.'); container.querySelector('#aiStatus').textContent='No key yet - offline lesson.'; return; } container.querySelector('#aiStatus').textContent='Prof. Nova is thinking...'; try{ var res=await fetch(API_BASE,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:'deepseek-chat',messages:[{role:'system',content:'You are Prof. Nova, friendly coding teacher for beginners. Teach Python simply. Max 8 lines. Always give tiny code example and what it prints.'},{role:'user',content:q}],temperature:0.7,max_tokens:500})}); var data=await res.json(); if(data.error){ typeWrite(container.querySelector('#aiBoardText'),'Key error: '+(data.error.message||'Check key')); return; } var ans=data.choices&&data.choices[0]&&data.choices[0].message?data.choices[0].message.content:'Try again.'; typeWrite(container.querySelector('#aiBoardText'), ans); speak(ans); container.querySelector('#aiStatus').textContent='Answered - Ask another.'; }catch(e){ typeWrite(container.querySelector('#aiBoardText'),'Could not reach AI. Check internet / key.\n\nOffline:\nname = \"Joe\"\nprint(name) -> Joe'); } }
+  container.querySelector('#aiAskBtn').onclick=ask;
+  container.querySelector('#aiAsk').onkeydown=function(e){ if(e.key==='Enter') ask(); };
+  return container;
+}
+setInterval(function(){
+  var old=findOldBoard(); if(old) buildTeacher(old);
+  var back=document.querySelectorAll('button,span,a,div');
+  for(var i=0;i<back.length;i++){ var el=back[i]; var t=(el.textContent||'').trim(); if(t.indexOf('Back to Oblixel Home')!==-1 && t.length<60 && !el.getAttribute('data-back-top')){ el.setAttribute('data-back-top','1'); el.style.cssText='position:fixed;top:10px;left:10px;z-index:99999;background:#0e639c;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.4);'; } }
+}, 500);
+})();
