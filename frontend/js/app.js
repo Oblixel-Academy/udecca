@@ -13998,4 +13998,44 @@ document.addEventListener('click', function(e){
       e.preventDefault(); toggleFlyout();
     }
   });
+})();/* ADA-PYTHON-ONLY - Ada only for Python, silent on all other courses */
+(function(){
+if(window.__adaPythonOnly) return; window.__adaPythonOnly = true;
+function isPythonCourse(id){
+  var s = String(id||'').toLowerCase();
+  if(s.indexOf('pyt')!==-1) return true;
+  if(s.indexOf('python')!==-1) return true;
+  if(s==='py') return true;
+  var page = (document.body.innerText||'').toLowerCase();
+  if(page.indexOf('python programming')!==-1) return true;
+  return false;
+}
+function isPythonPage(){
+  var page = (document.body.innerText||'').toLowerCase();
+  if(page.indexOf('python programming')!==-1) return true;
+  if(page.indexOf('prof. ada')!==-1 && page.indexOf('python')!==-1) return true;
+  return false;
+}
+var _origOpen = window.openAdaBoard;
+window.openAdaBoard = function(courseId, moduleId){
+  if(!isPythonCourse(courseId)){
+    return;
+  }
+  if(_origOpen) return _origOpen(courseId, moduleId);
+};
+setInterval(function(){
+  if(isPythonPage()) return;
+  var els = document.querySelectorAll('div,button,span,section,a');
+  for(var i=0;i<els.length;i++){
+    var el = els[i];
+    var t = el.textContent||'';
+    if(t.length>0 && t.length<400 && t.indexOf('Prof. Ada')!==-1){
+      if(t.indexOf('Classroom')!==-1 || t.indexOf('Learn with')!==-1 || t.indexOf('Open')!==-1 || t.indexOf('Chat')!==-1){
+        el.style.display='none';
+      }
+    }
+  }
+  var toast1 = document.getElementById('ebAdaToast');
+  if(toast1) toast1.style.display='none';
+}, 700);
 })();
