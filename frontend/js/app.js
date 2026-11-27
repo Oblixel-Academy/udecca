@@ -13228,3 +13228,47 @@ document.addEventListener('click', function(e){
   }
   window.runGameInstaller = runGameInstaller;
 })();
+/* EB-UPH-FEED - Real browser with free photos, browser pre-installed, VSC NOT */
+(function(){
+  if(window.__adaEBUPH) return; window.__adaEBUPH=true;
+  var P1='https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80';
+  var P2='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80';
+  var P3='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80';
+  var P4='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80';
+  var P5='https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80';
+  var P6='https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800&q=80';
+  setInterval(function(){
+    document.querySelectorAll('div').forEach(function(el){
+      var t=el.textContent||'';
+      if(t.indexOf('Vaping could raise')!==-1 && !el.getAttribute('data-uph')){
+        el.setAttribute('data-uph','1');
+        el.style.cssText='background-image:url('+P1+');background-size:cover;background-position:center;color:#fff;border-radius:10px;padding:16px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 6px rgba(0,0,0,.8);';
+      }
+      if(t.indexOf('Chris Ray performs')!==-1 && !el.getAttribute('data-uph')){
+        el.setAttribute('data-uph','1');
+        el.style.cssText='background-image:url('+P2+');background-size:cover;background-position:center;color:#fff;border-radius:10px;padding:16px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 6px rgba(0,0,0,.8);';
+      }
+      if(t.indexOf('Major storm batters')!==-1 && !el.getAttribute('data-uph')){
+        el.setAttribute('data-uph','1');
+        el.innerHTML='<img src="'+P3+'" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p>';
+      }
+      if(t.indexOf('Harare 27')!==-1 && el.offsetHeight>50 && !el.getAttribute('data-uph')){
+        if(el.textContent.indexOf('Hourly')!==-1){
+          el.setAttribute('data-uph','1');
+          el.style.cssText='background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url('+P4+');background-size:cover;color:#fff;border-radius:10px;padding:12px;';
+        }
+      }
+    });
+    document.querySelectorAll('[data-edge-fixed]').forEach(function(win){
+      var feed=win.querySelector('#adaRealEdgeMain');
+      if(feed && !feed.getAttribute('data-extra-feed')){
+        feed.setAttribute('data-extra-feed','1');
+        var extra=document.createElement('div');
+        extra.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;max-width:820px;margin-left:auto;margin-right:auto;';
+        extra.innerHTML='<div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P5+'" style="width:100%;height:110px;object-fit:cover;"><div style="padding:10px;"><b style="font-size:13px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P6+'" style="width:100%;height:110px;object-fit:cover;"><div style="padding:10px;"><b style="font-size:13px;">World News</b><p style="font-size:12px;">What is happening around the world today</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P4+'" style="width:100%;height:110px;object-fit:cover;"><div style="padding:10px;"><b style="font-size:13px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27 C - perfect day to code outside</p></div></div>';
+        feed.appendChild(extra);
+      }
+    });
+  },1000);
+  console.log('GAME RULE: EB pre-installed, VSC NOT until install, feed photos = free photos');
+})();
