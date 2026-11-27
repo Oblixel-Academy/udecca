@@ -12967,3 +12967,103 @@ document.addEventListener('click', function(e){
     if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; }
   }, true);
 })();
+/* ===== PROF ADA HIGH GRAPHICS + REAL VS CODE ===== */
+(function(){
+  function newOpenAda(){
+    var old = document.getElementById('adaBoardOverlay');
+    if(old) old.remove();
+    var div = document.createElement('div');
+    div.id = 'adaBoardOverlay';
+    div.style.cssText = 'position:fixed;inset:0;z-index:10001;background:radial-gradient(1200px 600px at 20% 0%, #1a0b2e 0%, #0d1117 55%, #000 100%);display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#0a0a0a;overflow-y:auto';
+    div.innerHTML = `
+      <div style="min-height:60px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid #000;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;position:sticky;top:0;z-index:10;"><div><b style="font-size:17px;">🎓 Professor Nova</b> &nbsp; <span style="background:#000;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">Module 3: Variables</span> &nbsp; <span style="background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">● LIVE</span></div><button id="adaBoardExit" style="background:#000;color:#fff;border:0;padding:8px 18px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);">✕ Exit</button></div>
+      <div style="display:grid;gap:16px;padding:16px;max-width:1280px;width:100%;margin:0 auto;">
+      <div style="display:grid;gap:16px;">@media(min-width:1024px){}</div>
+      <div id="adaGrid" style="display:grid;gap:16px;">
+        <section style="background:linear-gradient(180deg,#1a1a1a,#0a0a0a);color:#fff;padding:22px;border-radius:20px;border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(400px 200px at 80% 0%, rgba(124,58,237,.25), transparent 60%);pointer-events:none;"></div>
+          <p style="font-size:11px;letter-spacing:.16em;color:#a3a3a3;font-weight:800;">[ BLACKBOARD / CHALKBOARD ] &nbsp; ✦ HIGH DEFINITION</p>
+          <p style="font-family:'Segoe Print',cursive;font-size:30px;line-height:1.35;margin:20px 0 0;text-shadow:0 0 18px rgba(255,255,255,.25);">✍ “A variable is like a box.”</p>
+          <p style="font-family:'Segoe Print',cursive;color:#c4b5fd;font-size:16px;margin:10px 0 0;">You put a name on the box, and a value inside it.</p>
+          <div style="margin:20px auto 0;max-width:460px;border:2px dashed rgba(255,255,255,.9);background:rgba(255,255,255,.06);border-radius:14px;padding:18px;text-align:center;font-size:20px;font-family:'Segoe Print',cursive;box-shadow:inset 0 0 30px rgba(255,255,255,.08);">[ name ] = <span style="color:#fde68a;">“Joe”</span></div>
+          <p style="text-align:center;font-size:20px;margin:14px 0 0;">▼</p>
+          <div id="adaBoardOutput" style="margin:8px auto 0;max-width:460px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);border-radius:10px;padding:12px;text-align:center;font-size:17px;font-family:'Segoe Print',cursive;">[ Output: Joe ]</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap;"><span style="background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">📦 Box = Variable</span><span style="background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">🏷️ name = Label</span><span style="background:#fde68a;color:#000;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;">Joe = Value</span></div>
+          <p style="text-align:center;color:#e5e5e5;margin:20px 0 0;font-family:'Segoe Print',cursive;font-size:18px;">🗣 “Watch me run this.”</p>
+          <div style="display:flex;justify-content:center;margin-top:12px;"><span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:12px;">🟢 Prof Ada is speaking… <span>▂▄▆▂▄▆</span></span></div>
+        </section>
+        <section style="background:#1e1e1e;color:#d4d4d4;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:8px;background:#323233;padding:6px 8px;"><span>🔴 🟡 🟢</span><div id="adaTabs" style="display:flex;gap:4px;"></div><button id="adaRunTop" style="margin-left:auto;background:#2ea043;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-weight:800;cursor:pointer;">▶ Run</button><span style="color:#a3a3a3;font-size:13px;">▦ 🔍 ⋯</span></div>
+          <div style="display:flex;gap:8px;padding:6px 12px;font-size:11px;color:#a3a3a3;border-bottom:1px solid rgba(0,0,0,.4);"><span>Oblixel Academy &gt; Python &gt; <b id="adaCrumb" style="color:#fff;">variables.py</b></span><button id="adaFormatBtn" style="margin-left:auto;background:none;border:0;color:#d4d4d4;cursor:pointer;font-size:11px;">✨ Format</button><button id="adaResetBtn" style="background:none;border:0;color:#d4d4d4;cursor:pointer;font-size:11px;">↺ Reset</button></div>
+          <div style="display:flex;min-height:260px;">
+            <div style="width:44px;background:#333;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;font-size:18px;"><span style="color:#fff;">📁</span><span>🔍</span><span>🌿</span><span>▶</span><span>🧩</span></div>
+            <div style="width:150px;background:#252526;padding:10px;display:none;" id="adaExplorer"><p style="font-size:11px;letter-spacing:.12em;color:#a3a3a3;font-weight:800;">EXPLORER</p><p style="font-size:12px;color:#fff;font-weight:700;">⌄ PYTHON COURSE</p><div id="adaFileList"></div><p style="font-size:11px;color:#737373;line-height:1.5;margin-top:12px;">Click a file to switch. Real VS Code layout.</p></div>
+            <div style="flex:1;min-width:0;position:relative;"><div id="adaHighlight" style="position:absolute;inset:0;padding:12px 8px 12px 44px;font-family:monospace;font-size:13px;line-height:24px;white-space:pre;pointer-events:none;overflow:hidden;"></div><textarea id="adaCodeEditor" spellcheck="false" style="position:relative;width:100%;height:240px;background:transparent;color:transparent;caret-color:#fff;padding:12px 8px 12px 44px;font-family:monospace;font-size:13px;line-height:24px;outline:none;border:0;resize:none;white-space:pre;overflow:auto;">name = "Joe"\nprint(name)</textarea><div id="adaMinimap" style="position:absolute;top:12px;right:6px;width:42px;pointer-events:none;"></div></div>
+          </div>
+          <div style="padding:6px 12px;font-size:11px;color:#737373;border-top:1px solid rgba(0,0,0,.4);">Tab = 2 spaces • Enter keeps indent • <span id="adaHint">Ln 2, Col 12</span> • Real editor</div>
+          <div style="border-top:1px solid #000;background:#1e1e1e;"><div style="display:flex;gap:4px;padding:4px 8px 0;"><button data-term="TERMINAL" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid #fff;color:#fff;padding:6px 8px;font-size:11px;font-weight:800;">TERMINAL</button><button data-term="OUTPUT" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid transparent;color:#737373;padding:6px 8px;font-size:11px;font-weight:800;">OUTPUT</button><button data-term="PROBLEMS" class="adaTermTab" style="background:none;border:0;border-bottom:2px solid transparent;color:#737373;padding:6px 8px;font-size:11px;font-weight:800;">PROBLEMS</button><button id="adaClearTerm" style="margin-left:auto;background:none;border:0;color:#a3a3a3;cursor:pointer;font-size:11px;">🗑 Clear</button></div><div id="adaTerm" style="min-height:90px;padding:12px;font-family:monospace;font-size:12px;line-height:20px;white-space:pre-wrap;">PS C:\\Oblixel\\Python&gt; python variables.py\n&gt; Joe</div></div>
+          <div style="display:flex;gap:12px;background:#007acc;color:#fff;padding:6px 12px;font-size:12px;font-weight:600;align-items:center;"><span>⎇ main*</span><span>Python 3.11</span><span id="adaStatusPos">Ln 2, Col 12</span><span>Spaces: 2</span><button id="adaRunBtn2" style="margin-left:auto;background:#fff;color:#007acc;border:0;border-radius:6px;padding:5px 10px;font-weight:800;cursor:pointer;">▶ Run Code</button></div>
+        </section>
+      </div>
+      <div style="background:#fff;border:1px solid #000;border-radius:20px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.2);"><p style="font-weight:800;margin:0;font-size:15px;">💬 “Your turn! Create a variable for your age and print it.”</p><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><input id="adaAnswerInput" placeholder="Type your answer here... e.g. age = 25" style="flex:1;min-width:200px;border:1px solid #a3a3a3;border-radius:10px;padding:14px;"><button id="adaRunBtn2b" style="background:#000;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;">▶ Run</button><button id="adaCheckBtn" style="background:#fff;color:#000;border:2px solid #000;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;">✓ Check</button></div><p id="adaCheckMsg" style="font-weight:800;margin:12px 0 0;"></p><p style="font-size:12px;color:#737373;margin:8px 0 0;">Tip: Try <b>age = 25</b> then <b>print(age)</b> in the editor above, then press Run.</p></div>
+      </div>
+    `;
+    document.body.appendChild(div);
+    document.body.style.overflow='hidden';
+    // Responsive grid
+    var grid = div.querySelector('#adaGrid');
+    function layout(){ if(window.innerWidth>=1024) grid.style.gridTemplateColumns='1fr 1fr'; else grid.style.gridTemplateColumns='1fr'; }
+    layout(); window.addEventListener('resize',layout);
+    // Files
+    var FILES = {'variables.py':'name = "Joe"\nprint(name)\n','main.py':'greeting = "Hello, Ada"\nprint(greeting)\n','notes.md':'# Python notes\n# A variable stores a value.\n'};
+    var cur = 'variables.py';
+    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function hl(line){ var out='', re=/(#.*$)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b([A-Za-z_][A-Za-z0-9_]*)\\b|(\\b\\d+(?:\\.\\d+)?\\b)/g, last=0, m; while((m=re.exec(line))!==null){ if(m.index>last) out+='<span style="color:#d4d4d4">'+esc(line.slice(last,m.index))+'</span>'; if(m[1]) out+='<span style="color:#6a9955">'+esc(m[1])+'</span>'; else if(m[2]) out+='<span style="color:#98c379">'+esc(m[2])+'</span>'; else if(m[3]){ if(m[3]==='print') out+='<span style="color:#e5c07b">'+m[3]+'</span>'; else if(['def','if','else','for','while','import','return','True','False'].indexOf(m[3])!==-1) out+='<span style="color:#c678dd">'+m[3]+'</span>'; else out+='<span style="color:#d4d4d4">'+m[3]+'</span>'; } else if(m[4]) out+='<span style="color:#d19a66">'+m[4]+'</span>'; last=m.index+m[0].length; } if(last<line.length) out+='<span style="color:#d4d4d4">'+esc(line.slice(last))+'</span>'; return out||' '; }
+    function renderEditor(){
+      var ed=document.getElementById('adaCodeEditor'); var code=ed.value; var lines=code.split('\n');
+      var pos={line:1,col:1}; try{ var upto=code.slice(0,ed.selectionStart||0); var parts=upto.split('\n'); pos={line:parts.length,col:upto.length-upto.lastIndexOf('\n')}; }catch(e){}
+      document.getElementById('adaHighlight').innerHTML = lines.map(function(l,i){ return '<div style="'+(i+1===pos.line?'background:#2a2d2e;':'')+'">'+hl(l)+'</div>'; }).join('');
+      document.getElementById('adaHint').textContent='Ln '+pos.line+', Col '+pos.col;
+      document.getElementById('adaStatusPos').textContent='Ln '+pos.line+', Col '+pos.col;
+      document.getElementById('adaMinimap').innerHTML = lines.map(function(l,i){ var w=Math.max(18,Math.min(100,l.length*5)); var c=l.indexOf('"')!==-1?'#98c379':l.indexOf('print')!==-1?'#e5c07b':'#4a4a4a'; return '<div style="height:3px;border-radius:999px;margin-bottom:3px;width:'+w+'%;background:'+c+';opacity:'+(i+1===pos.line?1:.7)+'"></div>'; }).join('');
+      // line numbers via highlight padding trick - show in minimap area? keep simple
+    }
+    function renderTabs(){
+      var tabs=document.getElementById('adaTabs'); tabs.innerHTML=Object.keys(FILES).map(function(f){ return '<button data-f="'+f+'" style="background:'+(f===cur?'#1e1e1e':'#2d2d2d')+';color:#fff;border:0;border-radius:6px 6px 0 0;padding:6px 10px;font-size:12px;cursor:pointer;">🐍 '+f+(f===cur?' ×':'')+'</button>'; }).join('');
+      tabs.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var ed=document.getElementById('adaCodeEditor'); FILES[cur]=ed.value; cur=b.getAttribute('data-f'); ed.value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); }; });
+      document.getElementById('adaFileList').innerHTML=Object.keys(FILES).map(function(f){ return '<button data-f="'+f+'" style="display:block;width:100%;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px;">🐍 '+f+'</button>'; }).join('');
+      document.getElementById('adaFileList').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var ed=document.getElementById('adaCodeEditor'); FILES[cur]=ed.value; cur=b.getAttribute('data-f'); ed.value=FILES[cur]; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); }; });
+    }
+    function runAda(){
+      var code=document.getElementById('adaCodeEditor').value; FILES[cur]=code;
+      var vars={}, re=/([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\n;]+))/g, m; while((m=re.exec(code))!==null) vars[m[1]]=m[2]!==undefined?m[2]:(m[3]!==undefined?m[3]:m[4].trim());
+      var outs=[]; code.split('\n').forEach(function(line){ var pm=line.match(/print\(\s*([^)]*)\s*\)/); if(!pm) return; var arg=pm[1].trim(); if((arg.charAt(0)==='"'&&arg.slice(-1)==='"')||(arg.charAt(0)==="'"&&arg.slice(-1)==="'")) outs.push(arg.slice(1,-1)); else if(arg in vars) outs.push(vars[arg]); else if(arg) outs.push('(no value for '+arg+' yet)'); });
+      var out=outs.length?outs.join('\n> '):'(no output yet — try print())';
+      document.getElementById('adaTerm').textContent='PS C:\\Oblixel\\Python> python '+cur+'\n> '+out;
+      if(outs.length) document.getElementById('adaBoardOutput').textContent='[ Output: '+outs[0]+' ]';
+      // problems tab count
+      if(code.indexOf('print')===-1) document.getElementById('adaTerm').textContent+='\n⚠ Hint: add print() to see output';
+    }
+    var ed=document.getElementById('adaCodeEditor');
+    ed.addEventListener('input',renderEditor); ed.addEventListener('click',renderEditor); ed.addEventListener('keyup',renderEditor);
+    ed.addEventListener('scroll',function(){ document.getElementById('adaHighlight').scrollTop=ed.scrollTop; document.getElementById('adaHighlight').scrollLeft=ed.scrollLeft; });
+    ed.addEventListener('keydown',function(e){ if(e.key==='Tab'){ e.preventDefault(); var s=ed.selectionStart,en=ed.selectionEnd; ed.value=ed.value.slice(0,s)+'  '+ed.value.slice(en); ed.selectionStart=ed.selectionEnd=s+2; renderEditor(); } if(e.key==='Enter'){ e.preventDefault(); var s2=ed.selectionStart; var ls=ed.value.lastIndexOf('\n',s2-1)+1; var curLine=ed.value.slice(ls,s2); var ind=(curLine.match(/^\s*/)||[''])[0]; ed.value=ed.value.slice(0,s2)+'\n'+ind+ed.value.slice(ed.selectionEnd); ed.selectionStart=ed.selectionEnd=s2+1+ind.length; renderEditor(); } });
+    document.getElementById('adaRunTop').onclick=runAda; document.getElementById('adaRunBtn2').onclick=runAda; document.getElementById('adaRunBtn2b').onclick=runAda;
+    document.getElementById('adaResetBtn').onclick=function(){ document.getElementById('adaCodeEditor').value=FILES['variables.py']='name = "Joe"\nprint(name)\n'; cur='variables.py'; document.getElementById('adaCrumb').textContent=cur; renderTabs(); renderEditor(); runAda(); };
+    document.getElementById('adaFormatBtn').onclick=function(){ var e2=document.getElementById('adaCodeEditor'); e2.value=e2.value.split('\n').map(function(l){return l.trim();}).join('\n'); renderEditor(); };
+    document.getElementById('adaClearTerm').onclick=function(){ document.getElementById('adaTerm').textContent='PS C:\\Oblixel\\Python> '; };
+    document.querySelectorAll('.adaTermTab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.adaTermTab').forEach(function(x){ x.style.color='#737373'; x.style.borderBottom='2px solid transparent'; }); t.style.color='#fff'; t.style.borderBottom='2px solid #fff'; var term=document.getElementById('adaTerm'); if(t.getAttribute('data-term')==='PROBLEMS') term.textContent='No problems detected.'; else if(t.getAttribute('data-term')==='OUTPUT') term.textContent='Ready. Run your code to see output here.'; else runAda(); }; });
+    document.getElementById('adaCheckBtn').onclick=function(){ var ans=document.getElementById('adaAnswerInput').value; var msg=document.getElementById('adaCheckMsg'); var ok=ans.indexOf('age =')!==-1; msg.textContent=ok?'Exactly! Well done ✅':'Good try — try age = 25 then print(age)'; msg.style.color=ok?'#15803d':'#92400e'; };
+    document.getElementById('adaBoardExit').onclick=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
+    renderTabs(); renderEditor();
+  }
+  window.openAdaBoard = newOpenAda;
+  window.closeAdaBoard = function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
+  setInterval(function(){ if(window.openAdaBoard!==newOpenAda) window.openAdaBoard=newOpenAda; }, 500);
+  document.addEventListener('click', function(e){
+    var isAda=false; var el=e.target;
+    while(el && el!==document.body){ if(el.textContent && el.textContent.indexOf('Learn from our Tutor')!==-1 && el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; } el=el.parentElement; }
+    if(!isAda && e.target && e.target.closest){ var p=e.target.closest('div'); if(p && p.textContent && p.textContent.indexOf('Learn from our Tutor')!==-1 && p.textContent.length<300) isAda=true; }
+    if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; }
+  }, true);
+})();
