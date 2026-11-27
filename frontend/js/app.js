@@ -13143,3 +13143,131 @@ document.addEventListener('click', function(e){
     }
   }, true);
 })();
+/* DIRECT-ADA - Click Module = Open Ada directly, skip Back to Course page */
+(function(){
+  if(window.__adaDirect) return;
+  window.__adaDirect = true;
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-module], .module-card, [data-open-module]');
+    if(!el) return;
+    var txt = (el.textContent||'');
+    if(txt.indexOf('Module 1')===-1 && txt.indexOf('Module 2')===-1 && txt.indexOf('Module 3')===-1) return;
+    // Only if we are on course page, not already in Ada
+    if(document.getElementById('adaBoardOverlay')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    // Find Ada open button and click it - or call Ada opener if it exists
+    var adaBtn = document.querySelector('[data-open-ada]');
+    if(adaBtn){ adaBtn.click(); return; }
+    if(window.openAdaBoard){ window.openAdaBoard(); return; }
+    // Fallback: dispatch event Ada listens to
+    document.dispatchEvent(new CustomEvent('open-ada'));
+  }, true);
+})();
+/* REAL-EB-SCOPED-2 - Real Edge, only inside Ada */
+(function(){
+  if(window.__adaRealEB2) return;
+  window.__adaRealEB2 = true;
+  var P1 = 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80';
+  var P2 = 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80';
+  var P3 = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80';
+  var P4 = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80';
+  var P5 = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80';
+  var P6 = 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800&q=80';
+  document.addEventListener('dblclick', function(){
+    setTimeout(function(){
+      var ada = document.getElementById('adaBoardOverlay');
+      if(!ada) return;
+      var wins = ada.querySelectorAll('div');
+      for(var i=0;i<wins.length;i++){
+        var w = wins[i];
+        if(w === ada) continue;
+        if(w.offsetWidth > 900) continue;
+        if(w.offsetHeight < 300) continue;
+        var txt = w.textContent || '';
+        if(txt.indexOf('【entity-Microsoft Edge¦canonical_name=Microsoft Edge】') === -1) continue;
+        if(w.getAttribute('data-real-eb2')) continue;
+        w.setAttribute('data-real-eb2','1');
+        if(w.style.position === 'static' || !w.style.position) w.style.position = 'relative';
+        // Find safe body - direct child that holds NTP, NOT course content
+        var body = null;
+        for(var c=0;c<w.children.length;c++){
+          var ch = w.children[c];
+          var ct = ch.textContent || '';
+          if(ct.indexOf('New tab') !== -1 || ct.indexOf('Search the web') !== -1){ body = ch; break; }
+        }
+        if(!body) continue;
+        body.innerHTML = ''
+        + '<div style="font-family:Segoe UI,Arial;background:#f3f3f3;">'
+        + '<div style="display:flex;align-items:flex-end;gap:6px;padding:8px 8px 0;background:linear-gradient(180deg,#e8e8e8,#dcdcdc);">'
+        + '<div style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;"><span style="width:14px;height:14px;border-radius:50%;background:#0f6cbd;display:inline-block;"></span>x.com / Real_alex... <span data-eb2-tabx style="cursor:pointer;color:#888;">x</span></div>'
+        + '<div style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;">New tab <span data-eb2-tabx style="cursor:pointer;color:#888;">x</span></div>'
+        + '<div data-eb2-newtab style="font-size:20px;padding:0 6px;cursor:pointer;">+</div>'
+        + '<div style="margin-left:auto;display:flex;gap:14px;font-size:13px;color:#333;padding-bottom:6px;"><span data-eb2-min style="cursor:pointer;">-</span><span data-eb2-max style="cursor:pointer;">□</span><span data-eb2-close style="cursor:pointer;">X</span></div></div>'
+        + '<div style="display:flex;align-items:center;gap:8px;padding:8px;background:#fff;border-bottom:1px solid #e5e5e5;">'
+        + '<span data-eb2-back style="cursor:pointer;font-size:16px;color:#666;">&#8592;</span><span data-eb2-fwd style="cursor:pointer;font-size:16px;color:#666;">&#8594;</span><span data-eb2-refresh style="cursor:pointer;font-size:16px;color:#666;">&#8635;</span>'
+        + '<div style="flex:1;background:#f1f3f4;border-radius:999px;padding:8px 14px;display:flex;gap:8px;align-items:center;"><span>🔒</span><input id="eb2Addr" placeholder="Search or enter web address" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;"><span>☆</span><span style="background:#eee;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;">A</span><span>...</span><span style="background:#e8f0fe;border-radius:999px;padding:5px 10px;font-size:12px;">【entity-Copilot¦canonical_name=Copilot】</span></div></div>'
+        + '<div style="display:flex;gap:16px;padding:6px 12px;background:#fff;font-size:12px;color:#333;overflow:hidden;white-space:nowrap;border-bottom:1px solid #eee;"><span>How to run code...</span><span>WA</span><span>GH</span><span>Oblixel Academy</span><span>DeepSeek</span><span>BK</span><span style="margin-left:auto;color:#888;">Show all</span></div>'
+        + '<div id="eb2NTP" style="background:#cfd8dc;padding:18px;min-height:420px;">'
+        + '<div style="display:flex;justify-content:space-between;"><span></span><div style="display:flex;gap:12px;align-items:center;font-size:13px;"><span>Harare ☀ 27°C</span><span style="border:1px solid #999;border-radius:6px;padding:4px 10px;background:#fff;">Sign in</span><span>⚙ Page settings</span></div></div>'
+        + '<div style="max-width:520px;margin:14px auto;text-align:center;"><input id="eb2Search" placeholder="Search the web" style="width:100%;padding:14px 18px;border-radius:999px;border:0;font-size:15px;box-shadow:0 2px 12px rgba(0,0,0,.15);outline:none;"></div>'
+        + '<div style="display:flex;justify-content:center;gap:14px;margin:14px 0;flex-wrap:wrap;text-align:center;font-size:11px;">'
+        + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">W</div>WA</div>'
+        + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">O</div>Oblixel</div>'
+        + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">D</div>DeepSeek</div>'
+        + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">B</div>BK</div>'
+        + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">K</div>KY</div>'
+        + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">+</div>Add shortcut</div></div>'
+        + '<div style="background:#fff;border-radius:12px;padding:14px;max-width:820px;margin:auto;">'
+        + '<div style="display:flex;gap:12px;font-size:13px;border-bottom:1px solid #eee;padding-bottom:8px;"><b style="background:#e8f0fe;border-radius:999px;padding:4px 12px;">Discover</b><span>Sports</span><span>Play</span><span>Money</span><span>Weather</span><span>Watch</span><span style="margin-left:auto;color:#666;">Feed layout | Personalize</span></div>'
+        + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">'
+        + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:160px;"><img src="'+P1+'" style="width:100%;height:160px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">DM - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b></div></div>'
+        + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:160px;"><img src="'+P2+'" style="width:100%;height:160px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">GP - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with GoPro footage</b></div></div>'
+        + '</div>'
+        + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
+        + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
+        + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27°C</b><div style="font-size:26px;">27°C ☀</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28° 27° 25° 23° 22°</div></div></div>'
+        + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
+        + '</div>'
+        + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
+        + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P5+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div>'
+        + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P6+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">World News</b><p style="font-size:12px;">What is happening around the world today</p></div></div>'
+        + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P4+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27°C - perfect day to code outside</p></div></div>'
+        + '</div></div><div id="eb2Results" style="max-width:820px;margin:14px auto;"></div></div></div>';
+        var sInp = body.querySelector('#eb2Search');
+        var aInp = body.querySelector('#eb2Addr');
+        function doSearch(){
+          var q = (sInp.value || aInp.value || '').toLowerCase();
+          var res = body.querySelector('#eb2Results');
+          if(q.indexOf('vs code') !== -1 || q.indexOf('vscode') !== -1){
+            res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;"><div style="font-size:12px;color:#888;">About 12,400,000 results (0.42 seconds)</div><h3 style="color:#1a0dab;">Visual Studio Code - Code Editing. Redefined</h3><div style="font-size:13px;color:#006621;">https://code.visualstudio.com</div><p>Free code editor. Download for Windows.</p><div id="eb2OpenVSC" style="background:#007acc;color:#fff;border-radius:8px;padding:12px;text-align:center;cursor:pointer;font-weight:700;">Open code.visualstudio.com</div></div>';
+            res.querySelector('#eb2OpenVSC').onclick = function(){
+              res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:20px;text-align:center;"><h1>Visual Studio Code</h1><p>Code editing. Redefined. Free.</p><div id="eb2DL" style="background:#007acc;color:#fff;border-radius:8px;padding:14px;cursor:pointer;font-weight:700;">Download for Windows - Stable 1.95.0</div><div id="eb2Msg" style="margin-top:12px;"></div></div>';
+              res.querySelector('#eb2DL').onclick = function(){
+                var msg = res.querySelector('#eb2Msg'); var pr = 0;
+                msg.innerHTML = '<div style="background:#eee;border-radius:999px;height:10px;"><div id="eb2Bar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="eb2Txt">Downloading - 0%</div>';
+                var iv = setInterval(function(){
+                  pr += 18; var b = res.querySelector('#eb2Bar'); if(b) b.style.width = Math.min(100,pr) + '%';
+                  var t = res.querySelector('#eb2Txt'); if(t) t.textContent = 'Downloading - ' + Math.min(100,pr) + '%';
+                  if(pr >= 100){ clearInterval(iv); msg.innerHTML = '<div style="background:#e6f4ea;border-radius:8px;padding:12px;">Download complete! Setup file in Downloads.<br><button id="eb2Inst" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;">Install Now</button></div>'; res.querySelector('#eb2Inst').onclick = function(){ localStorage.setItem('adaVSC','1'); alert('Installed! VSC is now on your desktop - EMPTY. Open it, New File, type your first code.'); }; }
+                },240);
+              };
+            };
+          } else if(q !== ''){ res.innerHTML = '<div style="background:#fff;border-radius:12px;padding:16px;"><h3>Results for: ' + q + '</h3><p>Try: download VS Code</p></div>'; }
+        }
+        if(sInp) sInp.addEventListener('keydown', function(e){ if(e.key === 'Enter') doSearch(); });
+        if(aInp) aInp.addEventListener('keydown', function(e){ if(e.key === 'Enter') doSearch(); });
+        // Working buttons - scoped to this EB window only
+        body.addEventListener('click', function(e){
+          var t = e.target;
+          if(t.getAttribute && t.getAttribute('data-eb2-close')){ e.stopPropagation(); w.style.display = 'none'; }
+          if(t.getAttribute && t.getAttribute('data-eb2-min')){ e.stopPropagation(); var b2 = w.children[1]; if(b2) b2.style.display = (b2.style.display === 'none' ? '' : 'none'); }
+          if(t.getAttribute && t.getAttribute('data-eb2-max')){ e.stopPropagation(); var m = w.getAttribute('data-eb2-maxed') === '1'; w.setAttribute('data-eb2-maxed', m ? '0' : '1'); if(!m){ w.style.width = '100%'; w.style.height = '100%'; w.style.left = '0px'; w.style.top = '0px'; } else { w.style.width = ''; w.style.height = ''; w.style.left = ''; w.style.top = ''; } }
+          if(t.getAttribute && t.getAttribute('data-eb2-newtab')){ var nt = document.createElement('div'); nt.style.cssText = 'background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;'; nt.textContent = 'New tab'; t.parentElement.insertBefore(nt, t); }
+          if(t.getAttribute && t.getAttribute('data-eb2-tabx')){ if(t.parentElement) t.parentElement.style.display = 'none'; }
+          if(t.getAttribute && t.getAttribute('data-eb2-refresh')){ var ntp = body.querySelector('#eb2NTP'); if(ntp){ ntp.style.opacity = '0.3'; setTimeout(function(){ ntp.style.opacity = '1'; }, 300); } }
+        });
+      }
+    }, 600);
+  }, true);
+})();
