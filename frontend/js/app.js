@@ -4522,7 +4522,7 @@ async function renderCourseDashboard(courseId) {
                         'fa-lock text-gray-500';
 
 
-      const clickable = isUnlocked ? `onclick="window.renderModulePage('${courseId}', ${m.moduleId})"` : '';
+      const clickable = isUnlocked ? `onclick="window.openAdaBoard(${m.moduleId})"` : '';
       const cursor = isUnlocked ? 'cursor-pointer hover:scale-[1.02]' : 'cursor-not-allowed';
 
       return `
@@ -4599,7 +4599,7 @@ async function renderCourseDashboard(courseId) {
               ${progress.examUnlocked
                 ? `<button onclick="window.startExamCheck('${courseId}')" class="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-2xl font-bold glow"><i class="fa-solid fa-trophy mr-2"></i>Take Final Exam</button>`
                 : progress.nextModuleId
-                  ? `<button onclick="window.renderModulePage('${courseId}', ${progress.nextModuleId})" class="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-2xl font-bold glow"><i class="fa-solid fa-play mr-2"></i>Resume Module ${progress.nextModuleId}</button>`
+                  ? `<button onclick="window.openAdaBoard(${progress.nextModuleId})" class="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-2xl font-bold glow"><i class="fa-solid fa-play mr-2"></i>Resume Module ${progress.nextModuleId}</button>`
                   : '<p class="text-gray-400 text-sm">All modules complete!</p>'}
             </div>
           </div>
@@ -4664,7 +4664,7 @@ async function renderCourseDashboard(courseId) {
             <div class="glass rounded-2xl p-5 border-l-4 border-cyan-500/60">
               <p class="text-xs uppercase tracking-widest text-cyan-400 font-bold mb-1">Next Up</p>
               <h3 class="font-black text-base mb-1">${escapeHtml(progress.nextModuleName || '')}</h3>
-              <button onclick="window.renderModulePage('${courseId}', ${progress.nextModuleId})" class="mt-3 w-full py-2 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-xl font-bold text-sm">
+              <button onclick="window.openAdaBoard(${progress.nextModuleId})" class="mt-3 w-full py-2 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-xl font-bold text-sm">
                 <i class="fa-solid fa-play mr-1"></i>Continue
               </button>
             </div>` : ''}
