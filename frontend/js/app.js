@@ -14413,3 +14413,37 @@ Element.prototype.remove = function(){
   return _origRemove.call(this);
 };
 })();
+/* ADA-ALLOW-CLOSE - only Exit button can close Ada, div onclick cannot */
+(function(){
+if(window.__adaAllowClose) return; window.__adaAllowClose = true;
+window.__adaCanClose = false;
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(t && (t.id==='adaBoardExit' || (t.textContent||'').trim()==='Exit' || t.closest && t.closest('#adaBoardExit'))){
+    window.__adaCanClose = true;
+    setTimeout(function(){ window.__adaCanClose = false; }, 1000);
+  }
+  if(t && t.id==='adaBackHome'){
+    window.__adaCanClose = true;
+    setTimeout(function(){ window.__adaCanClose = false; }, 1000);
+  }
+}, true);
+var _origRemove2 = Element.prototype.remove;
+Element.prototype.remove = function(){
+  if(this && this.id==='adaBoardOverlay'){
+    if(!window.__adaCanClose){
+      console.log('[ADA] BLOCKED div onclick remove - only Exit can close');
+      return;
+    }
+  }
+  return _origRemove2.call(this);
+};
+var _origClose2 = window.closeAdaBoard;
+window.closeAdaBoard = function(){
+  if(!window.__adaCanClose){
+    console.log('[ADA] BLOCKED closeAdaBoard from div onclick');
+    return;
+  }
+  if(_origClose2) return _origClose2.apply(this, arguments);
+};
+})();
