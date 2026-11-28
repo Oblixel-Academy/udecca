@@ -14423,3 +14423,42 @@ setInterval(function(){
   for(var j=0;j<inside2.length;j++){ inside2[j].style.display=''; }
 }, 400);
 })();
+/* ADA-DEBUG-LOGS - log every open close remove */
+(function(){
+if(window.__adaDebugLogs) return; window.__adaDebugLogs = true;
+function log(){ try{ console.log.apply(console, ['[ADA-DEBUG]'].concat([].slice.call(arguments))); }catch(e){} }
+var _o = window.openAdaBoard;
+window.openAdaBoard = function(){
+  log('openAdaBoard CALLED args=', JSON.stringify([].slice.call(arguments)), 'overlay exists=', !!document.getElementById('adaBoardOverlay'), 'overlay display=', document.getElementById('adaBoardOverlay') ? document.getElementById('adaBoardOverlay').style.display : 'none', 'stack=', new Error().stack.split('\n').slice(1,5).join(' | '));
+  if(_o) return _o.apply(this, arguments);
+};
+var _c = window.closeAdaBoard;
+window.closeAdaBoard = function(){
+  log('closeAdaBoard CALLED stack=', new Error().stack.split('\n').slice(1,5).join(' | '));
+  if(_c) return _c.apply(this, arguments);
+};
+var _rem = Element.prototype.remove;
+Element.prototype.remove = function(){
+  if(this && this.id==='adaBoardOverlay'){
+    log('overlay .remove() CALLED stack=', new Error().stack.split('\n').slice(1,5).join(' | '));
+  }
+  return _rem.call(this);
+};
+document.addEventListener('click', function(e){
+  var t = e.target;
+  var txt = (t && t.textContent || '').trim().slice(0,80);
+  log('CLICK target=', t ? t.tagName + '#' + (t.id||'') + '.' + (t.className||'') : 'null', 'text=', txt);
+}, true);
+var _obs = new MutationObserver(function(muts){
+  muts.forEach(function(m){
+    if(m.target && m.target.id==='adaBoardOverlay'){
+      log('OVERLAY MUTATION type=', m.type, 'display=', m.target.style.display, 'removed=', !document.getElementById('adaBoardOverlay'));
+    }
+  });
+});
+setTimeout(function(){
+  var ov = document.getElementById('adaBoardOverlay');
+  if(ov) _obs.observe(ov, {attributes:true, childList:true});
+  log('DEBUG READY - click M1 now');
+}, 1000);
+})();
