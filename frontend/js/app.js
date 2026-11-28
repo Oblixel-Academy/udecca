@@ -14025,10 +14025,20 @@ function isPythonPage(){
 }
 var _origOpen = window.openAdaBoard;
 window.openAdaBoard = function(courseId, moduleId){
-  if(!isPythonCourse(courseId)){
-    return;
+  // Accept BOTH signatures: openAdaBoard(moduleId) OR openAdaBoard(courseId, moduleId)
+  var actualModuleId = moduleId;
+  if (typeof courseId === 'number') {
+    // Called as openAdaBoard(1)
+    actualModuleId = courseId;
+  } else if (typeof courseId === 'string' && courseId === 'pyt') {
+    // Called as openAdaBoard('pyt', moduleId)
+    actualModuleId = moduleId || 1;
+  } else if (typeof courseId === 'undefined') {
+    actualModuleId = 1;
   }
-  if(_origOpen) return _origOpen(courseId, moduleId);
+  
+  // Always delegate to the original (the one at line 12579)
+  if(_origOpen) return _origOpen(actualModuleId);
 };
 setInterval(function(){
   if(isPythonPage()) return;
