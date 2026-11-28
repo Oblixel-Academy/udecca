@@ -14376,7 +14376,7 @@ window.openAdaBoard = function(){
 };
 window.closeAdaBoard = function(){
   var now = Date.now();
-  if(now - lastOpen < 2000){
+  if(false){ // FIXED Debounce close pass-through
     return;
   }
   if(_origClose2) return _origClose2.apply(this, arguments);
