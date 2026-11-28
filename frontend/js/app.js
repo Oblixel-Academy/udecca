@@ -14150,3 +14150,79 @@ function build(mock){
 }
 setInterval(function(){ var m=findMock(); if(m) build(m); }, 600);
 })();
+/* ADA-UI-IMPROVE - arrow send, clear composer, better voice, visible resize - no board replace */
+(function(){
+if(window.__adaUiImprove) return; window.__adaUiImprove = true;
+var bestVoice = null;
+function pickVoice(){
+  try{
+    var vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    if(!vs.length) return;
+    var en = vs.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf('en')===0; });
+    if(!en.length) en = vs;
+    var pref = en.filter(function(v){ var n=(v.name||'').toLowerCase(); return n.indexOf('google')!==-1 || n.indexOf('natural')!==-1 || n.indexOf('neural')!==-1 || n.indexOf('zira')!==-1 || n.indexOf('david')!==-1 || n.indexOf('aria')!==-1; });
+    bestVoice = (pref.length?pref[0]:en[0]) || null;
+  }catch(e){}
+}
+if(window.speechSynthesis){ pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 500); setTimeout(pickVoice, 1500); }
+var _origSpeak = window.speechSynthesis ? null : null;
+setInterval(function(){
+  var ov = document.getElementById('adaBoardOverlay'); if(!ov || ov.style.display==='none') return;
+  var sendBtn = ov.querySelector('#adaAskBtn');
+  if(sendBtn && sendBtn.textContent.trim() !== '➤'){
+    sendBtn.textContent = '➤';
+    sendBtn.title = 'Send';
+    sendBtn.style.cssText = 'background:#0e639c;color:#fff;border:0;border-radius:50%;width:44px;height:44px;min-width:44px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+  }
+  var ask = ov.querySelector('#adaAsk');
+  if(ask && !ask.getAttribute('data-clear')){
+    ask.setAttribute('data-clear','1');
+    ask.style.cssText = 'flex:1;padding:12px 14px;background:#1a1a1a;border:1px solid #444;color:#fff;border-radius:999px;font-size:14px;outline:none;';
+    ask.placeholder = 'Ask Prof. Nova...';
+  }
+  if(sendBtn && !sendBtn.getAttribute('data-clear-hook')){
+    sendBtn.setAttribute('data-clear-hook','1');
+    sendBtn.addEventListener('click', function(){ setTimeout(function(){ var a=document.getElementById('adaAsk'); if(a){ a.value=''; a.focus(); } }, 250); });
+  }
+  if(ask && !ask.getAttribute('data-enter-clear')){
+    ask.setAttribute('data-enter-clear','1');
+    ask.addEventListener('keydown', function(e){ if(e.key==='Enter'){ setTimeout(function(){ var a=document.getElementById('adaAsk'); if(a){ a.value=''; a.focus(); } }, 250); } });
+  }
+  var mic = ov.querySelector('#adaMicBtn');
+  if(mic){
+    mic.textContent = '🎤';
+    mic.title = 'Tap to talk';
+    mic.style.cssText = 'width:44px;height:44px;min-width:44px;border-radius:50%;background:#e11d48;color:#fff;border:0;cursor:pointer;font-size:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;';
+  }
+  var speakBtn = ov.querySelector('#adaSpeakBtn');
+  if(speakBtn){ speakBtn.style.cssText = 'background:#0e639c;color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:12px;'; }
+  var boardText = ov.querySelector('#adaBoardText');
+  if(boardText){ boardText.style.cssText = 'background:#000;color:#fff;flex:1;min-height:150px;border:1px solid #333;border-radius:12px;padding:14px;margin-top:10px;font-family:Consolas,monospace;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow:auto;'; }
+  var teach = ov.querySelector('#adaTeachBtn'); if(teach){ teach.style.cssText='background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:9px 14px;cursor:pointer;font-size:13px;'; }
+  var nxt = ov.querySelector('#adaNextBtn'); if(nxt){ nxt.style.cssText='background:#0e639c;color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;font-size:13px;'; }
+  var status = ov.querySelector('#adaStatus'); if(status){ status.style.cssText='color:#888;font-size:11px;margin-top:6px;'; }
+  var resizer = ov.querySelector('#adaResizerX');
+  if(resizer && !resizer.getAttribute('data-improved')){
+    resizer.setAttribute('data-improved','1');
+    resizer.style.cssText = 'position:absolute;top:0;right:-10px;width:20px;height:100%;cursor:ew-resize;z-index:20;display:flex;align-items:center;justify-content:center;';
+    var grip = resizer.querySelector('div'); if(grip){ grip.style.cssText = 'width:14px;height:90px;background:#0e639c;border:1px solid #0e639c;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;box-shadow:0 0 12px rgba(14,99,156,0.7);'; grip.textContent='↔'; }
+    resizer.title = 'Drag ↔ to resize Board / PC';
+  }
+  var board = null;
+  var all = ov.querySelectorAll('div'); for(var i=0;i<all.length;i++){ if(all[i].id==='adaResizerX'){ board = all[i].parentElement; break; } }
+  if(board && !ov.querySelector('#adaResizeBtns')){
+    var wrap = document.createElement('div');
+    wrap.id = 'adaResizeBtns';
+    wrap.style.cssText = 'display:flex;gap:6px;margin-top:6px;align-items:center;';
+    wrap.innerHTML = '<span style="color:#888;font-size:11px;">Resize:</span><button id="adaBoardMinus" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">◀ Smaller</button><button id="adaBoardPlus" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">Bigger ▶</button><button id="adaBoardReset" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">Reset</button>';
+    var teachRow = ov.querySelector('#adaTeachBtn'); if(teachRow && teachRow.parentElement) teachRow.parentElement.appendChild(wrap);
+    wrap.querySelector('#adaBoardMinus').onclick = function(){ var b = board; if(!b) return; var w = b.offsetWidth - 60; if(w<160) w=160; b.style.flex='0 0 '+w+'px'; b.style.width=w+'px'; };
+    wrap.querySelector('#adaBoardPlus').onclick = function(){ var b = board; if(!b) return; var w = b.offsetWidth + 60; if(w>700) w=700; b.style.flex='0 0 '+w+'px'; b.style.width=w+'px'; };
+    wrap.querySelector('#adaBoardReset').onclick = function(){ var b = board; if(!b) return; b.style.flex='0 0 420px'; b.style.width='420px'; };
+  }
+}, 500);
+var _speak = window.speechSynthesis;
+if(_speak){
+  var _orig = _speak.speak.bind(_speak);
+}
+})();
