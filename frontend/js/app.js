@@ -14380,3 +14380,36 @@ setInterval(function(){
   }
 }, 500);
 })();
+/* ADA-WHO-CLOSES - log who closes Ada, block fast close for 5 sec to see */
+(function(){
+if(window.__adaWhoCloses) return; window.__adaWhoCloses = true;
+var _origClose = window.closeAdaBoard;
+var lastOpenAt = 0;
+var _origOpen = window.openAdaBoard;
+window.openAdaBoard = function(){
+  lastOpenAt = Date.now();
+  console.log('[ADA] OPEN called at', lastOpenAt);
+  if(_origOpen) return _origOpen.apply(this, arguments);
+};
+window.closeAdaBoard = function(){
+  console.log('[ADA] CLOSE called - time since open:', Date.now()-lastOpenAt, 'ms');
+  console.log('[ADA] CLOSE stack:', new Error().stack);
+  if(Date.now()-lastOpenAt < 5000){
+    console.log('[ADA] BLOCKED fast close - staying open to show you');
+    return;
+  }
+  if(_origClose) return _origClose.apply(this, arguments);
+};
+var _origRemove = Element.prototype.remove;
+Element.prototype.remove = function(){
+  if(this && this.id==='adaBoardOverlay'){
+    console.log('[ADA] OVERLAY .remove() called - time since open:', Date.now()-lastOpenAt);
+    console.log('[ADA] REMOVE stack:', new Error().stack);
+    if(Date.now()-lastOpenAt < 5000){
+      console.log('[ADA] BLOCKED .remove() - staying open');
+      return;
+    }
+  }
+  return _origRemove.call(this);
+};
+})();
