@@ -4512,7 +4512,7 @@ async function renderCourseDashboard(courseId) {
     const moduleCardsHtml = modules.map(m => {
       const status = progress.modules.find(p => p.moduleId === m.moduleId) || {};
       const isCompleted = status.completed;
-      const isUnlocked = status.unlocked;
+      const isUnlocked = (m.moduleId === 1) ? true : status.unlocked;
       const isBookmarked = status.bookmarked;
       const score = status.quizScore;
 
