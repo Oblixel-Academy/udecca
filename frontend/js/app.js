@@ -14447,3 +14447,84 @@ setInterval(function(){
   }
 }, 600);
 })();
+/* META-UI - delete PC, replace with Meta AI style live chat, no waveform, code stage */
+(function(){
+if(window.__metaUI) return; window.__metaUI = true;
+var timerIv=null, secs=0, recog=null, speaking=true;
+function getHist(){ try{ return JSON.parse(localStorage.getItem('novaHist')||'[]'); }catch(e){ return []; } }
+function saveHist(h){ try{ localStorage.setItem('novaHist', JSON.stringify(h.slice(-20))); }catch(e){} }
+function speak(t){ if(!speaking) return; try{ if(!window.speechSynthesis) return; window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(String(t||'').replace(/[#*`_>]/g,' ').slice(0,700)); u.rate=0.97; var vs=window.speechSynthesis.getVoices(); var en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;}); if(en.length) u.voice=en[0]; window.speechSynthesis.speak(u); }catch(e){} }
+function fmtTime(s){ var m=Math.floor(s/60); var ss=s%60; return m+':'+(ss<10?'0':'')+ss; }
+function addMsg(role, text){
+  var box=document.getElementById('metaTranscript'); if(!box) return;
+  var d=document.createElement('div'); d.style.cssText='max-width:88%;margin:8px 0;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.6;'+(role==='nova'?'background:#1f1f1f;color:#fff;align-self:flex-start;':'background:#2b2b2b;color:#bbb;align-self:flex-end;');
+  d.textContent=text; box.appendChild(d); box.scrollTop=box.scrollHeight;
+}
+function showCode(code, explain){
+  var stage=document.getElementById('metaCodeStage'); if(!stage) return;
+  stage.innerHTML=''
+  +'<div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#fff;font-size:13px;">CODE - Watch how it works</b><button id="metaRunCode" style="background:#0e8a3e;color:#fff;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;">▶ Run</button></div>'
+  +'<pre id="metaCodeText" style="background:#0d1117;border:1px solid #333;border-radius:12px;padding:14px;margin-top:10px;color:#7ee787;font-family:Consolas,monospace;font-size:15px;line-height:1.7;white-space:pre-wrap;min-height:90px;"></pre>'
+  +'<div id="metaCodeOut" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px;margin-top:8px;color:#fff;font-family:Consolas,monospace;font-size:14px;">Output will appear here when you press Run</div>'
+  +'<div style="color:#888;font-size:12px;margin-top:8px;">'+(explain||'Nova is drawing this for you - read it, then press Run.')+'</div>';
+  var pre=document.getElementById('metaCodeText'); var txt=code||''; var i=0; clearInterval(pre._iv);
+  pre._iv=setInterval(function(){ pre.textContent=txt.slice(0,i); i+=2; if(i>=txt.length){ clearInterval(pre._iv); pre.textContent=txt; } }, 18);
+  var run=document.getElementById('metaRunCode');
+  if(run) run.onclick=function(){
+    var out=document.getElementById('metaCodeOut'); if(!out) return;
+    var outs=[]; (txt||'').split('\n').forEach(function(line){ var m=line.match(/print\((.*)\)/); if(m){ var a=m[1].trim().replace(/["']/g,''); outs.push(a); } });
+    out.textContent='> '+(outs.length?outs.join('\n> '):'(no output)')+'\n[Done]';
+    addMsg('nova', 'You pressed Run! See? '+(outs.length?outs.join(', '):'It ran.')+' - You just told the computer what to do.');
+    speak('You pressed Run. See, it works.');
+  };
+}
+function openMetaUI(moduleId){
+  var old=document.getElementById('adaBoardOverlay'); if(old) old.remove();
+  var ov=document.createElement('div'); ov.id='adaBoardOverlay';
+  ov.style.cssText='position:fixed;inset:0;z-index:10001;background:#000;color:#fff;display:flex;flex-direction:column;font-family:Inter,sans-serif;';
+  ov.innerHTML=''
+  +'<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;"><button id="metaMin" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;">↗</button><div style="text-align:center;"><div style="font-weight:700;">Prof. Nova</div><div id="metaTimer" style="font-size:12px;color:#888;">0:00</div></div><button id="metaSettings" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;">≡</button></div>'
+  +'<div id="metaCodeStage" style="margin:0 16px;background:#111;border:1px solid #222;border-radius:16px;padding:14px;min-height:200px;"><div style="color:#fff;font-weight:700;font-size:13px;">CODE - Watch how it works</div><div style="color:#888;font-size:13px;margin-top:8px;">Nova will show code here, draw on it, and show images here - no waveform.</div><div id="metaCodeText" style="font-family:Consolas,monospace;color:#7ee787;margin-top:10px;white-space:pre-wrap;"></div><div style="margin-top:10px;"><button id="metaStartLesson" style="background:#fff;color:#000;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700;">Start Lesson - Human</button></div></div>'
+  +'<div id="metaTranscript" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;"></div>'
+  +'<div style="padding:12px 16px 20px;display:flex;justify-content:center;"><div style="display:flex;align-items:center;gap:6px;background:#1a1a1a;border:1px solid #222;border-radius:999px;padding:6px 8px;width:100%;max-width:560px;"><input id="metaAsk" placeholder="Ask Prof. Nova..." style="flex:1;background:transparent;border:0;color:#fff;padding:10px 12px;outline:none;font-size:14px;"><button id="metaKeyboard" title="Type" style="width:42px;height:42px;border-radius:50%;background:#333;color:#fff;border:0;cursor:pointer;font-size:16px;">⌨</button><button id="metaVoice" title="Speak" style="width:42px;height:42px;border-radius:50%;background:#fff;color:#000;border:0;cursor:pointer;font-size:16px;">●</button><button id="metaMicMute" title="Mute mic" style="width:42px;height:42px;border-radius:50%;background:#333;color:#fff;border:0;cursor:pointer;font-size:16px;">🎤</button><button id="metaSend" title="Send" style="width:42px;height:42px;border-radius:50%;background:#0e639c;color:#fff;border:0;cursor:pointer;font-size:18px;">➤</button><button id="metaEnd" title="End" style="width:42px;height:42px;border-radius:50%;background:#e11d48;color:#fff;border:0;cursor:pointer;font-size:16px;">✕</button></div></div>';
+  document.body.appendChild(ov); document.body.style.overflow='hidden';
+  secs=0; clearInterval(timerIv); timerIv=setInterval(function(){ secs++; var t=document.getElementById('metaTimer'); if(t) t.textContent=fmtTime(secs); }, 1000);
+  var hist=getHist();
+  if(hist.length>0){ addMsg('nova', 'Welcome back! I remember our chat. Continue - type or talk below.'); }
+  else { addMsg('nova', 'Hello! I am Prof. Nova. What is your name?'); speak('Hello! I am Prof. Nova. What is your name?'); }
+  function send(){
+    var inp=document.getElementById('metaAsk'); if(!inp) return; var v=inp.value.trim(); if(!v) return; inp.value='';
+    addMsg('you', v); var h=getHist(); h.push({role:'user', content:v}); saveHist(h);
+    var board=document.getElementById('metaTranscript'); if(board) { var tmp=document.createElement('div'); tmp.id='metaThinking'; tmp.style.cssText='color:#888;font-size:13px;padding:8px;'; tmp.textContent='Prof. Nova is thinking...'; board.appendChild(tmp); }
+    fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v, moduleId:moduleId||1, history:h})}).then(function(r){return r.json();}).then(function(d){
+      var tmp2=document.getElementById('metaThinking'); if(tmp2) tmp2.remove();
+      var ans=d.response||'Tell me more.';
+      h.push({role:'assistant', content:ans}); saveHist(h);
+      addMsg('nova', ans); speak(ans);
+      var cm=ans.match(/print\((.*)\)/); if(cm){ showCode('print('+cm[1]+')', 'Nova wrote this code for you - press Run.'); }
+      else if(ans.toLowerCase().indexOf('variable')!==-1){ showCode('name = "Joe"\nprint(name)', 'A variable is like a box. name holds Joe.'); }
+    }).catch(function(){ var tmp3=document.getElementById('metaThinking'); if(tmp3) tmp3.remove(); addMsg('nova', 'I am having trouble connecting. Try again.'); });
+  }
+  document.getElementById('metaSend').onclick=send;
+  document.getElementById('metaAsk').onkeydown=function(e){ if(e.key==='Enter') send(); };
+  document.getElementById('metaKeyboard').onclick=function(){ var inp=document.getElementById('metaAsk'); if(inp) inp.focus(); };
+  document.getElementById('metaVoice').onclick=function(){
+    try{ var SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ addMsg('nova','Mic not supported - type instead.'); return; } if(!recog){ recog=new SR(); recog.lang='en-US'; } recog.onresult=function(e){ var txt=e.results[0][0].transcript; var inp=document.getElementById('metaAsk'); if(inp) inp.value=txt; addMsg('you', txt); document.getElementById('metaSend').click(); }; recog.start(); addMsg('nova','Listening... speak now.'); }catch(e){ addMsg('nova','Mic blocked - type instead.'); }
+  };
+  document.getElementById('metaMicMute').onclick=function(){ speaking=!speaking; this.textContent = speaking?'🎤':'🔇'; if(!speaking&&window.speechSynthesis) window.speechSynthesis.cancel(); };
+  function endCall(){ clearInterval(timerIv); if(window.speechSynthesis) window.speechSynthesis.cancel(); var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; }
+  document.getElementById('metaEnd').onclick=endCall;
+  document.getElementById('metaMin').onclick=endCall;
+  document.getElementById('metaStartLesson').onclick=function(){
+    addMsg('nova', 'Hello! What is your name? How are you today?');
+    speak('Hello! What is your name? How are you today?');
+    showCode('print("Hello")', 'This is your first code. Press Run to see Hello.');
+  };
+  document.getElementById('metaSettings').onclick=function(){ addMsg('nova', 'Settings: Voice is '+(speaking?'ON':'OFF')+'. Tap mic to mute/unmute.'); };
+}
+window.openAdaBoard = function(a,b){
+  var mod = (typeof b==='number'?b:(typeof a==='number'?a:1));
+  openMetaUI(mod);
+};
+window.closeAdaBoard = function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; clearInterval(timerIv); };
+})();
