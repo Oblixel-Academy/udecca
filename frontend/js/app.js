@@ -14007,12 +14007,12 @@ function isPythonCourse(id){
   if(s.indexOf('python')!==-1) return true;
   if(s==='py') return true;
   var page = (document.body.innerText||'').toLowerCase();
-  if(page.indexOf('python programming')!==-1) return true;
+  if(page.indexOf('python')!==-1) return true;
   return false;
 }
 function isPythonPage(){
   var page = (document.body.innerText||'').toLowerCase();
-  if(page.indexOf('python programming')!==-1) return true;
+  if(page.indexOf('python')!==-1) return true;
   if(page.indexOf('prof. ada')!==-1 && page.indexOf('python')!==-1) return true;
   return false;
 }
