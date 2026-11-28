@@ -14528,3 +14528,53 @@ window.openAdaBoard = function(a,b){
 };
 window.closeAdaBoard = function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; clearInterval(timerIv); };
 })();
+/* META-BOARD-ONLY - student msg NOT on board, teacher only, mobile buttons visible */
+(function(){
+if(window.__metaBoardOnly) return; window.__metaBoardOnly = true;
+setInterval(function(){
+  var ov=document.getElementById('adaBoardOverlay'); if(!ov) return;
+  // 1 BOARD = TEACHER ONLY: hide student messages (grey / align-self:flex-end)
+  var trans=document.getElementById('metaTranscript');
+  if(trans){
+    // Hide transcript completely - board is teacher only, transcript was chat-to-chat
+    trans.style.display='none';
+    // Teacher board = Code Stage + Teacher text area
+    var stage=document.getElementById('metaCodeStage');
+    if(stage && !document.getElementById('metaTeacherText')){
+      var tt=document.createElement('div'); tt.id='metaTeacherText';
+      tt.style.cssText='margin:12px 16px 0;background:#111;border:1px solid #222;border-radius:16px;padding:14px;min-height:110px;color:#fff;font-size:15px;line-height:1.7;white-space:pre-wrap;';
+      tt.textContent='Prof. Nova will write here.';
+      stage.after(tt);
+    }
+    var teacher=document.getElementById('metaTeacherText');
+    if(teacher){
+      // Move last Nova message into teacher board, hide student messages
+      var msgs=trans.querySelectorAll('div');
+      for(var i=0;i<msgs.length;i++){
+        var m=msgs[i];
+        if(m.style && m.style.alignSelf==='flex-end'){ m.style.display='none'; }
+        if(m.style && m.style.alignSelf==='flex-start' && m.textContent && m.textContent!=='Prof. Nova is thinking...'){
+          if(teacher.textContent!==m.textContent) teacher.textContent=m.textContent;
+        }
+      }
+    }
+  }
+  // 2 MOBILE: bottom pill wraps, buttons smaller, all visible
+  var pill=ov.querySelector('div[style*="max-width:560px"]');
+  if(pill){
+    pill.style.cssText='display:flex;align-items:center;gap:4px;background:#1a1a1a;border:1px solid #222;border-radius:999px;padding:6px 6px;width:100%;max-width:560px;flex-wrap:nowrap;box-sizing:border-box;';
+  }
+  var inp=document.getElementById('metaAsk');
+  if(inp){ inp.style.cssText='flex:1;min-width:0;background:transparent;border:0;color:#fff;padding:10px 8px;outline:none;font-size:14px;'; }
+  ['metaKeyboard','metaVoice','metaMicMute','metaSend','metaEnd'].forEach(function(id){
+    var b=document.getElementById(id); if(b){
+      b.style.width='38px'; b.style.height='38px'; b.style.minWidth='38px'; b.style.fontSize='15px'; b.style.flexShrink='0';
+    }
+  });
+  // Code stage mobile
+  var stage2=document.getElementById('metaCodeStage');
+  if(stage2){ stage2.style.margin='0 12px'; stage2.style.padding='12px'; stage2.style.minHeight='160px'; }
+  // Top bar mobile
+  var top=ov.firstElementChild; if(top){ top.style.padding='10px 12px'; }
+}, 500);
+})();
