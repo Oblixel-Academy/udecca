@@ -14479,3 +14479,93 @@ setInterval(function(){
   }
 }, 600);
 })();
+/* NOVA-MEMORY-FIX - single handler, localStorage memory, no stuck loop */
+(function(){
+if(window.__novaMemory) return; window.__novaMemory = true;
+function get(k, d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+function set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function speak(t){ try{ if(!window.speechSynthesis) return; window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(String(t||'').replace(/[#*`_>]/g,' ').slice(0,600)); u.rate=0.95; var vs=window.speechSynthesis.getVoices(); var en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;}); if(en.length) u.voice=en[0]; window.speechSynthesis.speak(u); }catch(e){} }
+function fill(t){ var n=get('novaName',''); var d=get('novaDream',''); return String(t||'').replaceAll('{NAME}', n||'friend').replaceAll('{DREAM}', d||'dream'); }
+var STEPS = [
+  "Hello! I am Prof. Nova. What is your name?",
+  "Hello {NAME}, how are you today?",
+  "Nice to meet you, {NAME}. Today you will learn about Python.\n\nFirst of all, what do you understand by a programming language?",
+  "Good answer! Story:\nComputers only understood 0 and 1.\nHumans made Python as translator.\nYou write print(\"Hello\"), computer understands.\n\nDoes that make sense? Type yes / no / explain again.",
+  "Perfect! Why do we need coding?\nWhatsApp, games, ATM - someone coded them.\nIf you learn, you can make your own.\n\nWhat would YOU like to make one day? A game? An app? A robot?",
+  "I love that, {NAME}! You want to make a {DREAM}. This print() is step 1.\n\nLook to your right - do you see the blue VS Code icon?\nDouble-click it. Tell me when you see it open.",
+  "Great! VS Code is your notebook + pen for coding.\nClick the white space in the middle - that is where you type.\n\nWrite this exactly:\nprint(\"Hello\")\n\nTell me when you typed it.",
+  "Now press the green Run button on top.\nTell me what you see below.",
+  "YES! {NAME}, you just told the computer what to do!\nYou are now a coder! You wanted to make a {DREAM} - this is how it starts.\n\nType: yes, next to continue to M2."
+];
+function showStep(){
+  var idx=Number(get('novaStep','0'))||0; if(idx<0) idx=0; if(idx>=STEPS.length) idx=STEPS.length-1;
+  var board=document.querySelector('#adaBoardText'); if(!board) return;
+  board.textContent=fill(STEPS[idx]); speak(fill(STEPS[idx]));
+  var st=document.getElementById('adaStatus'); if(st) st.textContent='Step '+(idx+1)+' of '+STEPS.length+' - I remember you, '+(get('novaName','')||'friend');
+}
+function next(){ var idx=Number(get('novaStep','0'))||0; idx++; if(idx>=STEPS.length) idx=STEPS.length-1; set('novaStep', String(idx)); showStep(); }
+function handle(ans){
+  var a=(ans||'').toLowerCase().trim(); var idx=Number(get('novaStep','0'))||0;
+  if(idx===0 && ans.trim()){ var nm=ans.trim().split(' ')[0]; nm=nm.charAt(0).toUpperCase()+nm.slice(1); set('novaName', nm); set('novaStep','1'); showStep(); return; }
+  if(idx===1){
+    if(a.indexOf('tired')!==-1||a.indexOf('confused')!==-1||a.indexOf('bad')!==-1){ var b=document.querySelector('#adaBoardText'); if(b) b.textContent="No stress, "+get('novaName','friend')+". We go slow today.\n\n"+fill(STEPS[2]); set('novaStep','2'); speak("No stress, we go slow"); return; }
+    set('novaStep','2'); showStep(); return;
+  }
+  if(idx===2){
+    if(a.indexOf('dont know')!==-1||a==='i dont know'||a.indexOf('no idea')!==-1){ var b2=document.querySelector('#adaBoardText'); if(b2) b2.textContent="Perfect, "+get('novaName','friend')+", that is where we start. No one is born knowing this.\n\n"+fill(STEPS[3]); set('novaStep','3'); speak("Perfect, that is where we start"); return; }
+    var b3=document.querySelector('#adaBoardText'); if(b3) b3.textContent="Exactly, "+get('novaName','friend')+"! You already got it.\n\n"+fill(STEPS[3]); set('novaStep','3'); speak("Exactly, you already got it"); return;
+  }
+  if(idx===3){
+    if(a==='no'||a.indexOf('explain again')!==-1){ var b4=document.querySelector('#adaBoardText'); if(b4) b4.textContent="No problem, simpler:\nShona to English translator.\nYou speak Shona, computer speaks 0 and 1.\nPython is translator in middle.\n\nDoes it make sense now? Type yes / no."; speak("Let me say it simpler, Shona to English translator"); return; }
+    set('novaStep','4'); showStep(); return;
+  }
+  if(idx===4){ set('novaDream', ans.trim()||'dream'); set('novaStep','5'); showStep(); return; }
+  if(idx===5){ set('novaStep','6'); showStep(); return; }
+  if(idx===6){ set('novaStep','7'); showStep(); return; }
+  if(idx===7){
+    if(a.indexOf('error')!==-1){ var b7=document.querySelector('#adaBoardText'); if(b7) b7.textContent="Dont worry, even pros get errors. What does the red text say? Type it here."; speak("Dont worry, even pros get errors"); return; }
+    set('novaStep','8'); showStep(); return;
+  }
+  if(idx===8){
+    if(a.indexOf('next')!==-1||a==='yes'){ set('novaStep','0'); var b9=document.querySelector('#adaBoardText'); if(b9) b9.textContent="Amazing, "+get('novaName','friend')+"! You finished M1. Type: teach me M2 to continue."; return; }
+    return;
+  }
+  next();
+}
+setInterval(function(){
+  var ov=document.getElementById('adaBoardOverlay'); if(!ov || ov.style.display==='none') return;
+  var teach=ov.querySelector('#adaTeachBtn');
+  if(teach && !teach.getAttribute('data-mem')){
+    teach.setAttribute('data-mem','1'); teach.textContent='Start Lesson - Human';
+    teach.onclick=function(){ var idx=Number(get('novaStep','0'))||0; if(!get('novaName','')){ set('novaStep','0'); } showStep(); };
+  }
+  var resetBtn=document.getElementById('adaNovaReset');
+  if(!resetBtn && teach && teach.parentElement){
+    var rb=document.createElement('button'); rb.id='adaNovaReset'; rb.textContent='Restart Lesson';
+    rb.style.cssText='background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:9px 12px;cursor:pointer;font-size:13px;';
+    rb.onclick=function(){ localStorage.removeItem('novaStep'); localStorage.removeItem('novaName'); localStorage.removeItem('novaDream'); set('novaStep','0'); showStep(); };
+    teach.parentElement.appendChild(rb);
+  }
+  var send=ov.querySelector('#adaAskBtn');
+  if(send && !send.getAttribute('data-mem-single')){
+    send.setAttribute('data-mem-single','1');
+    var clone=send.cloneNode(true); clone.setAttribute('data-mem-single','1'); send.parentNode.replaceChild(clone, send);
+    clone.addEventListener('click', function(){
+      var inp=ov.querySelector('#adaAsk'); if(!inp) return; var v=inp.value; if(!v.trim()) return; inp.value='';
+      var idx=Number(get('novaStep','0'))||0;
+      if(idx < STEPS.length){ handle(v); }
+      else { fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v,moduleId:1})}).then(function(r){return r.json();}).then(function(d){ var b=document.querySelector('#adaBoardText'); if(b) b.textContent=d.response||'Try again.'; }).catch(function(){}); }
+    });
+    var inp2=ov.querySelector('#adaAsk');
+    if(inp2 && !inp2.getAttribute('data-mem-enter')){
+      inp2.setAttribute('data-mem-enter','1');
+      inp2.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); clone.click(); } });
+    }
+  }
+  var board=document.querySelector('#adaBoardText');
+  if(board && !board.getAttribute('data-mem-start')){
+    board.setAttribute('data-mem-start','1');
+    var nm=get('novaName',''); if(nm){ board.textContent="Welcome back, "+nm+"! I remember you. You want to make a "+(get('novaDream','')||'dream')+".\n\nTap Start Lesson - Human to continue where we left off."; } else { board.textContent="Hello! I am Prof. Nova. What is your name?\n\nTap Start Lesson - Human to begin."; }
+  }
+}, 600);
+})();
