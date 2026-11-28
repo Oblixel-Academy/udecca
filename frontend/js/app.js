@@ -14447,3 +14447,27 @@ window.closeAdaBoard = function(){
   if(_origClose2) return _origClose2.apply(this, arguments);
 };
 })();
+/* ADA-NO-LEAK - teacher only inside Ada overlay, never on dashboard */
+(function(){
+if(window.__adaNoLeak) return; window.__adaNoLeak = true;
+setInterval(function(){
+  var overlay = document.getElementById('adaBoardOverlay');
+  var overlayOpen = overlay && overlay.style.display!=='none' && overlay.offsetParent!==null;
+  if(!overlayOpen){
+    var leaked = document.querySelectorAll('#aiTeacherUI, [data-ai-live]');
+    for(var i=0;i<leaked.length;i++){
+      var el = leaked[i];
+      var inside = overlay && overlay.contains(el);
+      if(!inside){
+        el.style.display='none';
+        if(el.id==='aiTeacherUI') el.remove();
+      }
+    }
+    var bar = document.getElementById('vsTaskbar');
+    if(bar) bar.style.display='none';
+    return;
+  }
+  var inside2 = overlay.querySelectorAll('#aiTeacherUI, [data-ai-live]');
+  for(var j=0;j<inside2.length;j++){ inside2[j].style.display=''; }
+}, 400);
+})();
