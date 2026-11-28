@@ -12847,7 +12847,7 @@ document.addEventListener('click', function(e){
 })();/* ===== PROF ADA - REAL PC v2 - COOKED ===== */
 (function(){
   function newOpenAda(){
-    var old=document.getElementById('adaBoardOverlay'); if(old) old.remove();
+    var old=document.getElementById('adaBoardOverlay'); if(old){ if(old.style.display==='flex' || old.style.display==='block'){ return; } old.remove(); }
     var div=document.createElement('div'); div.id='adaBoardOverlay';
     div.style.cssText='position:fixed;inset:0;z-index:10001;background:#000;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;width:100vw;height:100vh;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#fff;';
     var VS='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg';
