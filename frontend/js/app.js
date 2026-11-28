@@ -12926,7 +12926,14 @@ document.addEventListener('click', function(e){
     document.addEventListener('mouseup',function(){ drag=false; document.body.style.userSelect=''; });
     handle.addEventListener('dblclick',function(){ var w=board.offsetWidth<220?420:160; board.style.flex='0 0 '+w+'px'; board.style.width=w+'px'; });
     function toast(m){ var t=document.getElementById('adaToast'); t.innerHTML=m; t.style.display='block'; setTimeout(function(){ t.style.display='none'; },4200); }
-    function clock(){ var d=new Date(); var h=d.getHours(); var mm=('0'+d.getMinutes()).slice(-2); var ap=h>=12?'PM':'AM'; h=h%12||12; document.getElementById('adaClock').innerHTML=h+':'+mm+' '+ap+'<br><span style="font-size:10px;color:#aaa;">'+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</span>'; } clock(); setInterval(clock,30000);
+        function clock(){ 
+      var el = document.getElementById('adaClock'); 
+      if (!el) return; // Stop if clock element is gone
+      var d=new Date(); var h=d.getHours(); var mm=('0'+d.getMinutes()).slice(-2); var ap=h>=12?'PM':'AM'; h=h%12||12; 
+      el.innerHTML=h+':'+mm+' '+ap+'<br><span style="font-size:10px;color:#aaa;">'+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</span>'; 
+    } 
+    clock(); 
+    setInterval(clock,30000);
     // DATA - SEEDED FILES
     var FS={
       'Desktop':['Welcome.txt','Oblixel-Academy.lnk'],
@@ -14380,73 +14387,8 @@ setInterval(function(){
   }
 }, 500);
 })();
-/* ADA-WHO-CLOSES - log who closes Ada, block fast close for 5 sec to see */
-(function(){
-if(window.__adaWhoCloses) return; window.__adaWhoCloses = true;
-var _origClose = window.closeAdaBoard;
-var lastOpenAt = 0;
-var _origOpen = window.openAdaBoard;
-window.openAdaBoard = function(){
-  lastOpenAt = Date.now();
-  console.log('[ADA] OPEN called at', lastOpenAt);
-  if(_origOpen) return _origOpen.apply(this, arguments);
-};
-window.closeAdaBoard = function(){
-  console.log('[ADA] CLOSE called - time since open:', Date.now()-lastOpenAt, 'ms');
-  console.log('[ADA] CLOSE stack:', new Error().stack);
-  if(Date.now()-lastOpenAt < 5000){
-    console.log('[ADA] BLOCKED fast close - staying open to show you');
-    return;
-  }
-  if(_origClose) return _origClose.apply(this, arguments);
-};
-var _origRemove = Element.prototype.remove;
-Element.prototype.remove = function(){
-  if(this && this.id==='adaBoardOverlay'){
-    console.log('[ADA] OVERLAY .remove() called - time since open:', Date.now()-lastOpenAt);
-    console.log('[ADA] REMOVE stack:', new Error().stack);
-    if(Date.now()-lastOpenAt < 5000){
-      console.log('[ADA] BLOCKED .remove() - staying open');
-      return;
-    }
-  }
-  return _origRemove.call(this);
-};
-})();
-/* ADA-ALLOW-CLOSE - only Exit button can close Ada, div onclick cannot */
-(function(){
-if(window.__adaAllowClose) return; window.__adaAllowClose = true;
-window.__adaCanClose = false;
-document.addEventListener('click', function(e){
-  var t = e.target;
-  if(t && (t.id==='adaBoardExit' || (t.textContent||'').trim()==='Exit' || t.closest && t.closest('#adaBoardExit'))){
-    window.__adaCanClose = true;
-    setTimeout(function(){ window.__adaCanClose = false; }, 1000);
-  }
-  if(t && t.id==='adaBackHome'){
-    window.__adaCanClose = true;
-    setTimeout(function(){ window.__adaCanClose = false; }, 1000);
-  }
-}, true);
-var _origRemove2 = Element.prototype.remove;
-Element.prototype.remove = function(){
-  if(this && this.id==='adaBoardOverlay'){
-    if(!window.__adaCanClose){
-      console.log('[ADA] BLOCKED div onclick remove - only Exit can close');
-      return;
-    }
-  }
-  return _origRemove2.call(this);
-};
-var _origClose2 = window.closeAdaBoard;
-window.closeAdaBoard = function(){
-  if(!window.__adaCanClose){
-    console.log('[ADA] BLOCKED closeAdaBoard from div onclick');
-    return;
-  }
-  if(_origClose2) return _origClose2.apply(this, arguments);
-};
-})();
+
+
 /* ADA-NO-LEAK - teacher only inside Ada overlay, never on dashboard */
 (function(){
 if(window.__adaNoLeak) return; window.__adaNoLeak = true;
