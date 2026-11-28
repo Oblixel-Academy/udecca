@@ -14285,3 +14285,111 @@ document.addEventListener('mousemove', function(e){
 });
 document.addEventListener('mouseup', function(){ if(dragging){ dragging=false; document.body.style.userSelect=''; document.body.style.cursor=''; } });
 })();
+/* VSCODE-WORK - make menu + editor + run + terminal actually work, lightweight */
+(function(){
+if(window.__vsWork) return; window.__vsWork = true;
+function toast2(m){ try{ if(window.toast) window.toast(m); else console.log(m); }catch(e){} }
+function parseAndRun(code, term){
+  var vars={}; var outs=[]; var err=null;
+  var lines=(code||'').split('\n');
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i]; var t=line.trim(); if(!t || t.indexOf('#')===0) continue;
+    var am=t.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
+    if(am){
+      var v=am[2].trim();
+      if(v.charAt(0)==='"' || v.charAt(0)==="'") vars[am[1]]=v.slice(1,-1);
+      else if(!isNaN(v)) vars[am[1]]=Number(v);
+      else if(v in vars) vars[am[1]]=vars[v];
+      else if(v.indexOf('+')!==-1){ var ps=v.split('+').map(function(p){ p=p.trim(); if(p in vars) return vars[p]; if(!isNaN(p)) return Number(p); return p.replace(/["']/g,''); }); vars[am[1]] = ps.every(function(x){return !isNaN(x);}) ? ps.reduce(function(a,b){return Number(a)+Number(b);},0) : ps.join(''); }
+      continue;
+    }
+    var pm=t.match(/^print\((.*)\)$/);
+    if(pm){
+      var arg=pm[1].trim();
+      if(arg.indexOf('+')!==-1){ var parts=arg.split('+').map(function(p){ p=p.trim(); if(p in vars) return vars[p]; if(!isNaN(p)) return Number(p); return p.replace(/["']/g,''); }); outs.push(parts.every(function(x){return !isNaN(x);}) ? String(parts.reduce(function(a,b){return Number(a)+Number(b);},0)) : parts.join('')); continue; }
+      if((arg.charAt(0)==='"'&&arg.slice(-1)==='"')||(arg.charAt(0)==="'"&&arg.slice(-1)==="'")) outs.push(arg.slice(1,-1));
+      else if(arg in vars) outs.push(String(vars[arg]));
+      else if(arg) { err='NameError: name "'+arg+'" is not defined (line '+(i+1)+')'; outs.push(err); }
+      continue;
+    }
+    if(t.indexOf('input(')!==-1){ outs.push('Hello (input simulated)'); continue; }
+  }
+  if(term){ term.textContent += '\n> ' + (outs.length?outs.join('\n> '):'(no output)') + '\n[Done] exited with code '+(err?1:0); term.scrollTop=term.scrollHeight; }
+  return outs;
+}
+setInterval(function(){
+  var w=document.getElementById('adaWinVS'); if(!w) return;
+  var menuBar = w.querySelector('div'); // first bar has File...
+  var spans = w.querySelectorAll('span');
+  spans.forEach(function(sp){
+    var txt=(sp.textContent||'').trim();
+    if(['File','Edit','Selection','View','Go','Run','Terminal','Help'].indexOf(txt)!==-1 && !sp.getAttribute('data-menu')){
+      sp.setAttribute('data-menu','1'); sp.style.cursor='pointer'; sp.style.padding='2px 6px'; sp.style.borderRadius='4px';
+      sp.onclick=function(e){
+        e.stopPropagation();
+        var old=document.getElementById('adaVSMenuDrop'); if(old) old.remove();
+        var drop=document.createElement('div'); drop.id='adaVSMenuDrop';
+        drop.style.cssText='position:absolute;top:32px;left:8px;z-index:9999;background:#252526;border:1px solid #444;border-radius:8px;padding:6px 0;min-width:220px;color:#fff;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,0.5);';
+        var items = txt==='File' ? ['New File','Open File...','Save','Save As...','Close Editor'] : txt==='Run' ? ['Run File','Run Without Debugging','Start Debugging'] : txt==='Terminal' ? ['New Terminal','Clear Terminal','Run Python File'] : txt==='Edit' ? ['Undo','Redo','Cut','Copy','Paste','Find'] : txt==='View' ? ['Explorer','Search','Terminal','Problems'] : txt==='Go' ? ['Go to File...','Go to Line...','Go to Symbol...'] : txt==='Selection' ? ['Select All','Expand Selection','Copy Line Down'] : ['Welcome','Keyboard Shortcuts','About'];
+        drop.innerHTML = items.map(function(it){ return '<div data-mi="'+it+'" style="padding:8px 14px;cursor:pointer;">'+it+'</div>'; }).join('');
+        w.style.position='relative'; w.appendChild(drop);
+        drop.querySelectorAll('[data-mi]').forEach(function(mi){
+          mi.onclick=function(){
+            var act=mi.getAttribute('data-mi'); drop.remove();
+            if(act==='New File'){ var nb=w.querySelector('#adaVSNewFileTop'); if(nb) nb.click(); }
+            else if(act==='Run File' || act==='Run Python File'){ var rb=w.querySelector('#adaVSRunTop'); if(rb) rb.click(); }
+            else if(act==='New Terminal'){ var ti=w.querySelector('#adaVSTermInput'); if(ti) ti.focus(); }
+            else if(act==='Clear Terminal'){ var cl=w.querySelector('#adaVSClear'); if(cl) cl.click(); }
+            else if(act==='Save'){ toast2('Saved '+ (w.querySelector('#adaVSBread')?w.querySelector('#adaVSBread').textContent:'file')); }
+            else if(act==='Select All'){ var ed=w.querySelector('#adaCodeEd'); if(ed){ ed.focus(); ed.select(); } }
+            else if(act==='Welcome'){ var tab=w.querySelector('#adaVSTabs button'); if(tab) tab.click(); }
+            else toast2(act+' - done in lightweight VS Code');
+          };
+        });
+        setTimeout(function(){ document.addEventListener('click', function h(){ var d=document.getElementById('adaVSMenuDrop'); if(d) d.remove(); document.removeEventListener('click',h); }, {once:true}); }, 50);
+      };
+    }
+  });
+  var runBtn=w.querySelector('#adaVSRunTop');
+  if(runBtn && !runBtn.getAttribute('data-work')){
+    runBtn.setAttribute('data-work','1');
+    runBtn.onclick=function(){
+      var ed=w.querySelector('#adaCodeEd'); var term=w.querySelector('#adaVSTerm'); var curEl=w.querySelector('#adaVSBread');
+      var cur=(curEl?curEl.textContent.split('> ').pop():'untitled-1.py');
+      if(term) term.textContent='PS C:\\Oblixel\\Python> python '+cur;
+      if(ed) parseAndRun(ed.value, term); else if(term) term.textContent+='\n(no file open)';
+    };
+  }
+  var termRun=w.querySelector('#adaVSTermRun');
+  var termInp=w.querySelector('#adaVSTermInput');
+  if(termInp && !termInp.getAttribute('data-work')){
+    termInp.setAttribute('data-work','1');
+    function doTerm(){
+      var term=w.querySelector('#adaVSTerm'); if(!term) return; var cmd=termInp.value.trim(); if(!cmd) return;
+      var lc=cmd.toLowerCase();
+      if(lc.indexOf('pip install')===0){ var lib=cmd.split(' ').pop(); term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\nCollecting '+lib+'\nDownloading '+lib+'-1.0.0\nSuccessfully installed '+lib+'\nPS C:\\Oblixel\\Python> '; }
+      else if(lc==='ls'||lc==='dir'){ var list=w.querySelectorAll('#adaVSFileList button'); var names=[]; list.forEach(function(b){ var t=b.textContent||''; if(t.indexOf('.py')!==-1) names.push(t.trim()); }); term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\n'+(names.length?names.join('   '):'(no files)')+'\nPS C:\\Oblixel\\Python> '; }
+      else if(lc.indexOf('python')===0){ var ed=w.querySelector('#adaCodeEd'); term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd; if(ed) parseAndRun(ed.value, term); }
+      else if(lc==='clear'||lc==='cls'){ term.textContent='PS C:\\Oblixel\\Python> '; }
+      else if(lc.indexOf('print')===0){ term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd; parseAndRun(cmd, term); }
+      else term.textContent+='\nPS C:\\Oblixel\\Python> '+cmd+'\nTry: pip install requests, ls, python untitled-1.py, print("hi")\nPS C:\\Oblixel\\Python> ';
+      termInp.value=''; term.scrollTop=term.scrollHeight;
+    }
+    termInp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); doTerm(); } });
+    if(termRun) termRun.onclick=doTerm;
+  }
+  var ed2=w.querySelector('#adaCodeEd');
+  if(ed2 && !ed2.getAttribute('data-work')){
+    ed2.setAttribute('data-work','1');
+    ed2.style.color='#d4d4d4'; ed2.style.caretColor='#fff';
+    ed2.addEventListener('keydown', function(e){
+      if(e.key==='Tab'){ e.preventDefault(); var s=ed2.selectionStart,en=ed2.selectionEnd; ed2.value=ed2.value.slice(0,s)+'    '+ed2.value.slice(en); ed2.selectionStart=ed2.selectionEnd=s+4; ed2.dispatchEvent(new Event('input',{bubbles:true})); }
+    });
+  }
+  var cmdBox=w.querySelector('#adaVSCommand');
+  if(cmdBox && !cmdBox.getAttribute('data-work')){
+    cmdBox.setAttribute('data-work','1');
+    cmdBox.addEventListener('keydown', function(e){ if(e.key==='Enter'){ var v=cmdBox.value.toLowerCase(); if(v.indexOf('new')!==-1){ var nb=w.querySelector('#adaVSNewFileTop'); if(nb) nb.click(); } else if(v.indexOf('run')!==-1){ var rb=w.querySelector('#adaVSRunTop'); if(rb) rb.click(); } else toast2('Command: '+cmdBox.value); cmdBox.value=''; } });
+  }
+}, 600);
+})();
