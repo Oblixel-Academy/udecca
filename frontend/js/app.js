@@ -14226,3 +14226,43 @@ if(_speak){
   var _orig = _speak.speak.bind(_speak);
 }
 })();
+/* ADA-SPLITTER - visible <-> between Ada board and Virtual PC, drag to resize both */
+(function(){
+if(window.__adaSplitter) return; window.__adaSplitter = true;
+var dragging=false, startX=0, startBoardW=0, boardEl=null, pcEl=null;
+function findLayout(){
+  var ov=document.getElementById('adaBoardOverlay'); if(!ov) return null;
+  var resizer=ov.querySelector('#adaResizerX'); if(!resizer) return null;
+  var board=resizer.parentElement; if(!board) return null;
+  var pc=board.nextElementSibling; if(!pc) pc=board.parentElement ? board.parentElement.querySelector('[data-pc]') : null;
+  if(!pc){
+    var sibs = board.parentElement ? board.parentElement.children : [];
+    for(var i=0;i<sibs.length;i++){ if(sibs[i]!==board && sibs[i].offsetWidth>200){ pc=sibs[i]; break; } }
+  }
+  return {ov:ov, board:board, pc:pc, oldResizer:resizer};
+}
+setInterval(function(){
+  var L=findLayout(); if(!L) return;
+  boardEl=L.board; pcEl=L.pc;
+  var existing=document.getElementById('adaSplitterBetween');
+  if(!existing){
+    var sp=document.createElement('div');
+    sp.id='adaSplitterBetween';
+    sp.title='Drag <-> to resize Board / PC';
+    sp.style.cssText='width:22px;min-width:22px;flex:0 0 22px;height:100%;cursor:ew-resize;z-index:30;display:flex;align-items:center;justify-content:center;background:transparent;position:relative;';
+    sp.innerHTML='<div style="width:16px;height:110px;background:#0e639c;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 14px rgba(14,99,156,0.8);border:1px solid #fff;">↔</div>';
+    if(L.board.parentElement) L.board.parentElement.insertBefore(sp, L.pc ? L.pc : null);
+    else L.board.after(sp);
+    sp.addEventListener('mousedown', function(e){ dragging=true; startX=e.clientX; startBoardW=L.board.offsetWidth; document.body.style.userSelect='none'; document.body.style.cursor='ew-resize'; e.preventDefault(); });
+    sp.addEventListener('dblclick', function(){ L.board.style.flex='0 0 420px'; L.board.style.width='420px'; });
+  }
+  var old=L.oldResizer; if(old){ old.style.opacity='0'; old.style.pointerEvents='none'; }
+}, 500);
+document.addEventListener('mousemove', function(e){
+  if(!dragging || !boardEl) return;
+  var w = startBoardW + (e.clientX - startX);
+  if(w<200) w=200; if(w>720) w=720;
+  boardEl.style.flex='0 0 '+w+'px'; boardEl.style.width=w+'px';
+});
+document.addEventListener('mouseup', function(){ if(dragging){ dragging=false; document.body.style.userSelect=''; document.body.style.cursor=''; } });
+})();
