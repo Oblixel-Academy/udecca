@@ -64,6 +64,7 @@ app.use('/api/library', require('./routes/library'));
 app.use('/api/exams', require('./routes/exams'));
 app.use('/api/payments', require('./routes/payments'));
 app.use('/api/certificates', require('./routes/certificates'));
+app.use('/api/ada', require('./routes/ada'));
 app.use('/api/ai', require('./routes/ai'));
 app.use('/api/tutor', require('./routes/tutor'));
 app.use('/api/user', require('./routes/user'));

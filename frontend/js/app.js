@@ -14106,99 +14106,47 @@ function fix(){
 }
 setInterval(fix, 500);
 })();
-/* AI-BOARD-FUNC - mic + composer inside board only, no open wrapper */
+/* ADA-BOARD-V2 - only replaces mock child div, never board, never #adaResizerX */
 (function(){
-if(window.__aiBoardFunc) return; window.__aiBoardFunc = true;
-var API_BASE = 'https://api.' + 'deepseek' + '.com/chat/completions';
-var speaking = true;
-var recog = null;
-function speak(t){
-  if(!speaking) return; try{
-    if(!window.speechSynthesis) return; window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(String(t||'').replace(/[#*`_>]/g,' ').slice(0,600));
-    u.rate=0.95; u.pitch=1.05; var vs=window.speechSynthesis.getVoices(); var en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;}); if(en.length) u.voice=en[0];
-    window.speechSynthesis.speak(u);
-  }catch(e){}
-}
-function typeWrite(el, text){
-  if(!el) return; el.textContent=''; var i=0; clearInterval(el._iv);
-  el._iv=setInterval(function(){ el.textContent+=text.charAt(i); i++; if(i>=text.length) clearInterval(el._iv); }, 14);
-}
-function findBoard(){
-  var ov = document.getElementById('adaBoardOverlay'); if(!ov) return null;
-  if(ov.style.display==='none') return null;
-  var all = ov.querySelectorAll('div,section');
-  for(var i=0;i<all.length;i++){
-    var t = all[i].textContent||'';
-    if(t.indexOf('Black board reserved')!==-1 || t.indexOf('AI Teacher will appear here')!==-1){
-      if(t.length<2500) return all[i];
-    }
-  }
-  var svg = ov.querySelector('#adaBoardSvg'); if(svg) return svg.parentElement;
+if(window.__adaBoardV2) return; window.__adaBoardV2 = true;
+var speaking = true; var curModule = 1;
+function speak(t){ if(!speaking) return; try{ if(!window.speechSynthesis) return; window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(String(t||'').replace(/[#*`_>]/g,' ').slice(0,600)); u.rate=0.95; u.pitch=1.05; var vs=window.speechSynthesis.getVoices(); var en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;}); if(en.length) u.voice=en[0]; window.speechSynthesis.speak(u); }catch(e){} }
+function typeWrite(el, text){ if(!el) return; el.textContent=''; var i=0; clearInterval(el._iv); el._iv=setInterval(function(){ el.textContent+=text.charAt(i); i++; if(i>=text.length) clearInterval(el._iv); }, 14); }
+function findMock(){
+  var ov=document.getElementById('adaBoardOverlay'); if(!ov || ov.style.display==='none') return null;
+  var all=ov.querySelectorAll('div');
+  for(var i=0;i<all.length;i++){ var t=all[i].textContent||''; if(t.indexOf('AI Teacher will appear here')!==-1 && t.indexOf('Black board reserved')!==-1 && t.length<2000) return all[i]; }
   return null;
 }
-function buildInside(board){
-  if(board.getAttribute('data-ai-func')) return;
-  board.setAttribute('data-ai-func','1');
-  board.style.cssText='background:#000;color:#fff;border-radius:10px;padding:12px;min-height:340px;display:flex;flex-direction:column;';
-  board.innerHTML=''
-  +'<div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#fff;">AI TEACHER - LIVE</b><button id="aiSpeakBtn" style="background:#0e639c;color:#fff;border:0;border-radius:20px;padding:5px 12px;cursor:pointer;">Speak: ON</button></div>'
-  +'<div id="aiBoardText" style="background:#000;color:#fff;flex:1;min-height:140px;border:1px solid #333;border-radius:8px;padding:12px;margin-top:8px;font-family:Consolas,monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow:auto;">Welcome, Joel. I am Prof. Nova.\nToday: Variables.\nA variable is like a box.\nname = \"Joe\"\nprint(name) -> Joe\n\nTap Mic or type below to ask me.</div>'
-  +'<input id="aiKey" placeholder="Paste DS API key - saved in browser only" style="width:100%;padding:8px;background:#222;border:1px solid #444;color:#fff;border-radius:6px;margin-top:8px;font-size:12px;">'
-  +'<div style="display:flex;gap:6px;margin-top:6px;"><button id="aiTeachBtn" style="background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:9px 12px;cursor:pointer;">Teach Lesson</button><button id="aiSaveKey" style="background:#0e639c;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Save Key</button></div>'
-  +'<div style="display:flex;gap:6px;margin-top:6px;align-items:center;background:#111;border:1px solid #333;border-radius:10px;padding:6px;"><button id="aiMicBtn" title="Tap to talk" style="width:42px;height:42px;border-radius:50%;background:#e11d48;color:#fff;border:0;cursor:pointer;font-size:18px;flex-shrink:0;">Mic</button><input id="aiAsk" placeholder="Ask Prof. Nova... What is a variable?" style="flex:1;padding:10px;background:#222;border:1px solid #444;color:#fff;border-radius:8px;"><button id="aiAskBtn" style="background:#0e639c;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;">Send</button></div>'
-  +'<div id="aiStatus" style="color:#888;font-size:11px;margin-top:6px;">Ready - Type or tap Mic, I write + speak on board.</div>';
-  var keyInput = board.querySelector('#aiKey'); keyInput.value = localStorage.getItem('aiTeacherKey')||'';
-  board.querySelector('#aiSaveKey').onclick = function(){ localStorage.setItem('aiTeacherKey', keyInput.value.trim()); board.querySelector('#aiStatus').textContent='Key saved in this browser.'; speak('Key saved. Now ask me anything.'); };
-  board.querySelector('#aiSpeakBtn').onclick = function(){ speaking=!speaking; this.textContent='Speak: '+(speaking?'ON':'OFF'); if(!speaking&&window.speechSynthesis) window.speechSynthesis.cancel(); };
-  board.querySelector('#aiTeachBtn').onclick = function(){
-    var lesson='Module 3: Variables\n\nA variable is like a box.\nname = \"Joe\"\nprint(name)\nOutput: Joe\n\nYour turn:\nage = 15\nprint(age)\nTry it in VS Code on the right.';
-    typeWrite(board.querySelector('#aiBoardText'), lesson); speak('Module 3, Variables. A variable is like a box. Name equals Joe. Print name, output Joe. Your turn, create age and print it.'); board.querySelector('#aiStatus').textContent='Teaching: Variables';
-  };
-  board.querySelector('#aiMicBtn').onclick = function(){
-    var btn = this;
-    try{
-      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if(!SR){ board.querySelector('#aiStatus').textContent='Mic not supported in this browser - type instead.'; return; }
-      if(!recog){ recog = new SR(); recog.lang='en-US'; recog.interimResults=false; }
-      btn.textContent='...'; btn.style.background='#0e639c'; board.querySelector('#aiStatus').textContent='Listening... speak now.';
-      recog.onresult = function(e){ var txt=e.results[0][0].transcript; board.querySelector('#aiAsk').value=txt; btn.textContent='Mic'; btn.style.background='#e11d48'; board.querySelector('#aiStatus').textContent='Heard: '+txt+' - tap Send.'; speak('I heard '+txt); };
-      recog.onerror = function(){ btn.textContent='Mic'; btn.style.background='#e11d48'; board.querySelector('#aiStatus').textContent='Mic error - type instead.'; };
-      recog.onend = function(){ btn.textContent='Mic'; btn.style.background='#e11d48'; };
-      recog.start();
-    }catch(e){ board.querySelector('#aiStatus').textContent='Mic blocked - allow mic + type instead.'; }
+function build(mock){
+  if(mock.getAttribute('data-ada-v2')) return; mock.setAttribute('data-ada-v2','1');
+  var ov=document.getElementById('adaBoardOverlay'); if(ov) { var m=ov.getAttribute('data-module'); if(m) curModule=Number(m)||1; }
+  mock.style.cssText='background:#000;color:#fff;border-radius:10px;padding:12px;min-height:340px;display:flex;flex-direction:column;text-align:left;align-items:stretch;justify-content:flex-start;';
+  mock.innerHTML=''
+  +'<div style="display:flex;justify-content:space-between;align-items:center;"><b>AI TEACHER - LIVE</b><button id="adaSpeakBtn" style="background:#0e639c;color:#fff;border:0;border-radius:20px;padding:5px 12px;cursor:pointer;">Speak: ON</button></div>'
+  +'<div id="adaBoardText" style="background:#000;color:#fff;flex:1;min-height:140px;border:1px solid #333;border-radius:8px;padding:12px;margin-top:8px;font-family:Consolas,monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow:auto;">Welcome. I am Prof. Nova.\nWe start from 0.\nM1: What is Python?\nprint("Hello") -> Hello\n\nTap Mic or type below to ask me.</div>'
+  +'<div style="display:flex;gap:6px;margin-top:6px;"><button id="adaTeachBtn" style="background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:9px 12px;cursor:pointer;">Teach From 0 - M1</button><button id="adaNextBtn" style="background:#0e639c;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Next Step</button></div>'
+  +'<div style="display:flex;gap:6px;margin-top:6px;align-items:center;background:#111;border:1px solid #333;border-radius:10px;padding:6px;"><button id="adaMicBtn" style="width:42px;height:42px;border-radius:50%;background:#e11d48;color:#fff;border:0;cursor:pointer;font-size:18px;flex-shrink:0;">Mic</button><input id="adaAsk" placeholder="Ask Prof. Nova... What is Python?" style="flex:1;padding:10px;background:#222;border:1px solid #444;color:#fff;border-radius:8px;"><button id="adaAskBtn" style="background:#0e639c;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;">Send</button></div>'
+  +'<div id="adaStatus" style="color:#888;font-size:11px;margin-top:6px;">Ready - Backend key via .env on Render. Type or tap Mic.</div>';
+  mock.querySelector('#adaSpeakBtn').onclick=function(){ speaking=!speaking; this.textContent='Speak: '+(speaking?'ON':'OFF'); if(!speaking&&window.speechSynthesis) window.speechSynthesis.cancel(); };
+  async function teach(next){
+    var q = next ? "Continue teaching the next part of the lesson. Do not ask me if I understand. Do not stop. Just teach the next step in detail." : "Teach me this module from 0, step by step.";
+    mock.querySelector('#adaStatus').textContent='Prof. Nova is thinking...';
+    try{ var res=await fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,moduleId:curModule})}); var d=await res.json(); typeWrite(mock.querySelector('#adaBoardText'), d.response||'Try again.'); speak(d.response||''); mock.querySelector('#adaStatus').textContent='Teaching from 0 - M'+curModule; }catch(e){ mock.querySelector('#adaStatus').textContent='Could not reach backend - check Render deploy.'; }
+  }
+  mock.querySelector('#adaTeachBtn').onclick=function(){ teach(false); };
+  mock.querySelector('#adaNextBtn').onclick=function(){ teach(true); };
+  var recog=null;
+  mock.querySelector('#adaMicBtn').onclick=function(){
+    var btn=this; try{ var SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ mock.querySelector('#adaStatus').textContent='Mic not supported - type instead.'; return; } if(!recog){ recog=new SR(); recog.lang='en-US'; } btn.textContent='...'; mock.querySelector('#adaStatus').textContent='Listening... speak now.'; recog.onresult=function(e){ var txt=e.results[0][0].transcript; mock.querySelector('#adaAsk').value=txt; btn.textContent='Mic'; mock.querySelector('#adaStatus').textContent='Heard: '+txt+' - tap Send.'; speak('I heard '+txt); }; recog.onerror=function(){ btn.textContent='Mic'; }; recog.onend=function(){ btn.textContent='Mic'; }; recog.start(); }catch(e){ mock.querySelector('#adaStatus').textContent='Mic blocked - allow mic + type instead.'; }
   };
   async function ask(){
-    var q=board.querySelector('#aiAsk').value; if(!q.trim()) return;
-    var key=localStorage.getItem('aiTeacherKey')||keyInput.value.trim(); if(key) localStorage.setItem('aiTeacherKey', key);
-    if(!key){ typeWrite(board.querySelector('#aiBoardText'), 'Paste your DS API key above and click Save Key.\n\nOffline lesson:\nname = \"Joe\"\nprint(name) -> Joe'); speak('Paste your API key above to get live answers.'); board.querySelector('#aiStatus').textContent='No key yet - offline lesson.'; return; }
-    board.querySelector('#aiStatus').textContent='Prof. Nova is thinking...';
-    try{
-      var res=await fetch(API_BASE,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:'deepseek-chat',messages:[{role:'system',content:'You are Prof. Nova, friendly Python teacher for beginners. Max 8 lines. Always give tiny code example and what it prints.'},{role:'user',content:q}],temperature:0.7,max_tokens:500})});
-      var data=await res.json(); if(data.error){ typeWrite(board.querySelector('#aiBoardText'),'Key error: '+(data.error.message||'Check key')); return; }
-      var ans=data.choices&&data.choices[0]&&data.choices[0].message?data.choices[0].message.content:'Try again.';
-      typeWrite(board.querySelector('#aiBoardText'), ans); speak(ans); board.querySelector('#aiStatus').textContent='Answered - Ask another.';
-    }catch(e){ typeWrite(board.querySelector('#aiBoardText'),'Could not reach AI. Check internet / key.\n\nOffline:\nname = \"Joe\"\nprint(name) -> Joe'); }
+    var q=mock.querySelector('#adaAsk').value; if(!q.trim()) return;
+    mock.querySelector('#adaStatus').textContent='Prof. Nova is thinking...';
+    try{ var res=await fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,moduleId:curModule})}); var d=await res.json(); typeWrite(mock.querySelector('#adaBoardText'), d.response||'Try again.'); speak(d.response||''); mock.querySelector('#adaStatus').textContent='Answered - Ask another.'; }catch(e){ mock.querySelector('#adaStatus').textContent='Could not reach backend.'; }
   }
-  board.querySelector('#aiAskBtn').onclick=ask;
-  board.querySelector('#aiAsk').onkeydown=function(e){ if(e.key==='Enter') ask(); };
+  mock.querySelector('#adaAskBtn').onclick=ask;
+  mock.querySelector('#adaAsk').onkeydown=function(e){ if(e.key==='Enter') ask(); };
 }
-setInterval(function(){
-  var ov = document.getElementById('adaBoardOverlay');
-  if(!ov || ov.style.display==='none') return;
-  var b = findBoard(); if(b) buildInside(b);
-  var back = ov.querySelector('#adaBackHome');
-  if(back && !back.getAttribute('data-top')){
-    back.setAttribute('data-top','1');
-    back.style.cssText='position:absolute;top:10px;left:10px;z-index:9999;background:#0e639c;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;';
-  }
-  var allBack = ov.querySelectorAll('button,span,a,div');
-  for(var i=0;i<allBack.length;i++){
-    var el=allBack[i]; var t=(el.textContent||'').trim();
-    if(t.indexOf('Back to Oblixel Home')!==-1 && t.length<60 && !el.getAttribute('data-top')){
-      el.setAttribute('data-top','1');
-      el.style.cssText='position:absolute;top:10px;left:10px;z-index:9999;background:#0e639c;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;';
-    }
-  }
-}, 600);
+setInterval(function(){ var m=findMock(); if(m) build(m); }, 600);
 })();
