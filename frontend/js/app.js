@@ -14393,3 +14393,89 @@ setInterval(function(){
   }
 }, 600);
 })();
+/* NOVA-HUMAN - greet, ask, wait, check, VS Code hand-holding */
+(function(){
+if(window.__novaHuman) return; window.__novaHuman = true;
+var step = 0; var studentName = ""; var studentDream = "";
+var STEPS = [
+  { ask: "Hello! I am Prof. Nova. What is your name?", hint: "Type your name below, e.g. Meta" },
+  { ask: "Hello {NAME}, how are you today?", hint: "Type: I am good / I am tired / I am confused" },
+  { ask: "Nice to meet you, {NAME}. Today you will learn about Python.\n\nFirst of all, what do you understand by a programming language?", hint: "Type what you think - there is no wrong answer. If you dont know, type: I dont know" },
+  { ask: "Good answer! Here is the story:\n\nLong ago computers only understood 0 and 1.\nHumans could not talk like that.\nSo we made languages in between - like Python.\nYou write print(\"Hello\"), computer understands.\n\nThink of Python like a translator: You speak human, computer speaks 0 and 1, Python translates.\n\nDoes that make sense? Type yes / no / explain again.", hint: "Type: yes / no / explain again" },
+  { ask: "Perfect! Now, why do we need coding?\n\nWhatsApp you use, the game you play, the ATM - someone coded them.\nIf you learn, you can make your own.\n\nWhat would YOU like to make one day? A game? An app? A robot?", hint: "Type: game / app / robot / website" },
+  { ask: "I love that, {NAME}! Remember - you want to make a {DREAM}. This first print() is step 1 to that.\n\nNow lets open VS Code together.\n\nLook to your right - do you see the blue icon that says VS Code?\nDouble-click it.\nTell me when you see it open.", hint: "Open VS Code on the right, then type: It is open" },
+  { ask: "Great! What is VS Code?\nIt is like your notebook + pen for coding.\nWhere you type, where you press Run.\n\nSee the white space in the middle? That is where you type. Click there.\n\nNow write this exactly:\nprint(\"Hello\")\n\nTell me when you typed it.", hint: "In VS Code, type: print(\"Hello\") then type: I typed it" },
+  { ask: "Now look for the green Run button on top.\nPress it.\nTell me what you see below in Terminal.", hint: "Press Run in VS Code, then type what you see, e.g. Hello" },
+  { ask: "YES! {NAME}, you just told the computer what to do!\nYou are now a coder!\n\nYou wanted to make a {DREAM} - this is how it starts.\n\nWant to go to the next step? Type: yes, next", hint: "Type: yes, next" }
+];
+function fill(t){ return String(t||'').replaceAll('{NAME}', studentName||'friend').replaceAll('{DREAM}', studentDream||'dream'); }
+function showStep(){
+  var board=document.querySelector('#adaBoardText'); if(!board) return;
+  var s=STEPS[step]; if(!s) return;
+  board.textContent = fill(s.ask);
+  var hint=document.getElementById('adaStatus'); if(hint) hint.textContent = fill(s.hint);
+  try{ if(window.speechSynthesis){ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(fill(s.ask).replace(/[#*`_>]/g,' ').slice(0,600)); u.rate=0.95; var vs=window.speechSynthesis.getVoices(); var en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;}); if(en.length) u.voice=en[0]; window.speechSynthesis.speak(u); } }catch(e){}
+}
+function handleAnswer(ans){
+  var a=(ans||'').toLowerCase().trim();
+  if(step===0 && ans.trim()){ studentName=ans.trim().split(' ')[0]; studentName=studentName.charAt(0).toUpperCase()+studentName.slice(1); }
+  if(step===1){
+    if(a.indexOf('tired')!==-1 || a.indexOf('confused')!==-1 || a.indexOf('bad')!==-1){ var b=document.querySelector('#adaBoardText'); if(b) b.textContent="No stress, "+studentName+". We go slow today. No rush.\n\n"+fill(STEPS[2].ask); step=2; return; }
+  }
+  if(step===2){
+    if(a==='i dont know' || a.indexOf('dont know')!==-1 || a.indexOf('no idea')!==-1){ var b2=document.querySelector('#adaBoardText'); if(b2) b2.textContent="Perfect, "+studentName+", that is where we start. No one is born knowing this.\n\n"+fill(STEPS[3].ask); step=3; return; }
+    if(a.length>2){ var b3=document.querySelector('#adaBoardText'); if(b3) b3.textContent="Exactly, "+studentName+"! You already got it. "+ans.trim()+" - yes!\n\n"+fill(STEPS[3].ask); step=3; return; }
+  }
+  if(step===3){
+    if(a==='no' || a.indexOf('explain again')!==-1 || a.indexOf('not understand')!==-1){ var b4=document.querySelector('#adaBoardText'); if(b4) b4.textContent="No problem, let me say it simpler:\n\nThink of Shona to English translator.\nYou speak Shona, computer speaks 0 and 1.\nPython is the translator in the middle.\n\nDoes it make sense now? Type yes / no."; return; }
+    if(a==='yes' || a.indexOf('understand')!==-1 || a.indexOf('make sense')!==-1){ step=4; showStep(); return; }
+    step=4; showStep(); return;
+  }
+  if(step===4){ studentDream=ans.trim()||'dream'; step=5; showStep(); return; }
+  if(step===5){
+    if(a.indexOf('open')!==-1 || a.indexOf('see')!==-1 || a.indexOf('yes')!==-1){ step=6; showStep(); return; }
+    var b5=document.querySelector('#adaBoardText'); if(b5) b5.textContent="Take your time. Look right, blue VS Code icon. Double-click it. Tell me when you see it open."; return;
+  }
+  if(step===6){
+    if(a.indexOf('typed')!==-1 || a.indexOf('done')!==-1 || a.indexOf('wrote')!==-1){ step=7; showStep(); return; }
+    var b6=document.querySelector('#adaBoardText'); if(b6) b6.textContent="Click the white space in the middle of VS Code, then type:\nprint(\"Hello\")\n\nTell me when you typed it."; return;
+  }
+  if(step===7){
+    if(a.indexOf('hello')!==-1){ step=8; showStep(); return; }
+    if(a.indexOf('error')!==-1){ var b7=document.querySelector('#adaBoardText'); if(b7) b7.textContent="Dont worry, "+studentName+", even pros get errors.\nLets read it together. What does the red text say? Type it here."; return; }
+    var b8=document.querySelector('#adaBoardText'); if(b8) b8.textContent="Press the green Run button on top in VS Code. What do you see below?"; return;
+  }
+  if(step>=8){
+    if(a.indexOf('next')!==-1 || a==='yes'){ step=0; var b9=document.querySelector('#adaBoardText'); if(b9) b9.textContent="Amazing, "+studentName+"! You finished M1.\n\nNext: M2 - How Python thinks.\nType: teach me M2 to continue, or ask me anything."; return; }
+  }
+  step++; if(step>=STEPS.length) step=STEPS.length-1; showStep();
+}
+setInterval(function(){
+  var ov=document.getElementById('adaBoardOverlay'); if(!ov || ov.style.display==='none') return;
+  var teachBtn=ov.querySelector('#adaTeachBtn');
+  if(teachBtn && !teachBtn.getAttribute('data-human')){
+    teachBtn.setAttribute('data-human','1'); teachBtn.textContent='Start Lesson - Human';
+    teachBtn.onclick=function(){ step=0; showStep(); };
+  }
+  var askBtn=ov.querySelector('#adaAskBtn');
+  var askInp=ov.querySelector('#adaAsk');
+  if(askBtn && !askBtn.getAttribute('data-human')){
+    askBtn.setAttribute('data-human','1');
+    askBtn.addEventListener('click', function(){
+      setTimeout(function(){
+        var v = askInp ? askInp.value : '';
+        if(!v) return;
+        if(step < STEPS.length){ handleAnswer(v); }
+        else {
+          fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v,moduleId:1})}).then(function(r){return r.json();}).then(function(d){ var b=document.querySelector('#adaBoardText'); if(b) b.textContent=d.response||'Try again.'; }).catch(function(){});
+        }
+      }, 100);
+    }, true);
+  }
+  var board=document.querySelector('#adaBoardText');
+  if(board && !board.getAttribute('data-human-start')){
+    board.setAttribute('data-human-start','1');
+    board.textContent="Hello! I am Prof. Nova.\nWhat is your name?\n\nTap Teach / Start Lesson - Human to begin, or type your name below.";
+  }
+}, 600);
+})();
