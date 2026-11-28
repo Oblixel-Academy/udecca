@@ -14341,3 +14341,42 @@ setInterval(function(){
   if(board && board.style.display==='none'){ board.style.display='block'; }
 }, 300);
 })();
+/* ADA-DEBOUNCE - stop open-close flicker */
+(function(){
+if(window.__adaDebounce) return; window.__adaDebounce = true;
+var _origOpen2 = window.openAdaBoard;
+var _origClose2 = window.closeAdaBoard;
+var lastOpen = 0;
+var lastOpenArgs = null;
+window.openAdaBoard = function(){
+  var now = Date.now();
+  if(now - lastOpen < 800){
+    return;
+  }
+  lastOpen = now;
+  lastOpenArgs = arguments;
+  if(_origOpen2) return _origOpen2.apply(this, arguments);
+};
+window.closeAdaBoard = function(){
+  var now = Date.now();
+  if(now - lastOpen < 2000){
+    return;
+  }
+  if(_origClose2) return _origClose2.apply(this, arguments);
+  var el = document.getElementById('adaBoardOverlay');
+  if(el) el.style.display='none';
+};
+setInterval(function(){
+  var btn = document.getElementById('adaBackHome');
+  if(btn && !btn.getAttribute('data-deb')){
+    btn.setAttribute('data-deb','1');
+    btn.onclick = function(){
+      var now = Date.now();
+      if(now - lastOpen < 2000) return;
+      var el = document.getElementById('adaBoardOverlay');
+      if(el) el.style.display='none';
+      document.body.style.overflow='';
+    };
+  }
+}, 500);
+})();
