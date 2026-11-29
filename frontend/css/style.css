@@ -4406,3 +4406,102 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
     padding-left:0 !important; padding-right:0 !important; width:100% !important;
   }
 }
+
+/* ==================== LESSON DRAWER (SIDE PANEL) ==================== */
+.lesson-drawer-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 9998 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+.lesson-drawer-backdrop.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.lesson-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 600px !important;
+  height: 100vh !important;
+  background: #0f172a !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transform: translateX(100%) !important;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden !important;
+}
+
+.lesson-drawer.active {
+  transform: translateX(0) !important;
+}
+
+.lesson-drawer-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 20px 24px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  flex-shrink: 0 !important;
+}
+
+.lesson-drawer-header h2 {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+}
+
+.lesson-drawer-close {
+  background: none !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+  padding: 8px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s !important;
+}
+
+.lesson-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #FFFFFF !important;
+}
+
+.lesson-drawer-progress {
+  height: 4px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  flex-shrink: 0 !important;
+}
+
+.lesson-drawer-progress-fill {
+  height: 100% !important;
+  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+  width: 0%;
+  transition: width 0.3s ease !important;
+}
+
+.lesson-drawer-body {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+  color: #e2e8f0 !important;
+}
+
+/* Make sure it works on mobile */
+@media (max-width: 640px) {
+  .lesson-drawer {
+    max-width: 100% !important;
+  }
+}
