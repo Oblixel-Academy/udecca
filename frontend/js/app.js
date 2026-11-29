@@ -14581,7 +14581,7 @@ setInterval(function(){
 
 /* FINAL-KILL-NOVA-NO-CUT - Do NOT cut blocks, just override */
 (function(){
-  window.openAdaBoard = function(){ return; };
+  window.openAdaBoard = function(cid, mid){ try{ if(typeof window.openLessonDrawer === "function"){ window.openLessonDrawer(cid, mid); return; } }catch(e){} return; };
   window.closeAdaBoard = function(){ var e=document.getElementById('adaBoardOverlay'); if(e) e.remove(); };
   window.openAITeacherChat = function(){ return; };
   window.kelvinMount = function(){ return; };
