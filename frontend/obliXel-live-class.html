@@ -119,14 +119,17 @@ function setProfessorSpeaking(v){speaking=v;document.getElementById('professorOr
 // ============ SPEECH ============
 var currentUtterance = null;
 function speak(text){
-  if(!('speechSynthesis' in window))return;
-  speechSynthesis.cancel();
-  currentUtterance=new SpeechSynthesisUtterance(text);
-  currentUtterance.rate=0.94;currentUtterance.pitch=1.02;
-  currentUtterance.onstart=function(){setProfessorSpeaking(true)};
-  currentUtterance.onend=function(){setProfessorSpeaking(false)};
-  currentUtterance.onerror=function(){setProfessorSpeaking(false)};
-  speechSynthesis.speak(currentUtterance);
+  return new Promise(function(resolve){
+    if (!("speechSynthesis" in window)) { resolve(); return; }
+    speechSynthesis.cancel();
+    currentUtterance = new SpeechSynthesisUtterance(text);
+    currentUtterance.rate = 0.92;
+    currentUtterance.pitch = 1.05;
+    currentUtterance.onstart = function(){ setProfessorSpeaking(true); };
+    currentUtterance.onend = function(){ setProfessorSpeaking(false); resolve(); };
+    currentUtterance.onerror = function(){ setProfessorSpeaking(false); resolve(); };
+    speechSynthesis.speak(currentUtterance);
+  });
 }
 function stopSpeaking(){if('speechSynthesis' in window){speechSynthesis.cancel();setProfessorSpeaking(false);}}
 
@@ -266,20 +269,16 @@ async function callTeach(userMessage){
   if(isBusy) return;
   isBusy = true;
   document.getElementById("sendBtn").disabled = true;
-  boardCaption.textContent = "Professor Carlos is preparing...";
+  boardCaption.textContent = "Professor Carlos is thinking...";
 
   var url = API_BASE + "/ai/teach";
-  console.log("[Teach] API_BASE =", API_BASE);
-  console.log("[Teach] Full URL =", url);
-  console.log("[Teach] Location =", window.location.href);
-
   var body = {
     courseId: courseId,
     moduleId: moduleId,
     stage: currentStage,
     userMessage: userMessage || null,
     moduleContext: moduleContext,
-    chatHistory: chatHistory
+    history: chatHistory
   };
 
   try {
@@ -288,18 +287,59 @@ async function callTeach(userMessage){
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
     });
-    console.log("[Teach] Status:", res.status, res.statusText);
-    console.log("[Teach] Response URL:", res.url);
-
-    var rawText = await res.text();
-    console.log("[Teach] Raw response (first 500):", rawText.substring(0, 500));
-
     if (!res.ok) {
-      boardCaption.textContent = "Server error " + res.status + ": " + rawText.substring(0, 150);
+      boardCaption.textContent = "Server error " + res.status;
       isBusy = false;
       document.getElementById("sendBtn").disabled = false;
       return;
     }
+    var rawText = await res.text();
+    var data = JSON.parse(rawText);
+    console.log("[Teach] Response:", data.stage);
+
+    currentStage = data.stage || "teaching";
+    if (data.speech) {
+      chatHistory.push({ role: "user", content: userMessage || "start" });
+      chatHistory.push({ role: "assistant", content: data.speech });
+
+      // Step 1: Show board and first visual
+      showLessonBoard();
+      clearBoard();
+
+      // Step 2: Play any visuals that appear BEFORE speech (e.g., text callouts)
+      if (Array.isArray(data.visuals) && data.visuals.length > 0) {
+        renderVisual(data.visuals[0]);
+      }
+
+      // Step 3: Wait a moment for visual to settle, then speak
+      await new Promise(function(r){ setTimeout(r, 500); });
+
+      boardCaption.textContent = data.speech;
+      await speak(data.speech);
+
+      // Step 4: Show remaining visuals after speech finishes
+      if (Array.isArray(data.visuals) && data.visuals.length > 1) {
+        for (var i = 1; i < data.visuals.length; i++) {
+          renderVisual(data.visuals[i]);
+          await new Promise(function(r){ setTimeout(r, 800); });
+        }
+      }
+
+      // Step 5: Speak the question (if any) AFTER the main speech
+      if (data.question) {
+        boardContent.innerHTML = "<div class=\"text-callout\"><h2>Question</h2><p>" + data.question + "</p></div>";
+        await new Promise(function(r){ setTimeout(r, 600); });
+        await speak(data.question);
+      }
+    }
+  } catch (e) {
+    console.error("[Teach] Error:", e.message);
+    boardCaption.textContent = "Error: " + e.message;
+  } finally {
+    isBusy = false;
+    document.getElementById("sendBtn").disabled = false;
+  }
+}
 
     var data;
     try {
