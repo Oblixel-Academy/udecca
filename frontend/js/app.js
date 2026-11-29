@@ -2656,7 +2656,7 @@ function renderLandingPage() {
   document.getElementById('landingStartBtn')?.addEventListener('click', () => currentUser ? renderPage('dashboard') : renderPage('login'));
   document.getElementById('landingExploreBtn')?.addEventListener('click', () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }));
   
-  showAIWidget();
+  setTimeout(showAIWidget, 500);
   if (typeof __startHeroSlideshow__ === 'function') __startHeroSlideshow__();
   if (typeof __smoothHeroSwap === 'function') __smoothHeroSwap();
 }
@@ -14596,7 +14596,7 @@ setInterval(function(){
   window.openMetaUI = function(){ return; };
   setInterval(function(){
     var ov=document.getElementById('adaBoardOverlay'); if(ov) ov.remove();
-    var btn=document.getElementById('aiChatButton'); if(btn) btn.style.display='none';
+    
     document.querySelectorAll('.kelvin-fab, .kelvin-panel').forEach(function(el){ el.remove(); });
   }, 800);
   setInterval(function(){

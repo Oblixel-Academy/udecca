@@ -4513,3 +4513,14 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   opacity: 1 !important;
   z-index: 99999 !important;
 }
+
+/* ==================== ASK AI FADE IN ==================== */
+#aiChatButton {
+  transition: opacity 0.3s ease, transform 0.3s ease !important;
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+}
+#aiChatButton:not(.hidden) {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
