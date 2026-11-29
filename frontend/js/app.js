@@ -420,7 +420,7 @@ window.__showExamStartScreen = function(courseId, response) {
     var days = Math.floor(totalMins / 1440);
     var hrs = Math.floor((totalMins % 1440) / 60);
     var mins = totalMins % 60;
-    var cdText = days > 0 ? (days' + 'd ' + hrs + 'h ' + mins + 'm') : (hrs > 0 ? (hrs' + 'h ' + mins + 'm') : (mins + 'm'));
+    var cdText = days > 0 ? (days + 'd ' + hrs + 'h ' + mins + 'm') : (hrs > 0 ? (hrs + 'h ' + mins + 'm') : (mins + 'm'));
     var dt = new Date(retakeMs);
     var dateStr = dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
     var timeStr = dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
@@ -461,7 +461,7 @@ window.__showExamStartScreen = function(courseId, response) {
         '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;">' +
           '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:13px;color:#6B7280;">Course</span><span style="font-size:14px;font-weight:600;color:#111827;">' + courseName + '</span></div>' +
           '<div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#6B7280;">Exam Fee</span><span style="font-size:18px;font-weight:800;color:#007AFF;">$' + examFee + ' USD</span></div>' +
-          '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment  Unlocks final exam' + certificate</div>' +
+          '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment &middot; Unlocks final exam + certificate</div>' +
         '</div>' +
         '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;"> Pay $' + examFee + ' & Take Exam</button>' +
         '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
@@ -523,7 +523,7 @@ window.__showExamStartScreen = function(courseId, response) {
     var comp = response.completed || 0;
     var tot = response.total || 15;
     var pct = tot > 0 ? Math.round((comp / tot) * 100) : 0;
-    var nextMod = comp' + 1;
+    var nextMod = comp + 1;
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
         '<div class="text-6xl mb-4">' +
@@ -3832,7 +3832,7 @@ function __renderExamCard(courseId, progress) {
   var days = Math.floor(totalMins / 1440);
   var hrs = Math.floor((totalMins % 1440) / 60);
   var mins = totalMins % 60;
-  var cdText = days > 0 ? (days' + 'd ' + hrs + 'h') : (hrs > 0 ? (hrs' + 'h ' + mins + 'm') : (mins + 'm'));
+  var cdText = days > 0 ? (days + 'd ' + hrs + 'h') : (hrs > 0 ? (hrs + 'h ' + mins + 'm') : (mins + 'm'));
   var retakeTimeIso = es.cooldownUntil || '';
 
   if (state === 'passed') {
@@ -4279,7 +4279,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       speak(step.speech, function() {
         // When speaking ends, wait for the pause, then go to next step
         var delay = step.pause || 1000;
-        setTimeout(function() { playScript(script, index' + 1); }, delay);
+        setTimeout(function() { playScript(script, index + 1); }, delay);
       }, true);
     }, 600);
   }
@@ -4878,7 +4878,7 @@ const overlay = document.createElement('div');
             ${isPractice ? ' Practice' : 'Module Exam'}
           </span>
           <div class="flex items-center gap-3">
-            <span class="text-sm text-gray-400">${currentIdx' + 1} / ${questions.length}</span>
+            <span class="text-sm text-gray-400">${currentIdx + 1} / ${questions.length}</span>
           ${!isPractice ? '<span id="moduleExamTimer" class="text-sm font-mono font-bold text-cyan-400 ml-3">05:00</span>' : ''}
             <button onclick="window.__quizClose(${Object.keys(answers).length}, ${questions.length}, ${isPractice})" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500/30 text-white flex items-center justify-center transition" title="Close quiz">
               <i class="fa-solid fa-xmark"></i>
@@ -5029,13 +5029,13 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
   function render() {
     const q = shuffled[currentIdx];
     const selected = answers[currentIdx];
-    const progress = Math.round(((currentIdx' + 1) / shuffled.length) * 100);
+    const progress = Math.round(((currentIdx + 1) / shuffled.length) * 100);
 
     overlay.innerHTML = `
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full">
         <div class="flex items-center justify-between mb-6">
           <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? ' Practice' : 'Module Exam'}</span>
-          <span class="text-sm text-gray-400">${currentIdx' + 1} / ${shuffled.length}</span>
+          <span class="text-sm text-gray-400">${currentIdx + 1} / ${shuffled.length}</span>
         </div>
 
         <div class="w-full h-1 bg-white/10 rounded-full mb-6 overflow-hidden">
@@ -6204,7 +6204,7 @@ function renderExamPage(courseId, examData) {
     if (currentIndex >= questions.length) { submitFinalExam(); return; }
     const q = questions[currentIndex];
     if (!q || !q.text || !q.options) { currentIndex++; if (currentIndex < questions.length) { renderQuestion(); } else { submitFinalExam(); } return; }
-    const percent = ((currentIndex' + 1) / questions.length) * 100;
+    const percent = ((currentIndex + 1) / questions.length) * 100;
     const mins = Math.floor(timeLeft / 60);
     const secs = timeLeft % 60;
     root.innerHTML = `
