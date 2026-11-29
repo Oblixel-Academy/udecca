@@ -14626,17 +14626,18 @@ setInterval(function(){
 })();
 
 
+
+
+
 // ==================== LIVE CLASS LAUNCHER ====================
 window.startLiveClass = function(courseId, moduleId) {
   var overlay = document.createElement('div');
   overlay.id = 'liveClassOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;';
-  
   var iframe = document.createElement('iframe');
   iframe.src = '/obliXel-live-class.html?courseId=' + courseId + '&moduleId=' + moduleId;
   iframe.style.cssText = 'width:100%;height:100%;border:none;';
   iframe.allow = 'microphone';
-  
   overlay.appendChild(iframe);
   document.body.appendChild(overlay);
 };

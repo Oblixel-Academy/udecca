@@ -5,41 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ObliXel Professor AI</title>
 <style>
-:root{--blue:#6d9bff;--line:#ffffff18}
-*{box-sizing:border-box}
-body{margin:0;background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif}
-.app{min-height:100svh;background:#000;display:flex;flex-direction:column;overflow:hidden}
-header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
-.icon{height:44px;width:44px;border-radius:50%;border:1px solid #ffffff18;background:#303034;color:white;display:grid;place-items:center;cursor:pointer}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.app{min-height:100vh;background:#000;display:flex;flex-direction:column}
+header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.icon{height:44px;width:44px;border-radius:50%;border:1px solid #ffffff18;background:#303034;color:white;display:grid;place-items:center;cursor:pointer;transition:background 0.2s}
+.icon:hover{background:#44454b}
 .icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
-main{width:min(1050px,100%);margin:auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column}
-.hero{flex:1;min-height:calc(100svh - 190px);display:grid;place-items:center;transition:min-height .7s}
-.orb{width:clamp(190px,34vw,330px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#e0eaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#f4f7ff 0%,#a9c4ff 27%,transparent 53%),linear-gradient(145deg,#3268e4,#709aff 48%,#e4ecff 80%,#9bb8ff);box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width .8s}
-.orb:before,.orb:after{content:"";position:absolute;inset:-20%;border-radius:45%;background:linear-gradient(115deg,transparent 28%,#ffffffa8 46%,#ffffff12 60%,transparent 72%);filter:blur(18px);animation:cloud 8s ease-in-out infinite alternate}
-.orb:after{background:radial-gradient(ellipse at 30% 60%,#fff9,transparent 48%);animation-duration:5s}
+main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column;overflow:hidden}
+.hero{flex:1;min-height:calc(100vh - 190px);display:grid;place-items:center;transition:all 0.7s ease}
+.orb-container{width:clamp(190px,34vw,320px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#e0eaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#f4f7ff 0%,#a9c4ff 27%,transparent 53%),linear-gradient(145deg,#3268e4,#709aff 48%,#e4ecff 80%,#9bb8ff);box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width 0.8s ease,height 0.8s ease}
+.orb-container.speaking{animation:float 3s ease-in-out infinite,pulse 1.5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes cloud{to{transform:translate(12%,8%) rotate(18deg)}}
-.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s;width:100%;margin:0 auto}
+@keyframes pulse{0%,100%{box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38}50%{box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 100px #477dff88}}
+#smokeCanvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity 0.5s,transform 0.5s;width:100%;margin:0 auto}
 .lesson.show{display:block}
 .lesson.visible{opacity:1;transform:none}
 .app.teaching .hero{min-height:95px;flex:none;padding:10px 0 0}
-.app.teaching .hero .orb{width:76px}
-.board{border:1px solid var(--line);background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;min-height:390px;padding:22px;display:grid;place-items:center;overflow:hidden}
+.app.teaching .orb-container{width:76px}
+.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;min-height:390px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .board svg{width:min(100%,720px);height:auto;max-height:420px}
-.wire{stroke:#78aaff;stroke-width:2.5;fill:none;stroke-dasharray:7 7;animation:dash 2s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-28}}
-.device{fill:#172b4b;stroke:#83b3ff;stroke-width:2}
-.screen{fill:#8abaff;opacity:.8}
-.port{fill:#8bdcff}
+.board .caption{color:#94a3b8;font-size:13px;margin-top:16px;text-align:center;max-width:500px}
 .bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 18px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(180deg,transparent,#000 30%)}
 .composer{width:min(740px,100%);height:62px;border:1px solid #ffffff20;background:#303034;border-radius:999px;display:flex;align-items:center;gap:12px;padding:7px 9px 7px 17px}
 .composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;font:inherit}
 .composer input::placeholder{color:#b3b3b8}
-.round{height:45px;width:45px;border-radius:50%;border:0;background:#44454b;color:white;display:grid;place-items:center;font-size:19px;cursor:pointer}
-.send{background:#f4f5f7;color:#101116}
+.round{height:45px;width:45px;border-radius:50%;border:0;background:#44454b;color:white;display:grid;place-items:center;font-size:19px;cursor:pointer;transition:background 0.2s}
+.round:hover{background:#55565c}
+.send{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
+.send:hover{opacity:0.9}
+.send:disabled{opacity:0.5;cursor:not-allowed}
 @media(max-width:600px){
 main{padding:0 14px 105px}
-.hero{min-height:calc(100svh - 170px)}
+.hero{min-height:calc(100vh - 170px)}
 .board{min-height:340px;padding:10px}
 .composer{height:58px}
 }
@@ -48,125 +47,247 @@ main{padding:0 14px 105px}
 <body>
 <div class="app" id="app">
 <header>
-<button class="icon" onclick="window.parent.closeLiveClass()" aria-label="Close">
+<button class="icon" onclick="closeProfessor()" aria-label="Close">
 <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
-<button class="icon" aria-label="Settings">
-<svg viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h3m4 0h9M11 3v6M7 15v6"/></svg>
+<div style="font-size:13px;color:#94a3b8;font-weight:600;">Professor Carlos</div>
+<button class="icon" onclick="resetDemo()" aria-label="Reset">
+<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
 </button>
 </header>
 
 <main>
 <section class="hero">
-<div class="orb" aria-label="Animated AI professor orb"></div>
+<div class="orb-container" id="professorOrb">
+  <canvas id="smokeCanvas"></canvas>
+</div>
 </section>
 
 <section class="lesson" id="lesson">
-<div class="board" id="board">
-<svg id="networkDiagram" viewBox="0 0 720 390" role="img" aria-label="Network topology">
-<defs>
-<filter id="glow">
-<feGaussianBlur stdDeviation="5" result="b"/>
-<feMerge>
-<feMergeNode in="b"/>
-<feMergeNode in="SourceGraphic"/>
-</feMerge>
-</filter>
-</defs>
-<path class="wire" d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315"/>
-<g transform="translate(290 145)">
-<rect class="device" width="140" height="95" rx="16"/>
-<rect class="screen" x="18" y="18" width="104" height="35" rx="6"/>
-<g class="port">
-<rect x="22" y="68" width="12" height="8" rx="2"/>
-<rect x="42" y="68" width="12" height="8" rx="2"/>
-<rect x="62" y="68" width="12" height="8" rx="2"/>
-<rect x="82" y="68" width="12" height="8" rx="2"/>
-<rect x="102" y="68" width="12" height="8" rx="2"/>
-</g>
-</g>
-<g transform="translate(85 35)">
-<rect class="device" width="100" height="75" rx="9"/>
-<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
-<path class="device" d="M35 76h30l8 10H27z"/>
-</g>
-<g transform="translate(535 35)">
-<rect class="device" width="100" height="75" rx="9"/>
-<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
-<path class="device" d="M35 76h30l8 10H27z"/>
-</g>
-<g transform="translate(85 275)">
-<rect class="device" width="100" height="75" rx="9"/>
-<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
-<path class="device" d="M35 76h30l8 10H27z"/>
-</g>
-<g transform="translate(535 275)">
-<rect class="device" width="100" height="75" rx="9"/>
-<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
-<path class="device" d="M35 76h30l8 10H27z"/>
-</g>
-<circle cx="360" cy="192" r="7" fill="#b9e5ff" filter="url(#glow)"/>
-</svg>
+<div class="board" id="teachingBoard">
+  <svg id="networkDiagram" viewBox="0 0 720 390" role="img" aria-label="Network topology" style="display:none;">
+    <defs>
+      <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path class="wire" d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315" stroke="#78aaff" stroke-width="2.5" fill="none" stroke-dasharray="7 7"/>
+    <g transform="translate(290 145)"><rect class="device" width="140" height="95" rx="16" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="18" y="18" width="104" height="35" rx="6" fill="#8abaff" opacity="0.8"/></g>
+    <g transform="translate(85 35)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
+    <g transform="translate(535 35)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
+    <g transform="translate(85 275)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
+    <g transform="translate(535 275)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
+    <circle cx="360" cy="192" r="7" fill="#b9e5ff" filter="url(#glow)"/>
+  </svg>
+  <div id="aiSvgContainer" style="width:100%;display:flex;justify-content:center;"></div>
+  <div class="caption" id="boardCaption"></div>
 </div>
 </section>
 </main>
 
 <div class="bottom">
 <form class="composer" id="form">
-<button class="round" type="button" onclick="resetDemo()">+</button>
-<input id="question" placeholder="Ask Professor Carlos..." autocomplete="off">
-<button class="round" type="button" onclick="voiceInput()">mic</button>
-<button class="round send" type="submit">&#10148;</button>
+<button class="round" type="button" onclick="resetDemo()" title="Clear">+</button>
+<input id="question" placeholder="Ask Professor Carlos anything..." autocomplete="off">
+<button class="round" type="button" onclick="toggleMic()" id="micBtn" title="Speak">&#127908;</button>
+<button class="round send" type="submit" id="sendBtn">&#10148;</button>
 </form>
 </div>
 </div>
 
 <script>
-const app=document.getElementById('app');
-const lesson=document.getElementById('lesson');
+// ==================== CONFIG ====================
+const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
+const courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
+const moduleId = new URLSearchParams(window.location.search).get('moduleId') || '1';
 
-const demoScripts={
-network:'Let us learn about a network switch. A switch connects devices within a local area network. When a frame arrives, the switch examines its source MAC address and learns which port that device is connected to. It then checks the destination MAC address and forwards the frame through the appropriate port. This helps devices communicate efficiently without sending every frame to every device.',
-osi:'Let us explore the OSI model. It divides network communication into seven conceptual layers. Starting from the physical layer, bits travel across a medium. The data link layer handles frames on the local link. The network layer handles logical addressing and routing. The transport layer supports end to end delivery. The upper layers support sessions, data representation and applications.',
-ip:'Let us look at IP addressing. An IP address identifies an interface on an Internet Protocol network. In IPv4, the address is 32 bits long and is commonly written as four decimal numbers. A subnet mask separates the network portion from the host portion. Routers use network information to forward packets towards their destination.',
-subnet:'Now let us understand subnetting. Subnetting divides a larger IP network into smaller logical networks. A prefix such as slash twenty four tells us how many bits identify the network. The remaining bits are used for host addresses. Planning subnets helps organise networks and use address space efficiently.'
-};
+// ==================== ORB SMOKE CANVAS ====================
+const canvas = document.getElementById('smokeCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let speaking = false;
 
-function startTeaching(q){
- const s=q.toLowerCase();
- let key=s.includes('osi')?'osi':s.includes('subnet')?'subnet':s.includes('ip')?'ip':'network';
- lesson.classList.add('show');
- app.classList.add('teaching');
- requestAnimationFrame(()=>{lesson.classList.add('visible')});
- if('speechSynthesis' in window){
-   speechSynthesis.cancel();
-   const utterance=new SpeechSynthesisUtterance(demoScripts[key]);
-   utterance.rate=.94; utterance.pitch=1.02;
-   speechSynthesis.speak(utterance);
- }
+function resizeOrb() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-function resetDemo(){
- if('speechSynthesis' in window){speechSynthesis.cancel()}
- lesson.classList.remove('visible');
- app.classList.remove('teaching');
- setTimeout(()=>{lesson.classList.remove('show')},450);
+function createSmoke() {
+  const rect = canvas.getBoundingClientRect();
+  particles = Array.from({ length: 28 }, () => ({
+    x: Math.random() * rect.width,
+    y: Math.random() * rect.height,
+    radius: 12 + Math.random() * 30,
+    dx: (Math.random() - 0.5) * 0.5,
+    dy: -0.2 - Math.random() * 0.5,
+    alpha: 0.04 + Math.random() * 0.10
+  }));
 }
 
-document.getElementById('form').addEventListener('submit',e=>{
- e.preventDefault();
- let q=document.getElementById('question').value.trim()||'Teach me about network switches';
- document.getElementById('question').value='';
- startTeaching(q);
+function animateSmoke() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  for (const p of particles) {
+    const speed = speaking ? 2.2 : 0.7;
+    p.x += p.dx * speed;
+    p.y += p.dy * speed;
+    if (p.y < -50) { p.y = h + 40; p.x = Math.random() * w; }
+    if (p.x < -40) p.x = w + 40;
+    if (p.x > w + 40) p.x = -40;
+    const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+    gradient.addColorStop(0, `rgba(235,250,255,${p.alpha})`);
+    gradient.addColorStop(0.4, `rgba(80,180,255,${p.alpha})`);
+    gradient.addColorStop(1, 'rgba(0,70,160,0)');
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(animateSmoke);
+}
+
+resizeOrb();
+createSmoke();
+animateSmoke();
+window.addEventListener('resize', () => { resizeOrb(); createSmoke(); });
+
+function setProfessorSpeaking(v) {
+  speaking = v;
+  document.getElementById('professorOrb').classList.toggle('speaking', v);
+}
+
+// ==================== AI + SPEECH ====================
+const app = document.getElementById('app');
+const lesson = document.getElementById('lesson');
+const orb = document.getElementById('professorOrb');
+const board = document.getElementById('teachingBoard');
+const boardCaption = document.getElementById('boardCaption');
+const networkDiagram = document.getElementById('networkDiagram');
+const aiSvgContainer = document.getElementById('aiSvgContainer');
+const sendBtn = document.getElementById('sendBtn');
+
+let currentUtterance = null;
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  currentUtterance = new SpeechSynthesisUtterance(text);
+  currentUtterance.rate = 0.94;
+  currentUtterance.pitch = 1.02;
+  currentUtterance.onstart = () => setProfessorSpeaking(true);
+  currentUtterance.onend = () => setProfessorSpeaking(false);
+  currentUtterance.onerror = () => setProfessorSpeaking(false);
+  speechSynthesis.speak(currentUtterance);
+}
+
+function stopSpeaking() {
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    setProfessorSpeaking(false);
+  }
+}
+
+async function askProfessor(question) {
+  sendBtn.disabled = true;
+  boardCaption.textContent = 'Professor Carlos is thinking...';
+  aiSvgContainer.innerHTML = '';
+  networkDiagram.style.display = 'none';
+
+  try {
+    const res = await fetch(`${API_BASE}/ai/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `You are Professor Carlos, a friendly IT tutor. The student is studying ${courseId.toUpperCase()} module ${moduleId}. Answer this question in 3-5 short sentences. If the topic is networking or tech, describe the concept clearly. Question: ${question}`,
+        history: []
+      })
+    });
+    const data = await res.json();
+    const answer = data.response || data.message || 'I am having trouble thinking right now. Please try again.';
+
+    lesson.classList.add('show');
+    app.classList.add('teaching');
+    requestAnimationFrame(() => lesson.classList.add('visible'));
+
+    boardCaption.textContent = answer;
+
+    if (/network|switch|packet|tcp|ip|osi/i.test(answer)) {
+      networkDiagram.style.display = 'block';
+    }
+
+    speak(answer);
+  } catch (e) {
+    boardCaption.textContent = 'Sorry, I could not connect. Please try again.';
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+// ==================== CLOSE + RESET ====================
+function closeProfessor() {
+  stopSpeaking();
+  if (window.parent && typeof window.parent.closeLiveClass === 'function') {
+    window.parent.closeLiveClass();
+  }
+}
+
+function resetDemo() {
+  stopSpeaking();
+  lesson.classList.remove('visible');
+  app.classList.remove('teaching');
+  networkDiagram.style.display = 'none';
+  aiSvgContainer.innerHTML = '';
+  boardCaption.textContent = '';
+  setTimeout(() => lesson.classList.remove('show'), 450);
+}
+
+// ==================== MIC ====================
+let recognition = null;
+let micActive = false;
+
+function toggleMic() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { alert('Voice recognition not supported in this browser.'); return; }
+
+  if (micActive) {
+    recognition.stop();
+    micActive = false;
+    document.getElementById('micBtn').style.background = '#44454b';
+    return;
+  }
+
+  recognition = new R();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    document.getElementById('question').value = transcript;
+    askProfessor(transcript);
+    document.getElementById('question').value = '';
+  };
+  recognition.onend = () => {
+    micActive = false;
+    document.getElementById('micBtn').style.background = '#44454b';
+  };
+  recognition.onerror = () => {
+    micActive = false;
+    document.getElementById('micBtn').style.background = '#44454b';
+  };
+  recognition.start();
+  micActive = true;
+  document.getElementById('micBtn').style.background = '#ef4444';
+}
+
+// ==================== FORM SUBMIT ====================
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = document.getElementById('question').value.trim();
+  if (!q) return;
+  document.getElementById('question').value = '';
+  askProfessor(q);
 });
-
-function voiceInput(){
- const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R)return;
- const r=new R(); r.lang='en-US';
- r.onresult=e=>{document.getElementById('question').value=e.results[0][0].transcript};
- r.start();
-}
 </script>
 </body>
 </html>
