@@ -4506,13 +4506,7 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   }
 }
 
-/* ==================== FORCE ASK AI BUTTON VISIBLE ==================== */
-#aiChatButton {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  z-index: 99999 !important;
-}
+
 
 /* ==================== ASK AI FADE IN ==================== */
 #aiChatButton {
