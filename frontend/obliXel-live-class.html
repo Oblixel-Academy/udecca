@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ObliXel Professor AI</title>
+<title>Professor Carlos | obliXel Academy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
@@ -12,6 +12,7 @@ header{height:68px;padding:0 22px;display:flex;align-items:center;justify-conten
 .icon{height:44px;width:44px;border-radius:50%;border:1px solid #ffffff18;background:#303034;color:white;display:grid;place-items:center;cursor:pointer;transition:background 0.2s}
 .icon:hover{background:#44454b}
 .icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.prof-name{font-size:13px;color:#94a3b8;font-weight:600;letter-spacing:0.5px}
 main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column;overflow:hidden}
 .hero{flex:1;min-height:calc(100vh - 190px);display:grid;place-items:center;transition:all 0.7s ease}
 .orb-container{width:clamp(190px,34vw,320px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#e0eaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#f4f7ff 0%,#a9c4ff 27%,transparent 53%),linear-gradient(145deg,#3268e4,#709aff 48%,#e4ecff 80%,#9bb8ff);box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width 0.8s ease,height 0.8s ease}
@@ -26,7 +27,13 @@ main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 .app.teaching .orb-container{width:76px}
 .board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;min-height:390px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .board svg{width:min(100%,720px);height:auto;max-height:420px}
-.board .caption{color:#94a3b8;font-size:13px;margin-top:16px;text-align:center;max-width:500px}
+.board img{max-width:100%;max-height:340px;border-radius:12px;object-fit:cover}
+.board .caption{color:#94a3b8;font-size:13px;margin-top:16px;text-align:center;max-width:600px;line-height:1.6}
+.board .text-callout{text-align:center;padding:24px}
+.board .text-callout h2{font-size:32px;font-weight:800;color:#a855f7;margin-bottom:12px}
+.board .text-callout p{font-size:18px;color:#e2e8f0;line-height:1.5}
+.packet{position:absolute;width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:0 0 20px #38bdf8;transition:all 1.5s ease-in-out;z-index:10}
+.node-highlight{filter:drop-shadow(0 0 12px #facc15);transition:filter 0.3s}
 .bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 18px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(180deg,transparent,#000 30%)}
 .composer{width:min(740px,100%);height:62px;border:1px solid #ffffff20;background:#303034;border-radius:999px;display:flex;align-items:center;gap:12px;padding:7px 9px 7px 17px}
 .composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;font:inherit}
@@ -36,12 +43,12 @@ main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 .send{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
 .send:hover{opacity:0.9}
 .send:disabled{opacity:0.5;cursor:not-allowed}
-@media(max-width:600px){
-main{padding:0 14px 105px}
-.hero{min-height:calc(100vh - 170px)}
-.board{min-height:340px;padding:10px}
-.composer{height:58px}
-}
+.consent-bar{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:50}
+.consent-btn{padding:14px 28px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:all 0.2s;font-family:inherit}
+.consent-yes{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
+.consent-yes:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,0.4)}
+.consent-no{background:#303034;color:#e2e8f0;border:1px solid #ffffff20}
+@media(max-width:600px){main{padding:0 14px 105px}.hero{min-height:calc(100vh - 170px)}.board{min-height:340px;padding:10px}.composer{height:58px}}
 </style>
 </head>
 <body>
@@ -50,7 +57,7 @@ main{padding:0 14px 105px}
 <button class="icon" onclick="closeProfessor()" aria-label="Close">
 <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
-<div style="font-size:13px;color:#94a3b8;font-weight:600;">Professor Carlos</div>
+<div class="prof-name">Professor Carlos</div>
 <button class="icon" onclick="resetDemo()" aria-label="Reset">
 <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
 </button>
@@ -65,23 +72,16 @@ main{padding:0 14px 105px}
 
 <section class="lesson" id="lesson">
 <div class="board" id="teachingBoard">
-  <svg id="networkDiagram" viewBox="0 0 720 390" role="img" aria-label="Network topology" style="display:none;">
-    <defs>
-      <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <path class="wire" d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315" stroke="#78aaff" stroke-width="2.5" fill="none" stroke-dasharray="7 7"/>
-    <g transform="translate(290 145)"><rect class="device" width="140" height="95" rx="16" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="18" y="18" width="104" height="35" rx="6" fill="#8abaff" opacity="0.8"/></g>
-    <g transform="translate(85 35)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
-    <g transform="translate(535 35)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
-    <g transform="translate(85 275)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
-    <g transform="translate(535 275)"><rect class="device" width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect class="screen" x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>
-    <circle cx="360" cy="192" r="7" fill="#b9e5ff" filter="url(#glow)"/>
-  </svg>
-  <div id="aiSvgContainer" style="width:100%;display:flex;justify-content:center;"></div>
+  <div id="boardContent" style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;"></div>
   <div class="caption" id="boardCaption"></div>
 </div>
 </section>
 </main>
+
+<div class="consent-bar" id="consentBar" style="display:none;">
+  <button class="consent-btn consent-yes" onclick="startLesson()">Ready to learn!</button>
+  <button class="consent-btn consent-no" onclick="closeProfessor()">Not now</button>
+</div>
 
 <div class="bottom">
 <form class="composer" id="form">
@@ -94,200 +94,299 @@ main{padding:0 14px 105px}
 </div>
 
 <script>
-// ==================== CONFIG ====================
-const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
-const courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
-const moduleId = new URLSearchParams(window.location.search).get('moduleId') || '1';
+var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
+var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
+var moduleId = new URLSearchParams(window.location.search).get('moduleId') || '1';
 
-// ==================== ORB SMOKE CANVAS ====================
-const canvas = document.getElementById('smokeCanvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
-let speaking = false;
+var moduleContext = { courseName: courseId.toUpperCase(), title: 'Module ' + moduleId, description: '' };
+var history = [];
+var currentStage = 'greeting';
+var isBusy = false;
 
-function resizeOrb() {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
+// ============ ORB SMOKE ============
+var canvas = document.getElementById('smokeCanvas');
+var ctx = canvas.getContext('2d');
+var particles = [], speaking = false;
 
-function createSmoke() {
-  const rect = canvas.getBoundingClientRect();
-  particles = Array.from({ length: 28 }, () => ({
-    x: Math.random() * rect.width,
-    y: Math.random() * rect.height,
-    radius: 12 + Math.random() * 30,
-    dx: (Math.random() - 0.5) * 0.5,
-    dy: -0.2 - Math.random() * 0.5,
-    alpha: 0.04 + Math.random() * 0.10
-  }));
-}
+function resizeOrb(){var r=canvas.getBoundingClientRect();var d=Math.min(window.devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);}
+function createSmoke(){var r=canvas.getBoundingClientRect();particles=Array.from({length:28},function(){return {x:Math.random()*r.width,y:Math.random()*r.height,radius:12+Math.random()*30,dx:(Math.random()-0.5)*0.5,dy:-0.2-Math.random()*0.5,alpha:0.04+Math.random()*0.10};});}
+function animateSmoke(){var w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);for(var i=0;i<particles.length;i++){var p=particles[i];var sp=speaking?2.2:0.7;p.x+=p.dx*sp;p.y+=p.dy*sp;if(p.y<-50){p.y=h+40;p.x=Math.random()*w;}if(p.x<-40)p.x=w+40;if(p.x>w+40)p.x=-40;var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.radius);g.addColorStop(0,'rgba(235,250,255,'+p.alpha+')');g.addColorStop(0.4,'rgba(80,180,255,'+p.alpha+')');g.addColorStop(1,'rgba(0,70,160,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();}requestAnimationFrame(animateSmoke);}
+resizeOrb();createSmoke();animateSmoke();
+window.addEventListener('resize',function(){resizeOrb();createSmoke();});
 
-function animateSmoke() {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  ctx.clearRect(0, 0, w, h);
-  for (const p of particles) {
-    const speed = speaking ? 2.2 : 0.7;
-    p.x += p.dx * speed;
-    p.y += p.dy * speed;
-    if (p.y < -50) { p.y = h + 40; p.x = Math.random() * w; }
-    if (p.x < -40) p.x = w + 40;
-    if (p.x > w + 40) p.x = -40;
-    const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
-    gradient.addColorStop(0, `rgba(235,250,255,${p.alpha})`);
-    gradient.addColorStop(0.4, `rgba(80,180,255,${p.alpha})`);
-    gradient.addColorStop(1, 'rgba(0,70,160,0)');
-    ctx.fillStyle = gradient;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  requestAnimationFrame(animateSmoke);
-}
+function setProfessorSpeaking(v){speaking=v;document.getElementById('professorOrb').classList.toggle('speaking',v);}
 
-resizeOrb();
-createSmoke();
-animateSmoke();
-window.addEventListener('resize', () => { resizeOrb(); createSmoke(); });
-
-function setProfessorSpeaking(v) {
-  speaking = v;
-  document.getElementById('professorOrb').classList.toggle('speaking', v);
-}
-
-// ==================== AI + SPEECH ====================
-const app = document.getElementById('app');
-const lesson = document.getElementById('lesson');
-const orb = document.getElementById('professorOrb');
-const board = document.getElementById('teachingBoard');
-const boardCaption = document.getElementById('boardCaption');
-const networkDiagram = document.getElementById('networkDiagram');
-const aiSvgContainer = document.getElementById('aiSvgContainer');
-const sendBtn = document.getElementById('sendBtn');
-
-let currentUtterance = null;
-
-function speak(text) {
-  if (!('speechSynthesis' in window)) return;
+// ============ SPEECH ============
+var currentUtterance = null;
+function speak(text){
+  if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
-  currentUtterance = new SpeechSynthesisUtterance(text);
-  currentUtterance.rate = 0.94;
-  currentUtterance.pitch = 1.02;
-  currentUtterance.onstart = () => setProfessorSpeaking(true);
-  currentUtterance.onend = () => setProfessorSpeaking(false);
-  currentUtterance.onerror = () => setProfessorSpeaking(false);
+  currentUtterance=new SpeechSynthesisUtterance(text);
+  currentUtterance.rate=0.94;currentUtterance.pitch=1.02;
+  currentUtterance.onstart=function(){setProfessorSpeaking(true)};
+  currentUtterance.onend=function(){setProfessorSpeaking(false)};
+  currentUtterance.onerror=function(){setProfessorSpeaking(false)};
   speechSynthesis.speak(currentUtterance);
 }
+function stopSpeaking(){if('speechSynthesis' in window){speechSynthesis.cancel();setProfessorSpeaking(false);}}
 
-function stopSpeaking() {
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    setProfessorSpeaking(false);
+// ============ BOARD ============
+var app = document.getElementById('app');
+var lesson = document.getElementById('lesson');
+var boardContent = document.getElementById('boardContent');
+var boardCaption = document.getElementById('boardCaption');
+var consentBar = document.getElementById('consentBar');
+
+function clearBoard(){ boardContent.innerHTML=''; boardCaption.textContent=''; }
+
+function showLessonBoard(){
+  lesson.classList.add('show');
+  app.classList.add('teaching');
+  requestAnimationFrame(function(){lesson.classList.add('visible')});
+}
+
+// SVG templates (only used when AI requests them)
+function svgNetworkTopology(){
+  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+    '<path d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315" stroke="#78aaff" stroke-width="2.5" fill="none" stroke-dasharray="7 7"/>' +
+    '<g id="switch-node" transform="translate(290 145)"><rect width="140" height="95" rx="16" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="18" y="18" width="104" height="35" rx="6" fill="#8abaff" opacity="0.8"/></g>' +
+    '<g id="client-node" transform="translate(85 35)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
+    '<g id="server-node" transform="translate(535 35)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
+    '<g transform="translate(85 275)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
+    '<g transform="translate(535 275)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
+    '</svg>';
+}
+
+function svgTcpHandshake(){
+  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+    '<rect x="100" y="60" width="120" height="60" rx="10" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
+    '<text x="160" y="95" text-anchor="middle" fill="#a5c9ff" font-size="16" font-weight="700">Client</text>' +
+    '<rect x="500" y="60" width="120" height="60" rx="10" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
+    '<text x="560" y="95" text-anchor="middle" fill="#a5c9ff" font-size="16" font-weight="700">Server</text>' +
+    '<line x1="220" y1="150" x2="500" y2="200" stroke="#38bdf8" stroke-width="3"/>' +
+    '<text x="360" y="165" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">SYN</text>' +
+    '<line x1="500" y1="230" x2="220" y2="280" stroke="#a855f7" stroke-width="3"/>' +
+    '<text x="360" y="270" text-anchor="middle" fill="#a855f7" font-size="14" font-weight="700">SYN-ACK</text>' +
+    '<line x1="220" y1="310" x2="500" y2="340" stroke="#22c55e" stroke-width="3"/>' +
+    '<text x="360" y="330" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="700">ACK</text>' +
+    '</svg>';
+}
+
+function svgOsiLayers(){
+  var layers = ['Application','Presentation','Session','Transport','Network','Data Link','Physical'];
+  var y = 20;
+  var html = '<svg viewBox="0 0 720 390" style="display:block;">';
+  for (var i = 0; i < layers.length; i++) {
+    var colors = ['#7c3aed','#8b5cf6','#a855f7','#d946ef','#ec4899','#f43f5e','#f59e0b'];
+    html += '<rect x="180" y="'+y+'" width="360" height="45" rx="6" fill="'+colors[i]+'" opacity="0.85"/>';
+    html += '<text x="360" y="'+(y+28)+'" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">'+(i+1)+'. '+layers[i]+'</text>';
+    y += 50;
+  }
+  html += '</svg>';
+  return html;
+}
+
+function svgDnsFlow(){
+  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+    '<circle cx="100" cy="100" r="40" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
+    '<text x="100" y="105" text-anchor="middle" fill="#a5c9ff" font-size="13" font-weight="700">Client</text>' +
+    '<circle cx="360" cy="100" r="50" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
+    '<text x="360" y="105" text-anchor="middle" fill="#a5c9ff" font-size="13" font-weight="700">Resolver</text>' +
+    '<circle cx="620" cy="100" r="45" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
+    '<text x="620" y="105" text-anchor="middle" fill="#a5c9ff" font-size="13" font-weight="700">Root</text>' +
+    '<line x1="140" y1="100" x2="310" y2="100" stroke="#38bdf8" stroke-width="3"/>' +
+    '<line x1="410" y1="100" x2="575" y2="100" stroke="#a855f7" stroke-width="3"/>' +
+    '</svg>';
+}
+
+function svgSubnetMask(){
+  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+    '<text x="360" y="40" text-anchor="middle" fill="#a5c9ff" font-size="18" font-weight="700">IPv4: 192.168.1.10/24</text>' +
+    '<rect x="60" y="90" width="600" height="60" rx="8" fill="#0f172a" stroke="#83b3ff" stroke-width="2"/>' +
+    '<text x="360" y="128" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="monospace">11000000.10101000.00000001.00001010</text>' +
+    '<rect x="60" y="180" width="600" height="60" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="2"/>' +
+    '<text x="360" y="218" text-anchor="middle" fill="#facc15" font-size="20" font-weight="800" font-family="monospace">11111111.11111111.11111111.00000000</text>' +
+    '</svg>';
+}
+
+var svgTemplates = {
+  network_topology: svgNetworkTopology,
+  tcp_handshake: svgTcpHandshake,
+  osi_layers: svgOsiLayers,
+  dns_flow: svgDnsFlow,
+  subnet_mask: svgSubnetMask
+};
+
+function renderVisual(v){
+  if(!v || !v.type) return;
+  if(v.type === 'svg' && svgTemplates[v.template]){
+    boardContent.innerHTML = svgTemplates[v.template]();
+    if(v.caption) boardCaption.textContent = v.caption;
+  } else if(v.type === 'image' && v.query){
+    var img = document.createElement('img');
+    img.src = 'https://source.unsplash.com/featured/800x500/?' + encodeURIComponent(v.query);
+    img.alt = v.query;
+    boardContent.innerHTML = '';
+    boardContent.appendChild(img);
+    if(v.caption) boardCaption.textContent = v.caption;
+  } else if(v.type === 'text'){
+    boardContent.innerHTML = '<div class="text-callout"><h2>'+(v.heading||'')+'</h2><p>'+(v.body||'')+'</p></div>';
+  } else if(v.type === 'clear'){
+    clearBoard();
+  } else if(v.type === 'animate_packet'){
+    animatePacket(v.from, v.to, v.label);
+  } else if(v.type === 'highlight'){
+    var el = document.getElementById(v.target + '-node');
+    if(el){ el.classList.add('node-highlight'); setTimeout(function(){el.classList.remove('node-highlight')}, 2000); }
   }
 }
 
-async function askProfessor(question) {
-  sendBtn.disabled = true;
-  boardCaption.textContent = 'Professor Carlos is thinking...';
-  aiSvgContainer.innerHTML = '';
-  networkDiagram.style.display = 'none';
+function animatePacket(from, to, label){
+  var fromEl = document.getElementById(from + '-node');
+  var toEl = document.getElementById(to + '-node');
+  if(!fromEl || !toEl) return;
+  var fromRect = fromEl.getBoundingClientRect();
+  var toRect = toEl.getBoundingClientRect();
+  var boardRect = document.getElementById('teachingBoard').getBoundingClientRect();
+  var packet = document.createElement('div');
+  packet.className = 'packet';
+  packet.title = label || '';
+  packet.style.left = (fromRect.left - boardRect.left + fromRect.width/2) + 'px';
+  packet.style.top = (fromRect.top - boardRect.top + fromRect.height/2) + 'px';
+  document.getElementById('teachingBoard').appendChild(packet);
+  requestAnimationFrame(function(){
+    packet.style.left = (toRect.left - boardRect.left + toRect.width/2) + 'px';
+    packet.style.top = (toRect.top - boardRect.top + toRect.height/2) + 'px';
+  });
+  setTimeout(function(){packet.remove()}, 1800);
+}
 
+// ============ TEACHING FLOW ============
+async function callTeach(userMessage){
+  if(isBusy) return;
+  isBusy = true;
+  document.getElementById('sendBtn').disabled = true;
+  boardCaption.textContent = 'Professor Carlos is preparing...';
   try {
-    const res = await fetch(`${API_BASE}/ai/chat`, {
+    var res = await fetch(API_BASE + '/ai/teach', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: `You are Professor Carlos, a friendly IT tutor. The student is studying ${courseId.toUpperCase()} module ${moduleId}. Answer this question in 3-5 short sentences. If the topic is networking or tech, describe the concept clearly. Question: ${question}`,
-        history: []
+        courseId: courseId,
+        moduleId: moduleId,
+        stage: currentStage,
+        userMessage: userMessage || null,
+        moduleContext: moduleContext,
+        history: history
       })
     });
-    const data = await res.json();
-    const answer = data.response || data.message || 'I am having trouble thinking right now. Please try again.';
-
-    lesson.classList.add('show');
-    app.classList.add('teaching');
-    requestAnimationFrame(() => lesson.classList.add('visible'));
-
-    boardCaption.textContent = answer;
-
-    if (/network|switch|packet|tcp|ip|osi/i.test(answer)) {
-      networkDiagram.style.display = 'block';
+    var data = await res.json();
+    currentStage = data.stage || 'teaching';
+    if (data.speech) {
+      showLessonBoard();
+      history.push({ role: 'user', content: userMessage || 'start' });
+      history.push({ role: 'assistant', content: data.speech });
+      clearBoard();
+      if (Array.isArray(data.visuals)) {
+        data.visuals.forEach(function(v, i){
+          setTimeout(function(){renderVisual(v)}, i * 600);
+        });
+      }
+      boardCaption.textContent = data.speech;
+      speak(data.speech);
+      if (data.question) {
+        setTimeout(function(){
+          boardContent.innerHTML = '<div class="text-callout"><h2>Question</h2><p>'+data.question+'</p></div>';
+          speak(data.question);
+        }, (data.visuals ? data.visuals.length : 0) * 600 + 1500);
+      }
     }
-
-    speak(answer);
   } catch (e) {
-    boardCaption.textContent = 'Sorry, I could not connect. Please try again.';
+    boardCaption.textContent = 'I could not reach my brain. Please try again.';
   } finally {
-    sendBtn.disabled = false;
+    isBusy = false;
+    document.getElementById('sendBtn').disabled = false;
   }
 }
 
-// ==================== CLOSE + RESET ====================
-function closeProfessor() {
+// ============ START / CLOSE ============
+function startLesson(){
+  consentBar.style.display = 'none';
+  currentStage = 'teaching';
+  callTeach('Yes, I am ready to learn!');
+}
+
+function closeProfessor(){
   stopSpeaking();
-  if (window.parent && typeof window.parent.closeLiveClass === 'function') {
+  if(window.parent && typeof window.parent.closeLiveClass === 'function'){
     window.parent.closeLiveClass();
   }
 }
 
-function resetDemo() {
+function resetDemo(){
   stopSpeaking();
+  clearBoard();
+  history = [];
+  currentStage = 'greeting';
   lesson.classList.remove('visible');
   app.classList.remove('teaching');
-  networkDiagram.style.display = 'none';
-  aiSvgContainer.innerHTML = '';
-  boardCaption.textContent = '';
-  setTimeout(() => lesson.classList.remove('show'), 450);
+  consentBar.style.display = 'none';
+  setTimeout(function(){lesson.classList.remove('show')}, 450);
+  callTeach(null);
 }
 
-// ==================== MIC ====================
-let recognition = null;
-let micActive = false;
-
-function toggleMic() {
-  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) { alert('Voice recognition not supported in this browser.'); return; }
-
-  if (micActive) {
-    recognition.stop();
-    micActive = false;
-    document.getElementById('micBtn').style.background = '#44454b';
-    return;
-  }
-
+// ============ MIC ============
+var recognition = null;
+var micActive = false;
+function toggleMic(){
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!R){ alert('Voice recognition not supported.'); return; }
+  if(micActive){ recognition.stop(); micActive=false; document.getElementById('micBtn').style.background='#44454b'; return; }
   recognition = new R();
   recognition.lang = 'en-US';
   recognition.interimResults = false;
-  recognition.onresult = (e) => {
-    const transcript = e.results[0][0].transcript;
-    document.getElementById('question').value = transcript;
-    askProfessor(transcript);
+  recognition.onresult = function(e){
+    var t = e.results[0][0].transcript;
+    document.getElementById('question').value = t;
+    callTeach(t);
     document.getElementById('question').value = '';
   };
-  recognition.onend = () => {
-    micActive = false;
-    document.getElementById('micBtn').style.background = '#44454b';
-  };
-  recognition.onerror = () => {
-    micActive = false;
-    document.getElementById('micBtn').style.background = '#44454b';
-  };
+  recognition.onend = function(){ micActive=false; document.getElementById('micBtn').style.background='#44454b'; };
+  recognition.onerror = function(){ micActive=false; document.getElementById('micBtn').style.background='#44454b'; };
   recognition.start();
-  micActive = true;
-  document.getElementById('micBtn').style.background = '#ef4444';
+  micActive=true;
+  document.getElementById('micBtn').style.background='#ef4444';
 }
 
-// ==================== FORM SUBMIT ====================
-document.getElementById('form').addEventListener('submit', (e) => {
+// ============ FORM ============
+document.getElementById('form').addEventListener('submit', function(e){
   e.preventDefault();
-  const q = document.getElementById('question').value.trim();
-  if (!q) return;
+  var q = document.getElementById('question').value.trim();
+  if(!q) return;
   document.getElementById('question').value = '';
-  askProfessor(q);
+  callTeach(q);
 });
+
+// ============ BOOT ============
+async function boot(){
+  try {
+    var res = await fetch(API_BASE + '/courses/' + courseId + '/modules/' + moduleId + '/progress', {
+      headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || '') }
+    });
+    var data = await res.json();
+    if(data.module){
+      moduleContext = {
+        courseName: courseId.toUpperCase(),
+        title: data.module.title || ('Module ' + moduleId),
+        description: data.module.description || ''
+      };
+    }
+  } catch(e){}
+  callTeach(null);
+  setTimeout(function(){ consentBar.style.display = 'flex'; }, 5000);
+}
+
+boot();
 </script>
 </body>
 </html>
