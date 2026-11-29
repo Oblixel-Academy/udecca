@@ -265,27 +265,59 @@ function animatePacket(from, to, label){
 async function callTeach(userMessage){
   if(isBusy) return;
   isBusy = true;
-  document.getElementById('sendBtn').disabled = true;
-  boardCaption.textContent = 'Professor Carlos is preparing...';
+  document.getElementById("sendBtn").disabled = true;
+  boardCaption.textContent = "Professor Carlos is preparing...";
+
+  var url = API_BASE + "/ai/teach";
+  console.log("[Teach] API_BASE =", API_BASE);
+  console.log("[Teach] Full URL =", url);
+  console.log("[Teach] Location =", window.location.href);
+
+  var body = {
+    courseId: courseId,
+    moduleId: moduleId,
+    stage: currentStage,
+    userMessage: userMessage || null,
+    moduleContext: moduleContext,
+    history: history
+  };
+
   try {
-    var res = await fetch(API_BASE + '/ai/teach', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        courseId: courseId,
-        moduleId: moduleId,
-        stage: currentStage,
-        userMessage: userMessage || null,
-        moduleContext: moduleContext,
-        history: history
-      })
+    var res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
     });
-    var data = await res.json();
-    currentStage = data.stage || 'teaching';
+    console.log("[Teach] Status:", res.status, res.statusText);
+    console.log("[Teach] Response URL:", res.url);
+
+    var rawText = await res.text();
+    console.log("[Teach] Raw response (first 500):", rawText.substring(0, 500));
+
+    if (!res.ok) {
+      boardCaption.textContent = "Server error " + res.status + ": " + rawText.substring(0, 150);
+      isBusy = false;
+      document.getElementById("sendBtn").disabled = false;
+      return;
+    }
+
+    var data;
+    try {
+      data = JSON.parse(rawText);
+    } catch (parseErr) {
+      console.error("[Teach] JSON parse failed:", parseErr.message);
+      boardCaption.textContent = "Invalid response from server.";
+      isBusy = false;
+      document.getElementById("sendBtn").disabled = false;
+      return;
+    }
+
+    console.log("[Teach] Parsed successfully:", data.stage);
+    currentStage = data.stage || "teaching";
     if (data.speech) {
       showLessonBoard();
-      history.push({ role: 'user', content: userMessage || 'start' });
-      history.push({ role: 'assistant', content: data.speech });
+      history.push({ role: "user", content: userMessage || "start" });
+      history.push({ role: "assistant", content: data.speech });
       clearBoard();
       if (Array.isArray(data.visuals)) {
         data.visuals.forEach(function(v, i){
@@ -296,16 +328,18 @@ async function callTeach(userMessage){
       speak(data.speech);
       if (data.question) {
         setTimeout(function(){
-          boardContent.innerHTML = '<div class="text-callout"><h2>Question</h2><p>'+data.question+'</p></div>';
+          boardContent.innerHTML = "<div class=\"text-callout\"><h2>Question</h2><p>" + data.question + "</p></div>";
           speak(data.question);
         }, (data.visuals ? data.visuals.length : 0) * 600 + 1500);
       }
     }
   } catch (e) {
-    boardCaption.textContent = 'I could not reach my brain. Please try again.';
+    console.error("[Teach] FETCH FAILED:", e.message);
+    console.error("[Teach] Stack:", e.stack);
+    boardCaption.textContent = "Error: " + e.message;
   } finally {
     isBusy = false;
-    document.getElementById('sendBtn').disabled = false;
+    document.getElementById("sendBtn").disabled = false;
   }
 }
 
