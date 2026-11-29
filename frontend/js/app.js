@@ -14022,11 +14022,23 @@ document.addEventListener('click', function(e){
 if(window.__adaPythonOnly) return; window.__adaPythonOnly = true;
 function isPythonCourse(id){
   var s = String(id||'').toLowerCase();
-  if(s.indexOf('pyt')!==-1) return true;
-  if(s.indexOf('python')!==-1) return true;
-  if(s==='py') return true;
-  var page = (document.body.innerText||'').toLowerCase();
-  if(page.indexOf('python programming')!==-1) return true;
+  if(s==='pyt' || s==='python' || s==='py' || s.indexOf('pyt-')!==-1 || s.indexOf('python-')!==-1) return true;
+  if(s.indexOf('ncp')!==-1) return false;
+  if(s.indexOf('ccp')!==-1) return false;
+  if(s.indexOf('wdp')!==-1) return false;
+  if(s.indexOf('aws')!==-1) return false;
+  if(s.indexOf('pyd')!==-1) return false;
+  try{
+    var url=(location.href||'').toLowerCase();
+    if(url.indexOf('course=pyt')!==-1 || url.indexOf('course=python')!==-1 || url.indexOf('/python')!==-1) return true;
+    if(url.indexOf('course=ncp')!==-1 || url.indexOf('course=ccp')!==-1 || url.indexOf('course=wdp')!==-1 || url.indexOf('course=aws')!==-1 || url.indexOf('course=pyd')!==-1) return false;
+    var stored='';
+    try{ stored=(localStorage.getItem('oblixelCourse')||localStorage.getItem('currentCourse')||localStorage.getItem('courseId')||'').toLowerCase(); }catch(e){}
+    if(stored==='pyt' || stored==='python' || stored==='py') return true;
+    if(stored==='ncp'||stored==='ccp'||stored==='wdp'||stored==='aws'||stored==='pyd') return false;
+    var h1=document.querySelector('h1');
+    if(h1){ var h=(h1.textContent||'').toLowerCase(); if(h.indexOf('python')!==-1) return true; if(h.indexOf('ncp')!==-1||h.indexOf('ccp')!==-1||h.indexOf('wdp')!==-1||h.indexOf('aws')!==-1) return false; }
+  }catch(e){}
   return false;
 }
 function isPythonPage(){
@@ -14037,11 +14049,12 @@ function isPythonPage(){
 }
 var _origOpen = window.openAdaBoard;
 window.openAdaBoard = function(courseId, moduleId){
-  if(!isPythonCourse(courseId)){
+  var realModule = (typeof moduleId==='number'?moduleId:(typeof courseId==='number'?courseId:1));
+  var realCourse = (typeof moduleId==='number'?courseId:(typeof courseId==='string'?courseId:''));
+  if(!isPythonCourse(realCourse)){
     return;
   }
-  if(_origOpen) return _origOpen(courseId, moduleId);
-};
+  if(_origOpen) return _origOpen(realModule);};
 setInterval(function(){
   if(isPythonPage()) return;
   var els = document.querySelectorAll('div,button,span,section,a');
