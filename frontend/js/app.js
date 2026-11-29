@@ -116,7 +116,7 @@ let customTextFields = [];
 
 // AI Chat History
 let aiChatHistory = [
-  { role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers!  }
+  { role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! &#127891; " }
 ];
 
 // Track if AI widget conversation is active
@@ -360,7 +360,7 @@ function logout() {
   myAdminPrivileges = null;
   userEnrollmentsCache = [];
   customTextFields = [];
-  aiChatHistory = [{ role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers!  }];
+  aiChatHistory = [{ role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! &#127891; " }];
   aiWidgetActive = false;
   updateAuthUI();
   updateNavbarStyle();
@@ -420,13 +420,13 @@ window.__showExamStartScreen = function(courseId, response) {
     var days = Math.floor(totalMins / 1440);
     var hrs = Math.floor((totalMins % 1440) / 60);
     var mins = totalMins % 60;
-    var cdText = days > 0 ? (days + 'd ' + hrs + 'h ' + mins + 'm') : (hrs > 0 ? (hrs + 'h ' + mins + 'm') : (mins + 'm'));
+    var cdText = days > 0 ? (days' + 'd ' + hrs + 'h ' + mins + 'm') : (hrs > 0 ? (hrs' + 'h ' + mins + 'm') : (mins + 'm'));
     var dt = new Date(retakeMs);
     var dateStr = dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
     var timeStr = dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
-        '<div class="text-6xl mb-4"> +
+        '<div class="text-6xl mb-4">' +
         '<h2 class="text-3xl font-black mb-2">Cooldown Active</h2>' +
         '<p class="text-5xl font-black text-red-400 mb-2">' + (response.score || 0) + '%</p>' +
         '<p class="text-sm text-gray-400 mb-6">You failed your previous attempt. Retake is locked for now.</p>' +
@@ -454,14 +454,14 @@ window.__showExamStartScreen = function(courseId, response) {
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
         '<div style="text-align:center;margin-bottom:20px;">' +
-        '<div style="font-size:48px;margin-bottom:12px;"> +
+        '<div style="font-size:48px;margin-bottom:12px;">' +
         '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Ready for the final exam?</h2>' +
         '<p style="font-size:14px;color:#CBD5E1;margin:0;">Complete the payment to unlock your certification exam.</p>' +
         '</div>' +
         '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;">' +
           '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:13px;color:#6B7280;">Course</span><span style="font-size:14px;font-weight:600;color:#111827;">' + courseName + '</span></div>' +
           '<div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#6B7280;">Exam Fee</span><span style="font-size:18px;font-weight:800;color:#007AFF;">$' + examFee + ' USD</span></div>' +
-          '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment  Unlocks final exam + certificate</div>' +
+          '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment  Unlocks final exam' + certificate</div>' +
         '</div>' +
         '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;"> Pay $' + examFee + ' & Take Exam</button>' +
         '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
@@ -506,7 +506,7 @@ window.__showExamStartScreen = function(courseId, response) {
     var score = response.score || 0;
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
-        '<div class="text-6xl mb-4"> +
+        '<div class="text-6xl mb-4">' +
         '<h2 class="text-3xl font-black mb-2">Already Certified!</h2>' +
         '<p class="text-5xl font-black gradient-text mb-2">' + score + '%</p>' +
         '<p class="text-sm text-gray-300 mb-6">You already passed this exam. Your certificate is ready.</p>' +
@@ -523,10 +523,10 @@ window.__showExamStartScreen = function(courseId, response) {
     var comp = response.completed || 0;
     var tot = response.total || 15;
     var pct = tot > 0 ? Math.round((comp / tot) * 100) : 0;
-    var nextMod = comp + 1;
+    var nextMod = comp' + 1;
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
-        '<div class="text-6xl mb-4"> +
+        '<div class="text-6xl mb-4">' +
         '<h2 class="text-3xl font-black mb-2">Final Exam Locked</h2>' +
         '<p class="text-sm text-gray-300 mb-6">Complete all ' + tot + ' modules first.</p>' +
         '<p class="text-sm text-gray-400 mb-4">You have completed ' + comp + ' of ' + tot + ' modules.</p>' +
@@ -563,7 +563,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
   modal.innerHTML =
     '<div style="background:#FFFFFF;border-radius:16px;max-width:420px;width:100%;padding:28px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);">' +
       '<div style="text-align:center;margin-bottom:20px;">' +
-      '<div style="font-size:48px;margin-bottom:12px;"> +
+      '<div style="font-size:48px;margin-bottom:12px;">' +
       '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Retake Fee Required</h2>' +
       '<p style="font-size:14px;color:#6B7280;margin:0;">' + courseName + '</p>' +
       '</div>' +
@@ -1624,7 +1624,7 @@ function renderCategoryPage(tileId, levelFilter) {
 
   // Course grid
   if (matching.length > 0) {
-    h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;">';
+    h' += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;">';
     matching.forEach(function(c) {
       h += (typeof renderCourseCard === 'function') ? renderCourseCard(c) : '<div style="padding:20px;background:rgba(255,255,255,0.04);border-radius:16px;">' + c.name + '</div>';
     });
@@ -1723,7 +1723,7 @@ function renderTestimonials() {
   testis.forEach(function(t) {
     html += '<div class="testi-card">';
     html += '<div class="testi-quote">
-    html += '<p class="testi-text">' + t.text + '</p>';
+    html' += '<p class="testi-text">' + t.text + '</p>';
     html += '<div class="testi-user">';
     html += '<div class="testi-avatar">' + t.initials + '</div>';
     html += '<div><div class="testi-name">' + t.name + '</div><div class="testi-role">' + t.role + '</div></div>';
@@ -2233,7 +2233,7 @@ function renderCourseCard(cert) {
   var isPremium = enrollPrice >= 100;
 
   // Stable fake rating: derived from enrollment so it never changes on reload
-  var rating = 4.5 + ((enrolledCount % 5) / 10);
+  var rating = 4.5' + ((enrolledCount % 5) / 10);
   var ratingText = rating.toFixed(1);
   var reviews = Math.round(enrolledCount * 0.73);
 
@@ -2556,7 +2556,7 @@ function renderLibrarySection() {
   // See More Button
   h += '<div style="text-align:center;margin-top:40px;">';
   h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;"> See more books  
-  h += '</div>';
+  h' += '</div>';
 
   h += '</div></section>';
   return h;
@@ -3182,13 +3182,13 @@ async function renderDashboard() {
     h += '<div style="display:flex;gap:12px;font-size:13px;color:#94a3b8;font-weight:600;">';
     h += '<span> ' + streak + '-day streak</span>';
     h += '<span>
-    h += '<span> Level ' + (user.level || 1) + '</span>';
+    h' += '<span> Level ' + (user.level || 1) + '</span>';
     h += '</div>';
     h += '</div>';
 
         // --- CONTINUE LEARNING - ALL COURSES YOU ARE DOING - GO RIGHT ON MOBILE ---
     if (enrollmentsData.length > 0) {
-      h += '<div style="margin-bottom:32px;">';
+      h' += '<div style="margin-bottom:32px;">';
       h += '<h2 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:16px;">Continue Learning</h2>';
       h += '<div class="continue-row" style="display:flex;overflow-x:auto;gap:16px;padding-bottom:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;">';
       enrollmentsData.forEach(function(active){
@@ -3203,20 +3203,20 @@ async function renderDashboard() {
         h += '<div style="display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;font-weight:600;margin-bottom:8px;"><span>' + (active.moduleProgress?.completedCount || 0) + ' / ' + (active.moduleProgress?.totalModules || 15) + ' modules complete</span><span style="color:#a855f7;">' + pct2 + '%</span></div>';
         h += '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-bottom:16px;"><div style="height:100%;width:' + pct2 + '%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:4px;"></div></div>';
         h += '<button style="padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning  
-        h += '</div></div>';
+        h' += '</div></div>';
       });
       h += '</div></div>';
     }// --- RECOMMENDED FOR YOU ---
     if (recommended.length > 0) {
-      h += '<div style="margin-bottom:40px;">';
+      h' += '<div style="margin-bottom:40px;">';
       h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">';
       h += '<h2 style="font-size:20px;font-weight:800;color:#fff;margin:0;">Recommended for You</h2>';
       h += '<a onclick="window.renderPage(\'courses\')" style="color:#a855f7;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;">See all  
-      h += '</div>';
+      h' += '</div>';
       
       h += '<div class="rec-row" style="display:flex;overflow-x:auto;gap:20px;padding-bottom:12px;scrollbar-width:none;-ms-overflow-style:none;">';
       recommended.forEach(c => {
-        h += '<div class="rec-card-wrap" style="min-width:280px;max-width:280px;flex-shrink:0;scroll-snap-align:start;">' + renderCourseCard(c) + '</div>';
+        h' += '<div class="rec-card-wrap" style="min-width:280px;max-width:280px;flex-shrink:0;scroll-snap-align:start;">' + renderCourseCard(c) + '</div>';
       });
       h += '</div></div>';
     }
@@ -3268,7 +3268,7 @@ function renderUserSidebar(active) {
   h += '<div class="user-nav-section">Menu</div>';
   tabs.forEach(t => {
     // Use inline onclick directly
-    h += '<div class="user-nav-item' + (t.id === active ? ' active' : '') + '" onclick="window.renderPage(' + "'" + t.route + "'" + ')" style="cursor:pointer;">';
+    h' += '<div class="user-nav-item' + (t.id === active ? ' active' : '') + '" onclick="window.renderPage(' + "'" + t.route + "'" + ')" style="cursor:pointer;">';
     h += '<i class="fa-solid ' + t.icon + '"></i><span>' + t.label + '</span>';
     h += '</div>';
   });
@@ -3297,7 +3297,7 @@ function renderUserMobileTabs(active) {
   }
   let h = '<nav class="user-mobile-tabs">';
   tabs.forEach(t => {
-    h += '<button class="user-mobile-tab' + (t.id === active ? ' active' : '') + (t.className ? ' ' + t.className : '') + '" data-user-nav="' + t.id + '">';
+    h' += '<button class="user-mobile-tab' + (t.id === active ? ' active' : '') + (t.className ? ' ' + t.className : '') + '" data-user-nav="' + t.id + '">';
     h += '<i class="fa-solid ' + t.icon + '"></i><span>' + t.label + '</span>';
     h += '</button>';
   });
@@ -3356,7 +3356,7 @@ window.showLegalNameModal = function() {
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Phone Number (optional)</label>
-            <input type="text" id="legalPhone" value="${escapeHtml(existingPhone)}" placeholder="e.g., +263771234567" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-green-400 transition" autocomplete="off">
+            <input type="text" id="legalPhone" value="${escapeHtml(existingPhone)}" placeholder="e.g.,' +263771234567" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-green-400 transition" autocomplete="off">
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Country (optional)</label>
@@ -3620,7 +3620,7 @@ async function renderExams() {
 }
 
 // ==================== CERTIFICATES PAGE ====================
-// ==================== CERTIFICATES v15 (Shell + Status Groups) ====================
+// ==================== CERTIFICATES v15 (Shell' + Status Groups) ====================
 async function renderCertificates() {
   if (typeof renderMobileBottomNav === 'function') renderMobileBottomNav('certificates');
   if (!currentUser) { renderPage('login'); return; }
@@ -3655,9 +3655,9 @@ async function renderCertificates() {
     h += '<div class="u-hero-stats">';
     h += '<span class="u-hero-stat"><i class="fa-solid fa-circle-check" style="color:var(--u-success);"></i> ' + earned.length + ' issued</span>';
     h += '<span style="opacity:.3;">
-    h += '<span class="u-hero-stat"><i class="fa-solid fa-hourglass"></i> ' + pending.length + ' pending</span>';
+    h' += '<span class="u-hero-stat"><i class="fa-solid fa-hourglass"></i> ' + pending.length + ' pending</span>';
     h += '<span style="opacity:.3;">
-    h += '<span class="u-hero-stat"><i class="fa-solid fa-book"></i> ' + inProgress.length + ' in progress</span>';
+    h' += '<span class="u-hero-stat"><i class="fa-solid fa-book"></i> ' + inProgress.length + ' in progress</span>';
     h += '</div>';
     h += '</div>';
 
@@ -3668,7 +3668,7 @@ async function renderCertificates() {
       h += '<div class="u-empty"><i class="fa-solid fa-certificate"></i>No certificates issued yet.<br>Pass an exam to earn your first one!</div>';
     } else {
       earned.forEach(cert => {
-        h += '<div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--u-elevated);border-radius:10px;margin-bottom:10px;flex-wrap:wrap;">';
+        h' += '<div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--u-elevated);border-radius:10px;margin-bottom:10px;flex-wrap:wrap;">';
         h += '<div style="width:44px;height:44px;border-radius:10px;background:rgba(16,185,129,0.15);color:#34d399;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fa-solid fa-certificate"></i></div>';
         h += '<div style="flex:1;min-width:180px;">';
         h += '<div style="font-size:14px;font-weight:600;color:var(--u-text);">' + escapeHtml(cert.courseName || 'Certificate') + '</div>';
@@ -3684,10 +3684,10 @@ async function renderCertificates() {
 
     // PENDING
     if (pending.length > 0) {
-      h += '<div class="u-panel" style="margin-bottom:16px;">';
+      h' += '<div class="u-panel" style="margin-bottom:16px;">';
       h += '<div class="u-panel-title"><div class="u-panel-title-left"><i class="fa-solid fa-hourglass" style="color:var(--u-warning);"></i> Pending Approval</div></div>';
       pending.forEach(cert => {
-        h += '<div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--u-elevated);border-radius:10px;margin-bottom:10px;border:1px solid rgba(245,158,11,0.2);">';
+        h' += '<div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--u-elevated);border-radius:10px;margin-bottom:10px;border:1px solid rgba(245,158,11,0.2);">';
         h += '<div style="width:44px;height:44px;border-radius:10px;background:rgba(245,158,11,0.15);color:#fbbf24;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fa-solid fa-hourglass-half"></i></div>';
         h += '<div style="flex:1;">';
         h += '<div style="font-size:14px;font-weight:600;color:var(--u-text);">' + escapeHtml(cert.courseName || 'Certificate') + '</div>';
@@ -3700,11 +3700,11 @@ async function renderCertificates() {
 
     // IN PROGRESS
     if (inProgress.length > 0) {
-      h += '<div class="u-panel">';
+      h' += '<div class="u-panel">';
       h += '<div class="u-panel-title"><div class="u-panel-title-left"><i class="fa-solid fa-spinner"></i> In Progress</div></div>';
       inProgress.forEach(e => {
         const pct = e.progress || 0;
-        h += '<div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--u-elevated);border-radius:10px;margin-bottom:10px;">';
+        h' += '<div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--u-elevated);border-radius:10px;margin-bottom:10px;">';
         h += '<div style="width:44px;height:44px;border-radius:10px;background:rgba(139,92,246,0.15);color:var(--u-accent-hi);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fa-solid ' + (e.courseIcon || 'fa-book') + '"></i></div>';
         h += '<div style="flex:1;min-width:0;">';
         h += '<div style="font-size:14px;font-weight:600;color:var(--u-text);">' + escapeHtml(e.courseName) + '</div>';
@@ -3777,7 +3777,7 @@ async function renderProfile() {
       h += '<i class="fa-solid fa-circle-check" style="color:var(--u-success);"></i>';
       h += '<div style="flex:1;min-width:160px;font-size:13px;color:var(--u-text);"><strong>' + escapeHtml(user.firstName || '') + ' ' + escapeHtml(user.lastName || '') + '</strong></div>';
       h += '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I need to change my legal name.\nAccount email: " + (user.email || '')) + '" target="_blank" style="font-size:12px;color:var(--u-accent-hi);text-decoration:none;font-weight:600;">Contact support to change  
-      h += '</div>';
+      h' += '</div>';
     } else {
       h += '<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(245,158,11,0.08);border-radius:10px;border:1px solid rgba(245,158,11,0.25);flex-wrap:wrap;">';
       h += '<i class="fa-solid fa-triangle-exclamation" style="color:var(--u-warning);"></i>';
@@ -3832,14 +3832,14 @@ function __renderExamCard(courseId, progress) {
   var days = Math.floor(totalMins / 1440);
   var hrs = Math.floor((totalMins % 1440) / 60);
   var mins = totalMins % 60;
-  var cdText = days > 0 ? (days + 'd ' + hrs + 'h') : (hrs > 0 ? (hrs + 'h ' + mins + 'm') : (mins + 'm'));
+  var cdText = days > 0 ? (days' + 'd ' + hrs + 'h') : (hrs > 0 ? (hrs' + 'h ' + mins + 'm') : (mins + 'm'));
   var retakeTimeIso = es.cooldownUntil || '';
 
   if (state === 'passed') {
     return '<div class="glass rounded-2xl p-5 border-2 border-emerald-500/60 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl"> +
+        '<div class="text-4xl">' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-emerald-400">Certified!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">You passed with <strong class="text-white">' + (es.score || 0) + '%</strong>. Your certificate is ready.</p>' +
@@ -3853,13 +3853,13 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-amber-500/50 relative overflow-hidden cursor-pointer hover:border-amber-400 transition" onclick="__showCooldownFullScreen(\'' + courseId + '\', ' + (es.score || 0) + ', \'' + retakeTimeIso + '\', ' + fee + ')">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl"> +
+        '<div class="text-4xl">' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-amber-400">Cooldown Active</h3>' +
           '<p class="text-xs text-gray-300 mt-1">You scored <strong class="text-white">' + (es.score || 0) + '%</strong>. Retake available in <strong class="text-amber-300">' + cdText + '</strong></p>' +
           '<p class="text-xs text-gray-500 mt-1">Tap to see details</p>' +
         '</div>' +
-        '<div class="text-amber-400 text-2xl">  +
+        '<div class="text-amber-400 text-2xl"> ' +
       '</div>' +
     '</div>';
   }
@@ -3868,11 +3868,11 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-red-500/50 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-red-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl"> +
+        '<div class="text-4xl">' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-red-400">Retake Fee Required</h3>' +
           '<p class="text-xs text-gray-300 mt-1">You scored <strong class="text-white">' + (es.score || 0) + '%</strong>. Pay the retake fee to unlock your next attempt.</p>' +
-          '<p class="text-xs text-cyan-400 mt-1"><strong> + fee + ' USD</strong>  30% of course fee</p>' +
+          '<p class="text-xs text-cyan-400 mt-1"><strong> + fee' + ' USD</strong>  30% of course fee</p>' +
         '</div>' +
         '<button onclick="__showRetakePaymentScreen(\'' + courseId + '\', ' + fee + ')" class="bg-gradient-to-r from-red-600 to-orange-500 px-4 py-2 rounded-xl font-bold text-sm whitespace-nowrap">Pay &#36;' + fee + '</button>' +
       '</div>' +
@@ -3883,7 +3883,7 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-cyan-500/60 glow relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl"> +
+        '<div class="text-4xl">' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-cyan-400">Ready to Retake</h3>' +
           '<p class="text-xs text-gray-300 mt-1">Payment received. You have <strong class="text-white">1 attempt</strong> ready.</p>' +
@@ -3897,7 +3897,7 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-purple-500/60 glow relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-cyan-500/5 pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl"> +
+        '<div class="text-4xl">' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">All modules complete. Take the exam to earn your certificate.</p>' +
@@ -3935,9 +3935,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     var h = Math.floor((t % 86400) / 3600);
     var m = Math.floor((t % 3600) / 60);
     var s = t % 60;
-    var hoursText = d > 0 ? (d + 'd ' + h + 'h ' + m + 'm') : (h > 0 ? (h + 'h ' + m + 'm') : (m + 'm'));
+    var hoursText = d > 0 ? (d' + 'd ' + h + 'h ' + m + 'm') : (h > 0 ? (h' + 'h ' + m + 'm') : (m + 'm'));
     var bigText = d > 0
-      ? (d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s))
+      ? (d' + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s))
       : (pad(h) + ':' + pad(m) + ':' + pad(s));
     var pct = Math.min(100, Math.max(0, 100 - (msLeft / initialTotalMs) * 100));
 
@@ -3945,7 +3945,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       '<div class="glass rounded-3xl p-8 text-center relative overflow-hidden">' +
         '<div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-purple-500/10 pointer-events-none"></div>' +
         '<div class="relative">' +
-          '<div class="text-6xl mb-4 animate-pulse"> +
+          '<div class="text-6xl mb-4 animate-pulse">' +
           '<h2 class="text-3xl font-black mb-2">Cooldown Active</h2>' +
           '<p class="text-sm text-gray-300 mb-6">' + courseName + '</p>' +
           '<div class="mb-6">' +
@@ -4279,7 +4279,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       speak(step.speech, function() {
         // When speaking ends, wait for the pause, then go to next step
         var delay = step.pause || 1000;
-        setTimeout(function() { playScript(script, index + 1); }, delay);
+        setTimeout(function() { playScript(script, index' + 1); }, delay);
       }, true);
     }, 600);
   }
@@ -4499,7 +4499,7 @@ async function renderCourseDashboard(courseId) {
     const timeHours = Math.floor((progress.totalTimeSpent || 0) / 3600);
     const timeMins = Math.floor(((progress.totalTimeSpent || 0) % 3600) / 60);
     const totalXP = progress.totalXPEarned || 0;
-    const totalMinutes = course.totalMinutes || modules.reduce((s, m) => s + (m.estimatedMinutes || 30), 0);
+    const totalMinutes = course.totalMinutes || modules.reduce((s, m) => s' + (m.estimatedMinutes || 30), 0);
     const totalHours = Math.floor(totalMinutes / 60);
     const totalMins = totalMinutes % 60;
 
@@ -4551,7 +4551,7 @@ async function renderCourseDashboard(courseId) {
     root.innerHTML = `
       <div class="max-w-7xl mx-auto px-4 py-6">
 
-        <!-- BACK + HEADER -->
+        <!-- BACK' + HEADER -->
         <button onclick="window.renderPage('dashboard')" class="text-gray-400 hover:text-white mb-4 text-sm">
           <i class="fa-solid fa-arrow-left mr-1"></i> Back to Dashboard
         </button>
@@ -4837,7 +4837,7 @@ const overlay = document.createElement('div');
       if (el) {
         var m = Math.floor(_examSecondsLeft / 60);
         var s = _examSecondsLeft % 60;
-        el.innerText = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        el.innerText = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "")' + s;
         if (_examSecondsLeft <= 60) el.style.color = "#f87171";
       }
       if (_examSecondsLeft <= 0) {
@@ -4878,7 +4878,7 @@ const overlay = document.createElement('div');
             ${isPractice ? ' Practice' : 'Module Exam'}
           </span>
           <div class="flex items-center gap-3">
-            <span class="text-sm text-gray-400">${currentIdx + 1} / ${questions.length}</span>
+            <span class="text-sm text-gray-400">${currentIdx' + 1} / ${questions.length}</span>
           ${!isPractice ? '<span id="moduleExamTimer" class="text-sm font-mono font-bold text-cyan-400 ml-3">05:00</span>' : ''}
             <button onclick="window.__quizClose(${Object.keys(answers).length}, ${questions.length}, ${isPractice})" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500/30 text-white flex items-center justify-center transition" title="Close quiz">
               <i class="fa-solid fa-xmark"></i>
@@ -4896,7 +4896,7 @@ const overlay = document.createElement('div');
           ${q.options.map((opt, i) => `
             <button onclick="window.__quizPick('${q.id}', ${i})"
               class="quiz-opt w-full text-left p-4 rounded-2xl border transition ${selected === i ? 'border-purple-500 bg-purple-500/20' : 'border-white/10 bg-white/5 hover:bg-white/10'}">
-              <span class="inline-block w-6 h-6 text-center text-xs leading-6 rounded-full bg-white/10 mr-2">${String.fromCharCode(65 + i)}</span>
+              <span class="inline-block w-6 h-6 text-center text-xs leading-6 rounded-full bg-white/10 mr-2">${String.fromCharCode(65' + i)}</span>
               ${escapeHtml(opt)}
             </button>
           `).join('')}
@@ -5029,13 +5029,13 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
   function render() {
     const q = shuffled[currentIdx];
     const selected = answers[currentIdx];
-    const progress = Math.round(((currentIdx + 1) / shuffled.length) * 100);
+    const progress = Math.round(((currentIdx' + 1) / shuffled.length) * 100);
 
     overlay.innerHTML = `
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full">
         <div class="flex items-center justify-between mb-6">
           <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? ' Practice' : 'Module Exam'}</span>
-          <span class="text-sm text-gray-400">${currentIdx + 1} / ${shuffled.length}</span>
+          <span class="text-sm text-gray-400">${currentIdx' + 1} / ${shuffled.length}</span>
         </div>
 
         <div class="w-full h-1 bg-white/10 rounded-full mb-6 overflow-hidden">
@@ -5048,7 +5048,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
           ${q.options.map((opt, i) => `
             <button onclick="window.__quizSelect(${i})" data-idx="${i}"
               class="quiz-option w-full text-left p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition ${selected === i ? 'border-purple-500 bg-purple-500/20' : ''}">
-              <span class="inline-block w-6 h-6 text-center text-xs leading-6 rounded-full bg-white/10 mr-2">${String.fromCharCode(65 + i)}</span>
+              <span class="inline-block w-6 h-6 text-center text-xs leading-6 rounded-full bg-white/10 mr-2">${String.fromCharCode(65' + i)}</span>
               ${escapeHtml(opt)}
             </button>
           `).join('')}
@@ -5189,7 +5189,7 @@ function handleDrawerScroll() {
   if (!body || !fill) return;
   const total = body.scrollHeight - body.clientHeight;
   const percent = total > 0 ? Math.min(100, (body.scrollTop / total) * 100) : 0;
-  fill.style.width = percent + '%';
+  fill.style.width = percent' + '%';
 }
 
 async function markLessonAsRead(courseId, moduleId) {
@@ -5805,7 +5805,7 @@ async function renderModulePage(courseId, moduleId) {
         const total = lessonBody.offsetHeight;
         const scrolled = Math.min(total, Math.max(0, -rect.top + window.innerHeight * 0.3));
         const percent = Math.min(100, (scrolled / total) * 100);
-        progressFill.style.width = percent + '%';
+        progressFill.style.width = percent' + '%';
       };
       window.addEventListener('scroll', updateProgress);
       window.__cleanupModuleProgress = () => window.removeEventListener('scroll', updateProgress);
@@ -5947,7 +5947,7 @@ function _pauseExam() {
     ov.id = 'exam-pause-overlay';
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.85);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
     ov.innerHTML = '<div style="max-width:480px;background:rgba(30,30,50,0.95);border:2px solid rgba(239,68,68,0.6);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
-      '<div style="font-size:64px;margin-bottom:16px;">  +
+      '<div style="font-size:64px;margin-bottom:16px;"> ' +
       '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;">Exam Paused</h2>' +
       '<p style="font-size:14px;color:#cbd5e1;margin-bottom:8px;">Tab switch detected.</p>' +
       '<p id="exam-pause-warning" style="font-size:13px;color:#fbbf24;margin-bottom:20px;"></p>' +
@@ -5989,7 +5989,7 @@ function _voidSessionForCheating(reason) {
   ov.id = 'exam-void-overlay';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.95);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
   ov.innerHTML = '<div style="max-width:480px;background:rgba(40,20,30,0.95);border:2px solid rgba(239,68,68,0.8);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
-    '<div style="font-size:64px;margin-bottom:16px;"> +
+    '<div style="font-size:64px;margin-bottom:16px;">' +
     '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;color:#fca5a5;">Exam Voided</h2>' +
     '<p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;">' + reason + '</p>' +
     '<p style="font-size:12px;color:#94a3b8;margin-bottom:24px;">This attempt has been marked void. A cooldown applies before your next attempt, and you will receive a fresh set of questions.</p>' +
@@ -6204,7 +6204,7 @@ function renderExamPage(courseId, examData) {
     if (currentIndex >= questions.length) { submitFinalExam(); return; }
     const q = questions[currentIndex];
     if (!q || !q.text || !q.options) { currentIndex++; if (currentIndex < questions.length) { renderQuestion(); } else { submitFinalExam(); } return; }
-    const percent = ((currentIndex + 1) / questions.length) * 100;
+    const percent = ((currentIndex' + 1) / questions.length) * 100;
     const mins = Math.floor(timeLeft / 60);
     const secs = timeLeft % 60;
     root.innerHTML = `
@@ -6220,7 +6220,7 @@ function renderExamPage(courseId, examData) {
             ${q.options.map((opt, i) => `
               <label class="flex items-center gap-3 glass p-3 rounded-xl cursor-pointer ${userAnswers[currentIndex] === i ? 'border border-cyan-400' : ''}">
                 <input type="radio" name="examOption" value="${i}" ${userAnswers[currentIndex] === i ? 'checked' : ''}>
-                <span>${String.fromCharCode(65 + i)}. ${escapeHtml(opt)}</span>
+                <span>${String.fromCharCode(65' + i)}. ${escapeHtml(opt)}</span>
               </label>
             `).join('')}
           </div>
@@ -7087,7 +7087,7 @@ function drawAllCertPreviewElements(ctx) {
   if (customTextFields && customTextFields.length > 0) {
     customTextFields.forEach(field => {
       if (field.text && field.text.trim()) {
-        ctx.font = (field.fontSize || 28) + 'px ' + (field.fontFamily || ff);
+        ctx.font = (field.fontSize || 28)' + 'px ' + (field.fontFamily || ff);
         ctx.fillStyle = field.fontColor || '#1a1a1a';
         ctx.fillText(field.text, field.x || 800, field.y || 700);
       }
@@ -7156,7 +7156,7 @@ function showCertPreviewModal(imageUrl, positions, styles, testData, signatureIm
         var yearsToAdd = parseInt(expPeriod.replace('year', '').replace('s', '').trim()) || 0;
         if (yearsToAdd > 0) {
           var expiryDate = new Date(issueDate);
-          expiryDate.setFullYear(expiryDate.getFullYear() + yearsToAdd);
+          expiryDate.setFullYear(expiryDate.getFullYear()' + yearsToAdd);
           var options = { year: 'numeric', month: 'long', day: 'numeric' };
           autoExpiryText = expiryDate.toLocaleDateString('en-US', options);
         }
@@ -7217,7 +7217,7 @@ function showCertPreviewModal(imageUrl, positions, styles, testData, signatureIm
       if (ct && ct.length > 0) {
         ct.forEach(function(ctField) {
           if (ctField.text && ctField.text.trim()) {
-            ctx.font = (ctField.fontSize || 28) + 'px ' + (ctField.fontFamily || ff);
+            ctx.font = (ctField.fontSize || 28)' + 'px ' + (ctField.fontFamily || ff);
             ctx.fillStyle = ctField.fontColor || '#1a1a1a';
             ctx.fillText(ctField.text, ctField.x || 800, ctField.y || 700);
           }
@@ -7642,9 +7642,9 @@ function renderAdminOverviewTab() {
   let h = '';
   h += '<div class="admin-kpi-grid">';
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Students</div><div class="admin-kpi-value">' + (st.totalStudents || 0) + '</div><div class="admin-kpi-delta" id="kpiDeltaStudents">
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Courses</div><div class="admin-kpi-value">' + (st.totalCourses || _adminState.courses.length) + '</div><div class="admin-kpi-delta">' + _adminState.courses.length + ' active</div></div>';
+  h' += '<div class="admin-kpi"><div class="admin-kpi-label">Courses</div><div class="admin-kpi-value">' + (st.totalCourses || _adminState.courses.length) + '</div><div class="admin-kpi-delta">' + _adminState.courses.length + ' active</div></div>';
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Revenue</div><div class="admin-kpi-value">$' + formatMoney(fin.total || st.totalRevenue || 0) + '</div><div class="admin-kpi-delta" id="kpiDeltaRevenue">
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Pending</div><div class="admin-kpi-value">' + _adminState.pending.length + '</div><div class="admin-kpi-delta">certificates</div></div>';
+  h' += '<div class="admin-kpi"><div class="admin-kpi-label">Pending</div><div class="admin-kpi-value">' + _adminState.pending.length + '</div><div class="admin-kpi-delta">certificates</div></div>';
   h += '</div>';
 
   h += '<div class="admin-grid-2">';
@@ -7742,10 +7742,10 @@ function renderAdminLibraryTab() {
 
   h += '<div class="admin-kpi-grid" style="margin-bottom:16px;">';
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Total Resources</div><div class="admin-kpi-value" id="adminLibTotal">
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Books</div><div class="admin-kpi-value" id="adminLibBooks">
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Templates</div><div class="admin-kpi-value" id="adminLibTemplates">
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Legal Forms</div><div class="admin-kpi-value" id="adminLibLegal">
-  h += '</div>';
+  h' += '<div class="admin-kpi"><div class="admin-kpi-label">Books</div><div class="admin-kpi-value" id="adminLibBooks">
+  h' += '<div class="admin-kpi"><div class="admin-kpi-label">Templates</div><div class="admin-kpi-value" id="adminLibTemplates">
+  h' += '<div class="admin-kpi"><div class="admin-kpi-label">Legal Forms</div><div class="admin-kpi-value" id="adminLibLegal">
+  h' += '</div>';
 
   h += '<div id="adminLibTableWrap"><p style="color:var(--a-muted);padding:20px;text-align:center;">Loading resources...</p></div>';
   h += '</div>';
@@ -7792,7 +7792,7 @@ async function loadAdminLibraryTable() {
 
       html += '<div class="lib-sort-row" data-id="' + b._id + '" style="display:flex;align-items:center;gap:10px;padding:12px;background:' + (isHidden ? 'rgba(239,68,68,0.05)' : 'rgba(255,255,255,0.03)') + ';border:1px solid ' + (isPinned ? 'rgba(251,191,36,0.4)' : 'rgba(255,255,255,0.08)') + ';border-radius:10px;cursor:move;">';
       html += '<div class="drag-handle" style="cursor:grab;color:var(--a-muted);font-size:16px;user-select:none;">
-      html += '<div style="font-size:24px;">' + (icons[type] || ' + '</div>';
+      html' += '<div style="font-size:24px;">' + (icons[type] || ' + '</div>';
       html += '<div style="flex:1;min-width:0;">';
       html += '<div style="font-weight:700;color:var(--a-text);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(b.title || 'Untitled') + (isPinned ? ' <span style="color:#fbbf24;font-size:11px;"> PINNED</span>' : '') + '</div>';
       html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b.author || 'obliXel') + '  ' + (b.fileSize || ' + '  ' + (labels[type] || 'File') + '</div>';
@@ -7914,7 +7914,7 @@ window.showAdminLibraryUploadModal = function(editId) {
     m += '<div><h2 style="font-size:20px;font-weight:800;color:#111827;margin:0;">' + (isEdit ? ' Edit Resource' : ' Upload New Resource') + '</h2>';
     m += '<p style="font-size:13px;color:#6B7280;margin:4px 0 0 0;">' + (isEdit ? 'Update details or files' : 'Add to the Library Vault') + '</p></div>';
     m += '<button onclick="document.getElementById(\'adminLibUploadModal\').remove()" style="background:#F3F4F6;border:1px solid #E5E7EB;width:36px;height:36px;border-radius:8px;cursor:pointer;color:#6B7280;font-size:16px;">
-    m += '</div>';
+    m' += '</div>';
 
     m += '<div style="padding:20px 24px;">';
 
@@ -7975,7 +7975,7 @@ window.showAdminLibraryUploadModal = function(editId) {
     if (b.pdfUrl) {
       m += '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;margin-bottom:8px;">';
       m += '<div style="width:40px;height:40px;border-radius:6px;background:#E0F2FE;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">
-      m += '<div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#111827;">Current file: ' + (b.fileSize || 'Uploaded') + '</div>';
+      m' += '<div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#111827;">Current file: ' + (b.fileSize || 'Uploaded') + '</div>';
       m += '<a href="' + b.pdfUrl + '" target="_blank" style="font-size:11px;color:#007AFF;text-decoration:underline;">View / download current file</a></div>';
       m += '</div>';
     }
@@ -8280,7 +8280,7 @@ function renderAdminCoursesTableContent() {
     h += '<td data-label="Fee"><div style="font-weight:600">$' + (c.enrollPrice || cp) + ' enroll</div><div style="font-size:11px;color:var(--a-muted);">$' + (c.examPrice || cp) + ' exam</div></td>';
     h += '<td data-label="Students">' + (c.enrolledCount || 0) + '</td>';
     h += '<td data-label="Revenue" data-course-revenue="' + c.id + '">
-    h += '<td data-label="Actions" style="text-align:right;">';
+    h' += '<td data-label="Actions" style="text-align:right;">';
     h += '<button class="admin-row-menu-btn" data-course-menu="' + c.id + '"><i class="fa-solid fa-ellipsis"></i></button>';
     h += '</td>';
     h += '</tr>';
@@ -8338,7 +8338,7 @@ function renderAdminVouchersTableContent() {
     const used = v.usedCount || 0;
     const max = v.maxUses || 1;
 
-    // Usage display  bar + count
+    // Usage display  bar' + count
     const pct = max > 0 ? Math.min(100, Math.round((used / max) * 100)) : 0;
     const barColor = used >= max ? 'var(--a-danger)' : used > 0 ? 'var(--a-warning)' : 'var(--a-success)';
 
@@ -8489,7 +8489,7 @@ function renderAdminCertTemplateContent() {
 
   h += '<div style="padding:10px;background:var(--a-elevated);border-radius:8px;"><label style="font-size:10px;color:var(--a-muted);">Font Family</label><select id="fontFamily" class="admin-search" style="padding-left:12px;width:100%;margin-top:4px;">';
   ['Georgia','Times New Roman','Arial','Playfair Display','Montserrat'].forEach(f => {
-    h += '<option value="' + f + '"' + (sty.fontFamily === f ? ' selected' : '') + '>' + f + '</option>';
+    h' += '<option value="' + f + '"' + (sty.fontFamily === f ? ' selected' : '') + '>' + f + '</option>';
   });
   h += '</select></div>';
 
@@ -8511,7 +8511,7 @@ function renderAdminCertTemplateContent() {
 
   h += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">';
   [['GOLD','#D4AF37'],['SILVER','#C0C0C0'],['NAVY','#1B2A4A'],['BLACK','#1A1A1A']].forEach(p => {
-    h += '<button class="admin-pill-btn" onclick="window.applyColorPreset(\'' + p[1] + '\')" style="background:' + p[1] + ';color:' + (p[1] === '#C0C0C0' ? '#000' : '#fff') + ';border:none;">' + p[0] + '</button>';
+    h' += '<button class="admin-pill-btn" onclick="window.applyColorPreset(\'' + p[1] + '\')" style="background:' + p[1] + ';color:' + (p[1] === '#C0C0C0' ? '#000' : '#fff') + ';border:none;">' + p[0] + '</button>';
   });
   h += '</div>';
 
@@ -9521,7 +9521,7 @@ window.showEditCourseModal = function(courseId) {
   var c = coursesData.find(function(x) { return x.id === courseId; });
   if (!c) { showToast('Course not found', 'error'); return; }
   var cp = c.price || c.examPrice || 0;
-  var m = '<div id="editCourseModal" style="color:#fff" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-cyan-600 to-blue-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"> Edit: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'editCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="editCourseName" style="color:#fff" value="' + escapeHtml(c.name) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"><div><label class="block text-sm font-medium mb-1 mt-2" style="color:#fff">Duration</label><input type="text" id="editCourseDuration" style="color:#fff" value="' + (c.duration || '' ) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="e.g. 12 weeks"></div></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Thumbnail Image URL</label><input type="text" id="editCourseImage" style="color:#fff" value="' + escapeHtml(c.bannerImage || '') + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="https://images.unsplash.com/..."></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="editCourseDesc" style="color:#fff" rows="3" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition">' + escapeHtml(c.description || '') + '</textarea></div><div style="padding:14px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:12px;margin-bottom:8px;"><p class="text-xs font-bold uppercase tracking-widest text-purple-300 mb-3"> Pricing</p><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-medium mb-1" style="color:#fff">Enroll fee (modules only)</label><input type="number" step="0.01" min="0" id="editCourseEnrollPrice" style="color:#fff" value="' + (c.enrollPrice || c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="10"><p class="text-[10px] text-slate-300 mt-1">Learner pays this to access all modules.</p></div><div><label class="block text-xs font-medium mb-1" style="color:#fff">Exam fee (final exam)</label><input type="number" step="0.01" min="0" id="editCourseExamPrice" style="color:#fff" value="' + (c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="40"><p class="text-[10px] text-slate-300 mt-1">Charged before the certificate exam.</p></div></div><p class="text-[11px] text-slate-300 mt-3">Full course = enroll + exam. Students who enroll see the exam wall when they click Take Final Exam.</p></div><div class="pt-4 flex gap-3"><button onclick="saveEditCourse(\'' + courseId + '\')" class="flex-1 bg-cyan-600 py-3 rounded-xl font-bold text-white"> Save Changes</button><button onclick="closeModal(\'editCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="editCourseModal" style="color:#fff" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-cyan-600 to-blue-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"> Edit: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'editCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="editCourseName" style="color:#fff" value="' + escapeHtml(c.name) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"><div><label class="block text-sm font-medium mb-1 mt-2" style="color:#fff">Duration</label><input type="text" id="editCourseDuration" style="color:#fff" value="' + (c.duration || '' ) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="e.g. 12 weeks"></div></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Thumbnail Image URL</label><input type="text" id="editCourseImage" style="color:#fff" value="' + escapeHtml(c.bannerImage || '') + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="https://images.unsplash.com/..."></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="editCourseDesc" style="color:#fff" rows="3" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition">' + escapeHtml(c.description || '') + '</textarea></div><div style="padding:14px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:12px;margin-bottom:8px;"><p class="text-xs font-bold uppercase tracking-widest text-purple-300 mb-3"> Pricing</p><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-medium mb-1" style="color:#fff">Enroll fee (modules only)</label><input type="number" step="0.01" min="0" id="editCourseEnrollPrice" style="color:#fff" value="' + (c.enrollPrice || c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="10"><p class="text-[10px] text-slate-300 mt-1">Learner pays this to access all modules.</p></div><div><label class="block text-xs font-medium mb-1" style="color:#fff">Exam fee (final exam)</label><input type="number" step="0.01" min="0" id="editCourseExamPrice" style="color:#fff" value="' + (c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="40"><p class="text-[10px] text-slate-300 mt-1">Charged before the certificate exam.</p></div></div><p class="text-[11px] text-slate-300 mt-3">Full course = enroll' + exam. Students who enroll see the exam wall when they click Take Final Exam.</p></div><div class="pt-4 flex gap-3"><button onclick="saveEditCourse(\'' + courseId + '\')" class="flex-1 bg-cyan-600 py-3 rounded-xl font-bold text-white"> Save Changes</button><button onclick="closeModal(\'editCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -10752,7 +10752,7 @@ window.showGrantExamAccessModal = async function(user) {
     inner += '<div style="padding:12px;background:var(--a-elevated);border-radius:10px;margin-bottom:14px;">';
     inner += '<div style="font-size:12px;color:var(--a-muted);margin-bottom:4px;">Current status</div>';
     inner += '<div id="grantExamStatus" style="font-size:16px;font-weight:700;">
-    inner += '</div>';
+    inner' += '</div>';
 
     inner += '<div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--a-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.5px;">Reason (audit log)</label><input id="grantExamReason" class="admin-search" style="padding-left:12px;width:100%;margin-top:6px;height:40px;" placeholder="e.g., Cash payment received" autocomplete="off"></div>';
 
@@ -10978,7 +10978,7 @@ window.showExamHistoryModal = async function(user) {
           inner += '<div style="padding:10px 0;border-bottom:1px solid var(--a-border);">';
           inner += '<div style="font-size:12.5px;font-weight:600;color:var(--a-text);margin-bottom:6px;">' + qicon + ' Q' + (qIdx + 1) + '. ' + escapeHtml(q.text || 'Question') + '</div>';
           if (q.options && q.options.length > 0) {
-            inner += '<div style="font-size:11px;color:var(--a-muted);margin-left:20px;">';
+            inner' += '<div style="font-size:11px;color:var(--a-muted);margin-left:20px;">';
             var correctOpt = q.options[q.correct] || '
             var userOpt = (q.userAnswer >= 0 && q.userAnswer < q.options.length) ? q.options[q.userAnswer] : '(not answered)';
             inner += '<div style="color:var(--a-success);margin-bottom:2px;"> Correct: ' + escapeHtml(correctOpt) + '</div>';
@@ -11227,14 +11227,14 @@ async function showLibrarySuccessScreen(purchaseId) {
     // SAVED HINT
     h += '<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;">';
     h += '<span style="font-size:18px;">
-    h += '<span style="font-size:13px;color:#6ee7b7;font-weight:600;">Saved to your Dashboard   My Files</span>';
+    h' += '<span style="font-size:13px;color:#6ee7b7;font-weight:600;">Saved to your Dashboard   My Files</span>';
     h += '</div>';
 
     // CTAs
     h += '<div style="display:flex;gap:12px;margin-bottom:20px;">';
     h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:14px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">  Back to Library</a>';
     h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:14px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">Dashboard  
-    h += '</div>';
+    h' += '</div>';
 
     // SUPPORT LINK
     h += '<div style="text-align:center;font-size:12px;color:#6B7280;padding-top:16px;">';
@@ -11339,7 +11339,7 @@ if (currentUser && !window._userLibraryPurchases) {
   ];
   tabs.forEach(t => {
     var isActive = window._activeLibraryTab === t.id;
-    h += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + t.label + '</button>';
+    h' += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.1)') + ';color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + t.label + '</button>';
   });
   h += '</div>';
   
@@ -11468,7 +11468,7 @@ window.openGuestCheckout = async function(fileId) {
   m += '<div style="margin-bottom:24px;">';
   m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Where should we send your download link?</label>';
   m += '<input id="guestContactInput" type="text" placeholder="Email address or Phone number" style="width:100%;box-sizing:border-box;padding:12px 16px;border:1px solid #D1D5DB;border-radius:8px;font-size:15px;color:#111827;outline:none;" onfocus="this.style.borderColor=\'#007AFF\'" onblur="this.style.borderColor=\'#D1D5DB\'">';
-  m += '<div style="font-size:12px;color:#6B7280;margin-top:6px;">e.g., john@example.com or +263771234567</div>';
+  m += '<div style="font-size:12px;color:#6B7280;margin-top:6px;">e.g., john@example.com or' +263771234567</div>';
   m += '</div>';
   if (!isFree) {
     m += '<div style="margin-bottom:24px;">';
@@ -13005,7 +13005,7 @@ document.addEventListener('click', function(e){
         if(page==='System'){ b.innerHTML='<h2 style="margin:0;color:#fff;">System</h2><p style="color:#aaa;font-size:13px;">Display, sound, notifications, power</p><div style="background:#252526;border-radius:10px;padding:16px;margin-top:14px;"><div style="font-weight:700;color:#fff;">Oblixel-PC</div><div style="font-size:12px;color:#aaa;margin-top:4px;">Device name  Rename</div></div><div style="background:#252526;border-radius:10px;padding:16px;margin-top:10px;"><div style="font-weight:700;color:#fff;">Device specifications</div><div style="font-size:13px;line-height:2;margin-top:6px;">Processor: Intel Core i7-12700H @ 2.30GHz<br>Installed RAM: 16.0 GB<br>System type: 64-bit operating system, x64-based processor<br>Pen and touch: Touch support</div></div><div style="background:#252526;border-radius:10px;padding:16px;margin-top:10px;"><div style="font-weight:700;color:#fff;">Windows specifications</div><div style="font-size:13px;line-height:2;margin-top:6px;">Edition: <b style="color:#fff;">Windows 11 Pro</b><br>Version: <b style="color:#fff;">24H2</b><br>Installed on: 27/11/2026<br>OS build: 26100.1<br>Experience: Windows Feature Experience Pack 1000.26100.1.0</div></div><button data-about style="margin-top:12px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;">Copy specifications</button>'; b.querySelector('[data-about]').onclick=function(){ toast('Specifications copied  Oblixel-PC, Windows 11 Pro 24H2'); }; }
         else if(page==='Personalization'){ b.innerHTML='<h2 style="margin:0;color:#fff;">Personalization</h2><p style="color:#aaa;">Background, colors, lock screen</p><div style="margin-top:14px;">Current wallpaper:</div><img src="'+WALL+'" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-top:8px;"><div style="display:flex;gap:8px;margin-top:10px;"><button data-wall style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Change to Unsplash Flowers</button><button data-theme style="background:#333;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Dark Theme: On</button></div>'; b.querySelector('[data-wall]').onclick=function(){ toast('Wallpaper changed  real Unsplash photo'); }; b.querySelector('[data-theme]').onclick=function(){ toast('Theme: Dark  already on'); }; }
         else if(page==='Apps'){ b.innerHTML='<h2 style="margin:0;color:#fff;">Apps</h2><p style="color:#aaa;">Installed apps</p><div style="margin-top:12px;">'+[['Visual Studio Code',VS,'1.95.0'],['Microsoft Edge',EDGE,'124.0'],['Google Chrome',CHROME,'126.0'],['WhatsApp',WHATS,'2.24']].map(function(a){ return '<div style="display:flex;gap:12px;align-items:center;background:#252526;border-radius:8px;padding:12px;margin-bottom:8px;"><img src="'+a[1]+'" style="width:28px;height:28px;"> <b>'+a[0]+'</b> <span style="margin-left:auto;font-size:12px;color:#aaa;">'+a[2]+'</span></div>'; }).join('')+'</div>'; }
-        else { b.innerHTML='<h2 style="margin:0;color:#fff;">'+page+'</h2><p style="color:#aaa;margin-top:8px;">This page is simulated for learning.<br><br>Real Windows 11 layout: left rail + right content.<br>Try <b>System</b> for version, <b>Personalization</b> for wallpaper, <b>Apps</b> for installed apps.</p>'; }
+        else { b.innerHTML='<h2 style="margin:0;color:#fff;">'+page+'</h2><p style="color:#aaa;margin-top:8px;">This page is simulated for learning.<br><br>Real Windows 11 layout: left rail' + right content.<br>Try <b>System</b> for version, <b>Personalization</b> for wallpaper, <b>Apps</b> for installed apps.</p>'; }
       }
       renderNav(); renderPage();
     }
@@ -13040,12 +13040,12 @@ document.addEventListener('click', function(e){
       +'<div style="display:flex;align-items:center;gap:4px;background:#323233;padding:4px 8px;font-size:12px;flex-shrink:0;"><img src="'+VS+'" style="width:16px;height:16px;"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span><input id="adaVSCommand" placeholder="Search" style="margin:0 auto;width:420px;max-width:40%;background:#3c3c3c;border:1px solid #3c3c3c;border-radius:6px;padding:4px 10px;color:#fff;text-align:center;outline:none;"><span style="margin-left:auto;display:flex;gap:6px;"><button data-vs-win="min" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">-</button><button data-vs-win="max" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;"> data-vs-win="close" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">X</button></span></div>'
       +'<div style="display:flex;flex:1;min-height:0;"><div style="width:48px;background:#333333;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:2px;flex-shrink:0;">'
       +'<button data-vsact="explorer" class="adaVSAct" title="Explorer" style="width:48px;height:48px;background:#1e1e1e;border:0;border-left:2px solid #fff;cursor:pointer;font-size:20px;">
-      +'<button data-vsact="search" class="adaVSAct" title="Search" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
-      +'<button data-vsact="git" class="adaVSAct" title="Source Control" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
-      +'<button data-vsact="run" class="adaVSAct" title="Run and Debug" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
-      +'<button data-vsact="ext" class="adaVSAct" title="Extensions" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;"> 
-      +'<div style="margin-top:auto;display:flex;flex-direction:column;gap:2px;"><button data-vsact="account" class="adaVSAct" title="Accounts" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;"> data-vsact="manage" class="adaVSAct" title="Manage" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
-      +'<div style="width:230px;background:#252526;flex-shrink:0;padding:10px;overflow-y:auto;"><div style="font-size:11px;letter-spacing:1px;color:#bbbbbb;">EXPLORER</div><div style="font-size:12px;color:#fff;font-weight:700;margin-top:10px;"> OBLIXEL-ACADEMY</div><div id="adaVSFileList" style="margin-top:6px;"></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">OUTLINE</div><div id="adaVSOutline" style="font-size:12px;color:#888;margin-top:6px;">No symbols</div></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">TIMELINE</div><div style="font-size:12px;color:#888;margin-top:6px;">No history</div></div></div>'
+     ' +'<button data-vsact="search" class="adaVSAct" title="Search" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
+     ' +'<button data-vsact="git" class="adaVSAct" title="Source Control" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
+     ' +'<button data-vsact="run" class="adaVSAct" title="Run and Debug" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
+     ' +'<button data-vsact="ext" class="adaVSAct" title="Extensions" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;"> 
+     ' +'<div style="margin-top:auto;display:flex;flex-direction:column;gap:2px;"><button data-vsact="account" class="adaVSAct" title="Accounts" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;"> data-vsact="manage" class="adaVSAct" title="Manage" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">
+     ' +'<div style="width:230px;background:#252526;flex-shrink:0;padding:10px;overflow-y:auto;"><div style="font-size:11px;letter-spacing:1px;color:#bbbbbb;">EXPLORER</div><div style="font-size:12px;color:#fff;font-weight:700;margin-top:10px;"> OBLIXEL-ACADEMY</div><div id="adaVSFileList" style="margin-top:6px;"></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">OUTLINE</div><div id="adaVSOutline" style="font-size:12px;color:#888;margin-top:6px;">No symbols</div></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">TIMELINE</div><div style="font-size:12px;color:#888;margin-top:6px;">No history</div></div></div>'
       +'<div style="flex:1;display:flex;flex-direction:column;min-width:0;"><div style="display:flex;background:#252526;align-items:center;flex-shrink:0;"><div id="adaVSTabs" style="display:flex;overflow-x:auto;"></div><button id="adaVSNewFileTop" title="New File" style="background:none;border:0;color:#aaa;padding:6px 10px;cursor:pointer;">+</button><button id="adaVSRunTop" style="margin-left:auto;margin-right:10px;background:#0e8a3e;color:#fff;border:0;border-radius:5px;padding:5px 12px;font-weight:700;cursor:pointer;"> Run</button></div><div id="adaVSBread" style="background:#1e1e1e;padding:6px 12px;font-size:12px;color:#888;border-bottom:1px solid #2b2b2b;">Welcome</div><div id="adaVSContent" style="flex:1;overflow-y:auto;background:#1e1e1e;min-height:200px;position:relative;"></div>'
       +'<div style="height:170px;background:#1e1e1e;border-top:1px solid #333;display:flex;flex-direction:column;flex-shrink:0;"><div style="display:flex;gap:14px;padding:6px 10px;font-size:12px;"><span style="color:#fff;border-bottom:2px solid #fff;padding:6px 2px;">TERMINAL</span><span style="padding:6px 2px;color:#888;">PROBLEMS</span><span style="padding:6px 2px;color:#888;">OUTPUT</span><span style="padding:6px 2px;color:#888;">DEBUG CONSOLE</span><span style="margin-left:auto;"><button id="adaVSClear" style="background:none;border:0;color:#aaa;cursor:pointer;">Clear</button></span></div><div style="display:flex;gap:8px;padding:6px 10px;"><span style="font-family:monospace;font-size:12px;color:#888;padding:8px 0;">PS C:\\\\Oblixel\\\\Python&gt;</span><input id="adaVSTermInput" placeholder="pip install requests  python untitled-1.py  ls" style="flex:1;background:#252526;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaVSTermRun" style="background:#0e8a3e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;">Run</button></div><div id="adaVSTerm" style="flex:1;overflow-y:auto;padding:6px 12px;font-family:Consolas,monospace;font-size:12.5px;white-space:pre-wrap;">PS C:\\\\Oblixel\\\\Python&gt; Ready</div></div>'
       +'<div style="height:26px;background:#007acc;color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px;font-size:12px;flex-shrink:0;"> main* <span id="adaVSPos">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span>Python 3.11</span><span style="margin-left:auto;"> 0   0</span><span> 0</span></div></div></div></div>';
@@ -13054,8 +13054,8 @@ document.addEventListener('click', function(e){
       var winEl=w; if(w && w.parentElement && w.parentElement.id==='adaWinVS') winEl=w.parentElement;
       function closeToPC(){ try{ var win=document.getElementById('adaWinVS'); if(win) win.remove(); }catch(e){} try{ var ov=document.getElementById('adaBoardOverlay'); if(ov){ var pc=ov.querySelector('#adaPC'); if(pc) pc.style.display='block'; } }catch(e){} }
       function renderVSTabs(){ var tabs=w.querySelector('#adaVSTabs'); if(!tabs) return; tabs.innerHTML='<button data-tab="welcome" style="background:#1e1e1e;color:#fff;border:0;border-top:1px solid #007acc;padding:8px 14px;font-size:12px;cursor:pointer;">Welcome  return f.indexOf('.py')!==-1; }).map(function(f){ return '<button data-tab="'+f+'" style="background:'+(f===cur?'#1e1e1e':'#2d2d2d')+';color:#fff;border:0;padding:8px 12px;font-size:12px;cursor:pointer;">'+f+(f===cur?'  }).join(''); tabs.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var t2=b.getAttribute('data-tab'); if(t2==='welcome'){ renderWelcome(); } else { cur=t2; renderVSTabs(); renderVSFiles(); renderEditor(); } }; }); }
-      function renderVSFiles(){ var list=w.querySelector('#adaVSFileList'); if(!list) return; var keys=Object.keys(FILES).filter(function(f){ return f.indexOf('.py')!==-1; }); list.innerHTML = keys.length ? keys.map(function(f){ return '<div style="display:flex;"><button data-f="'+f+'" style="flex:1;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:12px;"> '+f+'</button><button data-del="'+f+'" style="background:transparent;border:0;color:#888;cursor:pointer;"> }).join('') : '<div style="font-size:12px;color:#888;padding:6px;">No files yet.<br>Click + New File to create your first file.</div>'; list.querySelectorAll('[data-f]').forEach(function(b){ b.onclick=function(){ cur=b.getAttribute('data-f'); renderVSTabs(); renderVSFiles(); renderEditor(); }; }); list.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var f=b.getAttribute('data-del'); delete FILES[f]; if(cur===f) cur=''; renderVSTabs(); renderVSFiles(); renderWelcome(); }; }); var out=w.querySelector('#adaVSOutline'); if(out) out.textContent = cur ? 'File: '+cur : 'No symbols'; }
-      function renderWelcome(){ var c=w.querySelector('#adaVSContent'); if(!c) return; var bread=w.querySelector('#adaVSBread'); if(bread) bread.textContent='Welcome'; c.innerHTML='<div style="max-width:680px;margin:0 auto;padding:24px;color:#ccc;"><div style="display:flex;justify-content:space-between;"><div><h1 style="font-size:32px;color:#fff;margin:0;font-weight:300;">Visual Studio Code</h1><p style="color:#999;margin:6px 0;">Editing evolved</p></div><img src="'+VS+'" style="width:48px;height:48px;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px;"><div><b style="color:#fff;">Start</b><div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;"><a data-act="newfile" style="color:#3794ff;cursor:pointer;">New File...</a><a data-act="openfolder" style="color:#3794ff;cursor:pointer;">Open Folder...</a><a data-act="clone" style="color:#3794ff;cursor:pointer;">Clone Git Repository...</a><a data-act="command" style="color:#3794ff;cursor:pointer;">Run a Command...</a></div><div style="margin-top:14px;"><input id="adaVSNewName" placeholder="untitled-1.py" value="untitled-1.py" style="width:100%;background:#252526;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaVSCreateBtn" style="margin-top:6px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;width:100%;">Create File</button></div></div><div><b style="color:#fff;">Recent</b><div style="margin-top:8px;color:#888;font-size:13px;">You have no recent folders, open a folder to start.</div></div></div><div style="margin-top:20px;"><b style="color:#fff;">Walkthroughs</b><div style="display:flex;gap:10px;margin-top:8px;"><div data-walk="start" style="flex:1;background:#252526;border-radius:8px;padding:12px;cursor:pointer;">Get started with VS Code<br><span style="font-size:11px;color:#888;">Create your first file</span></div><div data-walk="fund" style="flex:1;background:#252526;border-radius:8px;padding:12px;cursor:pointer;">Learn the Fundamentals<br><span style="font-size:11px;color:#888;">print() + variables</span></div></div></div></div>'; var inp=c.querySelector('#adaVSNewName'); function doCreate(){ var n=(inp?inp.value.trim():'')||'untitled-1.py'; if(n.indexOf('.py')===-1) n+='.py'; FILES[n]=FILES[n]||''; cur=n; renderVSTabs(); renderVSFiles(); renderEditor(); } var cb=c.querySelector('#adaVSCreateBtn'); if(cb) cb.onclick=doCreate; if(inp) inp.onkeydown=function(e){ if(e.key==='Enter') doCreate(); }; c.querySelectorAll('[data-act]').forEach(function(a){ a.onclick=function(){ var act=a.getAttribute('data-act'); if(act==='newfile'){ var inp2=c.querySelector('#adaVSNewName'); if(inp2) inp2.focus(); } else if(act==='openfolder'){ toast('Open Folder - use New File to create your first file'); } else if(act==='clone'){ toast('Clone - paste a repo URL in Terminal'); } else { var cmd=w.querySelector('#adaVSCommand'); if(cmd) cmd.focus(); } }; }); c.querySelectorAll('[data-walk]').forEach(function(a){ a.onclick=function(){ doCreate(); }; }); }
+      function renderVSFiles(){ var list=w.querySelector('#adaVSFileList'); if(!list) return; var keys=Object.keys(FILES).filter(function(f){ return f.indexOf('.py')!==-1; }); list.innerHTML = keys.length ? keys.map(function(f){ return '<div style="display:flex;"><button data-f="'+f+'" style="flex:1;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:12px;"> '+f+'</button><button data-del="'+f+'" style="background:transparent;border:0;color:#888;cursor:pointer;"> }).join('') : '<div style="font-size:12px;color:#888;padding:6px;">No files yet.<br>Click' + New File to create your first file.</div>'; list.querySelectorAll('[data-f]').forEach(function(b){ b.onclick=function(){ cur=b.getAttribute('data-f'); renderVSTabs(); renderVSFiles(); renderEditor(); }; }); list.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var f=b.getAttribute('data-del'); delete FILES[f]; if(cur===f) cur=''; renderVSTabs(); renderVSFiles(); renderWelcome(); }; }); var out=w.querySelector('#adaVSOutline'); if(out) out.textContent = cur ? 'File: '+cur : 'No symbols'; }
+      function renderWelcome(){ var c=w.querySelector('#adaVSContent'); if(!c) return; var bread=w.querySelector('#adaVSBread'); if(bread) bread.textContent='Welcome'; c.innerHTML='<div style="max-width:680px;margin:0 auto;padding:24px;color:#ccc;"><div style="display:flex;justify-content:space-between;"><div><h1 style="font-size:32px;color:#fff;margin:0;font-weight:300;">Visual Studio Code</h1><p style="color:#999;margin:6px 0;">Editing evolved</p></div><img src="'+VS+'" style="width:48px;height:48px;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px;"><div><b style="color:#fff;">Start</b><div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;"><a data-act="newfile" style="color:#3794ff;cursor:pointer;">New File...</a><a data-act="openfolder" style="color:#3794ff;cursor:pointer;">Open Folder...</a><a data-act="clone" style="color:#3794ff;cursor:pointer;">Clone Git Repository...</a><a data-act="command" style="color:#3794ff;cursor:pointer;">Run a Command...</a></div><div style="margin-top:14px;"><input id="adaVSNewName" placeholder="untitled-1.py" value="untitled-1.py" style="width:100%;background:#252526;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaVSCreateBtn" style="margin-top:6px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;width:100%;">Create File</button></div></div><div><b style="color:#fff;">Recent</b><div style="margin-top:8px;color:#888;font-size:13px;">You have no recent folders, open a folder to start.</div></div></div><div style="margin-top:20px;"><b style="color:#fff;">Walkthroughs</b><div style="display:flex;gap:10px;margin-top:8px;"><div data-walk="start" style="flex:1;background:#252526;border-radius:8px;padding:12px;cursor:pointer;">Get started with VS Code<br><span style="font-size:11px;color:#888;">Create your first file</span></div><div data-walk="fund" style="flex:1;background:#252526;border-radius:8px;padding:12px;cursor:pointer;">Learn the Fundamentals<br><span style="font-size:11px;color:#888;">print()' + variables</span></div></div></div></div>'; var inp=c.querySelector('#adaVSNewName'); function doCreate(){ var n=(inp?inp.value.trim():'')||'untitled-1.py'; if(n.indexOf('.py')===-1) n+='.py'; FILES[n]=FILES[n]||''; cur=n; renderVSTabs(); renderVSFiles(); renderEditor(); } var cb=c.querySelector('#adaVSCreateBtn'); if(cb) cb.onclick=doCreate; if(inp) inp.onkeydown=function(e){ if(e.key==='Enter') doCreate(); }; c.querySelectorAll('[data-act]').forEach(function(a){ a.onclick=function(){ var act=a.getAttribute('data-act'); if(act==='newfile'){ var inp2=c.querySelector('#adaVSNewName'); if(inp2) inp2.focus(); } else if(act==='openfolder'){ toast('Open Folder - use New File to create your first file'); } else if(act==='clone'){ toast('Clone - paste a repo URL in Terminal'); } else { var cmd=w.querySelector('#adaVSCommand'); if(cmd) cmd.focus(); } }; }); c.querySelectorAll('[data-walk]').forEach(function(a){ a.onclick=function(){ doCreate(); }; }); }
       function newFile(){ var n='untitled-'+(Object.keys(FILES).filter(function(f){return f.indexOf('.py')!==-1;}).length+1)+'.py'; FILES[n]=''; cur=n; renderVSTabs(); renderVSFiles(); renderEditor(); }
       function renderEditor(){ var c=w.querySelector('#adaVSContent'); if(!c) return; var bread=w.querySelector('#adaVSBread'); if(bread) bread.textContent='OBLIXEL-ACADEMY > '+cur; var code=FILES[cur]||''; c.innerHTML='<div style="display:flex;height:100%;min-height:260px;"><div style="flex:1;position:relative;background:#1e1e1e;"><div id="adaCodeHl" style="position:absolute;inset:0;padding:14px 12px 14px 52px;font-family:Consolas,monospace;font-size:14px;line-height:22px;white-space:pre;pointer-events:none;overflow:hidden;"></div><div id="adaCodeGutter" style="position:absolute;left:0;top:0;bottom:0;width:40px;padding:14px 0;text-align:right;font-family:Consolas,monospace;font-size:14px;line-height:22px;color:#6a6a6a;"></div><textarea id="adaCodeEd" spellcheck="false" style="position:relative;width:100%;height:100%;background:transparent;color:transparent;caret-color:#fff;padding:14px 12px 14px 52px;font-family:Consolas,monospace;font-size:14px;line-height:22px;outline:none;border:0;resize:none;white-space:pre;overflow:auto;">'+esc(code)+'</textarea></div><div style="width:70px;background:#1e1e1e;border-left:1px solid #2b2b2b;padding:8px 4px;font-size:10px;color:#666;">MINIMAP<br><div style="margin-top:8px;opacity:0.6;white-space:pre-wrap;word-break:break-all;">'+esc(code.slice(0,400))+'</div></div></div>'; var ed=c.querySelector('#adaCodeEd'); if(!ed) return; function rend(){ var lines=ed.value.split('\\n'); var upto=ed.value.slice(0,ed.selectionStart||0); var parts=upto.split('\\n'); var pos={line:parts.length,col:upto.length-upto.lastIndexOf('\\n')}; var hlEl=c.querySelector('#adaCodeHl'); if(hlEl) hlEl.innerHTML=lines.map(function(l,i){ return '<div>'+hl(l)+'</div>'; }).join(''); var gut=c.querySelector('#adaCodeGutter'); if(gut) gut.innerHTML=lines.map(function(_,i){ return '<div>'+(i+1)+'</div>'; }).join(''); var posEl=w.querySelector('#adaVSPos'); if(posEl) posEl.textContent='Ln '+pos.line+', Col '+pos.col; } ed.addEventListener('input',function(){ FILES[cur]=ed.value; rend(); }); ed.addEventListener('click',rend); ed.addEventListener('keyup',rend); ed.addEventListener('scroll',function(){ var h=c.querySelector('#adaCodeHl'); if(h) h.scrollTop=ed.scrollTop; var g=c.querySelector('#adaCodeGutter'); if(g) g.scrollTop=ed.scrollTop; }); ed.addEventListener('keydown',function(e){ if(e.key==='Tab'){ e.preventDefault(); var s=ed.selectionStart,en=ed.selectionEnd; ed.value=ed.value.slice(0,s)+'    '+ed.value.slice(en); ed.selectionStart=ed.selectionEnd=s+4; FILES[cur]=ed.value; rend(); } }); rend(); }
       function runVS(){ var code=FILES[cur]||''; var vars=parseVars(code); var outs=[]; var hasErr=false; code.split('\\n').forEach(function(line){ var pm=line.match(/print\\(\\s*([^)]*)\\s*\\)/); if(!pm) return; var arg=pm[1].trim(); if(arg.indexOf('+')!==-1){ var parts=arg.split('+').map(function(p){ p=p.trim(); if(p in vars) return vars[p]; if(!isNaN(p)) return Number(p); return p.replace(/["']/g,''); }); if(parts.every(function(p){ return !isNaN(p); })) outs.push(String(parts.reduce(function(a,b){ return Number(a)+Number(b); },0))); else outs.push(parts.join('')); return; } if((arg.charAt(0)==='"'&&arg.slice(-1)==='"')||(arg.charAt(0)==="'"&&arg.slice(-1)==="'")) outs.push(arg.slice(1,-1)); else if(arg in vars) outs.push(vars[arg]); else if(arg){ outs.push('NameError: name "'+arg+'" is not defined'); hasErr=true; } }); var term=w.querySelector('#adaVSTerm'); if(term) term.textContent='PS C:\\\\Oblixel\\\\Python> python '+cur+'\\n> '+(outs.length?outs.join('\\n> '):'(no output)')+'\\n[Done] exited with code '+(hasErr?1:0); }
@@ -13220,7 +13220,7 @@ document.addEventListener('click', function(e){
         + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
         + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
         + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27 style="font-size:26px;">27  style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28 27 25 23 22
-        + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
+       ' + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
         + '</div>'
         + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
         + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P5+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div>'
@@ -13334,7 +13334,7 @@ document.addEventListener('click', function(e){
       + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
       + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
       + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27 style="font-size:26px;">27  style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28 27 25 23 22
-      + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
+     ' + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
       + '</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
       + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P5+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div>'
@@ -13916,7 +13916,7 @@ document.addEventListener('click', function(e){
     f = document.createElement('div'); f.id='ebDlFlyout';
     f.style.cssText='display:none;position:absolute;top:52px;right:12px;width:340px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:9999;color:#111;font-family:Segoe UI,Arial;overflow:hidden;';
     f.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;"><b style="font-size:14px;">Downloads</b><div style="display:flex;gap:8px;font-size:12px;"><span id="ebFlyoutSettings" style="cursor:pointer;"> id="ebFlyoutOpenPage" style="cursor:pointer;">Open downloads page - Ctrl+J</span><span id="ebFlyoutClose" style="cursor:pointer;">
-    + '<div id="ebFlyoutBody" style="padding:12px 14px;"><div style="font-size:13px;color:#666;">No downloads yet.<br>Download VS Code to see it here.</div></div>'
+   ' + '<div id="ebFlyoutBody" style="padding:12px 14px;"><div style="font-size:13px;color:#666;">No downloads yet.<br>Download VS Code to see it here.</div></div>'
     + '<div style="padding:10px 14px;background:#f8f9fa;border-top:1px solid #eee;font-size:12px;color:#666;display:flex;justify-content:space-between;"><span>Location: C:\\Users\\Joel\\Downloads</span><span style="cursor:pointer;color:#0067c0;">Change</span></div>';
     body.appendChild(f);
     f.querySelector('#ebFlyoutClose').onclick=function(){ f.style.display='none'; };
