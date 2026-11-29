@@ -14578,3 +14578,27 @@ setInterval(function(){
   var top=ov.firstElementChild; if(top){ top.style.padding='10px 12px'; }
 }, 500);
 })();
+
+/* FINAL-KILL-NOVA-NO-CUT - Do NOT cut blocks, just override */
+(function(){
+  window.openAdaBoard = function(){ return; };
+  window.closeAdaBoard = function(){ var e=document.getElementById('adaBoardOverlay'); if(e) e.remove(); };
+  window.openAITeacherChat = function(){ return; };
+  window.kelvinMount = function(){ return; };
+  window.kelvinOpen = function(){ return; };
+  window.newOpenAda = function(){ return; };
+  window.openMetaUI = function(){ return; };
+  setInterval(function(){
+    var ov=document.getElementById('adaBoardOverlay'); if(ov) ov.remove();
+    var btn=document.getElementById('aiChatButton'); if(btn) btn.style.display='none';
+    document.querySelectorAll('.kelvin-fab, .kelvin-panel').forEach(function(el){ el.remove(); });
+  }, 800);
+  setInterval(function(){
+    document.querySelectorAll('button, a').forEach(function(el){
+      var txt=(el.textContent||'');
+      if(txt.indexOf('Prof. Nova')!==-1 || txt.indexOf('Prof. Ada')!==-1 || txt.indexOf('Ask Prof. Kelvin')!==-1){
+        if(txt.indexOf('Learn from')!==-1 || txt.indexOf('Ask Prof')!==-1) el.style.display='none';
+      }
+    });
+  }, 1000);
+})();
