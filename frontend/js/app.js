@@ -4522,7 +4522,7 @@ async function renderCourseDashboard(courseId) {
                         'fa-lock text-gray-500';
 
 
-      const clickable = isUnlocked ? `onclick="window.openAdaBoard(${m.moduleId})"` : '';
+      const clickable = isUnlocked ? `onclick="window.openLessonDrawer('${courseId}', ${m.moduleId})"` : '';
       const cursor = isUnlocked ? 'cursor-pointer hover:scale-[1.02]' : 'cursor-not-allowed';
 
       return `
@@ -5125,7 +5125,24 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
 }
 
 // ==================== LESSON DRAWER ====================
-window.openLessonDrawer = function () {
+window.openLessonDrawer = function (cid, mid) {
+  // If drawer not in DOM, we are not in course dashboard - render it first, then retry
+  if (!document.getElementById('lessonDrawer')) {
+    if (cid && typeof renderCourseDashboard === 'function') {
+      window.__pendingLesson = {cid: cid, mid: mid};
+      renderCourseDashboard(cid);
+      setTimeout(function(){
+        var p = window.__pendingLesson; if(!p) return; window.__pendingLesson = null;
+        if(typeof window.openLessonDrawer === 'function') window.openLessonDrawer(p.cid, p.mid);
+      }, 350);
+      return;
+    }
+  }
+  // If drawer exists but for wrong module, update its dataset so it opens correct lesson
+  var _d = document.getElementById('lessonDrawer');
+  if (_d && cid) { _d.dataset.course = cid; }
+  if (_d && typeof mid !== 'undefined' && mid !== null) { _d.dataset.module = String(mid); }
+
   if (typeof showAIWidget === 'function') showAIWidget();
 
   // Mount Prof. Kelvin for this module (lazy — only while studying)
@@ -5683,7 +5700,7 @@ async function renderModulePage(courseId, moduleId) {
 
         ${(courseId==='pyt'||courseId==='python'||courseId==='PYT') ? `        <!-- Learn from Tutor Ada - SAME Carlos code -->
         <div class="mb-6">
-          <button class="open-lesson-btn" onclick="window.openAITeacherChat('pyt')">
+          <button class="open-lesson-btn" onclick="window.openLessonDrawer('${courseId}', ${moduleId})">
             <div class="left">
               <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" style="width:44px;height:44px;border-radius:12px;object-fit:cover;" alt="Prof. Ada" />
               <div class="label">
