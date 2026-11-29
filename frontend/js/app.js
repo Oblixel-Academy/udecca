@@ -12847,6 +12847,7 @@ document.addEventListener('click', function(e){
 })();/* ===== PROF ADA - REAL PC v2 - COOKED ===== */
 (function(){
   function newOpenAda(){
+  if(window.__novaPythonGate){ /* gated */ } try{ var _u=(location.href||'').toLowerCase(); var _s=''; try{ _s=(localStorage.getItem('oblixelCourse')||localStorage.getItem('currentCourse')||localStorage.getItem('courseId')||'').toLowerCase(); }catch(e){} var _h1=document.querySelector('h1'); var _h=_h1?(_h1.textContent||'').toLowerCase():''; var _isPy = _u.indexOf('course=pyt')!==-1 || _u.indexOf('course=python')!==-1 || _s==='pyt' || _s==='python' || _h.indexOf('python')!==-1; var _isOther = _u.indexOf('course=ncp')!==-1 || _u.indexOf('course=ccp')!==-1 || _u.indexOf('course=wdp')!==-1 || _u.indexOf('course=aws')!==-1 || _u.indexOf('course=pyd')!==-1 || _s==='ncp' || _s==='ccp' || _s==='wdp' || _s==='aws' || _s==='pyd'; if(_isOther || !_isPy){ return; } }catch(e){ return; }
     var old=document.getElementById('adaBoardOverlay'); if(old) old.remove();
     var div=document.createElement('div'); div.id='adaBoardOverlay';
     div.style.cssText='position:fixed;inset:0;z-index:10001;background:#000;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;width:100vw;height:100vh;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#fff;';
@@ -13103,7 +13104,7 @@ document.addEventListener('click', function(e){
   }
   window.openAdaBoard=newOpenAda;
   window.closeAdaBoard=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
-  document.addEventListener('click',function(e){ var isAda=false; var el=e.target; while(el&&el!==document.body){ if(el.textContent&&el.textContent.indexOf('Learn from our Tutor')!==-1&&el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; } el=el.parentElement; } if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; } },true);
+  document.addEventListener('click',function(e){ var isAda=false; var el=e.target; while(el&&el!==document.body){ if(el.textContent&&el.textContent.indexOf('Learn from our Tutor')!==-1&&el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; } el=el.parentElement; } if(isAda){ try{ var _cu=(location.href||'').toLowerCase(); var _cs=''; try{ _cs=(localStorage.getItem('oblixelCourse')||localStorage.getItem('currentCourse')||'').toLowerCase(); }catch(e){} if(_cu.indexOf('course=ncp')!==-1||_cu.indexOf('course=ccp')!==-1||_cu.indexOf('course=wdp')!==-1||_cu.indexOf('course=aws')!==-1||_cu.indexOf('course=pyd')!==-1||_cs==='ncp'||_cs==='ccp'||_cs==='wdp'||_cs==='aws'||_cs==='pyd'){ return; } }catch(e){ return; } e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; } },true);
 })();
 
 /* NATURAL-PC-EMPTY - No game screen, PC just starts empty naturally */
