@@ -99,7 +99,7 @@ var courseId = new URLSearchParams(window.location.search).get('courseId') || 'n
 var moduleId = new URLSearchParams(window.location.search).get('moduleId') || '1';
 
 var moduleContext = { courseName: courseId.toUpperCase(), title: 'Module ' + moduleId, description: '' };
-var history = [];
+var chatHistory = [];
 var currentStage = 'greeting';
 var isBusy = false;
 
@@ -279,7 +279,7 @@ async function callTeach(userMessage){
     stage: currentStage,
     userMessage: userMessage || null,
     moduleContext: moduleContext,
-    history: history
+    chatHistory: chatHistory
   };
 
   try {
@@ -316,8 +316,8 @@ async function callTeach(userMessage){
     currentStage = data.stage || "teaching";
     if (data.speech) {
       showLessonBoard();
-      history.push({ role: "user", content: userMessage || "start" });
-      history.push({ role: "assistant", content: data.speech });
+      chatHistory.push({ role: "user", content: userMessage || "start" });
+      chatHistory.push({ role: "assistant", content: data.speech });
       clearBoard();
       if (Array.isArray(data.visuals)) {
         data.visuals.forEach(function(v, i){
@@ -360,7 +360,7 @@ function closeProfessor(){
 function resetDemo(){
   stopSpeaking();
   clearBoard();
-  history = [];
+  chatHistory = [];
   currentStage = 'greeting';
   lesson.classList.remove('visible');
   app.classList.remove('teaching');
