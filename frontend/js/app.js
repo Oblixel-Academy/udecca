@@ -5739,6 +5739,22 @@ async function renderModulePage(courseId, moduleId) {
 
         <!-- Video -->
         ${videoEmbed ? `
+        <!-- Live Class with Professor Carlos -->
+        <div class="mb-6">
+          <button class="open-lesson-btn" onclick="window.startLiveClass('${courseId}', ${moduleId})" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.15));border:1px solid rgba(124,58,237,0.3);">
+            <div class="left">
+              <span class="icon">&#127891;</span>
+              <div class="label">
+                <span class="title">Start Live Class with Professor Carlos</span>
+                <span class="subtitle">Ask him anything about this module &#8212; he will teach you live</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;">
+              <span style="color:#a855f7;font-weight:700;font-size:13px;">&#9654; LIVE</span>
+            </div>
+          </button>
+        </div>
+
         <div class="glass rounded-3xl p-6 mb-6" id="videoSection">
           <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
             <h2 class="text-lg font-black"><i class="fa-solid fa-play text-cyan-400 mr-2"></i>Watch the Lesson</h2>
@@ -14608,3 +14624,24 @@ setInterval(function(){
     });
   }, 1000);
 })();
+
+
+// ==================== LIVE CLASS LAUNCHER ====================
+window.startLiveClass = function(courseId, moduleId) {
+  var overlay = document.createElement('div');
+  overlay.id = 'liveClassOverlay';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;';
+  
+  var iframe = document.createElement('iframe');
+  iframe.src = '/obliXel-live-class.html?courseId=' + courseId + '&moduleId=' + moduleId;
+  iframe.style.cssText = 'width:100%;height:100%;border:none;';
+  iframe.allow = 'microphone';
+  
+  overlay.appendChild(iframe);
+  document.body.appendChild(overlay);
+};
+
+window.closeLiveClass = function() {
+  var overlay = document.getElementById('liveClassOverlay');
+  if (overlay) overlay.remove();
+};

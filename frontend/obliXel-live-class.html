@@ -1,0 +1,172 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ObliXel Professor AI</title>
+<style>
+:root{--blue:#6d9bff;--line:#ffffff18}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif}
+.app{min-height:100svh;background:#000;display:flex;flex-direction:column;overflow:hidden}
+header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.icon{height:44px;width:44px;border-radius:50%;border:1px solid #ffffff18;background:#303034;color:white;display:grid;place-items:center;cursor:pointer}
+.icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+main{width:min(1050px,100%);margin:auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column}
+.hero{flex:1;min-height:calc(100svh - 190px);display:grid;place-items:center;transition:min-height .7s}
+.orb{width:clamp(190px,34vw,330px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#e0eaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#f4f7ff 0%,#a9c4ff 27%,transparent 53%),linear-gradient(145deg,#3268e4,#709aff 48%,#e4ecff 80%,#9bb8ff);box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width .8s}
+.orb:before,.orb:after{content:"";position:absolute;inset:-20%;border-radius:45%;background:linear-gradient(115deg,transparent 28%,#ffffffa8 46%,#ffffff12 60%,transparent 72%);filter:blur(18px);animation:cloud 8s ease-in-out infinite alternate}
+.orb:after{background:radial-gradient(ellipse at 30% 60%,#fff9,transparent 48%);animation-duration:5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes cloud{to{transform:translate(12%,8%) rotate(18deg)}}
+.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s;width:100%;margin:0 auto}
+.lesson.show{display:block}
+.lesson.visible{opacity:1;transform:none}
+.app.teaching .hero{min-height:95px;flex:none;padding:10px 0 0}
+.app.teaching .hero .orb{width:76px}
+.board{border:1px solid var(--line);background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;min-height:390px;padding:22px;display:grid;place-items:center;overflow:hidden}
+.board svg{width:min(100%,720px);height:auto;max-height:420px}
+.wire{stroke:#78aaff;stroke-width:2.5;fill:none;stroke-dasharray:7 7;animation:dash 2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.device{fill:#172b4b;stroke:#83b3ff;stroke-width:2}
+.screen{fill:#8abaff;opacity:.8}
+.port{fill:#8bdcff}
+.bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 18px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(180deg,transparent,#000 30%)}
+.composer{width:min(740px,100%);height:62px;border:1px solid #ffffff20;background:#303034;border-radius:999px;display:flex;align-items:center;gap:12px;padding:7px 9px 7px 17px}
+.composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;font:inherit}
+.composer input::placeholder{color:#b3b3b8}
+.round{height:45px;width:45px;border-radius:50%;border:0;background:#44454b;color:white;display:grid;place-items:center;font-size:19px;cursor:pointer}
+.send{background:#f4f5f7;color:#101116}
+@media(max-width:600px){
+main{padding:0 14px 105px}
+.hero{min-height:calc(100svh - 170px)}
+.board{min-height:340px;padding:10px}
+.composer{height:58px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header>
+<button class="icon" onclick="window.parent.closeLiveClass()" aria-label="Close">
+<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<button class="icon" aria-label="Settings">
+<svg viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h3m4 0h9M11 3v6M7 15v6"/></svg>
+</button>
+</header>
+
+<main>
+<section class="hero">
+<div class="orb" aria-label="Animated AI professor orb"></div>
+</section>
+
+<section class="lesson" id="lesson">
+<div class="board" id="board">
+<svg id="networkDiagram" viewBox="0 0 720 390" role="img" aria-label="Network topology">
+<defs>
+<filter id="glow">
+<feGaussianBlur stdDeviation="5" result="b"/>
+<feMerge>
+<feMergeNode in="b"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+</defs>
+<path class="wire" d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315"/>
+<g transform="translate(290 145)">
+<rect class="device" width="140" height="95" rx="16"/>
+<rect class="screen" x="18" y="18" width="104" height="35" rx="6"/>
+<g class="port">
+<rect x="22" y="68" width="12" height="8" rx="2"/>
+<rect x="42" y="68" width="12" height="8" rx="2"/>
+<rect x="62" y="68" width="12" height="8" rx="2"/>
+<rect x="82" y="68" width="12" height="8" rx="2"/>
+<rect x="102" y="68" width="12" height="8" rx="2"/>
+</g>
+</g>
+<g transform="translate(85 35)">
+<rect class="device" width="100" height="75" rx="9"/>
+<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
+<path class="device" d="M35 76h30l8 10H27z"/>
+</g>
+<g transform="translate(535 35)">
+<rect class="device" width="100" height="75" rx="9"/>
+<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
+<path class="device" d="M35 76h30l8 10H27z"/>
+</g>
+<g transform="translate(85 275)">
+<rect class="device" width="100" height="75" rx="9"/>
+<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
+<path class="device" d="M35 76h30l8 10H27z"/>
+</g>
+<g transform="translate(535 275)">
+<rect class="device" width="100" height="75" rx="9"/>
+<rect class="screen" x="10" y="9" width="80" height="48" rx="4"/>
+<path class="device" d="M35 76h30l8 10H27z"/>
+</g>
+<circle cx="360" cy="192" r="7" fill="#b9e5ff" filter="url(#glow)"/>
+</svg>
+</div>
+</section>
+</main>
+
+<div class="bottom">
+<form class="composer" id="form">
+<button class="round" type="button" onclick="resetDemo()">+</button>
+<input id="question" placeholder="Ask Professor Carlos..." autocomplete="off">
+<button class="round" type="button" onclick="voiceInput()">mic</button>
+<button class="round send" type="submit">&#10148;</button>
+</form>
+</div>
+</div>
+
+<script>
+const app=document.getElementById('app');
+const lesson=document.getElementById('lesson');
+
+const demoScripts={
+network:'Let us learn about a network switch. A switch connects devices within a local area network. When a frame arrives, the switch examines its source MAC address and learns which port that device is connected to. It then checks the destination MAC address and forwards the frame through the appropriate port. This helps devices communicate efficiently without sending every frame to every device.',
+osi:'Let us explore the OSI model. It divides network communication into seven conceptual layers. Starting from the physical layer, bits travel across a medium. The data link layer handles frames on the local link. The network layer handles logical addressing and routing. The transport layer supports end to end delivery. The upper layers support sessions, data representation and applications.',
+ip:'Let us look at IP addressing. An IP address identifies an interface on an Internet Protocol network. In IPv4, the address is 32 bits long and is commonly written as four decimal numbers. A subnet mask separates the network portion from the host portion. Routers use network information to forward packets towards their destination.',
+subnet:'Now let us understand subnetting. Subnetting divides a larger IP network into smaller logical networks. A prefix such as slash twenty four tells us how many bits identify the network. The remaining bits are used for host addresses. Planning subnets helps organise networks and use address space efficiently.'
+};
+
+function startTeaching(q){
+ const s=q.toLowerCase();
+ let key=s.includes('osi')?'osi':s.includes('subnet')?'subnet':s.includes('ip')?'ip':'network';
+ lesson.classList.add('show');
+ app.classList.add('teaching');
+ requestAnimationFrame(()=>{lesson.classList.add('visible')});
+ if('speechSynthesis' in window){
+   speechSynthesis.cancel();
+   const utterance=new SpeechSynthesisUtterance(demoScripts[key]);
+   utterance.rate=.94; utterance.pitch=1.02;
+   speechSynthesis.speak(utterance);
+ }
+}
+
+function resetDemo(){
+ if('speechSynthesis' in window){speechSynthesis.cancel()}
+ lesson.classList.remove('visible');
+ app.classList.remove('teaching');
+ setTimeout(()=>{lesson.classList.remove('show')},450);
+}
+
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ let q=document.getElementById('question').value.trim()||'Teach me about network switches';
+ document.getElementById('question').value='';
+ startTeaching(q);
+});
+
+function voiceInput(){
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R)return;
+ const r=new R(); r.lang='en-US';
+ r.onresult=e=>{document.getElementById('question').value=e.results[0][0].transcript};
+ r.start();
+}
+</script>
+</body>
+</html>
