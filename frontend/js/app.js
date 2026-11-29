@@ -5133,10 +5133,19 @@ window.openLessonDrawer = function (cid, mid) {
       window.__drawerLoopGuard = true;
       window.__pendingLesson = {cid: cid, mid: mid};
       renderCourseDashboard(cid);
-      setTimeout(function(){
-        var p = window.__pendingLesson; if(!p) return; window.__pendingLesson = null;
-        if(typeof window.openLessonDrawer === 'function') window.openLessonDrawer(p.cid, p.mid);
-      }, 350);
+      // Poll for drawer - renderCourseDashboard fetches API first, drawer comes after
+      var tries = 0;
+      var iv = setInterval(function(){
+        tries++;
+        var d = document.getElementById('lessonDrawer');
+        if(d){
+          clearInterval(iv);
+          window.__drawerLoopGuard = false;
+          var p = window.__pendingLesson; window.__pendingLesson = null;
+          if(p && typeof window.openLessonDrawer === 'function') window.openLessonDrawer(p.cid, p.mid);
+        }
+        if(tries > 30){ clearInterval(iv); window.__drawerLoopGuard = false; console.warn('[Drawer] timeout - drawer never appeared'); }
+      }, 200);
       return;
     }
   }
