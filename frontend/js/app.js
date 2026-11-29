@@ -4522,7 +4522,7 @@ async function renderCourseDashboard(courseId) {
                         'fa-lock text-gray-500';
 
 
-      const clickable = isUnlocked ? `onclick="window.openLessonDrawer('${courseId}', ${m.moduleId})"` : '';
+      const clickable = isUnlocked ? `onclick="window.renderModulePage('${courseId}', ${m.moduleId})"` : '';
       const cursor = isUnlocked ? 'cursor-pointer hover:scale-[1.02]' : 'cursor-not-allowed';
 
       return `
@@ -5700,20 +5700,7 @@ async function renderModulePage(courseId, moduleId) {
           </ul>
         </div>` : ''}
 
-        ${(courseId==='pyt'||courseId==='python'||courseId==='PYT') ? `        <!-- Learn from Tutor Ada - SAME Carlos code -->
-        <div class="mb-6">
-          <button class="open-lesson-btn" onclick="window.openLessonDrawer('${courseId}', ${moduleId})">
-            <div class="left">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" style="width:44px;height:44px;border-radius:12px;object-fit:cover;" alt="Prof. Ada" />
-              <div class="label">
-                <span class="title">Learn from our Tutor</span>
-                <span class="subtitle">Prof. Ada - Python Teacher - Click to learn</span>
-              </div>
-            </div>
-            <span class="arrow">→</span>
-          </button>
-        </div>
-        ` : ''}
+        ''
         <!-- Open Full Lesson Button -->
         <div class="mb-6">
           <button class="open-lesson-btn" onclick="window.openLessonDrawer('${courseId}', ${moduleId})">
@@ -13122,7 +13109,7 @@ document.addEventListener('click', function(e){
   }
   window.openAdaBoard=newOpenAda;
   window.closeAdaBoard=function(){ var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; };
-  document.addEventListener('click',function(e){ var isAda=false; var el=e.target; while(el&&el!==document.body){ if(el.textContent&&el.textContent.indexOf('Learn from our Tutor')!==-1&&el.textContent.indexOf('Prof. Ada')!==-1){ isAda=true; break; } el=el.parentElement; } if(isAda){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); newOpenAda(); return false; } },true);
+  // DELETED: Ada click bypass 13112 - newOpenAda killed
 })();
 
 /* NATURAL-PC-EMPTY - No game screen, PC just starts empty naturally */
