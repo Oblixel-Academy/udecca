@@ -2656,7 +2656,7 @@ function renderLandingPage() {
   document.getElementById('landingStartBtn')?.addEventListener('click', () => currentUser ? renderPage('dashboard') : renderPage('login'));
   document.getElementById('landingExploreBtn')?.addEventListener('click', () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }));
   
-  setTimeout(showAIWidget, 1500);
+  setTimeout(showAIWidget, 3000);
   if (typeof __startHeroSlideshow__ === 'function') __startHeroSlideshow__();
   if (typeof __smoothHeroSwap === 'function') __smoothHeroSwap();
 }
