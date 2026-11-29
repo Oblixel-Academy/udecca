@@ -5128,7 +5128,9 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
 window.openLessonDrawer = function (cid, mid) {
   // If drawer not in DOM, we are not in course dashboard - render it first, then retry
   if (!document.getElementById('lessonDrawer')) {
+    if (window.__drawerLoopGuard) { console.warn('[Drawer] loop guard - stop'); return; }
     if (cid && typeof renderCourseDashboard === 'function') {
+      window.__drawerLoopGuard = true;
       window.__pendingLesson = {cid: cid, mid: mid};
       renderCourseDashboard(cid);
       setTimeout(function(){
@@ -5142,6 +5144,7 @@ window.openLessonDrawer = function (cid, mid) {
   var _d = document.getElementById('lessonDrawer');
   if (_d && cid) { _d.dataset.course = cid; }
   if (_d && typeof mid !== 'undefined' && mid !== null) { _d.dataset.module = String(mid); }
+  window.__drawerLoopGuard = false;
 
   if (typeof showAIWidget === 'function') showAIWidget();
 
