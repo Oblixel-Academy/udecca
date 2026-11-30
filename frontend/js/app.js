@@ -1,4 +1,4 @@
-// ==================== GLOBAL CLICK LOGGER ====================
+﻿// ==================== GLOBAL CLICK LOGGER ====================
 function fmtPrice(n){ n = Number(n||0); return '$' + (Number.isInteger(n) ? n.toString() : n.toFixed(2)); }
 document.addEventListener('click', function(e) {
   var el = e.target;
@@ -24,7 +24,7 @@ document.addEventListener('click', function(e) {
   }
 }, true); // Use capture phase to catch everything
 
-console.log('%c✅ Click Logger Attached', 'color: lime; font-weight: bold;');
+console.log('%câœ… Click Logger Attached', 'color: lime; font-weight: bold;');
 
 // ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 1 ====================
 
@@ -71,7 +71,7 @@ console.log('%c✅ Click Logger Attached', 'color: lime; font-weight: bold;');
 // v13.0: Two-column Certificate Settings, Position Sliders, Expiry Date, Verify URL,
 //        Custom Text Fields, Live Canvas, Drag-to-Position, Signature Pad, Color Presets,
 //        FULL Font Controls for ALL Elements (Name, Course, Date, Expiry, Cert ID, Verify)
-console.log('🚀 obliXel Academy v13.0 - Loading Complete App Part 1');
+console.log('ðŸš€ obliXel Academy v13.0 - Loading Complete App Part 1');
 
 // ==================== GLOBAL VARIABLES ====================
 let currentUser = null;
@@ -116,7 +116,7 @@ let customTextFields = [];
 
 // AI Chat History
 let aiChatHistory = [
-  { role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! 🎓" }
+  { role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! ðŸŽ“" }
 ];
 
 // Track if AI widget conversation is active
@@ -155,7 +155,7 @@ function showToast(message, type = "info") {
 
 function debugLog(action, data = null) {
   const timestamp = new Date().toISOString();
-  console.log(`[${timestamp}] 🔍 ${action}`, data ? data : '');
+  console.log(`[${timestamp}] ðŸ” ${action}`, data ? data : '');
 }
 
 function escapeHtml(text) {
@@ -244,7 +244,7 @@ async function apiRequest(endpoint, options = {}) {
     const response = await fetch(url, { ...options, headers });
     const data = await response.json();
     if (!response.ok) {
-      // __apiRequestBodyPreserved — attach response body to error
+      // __apiRequestBodyPreserved - attach response body to error
       var err = new Error(data.error || data.message || 'Request failed');
       if (data && typeof data === 'object') {
         Object.keys(data).forEach(function(k) { err[k] = data[k]; });
@@ -360,7 +360,7 @@ function logout() {
   myAdminPrivileges = null;
   userEnrollmentsCache = [];
   customTextFields = [];
-  aiChatHistory = [{ role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! 🎓" }];
+  aiChatHistory = [{ role: "assistant", content: "Hi! I'm ObliXel AI, your study assistant. Ask me anything about our 25+ certifications, courses, exam prep, or vouchers! ðŸŽ“" }];
   aiWidgetActive = false;
   updateAuthUI();
   updateNavbarStyle();
@@ -403,8 +403,8 @@ async function completeModule(courseId, moduleId, quizScore) {
 }
 
 // ==================== EXAM API CALLS ====================
-// __showRetakePaymentScreen — pay-to-retake UI
-// __showExamStartScreen — unified handler for exam start responses
+// __showRetakePaymentScreen - pay-to-retake UI
+// __showExamStartScreen - unified handler for exam start responses
 window.__showExamStartScreen = function(courseId, response) {
   var root = document.getElementById('app-root');
   if (!root) return;
@@ -426,46 +426,46 @@ window.__showExamStartScreen = function(courseId, response) {
     var timeStr = dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
-        '<div class="text-6xl mb-4">⏳</div>' +
+        '<div class="text-6xl mb-4">â³</div>' +
         '<h2 class="text-3xl font-black mb-2">Cooldown Active</h2>' +
         '<p class="text-5xl font-black text-red-400 mb-2">' + (response.score || 0) + '%</p>' +
         '<p class="text-sm text-gray-400 mb-6">You failed your previous attempt. Retake is locked for now.</p>' +
         '<div class="glass rounded-2xl p-5 mb-4 text-left border-2 border-amber-500/40">' +
-          '<p class="text-lg font-black text-amber-400 mb-2">⏳ Retake Available In</p>' +
+          '<p class="text-lg font-black text-amber-400 mb-2">â³ Retake Available In</p>' +
           '<p class="text-3xl font-black text-white mb-1">' + cdText + ' remaining</p>' +
           '<p class="text-sm text-gray-300">' + dateStr + ' at ' + timeStr + '</p>' +
         '</div>' +
         '<div class="glass rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
-          '<p class="text-lg font-black text-red-400 mb-2">💰 Retake Fee</p>' +
+          '<p class="text-lg font-black text-red-400 mb-2">ðŸ’° Retake Fee</p>' +
           '<p class="text-3xl font-black text-cyan-400">&#36;' + fee + ' USD</p>' +
           '<p class="text-xs text-gray-500 mt-1">Required after cooldown expires (30% of course fee)</p>' +
         '</div>' +
-        '<button onclick="window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">← Back to Dashboard</button>' +
+        '<button onclick="window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">â† Back to Dashboard</button>' +
       '</div>' +
     '</div>';
-    if (typeof showToast === 'function') showToast('⏳ Cooldown active. Retake in ' + cdText, 'warning');
+    if (typeof showToast === 'function') showToast('â³ Cooldown active. Retake in ' + cdText, 'warning');
     return;
   }
 
-  // STATE 1.5: EXAM FEE REQUIRED (v16 — the wall)
+  // STATE 1.5: EXAM FEE REQUIRED (v16 - the wall)
   if (response.error === 'exam_fee_required' || response.examFeeRequired) {
     var examFee = response.examFee || 40;
     var courseName = response.courseName || courseId.toUpperCase();
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
         '<div style="text-align:center;margin-bottom:20px;">' +
-        '<div style="font-size:48px;margin-bottom:12px;">🎓</div>' +
+        '<div style="font-size:48px;margin-bottom:12px;">ðŸŽ“</div>' +
         '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Ready for the final exam?</h2>' +
         '<p style="font-size:14px;color:#CBD5E1;margin:0;">Complete the payment to unlock your certification exam.</p>' +
         '</div>' +
         '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;">' +
           '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:13px;color:#6B7280;">Course</span><span style="font-size:14px;font-weight:600;color:#111827;">' + courseName + '</span></div>' +
           '<div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#6B7280;">Exam Fee</span><span style="font-size:18px;font-weight:800;color:#007AFF;">$' + examFee + ' USD</span></div>' +
-          '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment · Unlocks final exam + certificate</div>' +
+          '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment . Unlocks final exam + certificate</div>' +
         '</div>' +
-        '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
+        '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">ðŸ”’ Pay $' + examFee + ' & Take Exam</button>' +
         '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
-        '<button onclick="window.renderCourseDashboard(\'' + courseId + '\')" class="w-full glass px-6 py-3 rounded-xl font-bold text-sm">← Back to course</button>' +
+        '<button onclick="window.renderCourseDashboard(\'' + courseId + '\')" class="w-full glass px-6 py-3 rounded-xl font-bold text-sm">â† Back to course</button>' +
       '</div>' +
     '</div>';
 
@@ -506,13 +506,13 @@ window.__showExamStartScreen = function(courseId, response) {
     var score = response.score || 0;
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
-        '<div class="text-6xl mb-4">🎉</div>' +
+        '<div class="text-6xl mb-4">ðŸŽ‰</div>' +
         '<h2 class="text-3xl font-black mb-2">Already Certified!</h2>' +
         '<p class="text-5xl font-black gradient-text mb-2">' + score + '%</p>' +
         '<p class="text-sm text-gray-300 mb-6">You already passed this exam. Your certificate is ready.</p>' +
-        (certCode ? ('<div class="glass rounded-2xl p-5 mb-6 text-left"><p class="text-xs text-gray-400 mb-1">🔑 Certificate ID</p><p class="text-lg font-mono font-bold text-cyan-400">' + certCode + '</p></div>') : '') +
-        '<button onclick="window.renderPage(\'certificates\')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold mb-3">📄 View Certificate</button>' +
-        '<button onclick="window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">← Back to Dashboard</button>' +
+        (certCode ? ('<div class="glass rounded-2xl p-5 mb-6 text-left"><p class="text-xs text-gray-400 mb-1">ðŸ”‘ Certificate ID</p><p class="text-lg font-mono font-bold text-cyan-400">' + certCode + '</p></div>') : '') +
+        '<button onclick="window.renderPage(\'certificates\')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold mb-3">„ View Certificate</button>' +
+        '<button onclick="window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">â† Back to Dashboard</button>' +
       '</div>' +
     '</div>';
     return;
@@ -526,7 +526,7 @@ window.__showExamStartScreen = function(courseId, response) {
     var nextMod = comp + 1;
     root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
       '<div class="glass rounded-3xl p-8 text-center">' +
-        '<div class="text-6xl mb-4">🔒</div>' +
+        '<div class="text-6xl mb-4">ðŸ”’</div>' +
         '<h2 class="text-3xl font-black mb-2">Final Exam Locked</h2>' +
         '<p class="text-sm text-gray-300 mb-6">Complete all ' + tot + ' modules first.</p>' +
         '<p class="text-sm text-gray-400 mb-4">You have completed ' + comp + ' of ' + tot + ' modules.</p>' +
@@ -535,8 +535,8 @@ window.__showExamStartScreen = function(courseId, response) {
           '<div class="w-full bg-gray-700 h-3 rounded-full"><div class="bg-gradient-to-r from-purple-600 to-cyan-500 h-3 rounded-full" style="width: ' + pct + '%"></div></div>' +
           '<p class="text-xs text-gray-400 mt-2">' + pct + '%</p>' +
         '</div>' +
-        (nextMod <= tot ? ('<button onclick="window.renderModulePage(\'' + courseId + '\', ' + nextMod + ')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold mb-3">Resume Module ' + nextMod + ' →</button>') : '') +
-        '<button onclick="window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">← Back to Dashboard</button>' +
+        (nextMod <= tot ? ('<button onclick="window.renderModulePage(\'' + courseId + '\', ' + nextMod + ')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold mb-3">Resume Module ' + nextMod + ' â†’</button>') : '') +
+        '<button onclick="window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">â† Back to Dashboard</button>' +
       '</div>' +
     '</div>';
     return;
@@ -563,7 +563,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
   modal.innerHTML =
     '<div style="background:#FFFFFF;border-radius:16px;max-width:420px;width:100%;padding:28px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);">' +
       '<div style="text-align:center;margin-bottom:20px;">' +
-      '<div style="font-size:48px;margin-bottom:12px;">🔁</div>' +
+      '<div style="font-size:48px;margin-bottom:12px;">ðŸ”</div>' +
       '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Retake Fee Required</h2>' +
       '<p style="font-size:14px;color:#6B7280;margin:0;">' + courseName + '</p>' +
       '</div>' +
@@ -571,13 +571,13 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
       '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;text-align:center;">' +
         '<div style="font-size:13px;color:#6B7280;margin-bottom:4px;">Retake Fee</div>' +
         '<div style="font-size:28px;font-weight:800;color:#007AFF;">$' + feeAmount + ' USD</div>' +
-        '<div style="font-size:12px;color:#9CA3AF;margin-top:4px;">30% of course fee · minimum </div>' +
+        '<div style="font-size:12px;color:#9CA3AF;margin-top:4px;">30% of course fee . minimum </div>' +
       '</div>' +
-      '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
+      '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">ðŸ”’ Pay $' + feeAmount + ' to Retake</button>' +
       '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
       '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
       '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm">Cancel</button>' +
-      '<p class="text-xs text-gray-500 mt-4">Secured by Linkwa · EcoCash · InnBucks · Visa/MC</p>' +
+      '<p class="text-xs text-gray-500 mt-4">Secured by Linkwa . EcoCash . InnBucks . Visa/MC</p>' +
     '</div>';
   document.body.appendChild(modal);
   document.getElementById("retakeCancelBtn").onclick = function() { modal.remove(); };
@@ -587,7 +587,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
     btn.textContent = "Starting payment...";
     try {
       var token = localStorage.getItem("auth_token");
-      // __retakeFixApplied — single call to /initiate
+      // __retakeFixApplied - single call to /initiate
       var res = await fetch("/api/payments/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
@@ -608,7 +608,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
 };
 
 async function startExam(courseId) {
-  // __wireExamStart — route ALL responses through __showExamStartScreen
+  // __wireExamStart - route ALL responses through __showExamStartScreen
   try {
     const examData = await apiRequest('/exams/start', { method: 'POST', body: JSON.stringify({ courseId }) });
     if (examData && examData.sessionId && Array.isArray(examData.questions)) {
@@ -946,10 +946,10 @@ async function loadCourses() {
   try {
     const data = await getCourses();
     coursesData = data;
-    console.log(`✅ Loaded ${coursesData.length} courses successfully`);
+    console.log(`âœ… Loaded ${coursesData.length} courses successfully`);
     return coursesData;
   } catch (error) {
-    console.error('❌ Failed to load courses:', error);
+    console.error('âŒ Failed to load courses:', error);
     coursesData = [];
     return [];
   }
@@ -975,12 +975,12 @@ function renderLibraryBooks(books) {
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? 'âš–ï¸' : book.fileType === 'pdf' ? '„' : 'š') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' . ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
-    if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
+    if (isPurchased) { h += 'â¬‡ï¸ Download'; } else if (isFree) { h += '– Read Free'; } else { h += 'ðŸ›’ Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
   });
@@ -1030,7 +1030,7 @@ function renderPage(page) {
   // Remove static skeleton when we start rendering the real page
   var skel = document.getElementById('initialSkeleton');
   if (skel) skel.remove();
-  // DO NOT remove skeleton here — let the page renderer remove it AFTER content loads
+  // DO NOT remove skeleton here - let the page renderer remove it AFTER content loads
   // Ensure only landing page has white theme
   window.__oblixelIsDarkCourses = (page === 'courses' && !!localStorage.getItem('auth_token'));
   window.__oblixelIsDark = (!!localStorage.getItem('auth_token') && page !== 'landing' && page !== 'login' && page !== 'register');
@@ -1054,7 +1054,7 @@ function renderPage(page) {
   }
 
   // Update URL for shareable links
-  // Update URL for shareable links — but DON'T overwrite if there are query params
+  // Update URL for shareable links - but DON'T overwrite if there are query params
   if (!window.location.search) {
     if (page === 'library') {
       window.history.pushState({ page: 'library' }, '', '/library');
@@ -1157,7 +1157,7 @@ function __clearReturnTo__() {
 }
 
 window.handleEnrollClick = function (courseId) {
-    // Gate: require sign-in first — remember the intended course
+    // Gate: require sign-in first - remember the intended course
     if (!currentUser) {
       __setReturnTo__({ action: 'enroll', courseId: courseId });
       if (typeof showToast === 'function') showToast('Please sign in to continue with enrollment', 'warning');
@@ -1171,7 +1171,7 @@ window.handleEnrollClick = function (courseId) {
       return;
     }
 
-    // __skipModalIfEnrolled — if already enrolled, open course directly
+    // __skipModalIfEnrolled - if already enrolled, open course directly
     try {
       if (typeof isAlreadyEnrolled === "function" && isAlreadyEnrolled(course.courseId || course.id)) {
         console.log("[Enroll] Already enrolled in", courseId, "- opening course dashboard");
@@ -1593,7 +1593,7 @@ function renderCategoryPage(tileId, levelFilter) {
   var h = '<div style="max-width:1280px;margin:0 auto;padding:100px 20px 60px;">';
   h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
 
-  // Category banner image — unique per tile
+  // Category banner image - unique per tile
   var bannerImgs = {
     ai:    'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1600&q=70&fit=crop',
     it:    'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1600&q=70&fit=crop',
@@ -1707,10 +1707,10 @@ function renderWhyUsPanel() {
 // C) TESTIMONIALS
 function renderTestimonials() {
   var testis = [
-    { text: 'The NCP course changed my career. Landed a network engineer role within 6 weeks of finishing.', name: 'Cris M.', role: 'Network Engineer · NCP Graduate', initials: 'CM' },
-    { text: 'Best $50 I ever spent. The hands-on labs made everything click. Got my first IT job after CCP.', name: 'John D.', role: 'IT Support · CCP Graduate', initials: 'JD' },
-    { text: 'The AI certification opened doors I didn\'t know existed. Now working on production ML models.', name: 'Amina K.', role: 'ML Engineer · AIP Graduate', initials: 'AK' },
-    { text: 'Went from zero coding experience to building my first full-stack app in 8 weeks. The WDP course structure is unmatched.', name: 'Tendai M.', role: 'Full-Stack Developer · WDP Graduate', initials: 'TM' }
+    { text: 'The NCP course changed my career. Landed a network engineer role within 6 weeks of finishing.', name: 'Cris M.', role: 'Network Engineer . NCP Graduate', initials: 'CM' },
+    { text: 'Best $50 I ever spent. The hands-on labs made everything click. Got my first IT job after CCP.', name: 'John D.', role: 'IT Support . CCP Graduate', initials: 'JD' },
+    { text: 'The AI certification opened doors I didn\'t know existed. Now working on production ML models.', name: 'Amina K.', role: 'ML Engineer . AIP Graduate', initials: 'AK' },
+    { text: 'Went from zero coding experience to building my first full-stack app in 8 weeks. The WDP course structure is unmatched.', name: 'Tendai M.', role: 'Full-Stack Developer . WDP Graduate', initials: 'TM' }
   ];
 
   var html = '<section class="ls-section ls-section-alt">';
@@ -1722,7 +1722,7 @@ function renderTestimonials() {
 
   testis.forEach(function(t) {
     html += '<div class="testi-card">';
-    html += '<div class="testi-quote">❝</div>';
+    html += '<div class="testi-quote">â</div>';
     html += '<p class="testi-text">' + t.text + '</p>';
     html += '<div class="testi-user">';
     html += '<div class="testi-avatar">' + t.initials + '</div>';
@@ -1757,9 +1757,9 @@ function renderCareerPaths() {
     html += '<div class="career-body">';
     html += '<div class="career-name">' + c.name + '</div>';
     html += '<div class="career-meta">';
-    html += '<span class="career-rating">⭐ ' + c.rating + '</span>';
+    html += '<span class="career-rating">â­ ' + c.rating + '</span>';
     html += '<span>(' + c.reviews + ')</span>';
-    html += '<span>⏱ ' + c.hours + '</span>';
+    html += '<span>â± ' + c.hours + '</span>';
     html += '</div>';
     html += '</div>';
     html += '</a>';
@@ -1785,7 +1785,7 @@ function renderFinalCTA() {
   `;
 }
 
-// F) UNIFIED TRUSTED-BY (merged with Global Partners — no repetition)
+// F) UNIFIED TRUSTED-BY (merged with Global Partners - no repetition)
 function renderTrustedBy() {
   var partners = [
     { name: "Google", icon: "fab fa-google", url: "https://cloud.google.com", color: "#4285F4" },
@@ -1837,7 +1837,7 @@ window.renderTrustedBy = renderTrustedBy;
   var s = document.createElement('style');
   s.id = 'white-theme-test';
   s.textContent = `
-    /* ===== WHITE THEME — ONLY applies when body.landing-mode ===== */
+    /* ===== WHITE THEME - ONLY applies when body.landing-mode ===== */
     body.landing-mode {
       background: #ffffff !important;
       color: #1e293b !important;
@@ -1888,7 +1888,7 @@ window.renderTrustedBy = renderTrustedBy;
       border: none !important;
     }
 
-    /* Hero text — keep readable on photos */
+    /* Hero text - keep readable on photos */
     body.landing-mode .hero-slideshow h1,
     body.landing-mode .hero-slideshow h2 { color: #ffffff !important; }
     body.landing-mode .hero-slideshow p { color: #e2e8f0 !important; }
@@ -2250,8 +2250,8 @@ function renderCourseCard(cert) {
     <div class="rc-card" data-course-id="${cert.id}">
       <div class="rc-thumb" style="background-image:url('${thumb}')">
         <div class="rc-badges">
-          ${isBestseller ? '<span class="rc-badge rc-badge-best">🏆 Bestseller</span>' : ''}
-          ${isPremium ? '<span class="rc-badge rc-badge-prem">💎 Premium</span>' : ''}
+          ${isBestseller ? '<span class="rc-badge rc-badge-best">ðŸ† Bestseller</span>' : ''}
+          ${isPremium ? '<span class="rc-badge rc-badge-prem">ðŸ’Ž Premium</span>' : ''}
         </div>
         <div class="rc-icon-overlay"><i class="fa-solid ${icon}"></i></div>
       </div>
@@ -2263,7 +2263,7 @@ function renderCourseCard(cert) {
         <h3 class="rc-title">${escapeHtml(cert.name || 'Untitled Course')}</h3>
         <p class="rc-instructor">By obliXel Faculty</p>
         <div class="rc-rating">
-          <span class="rc-rating-stars">⭐ ${ratingText}</span>
+          <span class="rc-rating-stars">â­ ${ratingText}</span>
           <span class="rc-rating-count">(${reviews.toLocaleString()} ratings)</span>
         </div>
         <div class="rc-meta">
@@ -2279,7 +2279,7 @@ function renderCourseCard(cert) {
         <div class="rc-cta-row">
           <button class="rc-btn-enroll ${enrolled ? 'rc-enrolled' : ''}"
                   onclick="event.stopPropagation(); window.handleEnrollClick('${cert.id}')">
-            ${enrolled ? '📖 Continue Learning' : 'Enroll Now'}
+            ${enrolled ? '– Continue Learning' : 'Enroll Now'}
           </button>
           <button class="rc-btn-share"
                   onclick="event.stopPropagation(); window.shareCourse('${cert.id}')"
@@ -2355,7 +2355,7 @@ const __preloadHeroImages = function() {
       img.onload = function() {
         loaded++;
         if (i === 0) {
-          // First image loaded — immediately make it visible if not already
+          // First image loaded - immediately make it visible if not already
           var first = document.querySelector('.hero-slide');
           if (first && !first.classList.contains('active')) first.classList.add('active');
         }
@@ -2523,7 +2523,7 @@ function renderLibrarySection() {
 
   // Header
   h += '<div style="text-align:center;margin-bottom:40px;">';
-  h += '<h2 style="font-size:32px;font-weight:900;color:#fff;margin-bottom:8px;">📚 The obliXel Library</h2>';
+  h += '<h2 style="font-size:32px;font-weight:900;color:#fff;margin-bottom:8px;">š The obliXel Library</h2>';
   h += '<p style="font-size:15px;color:#94a3b8;">Read exclusive guides, books, and resources. Free for enrolled students, or buy individually.</p>';
   h += '</div>';
 
@@ -2541,12 +2541,12 @@ function renderLibrarySection() {
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:16px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? 'âš–ï¸' : book.fileType === 'pdf' ? '„' : 'š') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:16px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' . ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
-    if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
+    if (isPurchased) { h += 'â¬‡ï¸ Download'; } else if (isFree) { h += '– Read Free'; } else { h += 'ðŸ›’ Buy ' + priceTag; }
     h += '</button>';
     h += '</div></div>';
   });
@@ -2555,7 +2555,7 @@ function renderLibrarySection() {
 
   // See More Button
   h += '<div style="text-align:center;margin-top:40px;">';
-  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;">📚 See more books →</button>';
+  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;">š See more books â†’</button>';
   h += '</div>';
 
   h += '</div></section>';
@@ -2633,7 +2633,7 @@ function renderLandingPage() {
           ${coursesHtml}
         </div>
         <div class="text-center mt-8 sm:mt-12">
-          <button onclick="window.renderPage('courses')" class="glass px-5 sm:px-8 py-2 sm:py-3 rounded-2xl font-semibold text-sm sm:text-base">🔍 See All ${coursesData.length > 0 ? coursesData.length : '53'} Certifications →</button>
+          <button onclick="window.renderPage('courses')" class="glass px-5 sm:px-8 py-2 sm:py-3 rounded-2xl font-semibold text-sm sm:text-base">ðŸ” See All ${coursesData.length > 0 ? coursesData.length : '53'} Certifications â†’</button>
         </div>
       </section>
 
@@ -2643,7 +2643,7 @@ function renderLandingPage() {
       ${renderLibrarySection()}
       ${renderTrustedBy()}
       
-      <footer class="border-t border-white/10 py-6 sm:py-12 mt-6 sm:mt-10"><div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-3 sm:mb-6 text-xl sm:text-2xl"><a href="https://www.facebook.com/obliXel" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a><a href="https://www.instagram.com/oblixelacademy/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/company/oblixel" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://www.youtube.com/@oblixelacademy" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a><a href="https://www.tiktok.com/@oblixelacademy" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a><a href="https://x.com/OblixelAcademy" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a><a href="https://wa.me/263714587259" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a></div><p class="text-center text-gray-500 text-xs sm:text-sm">© 2026 obliXel Academy — The future of professional certification</p></footer>
+      <footer class="border-t border-white/10 py-6 sm:py-12 mt-6 sm:mt-10"><div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-3 sm:mb-6 text-xl sm:text-2xl"><a href="https://www.facebook.com/obliXel" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a><a href="https://www.instagram.com/oblixelacademy/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/company/oblixel" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://www.youtube.com/@oblixelacademy" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a><a href="https://www.tiktok.com/@oblixelacademy" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a><a href="https://x.com/OblixelAcademy" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a><a href="https://wa.me/263714587259" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a></div><p class="text-center text-gray-500 text-xs sm:text-sm">Â© 2026 obliXel Academy - The future of professional certification</p></footer>
     </div>
   `;
 
@@ -2705,7 +2705,7 @@ function renderRegister() {
 
         <div class="auth-switch">
           Already have an account?
-          <a id="switchToLogin">Sign in →</a>
+          <a id="switchToLogin">Sign in â†’</a>
         </div>
       </div>
     </div>
@@ -2818,7 +2818,7 @@ function renderRegister() {
           userEnrollmentsCache = enrollmentData.enrollments || [];
         } catch (e) { userEnrollmentsCache = []; }
 
-        showToast(`Welcome to obliXel, ${name.split(' ')[0]}! 🎉`, 'success');
+        showToast(`Welcome to obliXel, ${name.split(' ')[0]}! ðŸŽ‰`, 'success');
         updateAuthUI();
         updateNavbarStyle();
         await loadCourses();
@@ -2827,7 +2827,7 @@ function renderRegister() {
         renderPage('dashboard');
         return;
       } catch (loginErr) {
-        // Login after register failed — fall back to login page
+        // Login after register failed - fall back to login page
         console.warn('Auto-login after register failed:', loginErr);
         showToast('Account created! Please sign in.', 'success');
         renderPage('login');
@@ -2889,7 +2889,7 @@ function renderLogin() {
 
         <div class="auth-switch">
           New here?
-          <a id="switchToRegister">Create account →</a>
+          <a id="switchToRegister">Create account â†’</a>
         </div>
       </div>
     </div>
@@ -3060,7 +3060,7 @@ function renderLogin() {
     if (typeof window.openForgotPassword === 'function') {
       window.openForgotPassword();
     } else {
-      showToast('Reset modal not loaded — refresh the page', 'error');
+      showToast('Reset modal not loaded - refresh the page', 'error');
     }
   });
 
@@ -3178,11 +3178,11 @@ async function renderDashboard() {
     const firstName = (user.name || 'Learner').split(' ')[0];
     const streak = user.streak || 0;
     h += '<div style="margin-bottom:30px;">';
-    h += '<div style="font-size:28px;font-weight:800;color:#fff;margin-bottom:8px;">Good evening, ' + firstName + ' 👋</div>';
+    h += '<div style="font-size:28px;font-weight:800;color:#fff;margin-bottom:8px;">Good evening, ' + firstName + ' ðŸ‘‹</div>';
     h += '<div style="display:flex;gap:12px;font-size:13px;color:#94a3b8;font-weight:600;">';
-    h += '<span>🔥 ' + streak + '-day streak</span>';
-    h += '<span>·</span>';
-    h += '<span>🏅 Level ' + (user.level || 1) + '</span>';
+    h += '<span>ðŸ”¥ ' + streak + '-day streak</span>';
+    h += '<span>.</span>';
+    h += '<span>ðŸ… Level ' + (user.level || 1) + '</span>';
     h += '</div>';
     h += '</div>';
 
@@ -3202,7 +3202,7 @@ async function renderDashboard() {
         h += '<div style="font-size:18px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:12px;">' + (active.courseName || courseInfo.name || 'Course') + '</div>';
         h += '<div style="display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;font-weight:600;margin-bottom:8px;"><span>' + (active.moduleProgress?.completedCount || 0) + ' / ' + (active.moduleProgress?.totalModules || 15) + ' modules complete</span><span style="color:#a855f7;">' + pct2 + '%</span></div>';
         h += '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-bottom:16px;"><div style="height:100%;width:' + pct2 + '%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:4px;"></div></div>';
-        h += '<button style="padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning →</button>';
+        h += '<button style="padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;">Continue Learning â†’</button>';
         h += '</div></div>';
       });
       h += '</div></div>';
@@ -3211,7 +3211,7 @@ async function renderDashboard() {
       h += '<div style="margin-bottom:40px;">';
       h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">';
       h += '<h2 style="font-size:20px;font-weight:800;color:#fff;margin:0;">Recommended for You</h2>';
-      h += '<a onclick="window.renderPage(\'courses\')" style="color:#a855f7;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;">See all →</a>';
+      h += '<a onclick="window.renderPage(\'courses\')" style="color:#a855f7;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;">See all â†’</a>';
       h += '</div>';
       
       h += '<div class="rec-row" style="display:flex;overflow-x:auto;gap:20px;padding-bottom:12px;scrollbar-width:none;-ms-overflow-style:none;">';
@@ -3226,8 +3226,8 @@ async function renderDashboard() {
     h += '<div class="u-panel-title"><div class="u-panel-title-left"><i class="fa-solid fa-trophy"></i> Achievements</div></div>';
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;">';
     // Hardcoded achievements for now, can be expanded later
-    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">🔥</div><div style="font-size:12px;font-weight:700;color:#fff;">7-day streak</div></div>';
-    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">📚</div><div style="font-size:12px;font-weight:700;color:#fff;">First Course</div></div>';
+    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">ðŸ”¥</div><div style="font-size:12px;font-weight:700;color:#fff;">7-day streak</div></div>';
+    h += '<div style="text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;"><div style="font-size:32px;margin-bottom:8px;">š</div><div style="font-size:12px;font-weight:700;color:#fff;">First Course</div></div>';
     h += '</div></div>';
 
     h += '</div></main></div>';
@@ -3238,11 +3238,11 @@ async function renderDashboard() {
     var isOffline = msg.includes('failed to fetch') || msg.includes('no internet') || msg.includes('networkerror');
     
     var html = '<div style="padding:60px 20px;text-align:center;max-width:400px;margin:40px auto;">';
-    html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? '📡' : '⚠️') + '</div>';
+    html += '<div style="font-size:64px;margin-bottom:20px;">' + (isOffline ? '¡' : 'âš ï¸') + '</div>';
     html += '<h2 style="color:#fff;font-size:22px;margin-bottom:12px;">' + (isOffline ? 'No Internet Connection' : 'Something went wrong') + '</h2>';
     html += '<p style="color:#94a3b8;font-size:14px;line-height:1.6;margin-bottom:24px;">' + (isOffline ? 'Please check your network connection and try again.' : 'We could not load your dashboard. Please try again.') + '</p>';
-    html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">🔄 Retry</button>';
-    html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">← Home</button>';
+    html += '<button onclick="location.reload()" style="padding:12px 28px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-right:8px;">ðŸ”„ Retry</button>';
+    html += '<button onclick="renderPage(\'landing\')" style="padding:12px 28px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">â† Home</button>';
     html += '</div>';
     
     root.innerHTML = html;
@@ -3377,7 +3377,7 @@ window.showLegalNameModal = function() {
             </select>
           </div>
           <div class="pt-4 flex gap-3">
-            <button onclick="window.saveLegalName()" class="flex-1 bg-green-600 hover:bg-green-500 py-3 rounded-xl font-bold transition">💾 Save Legal Name</button>
+            <button onclick="window.saveLegalName()" class="flex-1 bg-green-600 hover:bg-green-500 py-3 rounded-xl font-bold transition">ðŸ’¾ Save Legal Name</button>
             <button onclick="closeModal('legalNameModal')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button>
           </div>
         </div>
@@ -3609,7 +3609,7 @@ async function renderExams() {
               <p class="text-gray-400">Attempts: ${e.examAttempts || 0}</p>
               ${e.score ? `<p class="text-xs ${e.score >= 70 ? 'text-green-400' : 'text-red-400'}">Last score: ${e.score}%</p>` : ''}
             </div>
-            ${e.status !== 'certified' ? `<button onclick="window.startExamCheck('${e.courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-2 rounded-xl text-sm">Start Final Exam →</button>` : '<span class="text-green-400 font-bold">✅ Certified!</span>'}
+            ${e.status !== 'certified' ? `<button onclick="window.startExamCheck('${e.courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-2 rounded-xl text-sm">Start Final Exam â†’</button>` : '<span class="text-green-400 font-bold">âœ… Certified!</span>'}
           </div>
         `).join('') : '<div class="glass rounded-3xl p-12 text-center"><p>No active exams available.</p><button onclick="renderPage(\'courses\')" class="mt-4 bg-purple-600 px-6 py-2 rounded-xl">Browse Courses</button></div>'}
       </div>
@@ -3654,9 +3654,9 @@ async function renderCertificates() {
     h += '<div class="u-hero-greeting">Certificates</div>';
     h += '<div class="u-hero-stats">';
     h += '<span class="u-hero-stat"><i class="fa-solid fa-circle-check" style="color:var(--u-success);"></i> ' + earned.length + ' issued</span>';
-    h += '<span style="opacity:.3;">·</span>';
+    h += '<span style="opacity:.3;">.</span>';
     h += '<span class="u-hero-stat"><i class="fa-solid fa-hourglass"></i> ' + pending.length + ' pending</span>';
-    h += '<span style="opacity:.3;">·</span>';
+    h += '<span style="opacity:.3;">.</span>';
     h += '<span class="u-hero-stat"><i class="fa-solid fa-book"></i> ' + inProgress.length + ' in progress</span>';
     h += '</div>';
     h += '</div>';
@@ -3672,7 +3672,7 @@ async function renderCertificates() {
         h += '<div style="width:44px;height:44px;border-radius:10px;background:rgba(16,185,129,0.15);color:#34d399;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fa-solid fa-certificate"></i></div>';
         h += '<div style="flex:1;min-width:180px;">';
         h += '<div style="font-size:14px;font-weight:600;color:var(--u-text);">' + escapeHtml(cert.courseName || 'Certificate') + '</div>';
-        h += '<div style="font-size:12px;color:var(--u-muted);margin-top:2px;">ID: ' + escapeHtml(cert.certificateId || '—') + ' · ' + (cert.issuedAt ? new Date(cert.issuedAt).toLocaleDateString() : '—') + '</div>';
+        h += '<div style="font-size:12px;color:var(--u-muted);margin-top:2px;">ID: ' + escapeHtml(cert.certificateId || '-') + ' . ' + (cert.issuedAt ? new Date(cert.issuedAt).toLocaleDateString() : '-') + '</div>';
         h += '</div>';
         h += '<div style="display:flex;gap:6px;flex-wrap:wrap;">';
         h += '<button class="u-btn u-btn-ghost" onclick="window.downloadCertificate && window.downloadCertificate(\'' + (cert.certificateId || cert.id) + '\')"><i class="fa-solid fa-download"></i> Download</button>';
@@ -3691,7 +3691,7 @@ async function renderCertificates() {
         h += '<div style="width:44px;height:44px;border-radius:10px;background:rgba(245,158,11,0.15);color:#fbbf24;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fa-solid fa-hourglass-half"></i></div>';
         h += '<div style="flex:1;">';
         h += '<div style="font-size:14px;font-weight:600;color:var(--u-text);">' + escapeHtml(cert.courseName || 'Certificate') + '</div>';
-        h += '<div style="font-size:12px;color:var(--u-muted);margin-top:2px;">Exam passed · awaiting admin approval</div>';
+        h += '<div style="font-size:12px;color:var(--u-muted);margin-top:2px;">Exam passed . awaiting admin approval</div>';
         h += '</div>';
         h += '</div>';
       });
@@ -3708,7 +3708,7 @@ async function renderCertificates() {
         h += '<div style="width:44px;height:44px;border-radius:10px;background:rgba(139,92,246,0.15);color:var(--u-accent-hi);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fa-solid ' + (e.courseIcon || 'fa-book') + '"></i></div>';
         h += '<div style="flex:1;min-width:0;">';
         h += '<div style="font-size:14px;font-weight:600;color:var(--u-text);">' + escapeHtml(e.courseName) + '</div>';
-        h += '<div style="font-size:12px;color:var(--u-muted);margin-top:2px;">' + (e.moduleProgress?.completedCount || 0) + '/' + (e.moduleProgress?.totalModules || 8) + ' modules · ' + pct + '%</div>';
+        h += '<div style="font-size:12px;color:var(--u-muted);margin-top:2px;">' + (e.moduleProgress?.completedCount || 0) + '/' + (e.moduleProgress?.totalModules || 8) + ' modules . ' + pct + '%</div>';
         h += '<div class="u-progress-bar" style="margin-top:6px;"><div class="u-progress-fill" style="width:' + pct + '%"></div></div>';
         h += '</div>';
         h += '<button class="u-btn" onclick="window.renderCourseDashboard(\'' + e.courseId + '\')"><i class="fa-solid fa-play"></i></button>';
@@ -3756,7 +3756,7 @@ async function renderProfile() {
     h += '<div style="flex:1;min-width:180px;">';
     h += '<div style="font-size:20px;font-weight:700;color:var(--u-text);">' + escapeHtml(user.fullName || user.name || '') + '</div>';
     h += '<div style="font-size:13px;color:var(--u-meta);margin-top:2px;">' + escapeHtml(user.email || '') + '</div>';
-    h += '<div style="font-size:11px;color:var(--u-muted);margin-top:4px;">Member since ' + (user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—') + '</div>';
+    h += '<div style="font-size:11px;color:var(--u-muted);margin-top:4px;">Member since ' + (user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-') + '</div>';
     h += '</div>';
     h += '</div>';
     h += '</div>';
@@ -3776,12 +3776,12 @@ async function renderProfile() {
       h += '<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(16,185,129,0.08);border-radius:10px;border:1px solid rgba(16,185,129,0.25);flex-wrap:wrap;">';
       h += '<i class="fa-solid fa-circle-check" style="color:var(--u-success);"></i>';
       h += '<div style="flex:1;min-width:160px;font-size:13px;color:var(--u-text);"><strong>' + escapeHtml(user.firstName || '') + ' ' + escapeHtml(user.lastName || '') + '</strong></div>';
-      h += '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I need to change my legal name.\nAccount email: " + (user.email || '')) + '" target="_blank" style="font-size:12px;color:var(--u-accent-hi);text-decoration:none;font-weight:600;">Contact support to change →</a>';
+      h += '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I need to change my legal name.\nAccount email: " + (user.email || '')) + '" target="_blank" style="font-size:12px;color:var(--u-accent-hi);text-decoration:none;font-weight:600;">Contact support to change â†’</a>';
       h += '</div>';
     } else {
       h += '<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(245,158,11,0.08);border-radius:10px;border:1px solid rgba(245,158,11,0.25);flex-wrap:wrap;">';
       h += '<i class="fa-solid fa-triangle-exclamation" style="color:var(--u-warning);"></i>';
-      h += '<div style="flex:1;min-width:160px;font-size:13px;color:#fbbf24;">Not set — required for certificates</div>';
+      h += '<div style="flex:1;min-width:160px;font-size:13px;color:#fbbf24;">Not set - required for certificates</div>';
       h += '<button class="u-btn" style="height:32px;padding:0 12px;font-size:12px;" onclick="window.showLegalNameModal()">Set Now</button>';
       h += '</div>';
     }
@@ -3809,19 +3809,19 @@ async function renderProfile() {
     root.innerHTML = '<div class="u-panel" style="margin:40px auto;max-width:480px;text-align:center;padding:40px;"><p style="color:var(--u-danger);">Failed to load profile: ' + error.message + '</p></div>';
   }
 }
-console.log('✅ Part 1 (Core & Auth + All Pages + v13.0 Prepped) loaded');
+console.log('âœ… Part 1 (Core & Auth + All Pages + v13.0 Prepped) loaded');
 
 // ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 2 ====================
 // v13.0: Two-column Certificate Settings, Position Sliders, AUTO-CALCULATE Expiry Date (Clean),
 //        Verify URL with Render default, Custom Text Fields, Live Canvas, Drag-to-Position,
 //        Signature Pad, Color Presets, FULL Font Controls for ALL Elements
 //        BUG FIX: expiryPeriod and verifyUrlBase now save correctly
-console.log('🚀 Loading Part 2 (Course Dashboard, Exams, Checkout, Admin Panel v13.0)');
+console.log('ðŸš€ Loading Part 2 (Course Dashboard, Exams, Checkout, Admin Panel v13.0)');
 
 // ==================== COURSE DASHBOARD ====================
 // ==================== NEW COURSE DASHBOARD (v2) ====================
 // __renderExamCard - dashboard exam card for each state
-// __prettyExamCard — dashboard exam state cards (prettier + clickable)
+// __prettyExamCard - dashboard exam state cards (prettier + clickable)
 function __renderExamCard(courseId, progress) {
   var es = progress.examStatus || {};
   var state = es.state || 'not_attempted';
@@ -3839,7 +3839,7 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-emerald-500/60 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl">🎓</div>' +
+        '<div class="text-4xl">ðŸŽ“</div>' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-emerald-400">Certified!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">You passed with <strong class="text-white">' + (es.score || 0) + '%</strong>. Your certificate is ready.</p>' +
@@ -3853,13 +3853,13 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-amber-500/50 relative overflow-hidden cursor-pointer hover:border-amber-400 transition" onclick="__showCooldownFullScreen(\'' + courseId + '\', ' + (es.score || 0) + ', \'' + retakeTimeIso + '\', ' + fee + ')">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl">⏳</div>' +
+        '<div class="text-4xl">â³</div>' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-amber-400">Cooldown Active</h3>' +
           '<p class="text-xs text-gray-300 mt-1">You scored <strong class="text-white">' + (es.score || 0) + '%</strong>. Retake available in <strong class="text-amber-300">' + cdText + '</strong></p>' +
           '<p class="text-xs text-gray-500 mt-1">Tap to see details</p>' +
         '</div>' +
-        '<div class="text-amber-400 text-2xl">→</div>' +
+        '<div class="text-amber-400 text-2xl">â†’</div>' +
       '</div>' +
     '</div>';
   }
@@ -3868,11 +3868,11 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-red-500/50 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-red-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl">💰</div>' +
+        '<div class="text-4xl">ðŸ’°</div>' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-red-400">Retake Fee Required</h3>' +
           '<p class="text-xs text-gray-300 mt-1">You scored <strong class="text-white">' + (es.score || 0) + '%</strong>. Pay the retake fee to unlock your next attempt.</p>' +
-          '<p class="text-xs text-cyan-400 mt-1"><strong>¥' + fee + ' USD</strong> · 30% of course fee</p>' +
+          '<p class="text-xs text-cyan-400 mt-1"><strong>Â¥' + fee + ' USD</strong> . 30% of course fee</p>' +
         '</div>' +
         '<button onclick="__showRetakePaymentScreen(\'' + courseId + '\', ' + fee + ')" class="bg-gradient-to-r from-red-600 to-orange-500 px-4 py-2 rounded-xl font-bold text-sm whitespace-nowrap">Pay &#36;' + fee + '</button>' +
       '</div>' +
@@ -3883,7 +3883,7 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-cyan-500/60 glow relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl">✅</div>' +
+        '<div class="text-4xl">âœ…</div>' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg text-cyan-400">Ready to Retake</h3>' +
           '<p class="text-xs text-gray-300 mt-1">Payment received. You have <strong class="text-white">1 attempt</strong> ready.</p>' +
@@ -3897,11 +3897,11 @@ function __renderExamCard(courseId, progress) {
     return '<div class="glass rounded-2xl p-5 border-2 border-purple-500/60 glow relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-cyan-500/5 pointer-events-none"></div>' +
       '<div class="flex items-center gap-4 relative">' +
-        '<div class="text-4xl">🎓</div>' +
+        '<div class="text-4xl">ðŸŽ“</div>' +
         '<div class="flex-1">' +
           '<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">All modules complete. Take the exam to earn your certificate.</p>' +
-          '<p class="text-xs text-gray-400 mt-1">📋 40 questions · ⏱ 30 minutes · 70% to pass</p>' +
+          '<p class="text-xs text-gray-400 mt-1">‹ 40 questions . â± 30 minutes . 70% to pass</p>' +
         '</div>' +
         '<button onclick="window.startExamCheck(\'' + courseId + '\')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-4 py-2 rounded-xl font-bold text-sm glow whitespace-nowrap">Start Final Exam</button>' +
       '</div>' +
@@ -3911,7 +3911,7 @@ function __renderExamCard(courseId, progress) {
   return '';
 }
 
-// __showCooldownFullScreen — pretty full-screen cooldown with live ticking countdown
+// __showCooldownFullScreen - pretty full-screen cooldown with live ticking countdown
 window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) {
   var root = document.getElementById('app-root');
   if (!root) return;
@@ -3945,7 +3945,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       '<div class="glass rounded-3xl p-8 text-center relative overflow-hidden">' +
         '<div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-purple-500/10 pointer-events-none"></div>' +
         '<div class="relative">' +
-          '<div class="text-6xl mb-4 animate-pulse">⏳</div>' +
+          '<div class="text-6xl mb-4 animate-pulse">â³</div>' +
           '<h2 class="text-3xl font-black mb-2">Cooldown Active</h2>' +
           '<p class="text-sm text-gray-300 mb-6">' + courseName + '</p>' +
           '<div class="mb-6">' +
@@ -3953,7 +3953,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
             '<p class="text-5xl font-black text-red-400">' + score + '%</p>' +
           '</div>' +
           '<div class="glass rounded-2xl p-6 mb-4 border-2 border-amber-500/40">' +
-            '<p class="text-sm text-amber-400 font-bold mb-3">⏱ Time Remaining</p>' +
+            '<p class="text-sm text-amber-400 font-bold mb-3">â± Time Remaining</p>' +
             '<p class="text-5xl font-black text-white mb-3 font-mono">' + bigText + '</p>' +
             '<div class="w-full bg-gray-700/50 h-2 rounded-full overflow-hidden mb-3">' +
               '<div class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-1000" style="width: ' + pct + '%"></div>' +
@@ -3961,14 +3961,14 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
             '<p class="text-xs text-gray-400">Roughly ' + hoursText + ' remaining</p>' +
           '</div>' +
           '<div class="glass rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
-            '<p class="text-sm font-black text-red-400 mb-2">💰 Retake Fee (after cooldown)</p>' +
+            '<p class="text-sm font-black text-red-400 mb-2">ðŸ’° Retake Fee (after cooldown)</p>' +
             '<p class="text-3xl font-black text-cyan-400">&#36;' + fee + ' USD</p>' +
-            '<p class="text-xs text-gray-500 mt-1">30% of course fee · Required to unlock next attempt</p>' +
+            '<p class="text-xs text-gray-500 mt-1">30% of course fee . Required to unlock next attempt</p>' +
           '</div>' +
           '<div class="glass rounded-2xl p-4 mb-6">' +
-            '<p class="text-xs text-gray-400">💡 Use this time to review the module content and prepare for your retake.</p>' +
+            '<p class="text-xs text-gray-400">ðŸ’¡ Use this time to review the module content and prepare for your retake.</p>' +
           '</div>' +
-          '<button onclick="if (window.__cooldownStop) window.__cooldownStop(); window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">← Back to Dashboard</button>' +
+          '<button onclick="if (window.__cooldownStop) window.__cooldownStop(); window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">â† Back to Dashboard</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -3983,7 +3983,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
     if (Date.now() >= target) {
       clearInterval(timerHandle);
       timerHandle = null;
-      if (typeof showToast === 'function') showToast('⏳ Cooldown expired! You can retake now.', 'success');
+      if (typeof showToast === 'function') showToast('â³ Cooldown expired! You can retake now.', 'success');
       if (typeof window.startExamCheck === 'function') window.startExamCheck(courseId);
       return;
     }
@@ -4088,9 +4088,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   var html = `
     <div id="chalkboardOverlay">
       <div id="chalkboardHeader">
-        <div id="chalkboardTitle">🎓 Professor Carlos</div>
-        <div class="offline-banner" id="offlineBanner">📡 Lecture Mode: Network is busy</div>
-        <button id="chalkboardExit" onclick="window.closeChalkboard()">✕ Exit</button>
+        <div id="chalkboardTitle">ðŸŽ“ Professor Carlos</div>
+        <div class="offline-banner" id="offlineBanner">¡ Lecture Mode: Network is busy</div>
+        <button id="chalkboardExit" onclick="window.closeChalkboard()">âœ• Exit</button>
       </div>
       <div id="chalkboardArea">
         <svg id="chalkboardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
@@ -4116,8 +4116,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       </div>
       <div id="chalkboardControls">
         <input type="text" id="chalkboardInput" placeholder="Ask Professor Carlos...">
-        <button class="send-btn" id="sendBtn" title="Send">➤</button>
-        <button class="play-btn" id="chalkboardPlayBtn">▶ Start Lesson</button>
+        <button class="send-btn" id="sendBtn" title="Send">âž¤</button>
+        <button class="play-btn" id="chalkboardPlayBtn">â–¶ Start Lesson</button>
       </div>
     </div>
   `;
@@ -4616,7 +4616,7 @@ async function renderCourseDashboard(courseId) {
                 <button onclick="window.filterModules('all')" data-filter="all" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold bg-purple-600">All</button>
                 <button onclick="window.filterModules('todo')" data-filter="todo" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold text-gray-400 hover:text-white">To Do</button>
                 <button onclick="window.filterModules('done')" data-filter="done" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold text-gray-400 hover:text-white">Done</button>
-                <button onclick="window.filterModules('bookmark')" data-filter="bookmark" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold text-gray-400 hover:text-white">⭐</button>
+                <button onclick="window.filterModules('bookmark')" data-filter="bookmark" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold text-gray-400 hover:text-white">â­</button>
               </div>
             </div>
             <div class="space-y-3" id="moduleListContainer">
@@ -4677,7 +4677,7 @@ async function renderCourseDashboard(courseId) {
     if (typeof AOS !== 'undefined') AOS.refresh();
   } catch (error) {
     console.error('Dashboard error:', error);
-    root.innerHTML = `<div class="glass rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load course: ${error.message}</p><button onclick="window.renderPage('dashboard')" class="bg-purple-600 px-6 py-2 rounded-xl">← Dashboard</button></div>`;
+    root.innerHTML = `<div class="glass rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load course: ${error.message}</p><button onclick="window.renderPage('dashboard')" class="bg-purple-600 px-6 py-2 rounded-xl">â† Dashboard</button></div>`;
   }
 }
 
@@ -4694,7 +4694,7 @@ window.retryQuiz = async function (courseId, moduleId, moduleName) {
 
 window.__moduleExamGate = function(courseId, moduleId) {
   if (typeof showToast === "function") {
-    showToast("📋 Please pass this module exam (70%+) before moving to the next module", "warning");
+    showToast("‹ Please pass this module exam (70%+) before moving to the next module", "warning");
   }
   var allBtns = document.querySelectorAll("button[onclick]");
   for (var i = 0; i < allBtns.length; i++) {
@@ -4723,14 +4723,14 @@ window.startModuleQuiz = async function (courseId, moduleId, isPractice) {
 
     if (!res.ok) throw new Error(data.error || 'Failed to load quiz');
     if (data.cooldown) {
-      // __cooldownUI — module exam cooldown active
+      // __cooldownUI - module exam cooldown active
       const mins = Math.ceil((data.secondsRemaining || 0) / 60);
       const retryAt = data.retryAt ? new Date(data.retryAt) : null;
       const timeStr = retryAt ? retryAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
       const overlay = document.createElement("div");
       overlay.id = "quizOverlay";
       overlay.className = "fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4";
-      overlay.innerHTML = '<div class="glass rounded-3xl p-8 max-w-md text-center"><div class="text-6xl mb-4">⏳</div><h2 class="text-2xl font-black mb-2">Cooldown Active</h2><p class="text-gray-300 mb-4">' + (data.message || "Please wait before retrying this module exam.") + '</p><p class="text-sm text-gray-400 mb-6">Retake available at <strong class="text-white">' + timeStr + '</strong> (~' + mins + ' min from now)</p><p class="text-xs text-gray-500 mb-6">Use the time to re-read the module content. Failing twice quickly triggers a 2-hour cooldown.</p><button onclick="document.getElementById(\'quizOverlay\').remove()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold">Got it</button></div>';
+      overlay.innerHTML = '<div class="glass rounded-3xl p-8 max-w-md text-center"><div class="text-6xl mb-4">â³</div><h2 class="text-2xl font-black mb-2">Cooldown Active</h2><p class="text-gray-300 mb-4">' + (data.message || "Please wait before retrying this module exam.") + '</p><p class="text-sm text-gray-400 mb-6">Retake available at <strong class="text-white">' + timeStr + '</strong> (~' + mins + ' min from now)</p><p class="text-xs text-gray-500 mb-6">Use the time to re-read the module content. Failing twice quickly triggers a 2-hour cooldown.</p><button onclick="document.getElementById(\'quizOverlay\').remove()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold">Got it</button></div>';
       document.body.appendChild(overlay);
       if (typeof window.stopAntiCheat === "function") window.stopAntiCheat();
       return;
@@ -4750,17 +4750,17 @@ window.startModuleQuiz = async function (courseId, moduleId, isPractice) {
 
 // ============= NEW QUIZ OVERLAY (uses new endpoints) =============
 
-// __renderQuizResult — score-only on fail, no correct answers revealed
+// __renderQuizResult - score-only on fail, no correct answers revealed
 window.__renderQuizResult = function(score, passed, correct, total) {
   var pct = Math.round(score);
   var color = passed ? 'text-emerald-400' : 'text-red-400';
   var html = '<div class="text-center p-6">';
-  html += '<div class="text-6xl mb-4">' + (passed ? '🎉' : '📖') + '</div>';
+  html += '<div class="text-6xl mb-4">' + (passed ? 'ðŸŽ‰' : '–') + '</div>';
   html += '<h2 class="text-3xl font-black mb-2">' + (passed ? 'Passed!' : 'Not Yet') + '</h2>';
   html += '<p class="text-4xl font-black ' + color + ' mb-2">' + pct + '%</p>';
   html += '<p class="text-sm text-gray-400 mb-6">' + correct + ' of ' + total + ' correct</p>';
   if (!passed) {
-    html += '<p class="text-sm text-gray-300 mb-6">Review the module content and try again. Correct answers are hidden on failed attempts — this helps you actually learn the material.</p>';
+    html += '<p class="text-sm text-gray-300 mb-6">Review the module content and try again. Correct answers are hidden on failed attempts - this helps you actually learn the material.</p>';
   }
   html += '<button onclick="window.__closeQuizResult()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold">Close</button>';
   html += '</div>';
@@ -4845,7 +4845,7 @@ const overlay = document.createElement('div');
         clearInterval(_examTimerId);
         _examTimerId = null;
         if (typeof window.__quizSubmit === "function") {
-          if (typeof showToast === "function") showToast("⏰ Time is up! Submitting your answers...", "warning");
+          if (typeof showToast === "function") showToast("â° Time is up! Submitting your answers...", "warning");
           setTimeout(function() { window.__quizSubmit(); }, 800);
         }
       }
@@ -4875,7 +4875,7 @@ const overlay = document.createElement('div');
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full my-8">
         <div class="flex items-center justify-between mb-6">
           <span class="text-xs px-3 py-1 ${isPractice ? 'bg-blue-500/20 text-blue-300' : 'bg-purple-500/20 text-purple-300'} rounded-full">
-            ${isPractice ? '📝 Practice' : 'Module Exam'}
+            ${isPractice ? ' Practice' : 'Module Exam'}
           </span>
           <div class="flex items-center gap-3">
             <span class="text-sm text-gray-400">${currentIdx + 1} / ${questions.length}</span>
@@ -4903,10 +4903,10 @@ const overlay = document.createElement('div');
         </div>
 
         <div class="flex justify-between gap-3">
-          <button onclick="window.__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>
+          <button onclick="window.__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>â† Prev</button>
           ${currentIdx === questions.length - 1
-            ? `<button onclick="window.__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ✓</button>`
-            : `<button onclick="window.__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null || selected === undefined ? 'disabled style="opacity:.4;cursor:not-allowed"': ''}>Next →</button>`}
+            ? `<button onclick="window.__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit âœ“</button>`
+            : `<button onclick="window.__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null || selected === undefined ? 'disabled style="opacity:.4;cursor:not-allowed"': ''}>Next â†’</button>`}
         </div>
       </div>
     `;
@@ -4930,7 +4930,7 @@ const overlay = document.createElement('div');
         body: JSON.stringify({ answers, isPractice })
       });
       const data = await res.json();
-    // __renderQuizResultHook — score-only on fail
+    // __renderQuizResultHook - score-only on fail
     if (!isPractice && !data.passed) {
       var _ovEl = document.getElementById("quizOverlay");
       if (_ovEl) {
@@ -4950,11 +4950,11 @@ const overlay = document.createElement('div');
           <h2 class="text-3xl font-black mb-2">${data.score}%</h2>
           <p class="text-gray-400 mb-4">${data.correct} of ${data.total} correct</p>
           <p class="text-lg font-bold mb-2 ${passed ? 'text-emerald-400' : 'text-amber-400'}">
-            ${passed ? '🎉 ' + (isPractice ? 'Great practice!' : 'Module Passed!') : '😅 Need ' + data.passScore + '% to pass'}
+            ${passed ? 'ðŸŽ‰ ' + (isPractice ? 'Great practice!' : 'Module Passed!') : 'ðŸ˜… Need ' + data.passScore + '% to pass'}
           </p>
           
           <button onclick="document.getElementById('quizOverlay').remove(); window.renderModulePage('${courseId}', ${moduleId});" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-2xl font-bold">
-            ${passed ? 'Continue →' : 'Back to Module'}
+            ${passed ? 'Continue â†’' : 'Back to Module'}
           </button>
         </div>
       `;
@@ -4974,7 +4974,7 @@ const overlay = document.createElement('div');
     }
     const el = document.getElementById('quizOverlay');
     if (el) el.remove();
-    showToast(wasPractice ? 'Practice quiz closed' : 'Quiz closed — no score saved', 'info');
+    showToast(wasPractice ? 'Practice quiz closed' : 'Quiz closed - no score saved', 'info');
   };
   render();
 }// Fallback: fetch and run quiz inline
@@ -5034,7 +5034,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
     overlay.innerHTML = `
       <div class="glass rounded-3xl p-6 md:p-8 max-w-2xl w-full">
         <div class="flex items-center justify-between mb-6">
-          <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? '📝 Practice' : 'Module Exam'}</span>
+          <span class="text-xs px-3 py-1 bg-purple-500/20 rounded-full">${isPractice ? ' Practice' : 'Module Exam'}</span>
           <span class="text-sm text-gray-400">${currentIdx + 1} / ${shuffled.length}</span>
         </div>
 
@@ -5055,10 +5055,10 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
         </div>
 
         <div class="flex justify-between gap-3">
-          <button onclick="window.__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>
+          <button onclick="window.__quizPrev()" class="glass px-6 py-3 rounded-2xl font-bold text-sm" ${currentIdx === 0 ? 'disabled style="opacity:.4"' : ''}>â† Prev</button>
           ${currentIdx === shuffled.length - 1
-            ? `<button onclick="window.__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit ✓</button>`
-            : `<button onclick="window.__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null ? 'disabled style="opacity:.4"' : ''}>Next →</button>`}
+            ? `<button onclick="window.__quizSubmit()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Submit âœ“</button>`
+            : `<button onclick="window.__quizNext()" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow" ${selected === null ? 'disabled style="opacity:.4"' : ''}>Next â†’</button>`}
         </div>
       </div>
     `;
@@ -5096,7 +5096,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
         <h2 class="text-3xl font-black mb-2">${score}%</h2>
         <p class="text-gray-400 mb-6">${correct} of ${shuffled.length} correct</p>
         <p class="text-lg font-bold mb-6 ${passed ? 'text-emerald-400' : 'text-amber-400'}">
-          ${passed ? '🎉 ' + (isPractice ? 'Great practice!' : 'Module Passed!') : '😅 Need 70% to pass'}
+          ${passed ? 'ðŸŽ‰ ' + (isPractice ? 'Great practice!' : 'Module Passed!') : 'ðŸ˜… Need 70% to pass'}
         </p>
         <div class="flex gap-3">
           <button onclick="document.getElementById('quizOverlay').remove(); window.renderModulePage('${courseId}', ${moduleId});" class="flex-1 glass px-6 py-3 rounded-2xl font-bold">
@@ -5119,7 +5119,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
     }
     const el = document.getElementById('quizOverlay');
     if (el) el.remove();
-    showToast(wasPractice ? 'Practice quiz closed' : 'Quiz closed — no score saved', 'info');
+    showToast(wasPractice ? 'Practice quiz closed' : 'Quiz closed - no score saved', 'info');
   };
   render();
 }
@@ -5147,13 +5147,13 @@ window.openLessonDrawer = function (cid, mid) {
 
   if (typeof showAIWidget === 'function') showAIWidget();
 
-  // Mount Prof. Kelvin for this module (lazy — only while studying)
+  // Mount Prof. Kelvin for this module (lazy - only while studying)
   var _drawer = document.getElementById('lessonDrawer');
   if (_drawer && typeof window.kelvinMount === 'function') {
     var _cid = _drawer.dataset.course;
     var _mid = parseInt(_drawer.dataset.module, 10);
     var _mname = (_drawer.querySelector('.lesson-drawer-header h2') || {}).textContent || 'Module';
-    window.kelvinMount(_cid, _mid, _mname.replace(/^📖s*/, ''));
+    window.kelvinMount(_cid, _mid, _mname.replace(/^–s*/, ''));
   }
   const backdrop = document.getElementById('lessonDrawerBackdrop');
   const drawer = document.getElementById('lessonDrawer');
@@ -5232,7 +5232,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ==================== PROF. KELVIN — AI TEACHER ====================
+// ==================== PROF. KELVIN - AI TEACHER ====================
 window.kelvinState = { courseId: null, moduleId: null, history: [], busy: false, mounted: false };
 
 window.kelvinMount = function (courseId, moduleId, moduleName) {
@@ -5254,7 +5254,7 @@ window.kelvinMount = function (courseId, moduleId, moduleName) {
   const fab = document.createElement('button');
   fab.className = 'kelvin-fab';
   fab.id = 'kelvinFab';
-  fab.innerHTML = `<span class="avatar">👨‍🏫</span><span>Ask Prof. Kelvin</span>`;
+  fab.innerHTML = `<span class="avatar">ðŸ‘¨â€ðŸ«</span><span>Ask Prof. Kelvin</span>`;
   fab.onclick = window.kelvinOpen;
   document.body.appendChild(fab);
 
@@ -5264,14 +5264,14 @@ window.kelvinMount = function (courseId, moduleId, moduleName) {
   panel.id = 'kelvinPanel';
   panel.innerHTML = `
     <div class="kelvin-header" onclick="if(event.target.closest('button'))return; window.kelvinToggleMin()">
-      <div class="avatar">👨‍🏫</div>
+      <div class="avatar">ðŸ‘¨â€ðŸ«</div>
       <div class="info">
         <div class="name">Prof. Kelvin</div>
-        <div class="sub">${escapeHtml(moduleName || 'AI Tutor')} · Online</div>
+        <div class="sub">${escapeHtml(moduleName || 'AI Tutor')} . Online</div>
       </div>
       <div class="actions">
-        <button class="btn-icon" onclick="event.stopPropagation(); window.kelvinToggleMin()" title="Minimize">−</button>
-        <button class="btn-icon" onclick="event.stopPropagation(); window.kelvinClose()" title="Close">✕</button>
+        <button class="btn-icon" onclick="event.stopPropagation(); window.kelvinToggleMin()" title="Minimize">âˆ’</button>
+        <button class="btn-icon" onclick="event.stopPropagation(); window.kelvinClose()" title="Close">âœ•</button>
       </div>
     </div>
     <div class="kelvin-body" id="kelvinBody"></div>
@@ -5294,12 +5294,12 @@ window.kelvinRender = function () {
   if (window.kelvinState.history.length === 0) {
     body.innerHTML = `
       <div class="kelvin-msg ai">
-        <div class="avatar-sm">👨‍🏫</div>
-        <div class="bubble">Hi, I'm <strong>Prof. Kelvin</strong> — your AI tutor. I've read this module and I'm here to help. Ask me anything about it.
+        <div class="avatar-sm">ðŸ‘¨â€ðŸ«</div>
+        <div class="bubble">Hi, I'm <strong>Prof. Kelvin</strong> - your AI tutor. I've read this module and I'm here to help. Ask me anything about it.
           <div class="kelvin-quick">
-            <button onclick="window.kelvinQuick('Explain the key concept like I\\'m 5')">🧠 Explain like I\\'m 5</button>
-            <button onclick="window.kelvinQuick('Quiz me on this module')">📝 Quiz me</button>
-            <button onclick="window.kelvinQuick('Summarize this module in 5 bullets')">📋 Summarize</button>
+            <button onclick="window.kelvinQuick('Explain the key concept like I\\'m 5')">ðŸ§  Explain like I\\'m 5</button>
+            <button onclick="window.kelvinQuick('Quiz me on this module')"> Quiz me</button>
+            <button onclick="window.kelvinQuick('Summarize this module in 5 bullets')">‹ Summarize</button>
           </div>
         </div>
       </div>
@@ -5309,7 +5309,7 @@ window.kelvinRender = function () {
 
   body.innerHTML = window.kelvinState.history.map(msg => {
     const cls = msg.role === 'user' ? 'user' : 'ai';
-    const avatar = msg.role === 'user' ? '' : '<div class="avatar-sm">👨‍🏫</div>';
+    const avatar = msg.role === 'user' ? '' : '<div class="avatar-sm">ðŸ‘¨â€ðŸ«</div>';
     const content = msg.role === 'user'
       ? escapeHtml(msg.content)
       : escapeHtml(msg.content).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -5317,7 +5317,7 @@ window.kelvinRender = function () {
   }).join('');
 
   if (window.kelvinState.busy) {
-    body.innerHTML += `<div class="kelvin-msg ai"><div class="avatar-sm">👨‍🏫</div><div class="kelvin-typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;
+    body.innerHTML += `<div class="kelvin-msg ai"><div class="avatar-sm">ðŸ‘¨â€ðŸ«</div><div class="kelvin-typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;
   }
 
   body.scrollTop = body.scrollHeight;
@@ -5449,7 +5449,7 @@ function hideVideoIfBroken() {
 
   window.addEventListener('message', handler);
 
-  // Also — as a safety net — check the iframe contents after 3 seconds.
+  // Also - as a safety net - check the iframe contents after 3 seconds.
   // If the iframe has been redirected to a "watch" URL (from embed), it's broken.
   setTimeout(() => {
     try {
@@ -5458,7 +5458,7 @@ function hideVideoIfBroken() {
       if (iframe.contentWindow && iframe.contentWindow.location.href && iframe.contentWindow.location.href.includes('/watch')) {
         section.style.display = 'none';
       }
-    } catch (e) { /* cross-origin — ignore */ }
+    } catch (e) { /* cross-origin - ignore */ }
   }, 3000);
 }
 
@@ -5563,7 +5563,7 @@ async function renderModulePage(courseId, moduleId) {
           <i class="fa-solid fa-lock text-4xl text-amber-400 mb-4"></i>
           <h2 class="text-xl font-black mb-2">Module Locked</h2>
           <p class="text-gray-400 text-sm mb-6">Complete prerequisite modules: <strong>${missing.map(x => 'M' + x).join(', ')}</strong></p>
-          <button onclick="window.renderCourseDashboard('${courseId}')" class="bg-purple-600 px-6 py-2 rounded-xl">← Back to Course</button>
+          <button onclick="window.renderCourseDashboard('${courseId}')" class="bg-purple-600 px-6 py-2 rounded-xl">â† Back to Course</button>
         </div>`;
         return;
       }
@@ -5594,7 +5594,7 @@ async function renderModulePage(courseId, moduleId) {
       var first = videoList[0];
       videoEmbed = '<iframe class="w-full aspect-video rounded-2xl" src="https://www.youtube.com/embed/' + first.youtubeId + '" frameborder="0" allowfullscreen loading="lazy"></iframe>';
 
-      // Grid of all videos (thumbnails) — clickable
+      // Grid of all videos (thumbnails) - clickable
       if (videoList.length > 1) {
         var cards = videoList.map(function(v, i) {
           var active = i === 0 ? 'border-cyan-400 ring-2 ring-cyan-400/40' : 'border-white/10 hover:border-cyan-400/50';
@@ -5619,7 +5619,7 @@ async function renderModulePage(courseId, moduleId) {
     // ---- Lesson body (from DB) ----
     const lessonHtml = m.lessonContent || '<p class="text-gray-400 italic">Lesson content coming soon.</p>';
 
-    // ---- Table of contents — extract H2s ----
+    // ---- Table of contents - extract H2s ----
     const h2Regex = /<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g;
     let match;
     const tocItems = [];
@@ -5630,7 +5630,7 @@ async function renderModulePage(courseId, moduleId) {
 
     const tocHtml = tocItems.length > 0 ? `
       <div class="lesson-toc">
-        <h3>📑 On this page</h3>
+        <h3>‘ On this page</h3>
         <ol>
           ${tocItems.map(t => `<li><a href="#${t.id}" onclick="event.preventDefault(); document.getElementById('${t.id}').scrollIntoView({behavior:'smooth', block:'start'});">${escapeHtml(t.title)}</a></li>`).join('')}
         </ol>
@@ -5680,7 +5680,7 @@ async function renderModulePage(courseId, moduleId) {
           <div class="lesson-hero-content">
             <div class="lesson-hero-badges">
               <span class="lesson-badge">Module ${m.moduleId} of ${currentModuleProgress?.totalModules || 15}</span>
-              <span class="lesson-badge time">⏱ ${readingMin} min read</span>
+              <span class="lesson-badge time">â± ${readingMin} min read</span>
               
             </div>
             <h1>${escapeHtml(m.name)}</h1>
@@ -5705,15 +5705,15 @@ async function renderModulePage(courseId, moduleId) {
         <div class="mb-6">
           <button class="open-lesson-btn" onclick="window.openLessonDrawer('${courseId}', ${moduleId})">
             <div class="left">
-              <span class="icon">📖</span>
+              <span class="icon">–</span>
               <div class="label">
                 <span class="title">Open Full Lesson</span>
-                <span class="subtitle">${readingMin} min read · ${m.lessonContent ? 'Tap to read' : 'Coming soon'}</span>
+                <span class="subtitle">${readingMin} min read . ${m.lessonContent ? 'Tap to read' : 'Coming soon'}</span>
               </div>
             </div>
             <div style="display:flex;align-items:center;">
-              ${(prog.lessonRead || false) ? '<span class="read-badge">✓ Read</span>' : ''}
-              <span class="arrow">→</span>
+              ${(prog.lessonRead || false) ? '<span class="read-badge">âœ“ Read</span>' : ''}
+              <span class="arrow">â†’</span>
             </div>
           </button>
         </div>
@@ -5722,7 +5722,7 @@ async function renderModulePage(courseId, moduleId) {
         <div class="lesson-drawer-backdrop" id="lessonDrawerBackdrop"></div>
         <div class="lesson-drawer" id="lessonDrawer" data-course="${courseId}" data-module="${moduleId}">
           <div class="lesson-drawer-header">
-            <h2>📖 ${escapeHtml(m.name)}</h2>
+            <h2>– ${escapeHtml(m.name)}</h2>
             <button class="lesson-drawer-close" onclick="window.closeLessonDrawer()" title="Close (ESC)">
               <i class="fa-solid fa-xmark"></i>
             </button>
@@ -5737,8 +5737,6 @@ async function renderModulePage(courseId, moduleId) {
           </div>
         </div>
 
-        <!-- Video -->
-        ${videoEmbed ? `
         <!-- Live Class with Professor Carlos -->
         <div class="mb-6">
           <button class="open-lesson-btn" onclick="window.startLiveClass('${courseId}', ${moduleId})" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.15));border:1px solid rgba(124,58,237,0.3);">
@@ -5749,12 +5747,14 @@ async function renderModulePage(courseId, moduleId) {
                 <span class="subtitle">Ask him anything about this module &#8212; he will teach you live</span>
               </div>
             </div>
+
             <div style="display:flex;align-items:center;">
               <span style="color:#a855f7;font-weight:700;font-size:13px;">&#9654; LIVE</span>
             </div>
           </button>
         </div>
 
+        ${videoEmbed ? `
         <div class="glass rounded-3xl p-6 mb-6" id="videoSection">
           <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
             <h2 class="text-lg font-black"><i class="fa-solid fa-play text-cyan-400 mr-2"></i>Watch the Lesson</h2>
@@ -5773,10 +5773,10 @@ async function renderModulePage(courseId, moduleId) {
           <h2 class="text-lg font-black mb-4"><i class="fa-solid fa-pencil text-cyan-400 mr-2"></i>Module Exam</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button onclick="window.startModuleQuiz('${courseId}', ${moduleId}, true)" class="py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl font-bold text-sm transition">
-              📝 Practice Quiz<br><span class="text-xs text-gray-400 font-normal">Unlimited tries · no score</span>
+               Practice Quiz<br><span class="text-xs text-gray-400 font-normal">Unlimited tries . no score</span>
             </button>
             <button onclick="window.startModuleQuiz('${courseId}', ${moduleId}, false)" class="py-3 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-2xl font-bold text-sm glow">
-              📋 Module Exam<br><span class="text-xs opacity-80 font-normal">${prog.moduleCooldownUntil && new Date(prog.moduleCooldownUntil) > new Date() ? '🔒 Cooldown — retake in ' + Math.ceil((new Date(prog.moduleCooldownUntil) - new Date()) / 60000) + ' min' : (prog.moduleExamAttempts >= 1 ? '⚠️ ' + prog.moduleExamAttempts + ' fail' + (prog.moduleExamAttempts > 1 ? 's' : '') + ' — one more = 2h cooldown' : 'Pass with 70% to unlock · 5 min exam')}</span>
+              ‹ Module Exam<br><span class="text-xs opacity-80 font-normal">${prog.moduleCooldownUntil && new Date(prog.moduleCooldownUntil) > new Date() ? 'ðŸ”’ Cooldown - retake in ' + Math.ceil((new Date(prog.moduleCooldownUntil) - new Date()) / 60000) + ' min' : (prog.moduleExamAttempts >= 1 ? 'âš ï¸ ' + prog.moduleExamAttempts + ' fail' + (prog.moduleExamAttempts > 1 ? 's' : '') + ' - one more = 2h cooldown' : 'Pass with 70% to unlock . 5 min exam')}</span>
             </button>
           </div>
           ${prog.quizScore !== null ? `<p class="text-xs text-gray-400 mt-3 text-center">Best score: <span class="text-emerald-400 font-bold">${prog.bestScore || prog.quizScore}%</span></p>` : ''}
@@ -5791,11 +5791,11 @@ async function renderModulePage(courseId, moduleId) {
             </div>
             <div class="flex-1 min-w-[200px]">
               <h3 class="text-xl font-black mb-1">
-                ${prog.completed ? '🎓 Final Exam Ready!' : '🔒 Final Exam — Complete all modules first'}
+                ${prog.completed ? 'ðŸŽ“ Final Exam Ready!' : 'ðŸ”’ Final Exam - Complete all modules first'}
               </h3>
               <p class="text-sm text-gray-400">
                 ${prog.completed
-                  ? '25 questions · 60 minutes · 70% to pass · 7-day cooldown if you fail'
+                  ? '25 questions . 60 minutes . 70% to pass . 7-day cooldown if you fail'
                   : 'Finish all 15 modules to unlock your certification exam.'}
               </p>
             </div>
@@ -5809,11 +5809,11 @@ async function renderModulePage(courseId, moduleId) {
 
         <!-- Nav - lifted above bottom nav on mobile -->
         <div style="display:flex;gap:12px;flex-wrap:nowrap;align-items:stretch;margin-bottom:110px;padding:0 16px;box-sizing:border-box;">
-          ${m.moduleId > 1 ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId - 1})" class="glass px-3 py-3 rounded-2xl" style="flex:1;min-width:0;height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:13px;box-sizing:border-box; font-bold text-sm">← Previous</button>` : '<span></span>'}
+          ${m.moduleId > 1 ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId - 1})" class="glass px-3 py-3 rounded-2xl" style="flex:1;min-width:0;height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:13px;box-sizing:border-box; font-bold text-sm">â† Previous</button>` : '<span></span>'}
           <button onclick="window.leaveModule('${courseId}')" class="glass px-3 py-3 rounded-2xl" style="flex:1;min-width:0;height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:13px;box-sizing:border-box; font-bold text-sm">All Modules</button>
           ${m.moduleId === 15 && prog.completed
             ? `<button onclick="window.startExamCheck('${courseId}')" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Take Final Exam</button>`
-            : (m.moduleId < 15 ? `${m.moduleId < 15 ? (prog.completed ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId + 1})" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Next →</button>` : `<button onclick="window.__moduleExamGate('${courseId}', ${m.moduleId})" class="bg-white/5 border border-white/10 px-6 py-3 rounded-2xl font-bold text-sm text-gray-400 cursor-not-allowed">🔒 Pass exam to continue</button>`) : '<span></span>'}` : '<span></span>')}
+            : (m.moduleId < 15 ? `${m.moduleId < 15 ? (prog.completed ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId + 1})" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-2xl font-bold text-sm glow">Next â†’</button>` : `<button onclick="window.__moduleExamGate('${courseId}', ${m.moduleId})" class="bg-white/5 border border-white/10 px-6 py-3 rounded-2xl font-bold text-sm text-gray-400 cursor-not-allowed">ðŸ”’ Pass exam to continue</button>`) : '<span></span>'}` : '<span></span>')}
         </div>
       </div>
     `;
@@ -5835,7 +5835,7 @@ async function renderModulePage(courseId, moduleId) {
 
     // Prof. Kelvin mounted lazily when lesson drawer opens
 
-    // Check if video is broken — hide section if so
+    // Check if video is broken - hide section if so
     if (typeof hideVideoIfBroken === 'function') {
       setTimeout(hideVideoIfBroken, 500);
     }
@@ -5843,7 +5843,7 @@ async function renderModulePage(courseId, moduleId) {
     if (typeof AOS !== 'undefined') AOS.refresh();
   } catch (error) {
     console.error('Module error:', error);
-    root.innerHTML = `<div class="glass rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load module: ${error.message}</p><button onclick="window.renderCourseDashboard('${courseId}')" class="bg-purple-600 px-6 py-2 rounded-xl">← Back</button></div>`;
+    root.innerHTML = `<div class="glass rounded-3xl p-12 text-center max-w-lg mx-auto mt-10"><p class="text-red-400 mb-4">Failed to load module: ${error.message}</p><button onclick="window.renderCourseDashboard('${courseId}')" class="bg-purple-600 px-6 py-2 rounded-xl">â† Back</button></div>`;
   }
 }
 window.__swapModuleVideo = function(youtubeId, btn) {
@@ -5891,7 +5891,7 @@ window.completeModuleAndReturn = async (courseId, moduleId, score) => {
       userEnrollmentsCache = enrollmentData.enrollments || [];
     } catch (e) {}
     if (result.examUnlocked) {
-      showToast('🎉 All modules completed! Final Exam unlocked!', 'success');
+      showToast('ðŸŽ‰ All modules completed! Final Exam unlocked!', 'success');
     }
     renderCourseDashboard(courseId);
   } catch (error) {
@@ -5941,7 +5941,7 @@ function _onVisibilityChange() {
     _logCheat('tab-switch', '#' + _tabSwitchCount + '/' + TAB_SWITCH_LIMIT);
 
     if (_tabSwitchCount >= TAB_SWITCH_LIMIT) {
-      // 3rd strike — void the session and stop exam
+      // 3rd strike - void the session and stop exam
       _voidSessionForCheating('Left the exam tab ' + _tabSwitchCount + ' times');
       return;
     }
@@ -5969,7 +5969,7 @@ function _pauseExam() {
     ov.id = 'exam-pause-overlay';
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.85);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
     ov.innerHTML = '<div style="max-width:480px;background:rgba(30,30,50,0.95);border:2px solid rgba(239,68,68,0.6);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
-      '<div style="font-size:64px;margin-bottom:16px;">⚠️</div>' +
+      '<div style="font-size:64px;margin-bottom:16px;">âš ï¸</div>' +
       '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;">Exam Paused</h2>' +
       '<p style="font-size:14px;color:#cbd5e1;margin-bottom:8px;">Tab switch detected.</p>' +
       '<p id="exam-pause-warning" style="font-size:13px;color:#fbbf24;margin-bottom:20px;"></p>' +
@@ -5981,7 +5981,7 @@ function _pauseExam() {
 
   const warningEl = document.getElementById('exam-pause-warning');
   const left = TAB_SWITCH_LIMIT - _tabSwitchCount;
-  if (warningEl) warningEl.textContent = 'Warning ' + _tabSwitchCount + ' of ' + TAB_SWITCH_LIMIT + ' — ' + left + ' left before void.';
+  if (warningEl) warningEl.textContent = 'Warning ' + _tabSwitchCount + ' of ' + TAB_SWITCH_LIMIT + ' - ' + left + ' left before void.';
 
   const btn = document.getElementById('exam-pause-resume');
   if (btn && !btn._wired) {
@@ -6011,7 +6011,7 @@ function _voidSessionForCheating(reason) {
   ov.id = 'exam-void-overlay';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.95);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
   ov.innerHTML = '<div style="max-width:480px;background:rgba(40,20,30,0.95);border:2px solid rgba(239,68,68,0.8);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
-    '<div style="font-size:64px;margin-bottom:16px;">🚫</div>' +
+    '<div style="font-size:64px;margin-bottom:16px;">ðŸš«</div>' +
     '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;color:#fca5a5;">Exam Voided</h2>' +
     '<p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;">' + reason + '</p>' +
     '<p style="font-size:12px;color:#94a3b8;margin-bottom:24px;">This attempt has been marked void. A cooldown applies before your next attempt, and you will receive a fresh set of questions.</p>' +
@@ -6169,7 +6169,7 @@ function _installWatermark() {
   const wm = document.createElement('div');
   wm.id = 'exam-watermark';
   wm.style.cssText = 'position:fixed;pointer-events:none;z-index:9998;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:72px;font-weight:900;color:rgba(255,255,255,0.045);white-space:nowrap;user-select:none;letter-spacing:4px;';
-  wm.textContent = email + ' · ' + new Date().toISOString().slice(0,10);
+  wm.textContent = email + ' . ' + new Date().toISOString().slice(0,10);
   document.body.appendChild(wm);
 }
 
@@ -6247,10 +6247,10 @@ function renderExamPage(courseId, examData) {
             `).join('')}
           </div>
           <div class="flex justify-between">
-            <button id="prevBtn" class="glass px-6 py-2 rounded-xl" ${currentIndex === 0 ? 'disabled style="opacity:0.5"' : ''}>← Previous</button>
-            <button id="nextBtn" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-2 rounded-xl font-bold">${currentIndex === questions.length - 1 ? 'Submit Final Exam' : 'Next →'}</button>
+            <button id="prevBtn" class="glass px-6 py-2 rounded-xl" ${currentIndex === 0 ? 'disabled style="opacity:0.5"' : ''}>â† Previous</button>
+            <button id="nextBtn" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-2 rounded-xl font-bold">${currentIndex === questions.length - 1 ? 'Submit Final Exam' : 'Next â†’'}</button>
           </div>
-          <p class="text-xs text-gray-500 mt-4 text-center">⚠️ Do not refresh the page.</p>
+          <p class="text-xs text-gray-500 mt-4 text-center">âš ï¸ Do not refresh the page.</p>
         </div>
       </div>
     `;
@@ -6281,24 +6281,24 @@ function renderExamPage(courseId, examData) {
         root.innerHTML = `
           <div class="max-w-2xl mx-auto fade-in">
             <div class="glass rounded-3xl p-8 text-center">
-              <div class="text-6xl mb-4">🎉</div>
+              <div class="text-6xl mb-4">ðŸŽ‰</div>
               <h2 class="text-2xl font-bold mb-2">Congratulations ${escapeHtml(studentName)}!</h2>
               <p class="text-4xl font-black gradient-text mb-2">${result.score}% - PASSED</p>
               <p class="text-gray-300 mb-4">${result.correctCount}/${result.totalQuestions} correct</p>
               <div class="bg-green-600/20 rounded-2xl p-6 mb-6 border border-green-500/30">
-                <p class="text-sm text-gray-300 mb-2">🏅 Your Certificate is Ready!</p>
+                <p class="text-sm text-gray-300 mb-2">ðŸ… Your Certificate is Ready!</p>
                 <p class="text-sm text-gray-400">Issued to: ${escapeHtml(studentName)}</p>
                 <div class="certificate-code-display text-2xl mb-1">${result.certificateCode}</div>
-                <p class="text-xs text-green-400 mt-2">✅ Auto-issued — Download now!</p>
+                <p class="text-xs text-green-400 mt-2">âœ… Auto-issued - Download now!</p>
               </div>
               <div class="flex gap-3 flex-wrap">
-                <button onclick="window.location.href='/certificate-generator.html?id=${result.certificateCode}'" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold">📥 Download Certificate</button>
+                <button onclick="window.location.href='/certificate-generator.html?id=${result.certificateCode}'" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold">¥ Download Certificate</button>
               </div>
-              <button onclick="window.renderPage('certificates')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">🏅 View All Certificates →</button>
+              <button onclick="window.renderPage('certificates')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">ðŸ… View All Certificates â†’</button>
             </div>
           </div>
         `;
-        showToast('🎉 PASSED! Certificate auto-issued!', 'success');
+        showToast('ðŸŽ‰ PASSED! Certificate auto-issued!', 'success');
       } else {
         var retakeLocalTime = result.retakeTime ? new Date(result.retakeTime) : null;
         var retakeTimeFormatted = retakeLocalTime ? retakeLocalTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : 'Soon';
@@ -6310,22 +6310,22 @@ function renderExamPage(courseId, examData) {
         const reviewTopics = result.reviewTopics || [];
         let reviewTopicsHTML = '';
         if (reviewTopics.length > 0) {
-          reviewTopicsHTML = '<div class="text-left mb-6"><h3 class="font-bold mb-2">📝 Topics to review:</h3>' + reviewTopics.map(function(t) { return '<div class="glass rounded-lg p-2 mb-1 text-sm">• ' + escapeHtml(t) + '</div>'; }).join('') + '</div>';
+          reviewTopicsHTML = '<div class="text-left mb-6"><h3 class="font-bold mb-2"> Topics to review:</h3>' + reviewTopics.map(function(t) { return '<div class="glass rounded-lg p-2 mb-1 text-sm">â€¢ ' + escapeHtml(t) + '</div>'; }).join('') + '</div>';
         }
         let wrongAnswersHTML = '';
         if (result.wrongAnswers && result.wrongAnswers.length > 0) {
-          wrongAnswersHTML = '<div class="text-left mb-6 max-h-40 overflow-y-auto"><h3 class="font-bold mb-2">❌ Questions missed:</h3>' + result.wrongAnswers.map(function(wa) { return '<div class="glass rounded-xl p-3 mb-2"><p class="text-sm font-medium">' + escapeHtml(wa.question) + '</p><p class="text-xs text-green-400">✅ Correct: ' + escapeHtml(wa.correctAnswer) + '</p><p class="text-xs text-red-400">❌ Your answer: ' + escapeHtml(wa.yourAnswer) + '</p></div>'; }).join('') + '</div>';
+          wrongAnswersHTML = '<div class="text-left mb-6 max-h-40 overflow-y-auto"><h3 class="font-bold mb-2">âŒ Questions missed:</h3>' + result.wrongAnswers.map(function(wa) { return '<div class="glass rounded-xl p-3 mb-2"><p class="text-sm font-medium">' + escapeHtml(wa.question) + '</p><p class="text-xs text-green-400">âœ… Correct: ' + escapeHtml(wa.correctAnswer) + '</p><p class="text-xs text-red-400">âŒ Your answer: ' + escapeHtml(wa.yourAnswer) + '</p></div>'; }).join('') + '</div>';
         }
         root.innerHTML = `
           <div class="max-w-2xl mx-auto fade-in">
             <div class="glass rounded-3xl p-8 text-center">
-              <div class="text-6xl mb-4">😔</div>
+              <div class="text-6xl mb-4">ðŸ˜”</div>
               <h2 class="text-2xl font-bold mb-2">Not Passed</h2>
               <p class="text-4xl font-black text-red-400 mb-2">${failPercent}%</p>
-              <p class="text-gray-400 mb-2">${result.correctCount}/${result.totalQuestions} correct • Need 70% to pass</p>
+              <p class="text-gray-400 mb-2">${result.correctCount}/${result.totalQuestions} correct â€¢ Need 70% to pass</p>
               <div class="w-full bg-gray-700 h-3 rounded-full mb-6"><div class="bg-red-500 h-3 rounded-full transition-all" style="width: ${failBarWidth}%"></div></div>
               <div class="glass rounded-xl p-4 mb-6">
-                <p class="text-sm text-gray-400">⏰ Retake available at:</p>
+                <p class="text-sm text-gray-400">â° Retake available at:</p>
                 <p class="text-lg text-yellow-400 font-bold">${retakeTimeFormatted}</p>
                 <p class="text-sm text-gray-400">${retakeDateFormatted}</p>
                 <p class="text-xs text-gray-500 mt-1">in ${hoursLeft} hour(s) ${minutesLeft} min(s)</p>
@@ -6333,13 +6333,13 @@ function renderExamPage(courseId, examData) {
               ${reviewTopicsHTML}
               ${wrongAnswersHTML}
               <div class="flex gap-3 flex-wrap">
-                <button onclick="window.renderCourseDashboard('${courseId}')" class="flex-1 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-xl font-bold transition">📖 Review Course Material</button>
+                <button onclick="window.renderCourseDashboard('${courseId}')" class="flex-1 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-xl font-bold transition">– Review Course Material</button>
               </div>
-              <button onclick="window.renderPage('dashboard')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">← Back to Dashboard</button>
+              <button onclick="window.renderPage('dashboard')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">â† Back to Dashboard</button>
             </div>
           </div>
         `;
-        showToast('❌ ' + failPercent + '%. Retake in ' + hoursLeft + 'h ' + minutesLeft + 'm.', 'error');
+        showToast('âŒ ' + failPercent + '%. Retake in ' + hoursLeft + 'h ' + minutesLeft + 'm.', 'error');
       }
     } catch (error) {
       showToast('Failed to submit exam', 'error');
@@ -6387,7 +6387,7 @@ window.openCheckout = async (courseId) => {
         </div>
 
         <div style="margin-bottom:24px;">
-          <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">🎟️ Have a voucher code?</label>
+          <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">ðŸŽŸï¸ Have a voucher code?</label>
           <div style="display:flex;gap:8px;">
             <input id="voucherInput" placeholder="Enter voucher code" style="flex:1;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;outline:none;text-transform:uppercase;">
             <button id="applyVoucherBtn" style="padding:10px 20px;background:#F3F4F6;border:1px solid #E5E7EB;border-radius:8px;font-size:14px;font-weight:600;color:#374151;cursor:pointer;">Apply</button>
@@ -6396,32 +6396,32 @@ window.openCheckout = async (courseId) => {
         </div>
 
         <div style="margin-bottom:24px;">
-          <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">💳 Pay With</label>
+          <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">ðŸ’³ Pay With</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="pay-method-btn" data-method="ecocash" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #007AFF;border-radius:8px;text-align:center;cursor:pointer;background:#F0F7FF;">
-              <div style="font-size:18px;">📱</div><div style="font-size:12px;font-weight:600;color:#007AFF;">EcoCash</div>
+              <div style="font-size:18px;">±</div><div style="font-size:12px;font-weight:600;color:#007AFF;">EcoCash</div>
             </div>
             <div class="pay-method-btn" data-method="innbucks" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
-              <div style="font-size:18px;">🏦</div><div style="font-size:12px;font-weight:600;color:#4B5563;">InnBucks</div>
+              <div style="font-size:18px;">ðŸ¦</div><div style="font-size:12px;font-weight:600;color:#4B5563;">InnBucks</div>
             </div>
             <div class="pay-method-btn" data-method="visa" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
-              <div style="font-size:18px;">💳</div><div style="font-size:12px;font-weight:600;color:#4B5563;">Visa/MC</div>
+              <div style="font-size:18px;">ðŸ’³</div><div style="font-size:12px;font-weight:600;color:#4B5563;">Visa/MC</div>
             </div>
             <div class="pay-method-btn" data-method="onemoney" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
-              <div style="font-size:18px;">📱</div><div style="font-size:12px;font-weight:600;color:#4B5563;">OneMoney</div>
+              <div style="font-size:18px;">±</div><div style="font-size:12px;font-weight:600;color:#4B5563;">OneMoney</div>
             </div>
           </div>
         </div>
 
-        <button id="enrollPayBtn" style="width:100%;padding:16px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $${coursePrice.toFixed(2)} Securely</button>
+        <button id="enrollPayBtn" style="width:100%;padding:16px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">ðŸ”’ Pay $${coursePrice.toFixed(2)} Securely</button>
 
         <div id="autoEnrollStatus" class="hidden" style="margin-top:16px;padding:16px;background:#ECFDF5;border-radius:8px;text-align:center;">
-          <p style="color:#10B981;font-weight:700;margin:0;">🎉 Enrolled Successfully!</p>
+          <p style="color:#10B981;font-weight:700;margin:0;">ðŸŽ‰ Enrolled Successfully!</p>
           <p style="font-size:14px;color:#6B7280;margin:4px 0 0 0;">Redirecting to legal name form...</p>
         </div>
 
         <div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">
-          🛡️ 256-bit SSL Encryption • Powered by Linkwa
+          ðŸ›¡ï¸ 256-bit SSL Encryption â€¢ Powered by Linkwa
         </div>
       </div>
     </div>
@@ -6435,7 +6435,7 @@ window.openCheckout = async (courseId) => {
     voucherMessage.innerHTML = '<span style="color:#3B82F6;">Validating...</span>';
     try {
       const validationResult = await validateVoucher(code, courseId);
-      if (!validationResult.valid) { voucherMessage.innerHTML = '❌ ' + validationResult.message; return; }
+      if (!validationResult.valid) { voucherMessage.innerHTML = 'âŒ ' + validationResult.message; return; }
       
       const checkoutResult = await createCheckout(courseId, 'exam_only', code, { 
         firstName: currentUser.name?.split(' ')[0] || 'Student', 
@@ -6446,20 +6446,20 @@ window.openCheckout = async (courseId) => {
       });
       
       if (checkoutResult.autoEnrolled) {
-        voucherMessage.innerHTML = '✅ Voucher applied!';
+        voucherMessage.innerHTML = 'âœ… Voucher applied!';
         document.getElementById('discountAmount').innerText = '-$' + formatMoney(checkoutResult.discount || 0);
         document.getElementById('totalAmount').innerHTML = '<strong>$' + formatMoney(checkoutResult.amount || 0) + '</strong>';
         document.getElementById('voucherInput').disabled = true;
         document.getElementById('applyVoucherBtn').disabled = true;
         document.getElementById('autoEnrollStatus')?.classList.remove('hidden');
         try { const enrollmentData = await getMyEnrollments(); userEnrollmentsCache = enrollmentData.enrollments || []; } catch (e) {}
-        showToast('🎉 Enrolled successfully!', 'success');
+        showToast('ðŸŽ‰ Enrolled successfully!', 'success');
         setTimeout(() => {
           if (!currentUser.hasProvidedLegalName) { window.showLegalNameModal(); } else { renderCourseDashboard(courseId); }
         }, 1500);
       }
     } catch (error) {
-      voucherMessage.innerHTML = '❌ ' + (error.message || 'Failed');
+      voucherMessage.innerHTML = 'âŒ ' + (error.message || 'Failed');
     }
   });
 
@@ -6499,7 +6499,7 @@ window.openCheckout = async (courseId) => {
 
 // ==================== DOWNLOAD CERTIFICATE ====================
 window.downloadCertificate = function(certificateId) { window.location.href = '/certificate-generator.html?id=' + certificateId; };
-// __downloadCertPDF — render certificate as PDF (or fallback to PNG)
+// __downloadCertPDF - render certificate as PDF (or fallback to PNG)
 window.downloadCertificatePDF = async function(certificateId) {
   try {
     if (typeof showToast === "function") showToast("Preparing your certificate...", "info");
@@ -6580,7 +6580,7 @@ window.downloadCertificatePDF = async function(certificateId) {
       const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
       pdf.addImage(imgData, "JPEG", 0, 0, 297, 210);
       pdf.save(baseName + ".pdf");
-      if (typeof showToast === "function") showToast("📄 PDF downloaded!", "success");
+      if (typeof showToast === "function") showToast("„ PDF downloaded!", "success");
     } else {
       // Fallback: PNG
       const canvas = await window.html2canvas(inner, { scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false });
@@ -6588,7 +6588,7 @@ window.downloadCertificatePDF = async function(certificateId) {
       link.download = baseName + ".png";
       link.href = canvas.toDataURL("image/png");
       link.click();
-      if (typeof showToast === "function") showToast("📄 Downloaded as image (PDF unavailable)", "info");
+      if (typeof showToast === "function") showToast("„ Downloaded as image (PDF unavailable)", "info");
     }
 
     wrap.remove();
@@ -7539,7 +7539,7 @@ function renderAdminShell() {
   html += '<aside class="admin-sidebar">';
   html += '<div class="admin-sidebar-brand">';
   html += '<div class="admin-sidebar-brand-title">obliXel Admin</div>';
-  html += '<div class="admin-sidebar-brand-sub">' + (isMain ? '👑 Main Admin' : 'Admin') + '</div>';
+  html += '<div class="admin-sidebar-brand-sub">' + (isMain ? 'ðŸ‘‘ Main Admin' : 'Admin') + '</div>';
   html += '</div>';
   html += '<div class="admin-nav-section">Menu</div>';
   for (const t of tabs) {
@@ -7663,9 +7663,9 @@ function renderAdminOverviewTab() {
 
   let h = '';
   h += '<div class="admin-kpi-grid">';
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Students</div><div class="admin-kpi-value">' + (st.totalStudents || 0) + '</div><div class="admin-kpi-delta" id="kpiDeltaStudents">—</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Students</div><div class="admin-kpi-value">' + (st.totalStudents || 0) + '</div><div class="admin-kpi-delta" id="kpiDeltaStudents">-</div></div>';
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Courses</div><div class="admin-kpi-value">' + (st.totalCourses || _adminState.courses.length) + '</div><div class="admin-kpi-delta">' + _adminState.courses.length + ' active</div></div>';
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Revenue</div><div class="admin-kpi-value">$' + formatMoney(fin.total || st.totalRevenue || 0) + '</div><div class="admin-kpi-delta" id="kpiDeltaRevenue">—</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Revenue</div><div class="admin-kpi-value">$' + formatMoney(fin.total || st.totalRevenue || 0) + '</div><div class="admin-kpi-delta" id="kpiDeltaRevenue">-</div></div>';
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Pending</div><div class="admin-kpi-value">' + _adminState.pending.length + '</div><div class="admin-kpi-delta">certificates</div></div>';
   h += '</div>';
 
@@ -7763,10 +7763,10 @@ function renderAdminLibraryTab() {
   h += '</div>';
 
   h += '<div class="admin-kpi-grid" style="margin-bottom:16px;">';
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Total Resources</div><div class="admin-kpi-value" id="adminLibTotal">—</div></div>';
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Books</div><div class="admin-kpi-value" id="adminLibBooks">—</div></div>';
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Templates</div><div class="admin-kpi-value" id="adminLibTemplates">—</div></div>';
-  h += '<div class="admin-kpi"><div class="admin-kpi-label">Legal Forms</div><div class="admin-kpi-value" id="adminLibLegal">—</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Total Resources</div><div class="admin-kpi-value" id="adminLibTotal">-</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Books</div><div class="admin-kpi-value" id="adminLibBooks">-</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Templates</div><div class="admin-kpi-value" id="adminLibTemplates">-</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Legal Forms</div><div class="admin-kpi-value" id="adminLibLegal">-</div></div>';
   h += '</div>';
 
   h += '<div id="adminLibTableWrap"><p style="color:var(--a-muted);padding:20px;text-align:center;">Loading resources...</p></div>';
@@ -7800,10 +7800,10 @@ async function loadAdminLibraryTable() {
       return;
     }
 
-    const icons = { book: '📚', template: '📁', legal: '⚖️', pdf: '📄' };
+    const icons = { book: 'š', template: '', legal: 'âš–ï¸', pdf: '„' };
     const labels = { book: 'Book', template: 'Template', legal: 'Legal', pdf: 'PDF' };
 
-    let html = '<div style="padding:10px 12px;background:rgba(139,92,246,0.08);border-radius:8px;margin-bottom:12px;font-size:13px;color:var(--a-meta);"><i class="fa-solid fa-grip-vertical" style="margin-right:6px;"></i>Drag the ⋮⋮ handle to reorder. Changes save automatically.</div>';
+    let html = '<div style="padding:10px 12px;background:rgba(139,92,246,0.08);border-radius:8px;margin-bottom:12px;font-size:13px;color:var(--a-meta);"><i class="fa-solid fa-grip-vertical" style="margin-right:6px;"></i>Drag the â‹®â‹® handle to reorder. Changes save automatically.</div>';
     html += '<div id="adminLibSortable" style="display:flex;flex-direction:column;gap:8px;">';
 
     for (const b of books) {
@@ -7813,11 +7813,11 @@ async function loadAdminLibraryTable() {
       const isPinned = b.pinned === true;
 
       html += '<div class="lib-sort-row" data-id="' + b._id + '" style="display:flex;align-items:center;gap:10px;padding:12px;background:' + (isHidden ? 'rgba(239,68,68,0.05)' : 'rgba(255,255,255,0.03)') + ';border:1px solid ' + (isPinned ? 'rgba(251,191,36,0.4)' : 'rgba(255,255,255,0.08)') + ';border-radius:10px;cursor:move;">';
-      html += '<div class="drag-handle" style="cursor:grab;color:var(--a-muted);font-size:16px;user-select:none;">⋮⋮</div>';
-      html += '<div style="font-size:24px;">' + (icons[type] || '📄') + '</div>';
+      html += '<div class="drag-handle" style="cursor:grab;color:var(--a-muted);font-size:16px;user-select:none;">â‹®â‹®</div>';
+      html += '<div style="font-size:24px;">' + (icons[type] || '„') + '</div>';
       html += '<div style="flex:1;min-width:0;">';
-      html += '<div style="font-weight:700;color:var(--a-text);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(b.title || 'Untitled') + (isPinned ? ' <span style="color:#fbbf24;font-size:11px;">📌 PINNED</span>' : '') + '</div>';
-      html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b.author || 'obliXel') + ' · ' + (b.fileSize || '—') + ' · ' + (labels[type] || 'File') + '</div>';
+      html += '<div style="font-weight:700;color:var(--a-text);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(b.title || 'Untitled') + (isPinned ? ' <span style="color:#fbbf24;font-size:11px;">Œ PINNED</span>' : '') + '</div>';
+      html += '<div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(b.author || 'obliXel') + ' . ' + (b.fileSize || '-') + ' . ' + (labels[type] || 'File') + '</div>';
       html += '</div>';
       html += '<div style="font-weight:700;color:' + (b.price === 0 ? '#10b981' : '#007AFF') + ';font-size:13px;min-width:60px;text-align:right;">' + (b.price === 0 ? 'FREE' : '$' + b.price.toFixed(2)) + '</div>';
       html += '<div style="display:flex;gap:4px;">';
@@ -7851,7 +7851,7 @@ async function loadAdminLibraryTable() {
               body: JSON.stringify({ orders })
             });
             if (res.ok) {
-              showToast('✅ Order saved', 'success');
+              showToast('âœ… Order saved', 'success');
             } else {
               showToast('Failed to save order', 'error');
             }
@@ -7889,7 +7889,7 @@ window.deleteAdminLibraryItem = function(id, title) {
   modal.id = 'deleteLibModal';
   modal.className = 'fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4';
   modal.style.backdropFilter = 'blur(4px)';
-  modal.innerHTML = '<div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">🗑️ Delete Resource</h2><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + title + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This removes the file permanently.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteLibConfirm" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteLibraryItem(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div>';
+  modal.innerHTML = '<div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">ðŸ—‘ï¸ Delete Resource</h2><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + title + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This removes the file permanently.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteLibConfirm" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteLibraryItem(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Delete</button><button onclick="document.getElementById(\'deleteLibModal\').remove()" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div>';
   document.body.appendChild(modal);
 };
 
@@ -7933,9 +7933,9 @@ window.showAdminLibraryUploadModal = function(editId) {
     let m = '<div style="background:#FFFFFF;border-radius:16px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 40px -10px rgba(0,0,0,0.2);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;">';
     // Header
     m += '<div style="padding:24px 24px 16px 24px;border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">';
-    m += '<div><h2 style="font-size:20px;font-weight:800;color:#111827;margin:0;">' + (isEdit ? '✏️ Edit Resource' : '📚 Upload New Resource') + '</h2>';
+    m += '<div><h2 style="font-size:20px;font-weight:800;color:#111827;margin:0;">' + (isEdit ? 'âœï¸ Edit Resource' : 'š Upload New Resource') + '</h2>';
     m += '<p style="font-size:13px;color:#6B7280;margin:4px 0 0 0;">' + (isEdit ? 'Update details or files' : 'Add to the Library Vault') + '</p></div>';
-    m += '<button onclick="document.getElementById(\'adminLibUploadModal\').remove()" style="background:#F3F4F6;border:1px solid #E5E7EB;width:36px;height:36px;border-radius:8px;cursor:pointer;color:#6B7280;font-size:16px;">✕</button>';
+    m += '<button onclick="document.getElementById(\'adminLibUploadModal\').remove()" style="background:#F3F4F6;border:1px solid #E5E7EB;width:36px;height:36px;border-radius:8px;cursor:pointer;color:#6B7280;font-size:16px;">âœ•</button>';
     m += '</div>';
 
     m += '<div style="padding:20px 24px;">';
@@ -7948,10 +7948,10 @@ window.showAdminLibraryUploadModal = function(editId) {
     m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Resource Type *</label>';
     m += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">';
     const types = [
-      { id: 'book', icon: '📚', label: 'Book' },
-      { id: 'template', icon: '📁', label: 'Template' },
-      { id: 'legal', icon: '⚖️', label: 'Legal' },
-      { id: 'pdf', icon: '📄', label: 'PDF' }
+      { id: 'book', icon: 'š', label: 'Book' },
+      { id: 'template', icon: '', label: 'Template' },
+      { id: 'legal', icon: 'âš–ï¸', label: 'Legal' },
+      { id: 'pdf', icon: '„', label: 'PDF' }
     ];
     types.forEach(t => {
       const isActive = (b.fileType || 'book') === t.id;
@@ -7969,7 +7969,7 @@ window.showAdminLibraryUploadModal = function(editId) {
     m += '</div>';
 
     // Price
-    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Price ($) — 0 for free</label>';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">Price ($) - 0 for free</label>';
     m += '<input id="libPrice" type="number" step="0.01" value="' + (b.price || 0) + '" style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;color:#111827;margin-bottom:14px;outline:none;">';
 
     // Description
@@ -7979,7 +7979,7 @@ window.showAdminLibraryUploadModal = function(editId) {
     // Files
     // Thumbnail section (ALWAYS renders the file input)
     m += '<div style="border-top:1px solid #E5E7EB;padding-top:14px;margin-bottom:14px;">';
-    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">📸 Thumbnail Image (optional)</label>';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">¸ Thumbnail Image (optional)</label>';
     if (b.thumbnail || b.coverImage) {
       var thumbUrl = b.thumbnail || b.coverImage;
       m += '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;margin-bottom:8px;">';
@@ -7993,10 +7993,10 @@ window.showAdminLibraryUploadModal = function(editId) {
 
     // Resource file section (ALWAYS renders the file input)
     m += '<div style="margin-bottom:18px;">';
-    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">📄 Resource File * (PDF, DOCX, XLSX, PPTX — Max 50MB)</label>';
+    m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">„ Resource File * (PDF, DOCX, XLSX, PPTX - Max 50MB)</label>';
     if (b.pdfUrl) {
       m += '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;margin-bottom:8px;">';
-      m += '<div style="width:40px;height:40px;border-radius:6px;background:#E0F2FE;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📄</div>';
+      m += '<div style="width:40px;height:40px;border-radius:6px;background:#E0F2FE;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">„</div>';
       m += '<div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#111827;">Current file: ' + (b.fileSize || 'Uploaded') + '</div>';
       m += '<a href="' + b.pdfUrl + '" target="_blank" style="font-size:11px;color:#007AFF;text-decoration:underline;">View / download current file</a></div>';
       m += '</div>';
@@ -8004,8 +8004,8 @@ window.showAdminLibraryUploadModal = function(editId) {
     m += '<input type="file" id="libResourceFile" accept=".pdf,.docx,.xlsx,.pptx,.doc,.xls,.ppt" style="width:100%;padding:8px;border:1px dashed #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;box-sizing:border-box;">';
     m += '<div style="font-size:11px;color:#9CA3AF;margin-top:4px;">' + (b.pdfUrl ? 'Leave empty to keep current file' : 'A file is required') + '</div>';
     m += '</div>';
-    m += '<button id="libSubmitBtn" onclick="window.submitAdminLibraryResource(' + (isEdit ? '\'' + editId + '\'' : 'null') + ')" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">' + (isEdit ? '💾 Save Changes' : '💾 Save & Publish') + '</button>';
-    m += '<div style="text-align:center;margin-top:12px;font-size:12px;color:#9CA3AF;">🛡️ ' + (isEdit ? 'Changes take effect immediately' : 'This resource will be immediately visible in the Library') + '</div>';
+    m += '<button id="libSubmitBtn" onclick="window.submitAdminLibraryResource(' + (isEdit ? '\'' + editId + '\'' : 'null') + ')" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">' + (isEdit ? 'ðŸ’¾ Save Changes' : 'ðŸ’¾ Save & Publish') + '</button>';
+    m += '<div style="text-align:center;margin-top:12px;font-size:12px;color:#9CA3AF;">ðŸ›¡ï¸ ' + (isEdit ? 'Changes take effect immediately' : 'This resource will be immediately visible in the Library') + '</div>';
     m += '</div></div>';
 
     modal.innerHTML = m;
@@ -8054,7 +8054,7 @@ window.submitAdminLibraryResource = async function(editId) {
   const btn = document.getElementById('libSubmitBtn');
   const orig = btn.innerHTML;
   btn.disabled = true;
-  btn.innerHTML = '⏳ Uploading...';
+  btn.innerHTML = 'â³ Uploading...';
 
   try {
     const token = localStorage.getItem('auth_token');
@@ -8064,7 +8064,7 @@ window.submitAdminLibraryResource = async function(editId) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Upload failed');
     document.getElementById('adminLibUploadModal').remove();
-    showToast(editId ? '✅ Resource updated' : '✅ Resource published', 'success');
+    showToast(editId ? 'âœ… Resource updated' : 'âœ… Resource published', 'success');
     loadAdminLibraryTable();
   } catch (e) {
     showToast('Failed: ' + e.message, 'error');
@@ -8108,7 +8108,7 @@ function renderAdminSettingsTab() {
   h += '<div style="font-size:13px;color:var(--a-meta);line-height:2;">';
   h += '<div>Name: <strong style="color:var(--a-text)">' + escapeHtml(currentUser.name || '') + '</strong></div>';
   h += '<div>Email: <strong style="color:var(--a-text)">' + escapeHtml(currentUser.email || '') + '</strong></div>';
-  h += '<div>Role: <strong style="color:var(--a-text)">' + (isMain ? '👑 Main Admin' : 'Admin') + '</strong></div>';
+  h += '<div>Role: <strong style="color:var(--a-text)">' + (isMain ? 'ðŸ‘‘ Main Admin' : 'Admin') + '</strong></div>';
   h += '</div></div>';
 
   h += '</div>'; // end grid
@@ -8253,7 +8253,7 @@ function renderAdminUsersTableContent() {
   for (const u of users) {
     const initial = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
     let roleBadge = '';
-    if (u.isMainAdmin) roleBadge = '<span class="admin-pill main">👑 Main</span>';
+    if (u.isMainAdmin) roleBadge = '<span class="admin-pill main">ðŸ‘‘ Main</span>';
     else if (u.role === 'admin') roleBadge = '<span class="admin-pill admin">Admin</span>';
     else roleBadge = '<span class="admin-pill student">Student</span>';
 
@@ -8301,7 +8301,7 @@ function renderAdminCoursesTableContent() {
     h += '<td data-label="Course"><div style="display:flex;align-items:center;gap:8px;"><i class="fa-solid ' + (c.icon || 'fa-certificate') + '" style="color:var(--a-accent)"></i><strong>' + escapeHtml(c.name) + '</strong></div></td>';
     h += '<td data-label="Fee"><div style="font-weight:600">$' + (c.enrollPrice || cp) + ' enroll</div><div style="font-size:11px;color:var(--a-muted);">$' + (c.examPrice || cp) + ' exam</div></td>';
     h += '<td data-label="Students">' + (c.enrolledCount || 0) + '</td>';
-    h += '<td data-label="Revenue" data-course-revenue="' + c.id + '">—</td>';
+    h += '<td data-label="Revenue" data-course-revenue="' + c.id + '">-</td>';
     h += '<td data-label="Actions" style="text-align:right;">';
     h += '<button class="admin-row-menu-btn" data-course-menu="' + c.id + '"><i class="fa-solid fa-ellipsis"></i></button>';
     h += '</td>';
@@ -8355,12 +8355,12 @@ function renderAdminVouchersTableContent() {
   h += '</tr></thead><tbody>';
 
   for (const v of vouchers) {
-    const disc = v.discountType === 'free' ? '🎁 FREE' : (v.discountValue + (v.discountType === 'percentage' ? '%' : ' USD'));
+    const disc = v.discountType === 'free' ? 'ðŸŽ FREE' : (v.discountValue + (v.discountType === 'percentage' ? '%' : ' USD'));
     const courseName = v.courseId === 'all' ? 'All Courses' : ((_adminState.courses.find(c => c.id === v.courseId) || {}).name || v.courseId);
     const used = v.usedCount || 0;
     const max = v.maxUses || 1;
 
-    // Usage display — bar + count
+    // Usage display - bar + count
     const pct = max > 0 ? Math.min(100, Math.round((used / max) * 100)) : 0;
     const barColor = used >= max ? 'var(--a-danger)' : used > 0 ? 'var(--a-warning)' : 'var(--a-success)';
 
@@ -8404,14 +8404,14 @@ function renderAdminPendingCertsContent() {
   const pending = _adminState.pending;
 
   if (!pending.length) {
-    wrap.innerHTML = '<p style="padding:24px;text-align:center;color:var(--a-muted);font-size:13px;">✅ No pending certificates</p>';
+    wrap.innerHTML = '<p style="padding:24px;text-align:center;color:var(--a-muted);font-size:13px;">âœ… No pending certificates</p>';
     return;
   }
 
   let h = '<div style="display:flex;flex-direction:column;gap:10px;">';
   for (const p of pending) {
     h += '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--a-elevated);border-radius:10px;flex-wrap:wrap;gap:10px;">';
-    h += '<div><strong style="color:var(--a-text)">' + escapeHtml(p.userName || p.userEmail) + '</strong><div style="font-size:12px;color:var(--a-muted);margin-top:2px;">' + escapeHtml(p.courseName) + ' · ' + p.score + '% · ' + (p.certificateId || 'N/A') + '</div></div>';
+    h += '<div><strong style="color:var(--a-text)">' + escapeHtml(p.userName || p.userEmail) + '</strong><div style="font-size:12px;color:var(--a-muted);margin-top:2px;">' + escapeHtml(p.courseName) + ' . ' + p.score + '% . ' + (p.certificateId || 'N/A') + '</div></div>';
     h += '<div style="display:flex;gap:8px;">';
         h += '<button class="admin-btn" style="background:#f59e0b;color:#000;" onclick="window.manageCertStatus(\'' + (p.certificateId || p.id) + '\', \'active\')">Manage Status</button>';
     h += '<button class="admin-btn" onclick="window.approveCertificateItem(\'' + p.id + '\')">Approve</button>';
@@ -8422,7 +8422,7 @@ function renderAdminPendingCertsContent() {
   wrap.innerHTML = h;
 }
 
-// Certificate template editor — inline embed using existing IDs from old admin
+// Certificate template editor - inline embed using existing IDs from old admin
 function renderAdminCertTemplateContent() {
   const wrap = document.getElementById('adminCertTemplateWrap');
   if (!wrap) return;
@@ -8439,9 +8439,9 @@ function renderAdminCertTemplateContent() {
 
   h += '<div class="admin-grid-2">';
 
-  // LEFT — Template image + canvas + signature + test data
+  // LEFT - Template image + canvas + signature + test data
   h += '<div>';
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">🖼️ Template Image</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">ðŸ–¼ï¸ Template Image</div>';
   h += '<div style="padding:12px;background:rgba(139,92,246,0.05);border:1px solid rgba(139,92,246,0.2);border-radius:10px;text-align:center;margin-bottom:10px;">';
   h += '<img id="certTemplatePreview" src="' + escapeHtml(ct.templateImage || '/images/certificate-template.png') + '" alt="Template" style="max-width:100%;max-height:180px;border-radius:6px;margin:0 auto;" onerror="this.style.display=\'none\'">';
   h += '<p id="certTemplateName" style="font-size:11px;color:var(--a-muted);margin-top:8px;">' + escapeHtml(ct.templateImage || 'No template') + '</p></div>';
@@ -8457,7 +8457,7 @@ function renderAdminCertTemplateContent() {
   h += '<canvas id="certPreviewCanvas" width="1600" height="1131" style="max-width:100%;height:auto;border-radius:6px;cursor:default;"></canvas></div>';
   h += '<p style="font-size:11px;color:var(--a-muted);margin-top:6px;"><i class="fa-solid fa-hand-pointer"></i> Drag elements on canvas. Sliders update live.</p>';
 
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px;">✍️ Signature</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px;">âœï¸ Signature</div>';
   h += '<div style="padding:12px;background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;">';
   h += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">';
   h += '<div style="width:64px;height:64px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;">';
@@ -8471,7 +8471,7 @@ function renderAdminCertTemplateContent() {
   if (hasSignature) h += '<button class="admin-btn admin-btn-danger" onclick="window.clearSavedSignature()"><i class="fa-solid fa-trash"></i></button>';
   h += '</div></div>';
 
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px;">📝 Test Data</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px;"> Test Data</div>';
   h += '<div style="display:grid;gap:8px;">';
   h += '<input type="text" id="testStudentName" value="John Doe" placeholder="Student name" class="admin-search" style="padding-left:12px;width:100%;">';
   h += '<input type="text" id="testCourseName" value="Computer Certified Professional (CCP)" placeholder="Course name" class="admin-search" style="padding-left:12px;width:100%;">';
@@ -8481,10 +8481,10 @@ function renderAdminCertTemplateContent() {
 
   h += '</div>'; // end LEFT
 
-  // RIGHT — Position sliders + font settings + presets + expiry + verify URL + custom text
+  // RIGHT - Position sliders + font settings + presets + expiry + verify URL + custom text
   h += '<div>';
 
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">📍 Positions</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;"> Positions</div>';
   h += '<div style="display:grid;gap:8px;max-height:340px;overflow-y:auto;padding-right:4px;">';
 
   function posBlock(label, xId, yId, xVal, yVal, color) {
@@ -8501,12 +8501,12 @@ function renderAdminCertTemplateContent() {
   h += posBlock('Course Name', 'posCourseX', 'posCourseY', pos.courseX || 800, pos.courseY || 620, '#06b6d4');
   h += posBlock('Issue Date', 'posDateX', 'posDateY', pos.dateX || 470, pos.dateY || 885, '#10b981');
   h += posBlock('Certificate ID', 'posCertIdX', 'posCertIdY', pos.certIdX || 1180, pos.certIdY || 885, '#f59e0b');
-  h += posBlock('✍️ Signature', 'posSignatureX', 'posSignatureY', pos.signatureX || 800, pos.signatureY || 980, '#fbbf24');
+  h += posBlock('âœï¸ Signature', 'posSignatureX', 'posSignatureY', pos.signatureX || 800, pos.signatureY || 980, '#fbbf24');
   h += '<div style="padding:10px;background:var(--a-elevated);border-radius:8px;"><label style="font-size:10px;color:var(--a-muted);">Signature Scale: <span id="posSignatureScaleVal">' + (pos.signatureScale || 1.0) + '</span></label><input type="range" id="posSignatureScale" min="0.1" max="3.0" step="0.1" value="' + (pos.signatureScale || 1.0) + '" style="width:100%" oninput="document.getElementById(\'posSignatureScaleVal\').textContent=this.value;redrawCertPreviewCanvas();"></div>';
 
   h += '</div>'; // end positions scroll
 
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px;">🎨 Font Settings</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px;">ðŸŽ¨ Font Settings</div>';
   h += '<div style="display:grid;gap:8px;max-height:340px;overflow-y:auto;padding-right:4px;">';
 
   h += '<div style="padding:10px;background:var(--a-elevated);border-radius:8px;"><label style="font-size:10px;color:var(--a-muted);">Font Family</label><select id="fontFamily" class="admin-search" style="padding-left:12px;width:100%;margin-top:4px;">';
@@ -8525,10 +8525,10 @@ function renderAdminCertTemplateContent() {
     return b;
   }
 
-  h += fontBlock('📛 Student Name', 'fontNameSize', 'fontNameColor', 'fontNameColorText', sty.nameFontSize || 52, sty.nameFontColor || '#1a1a1a', '#8b5cf6');
-  h += fontBlock('📚 Course Name', 'fontCourseSize', 'fontCourseColor', 'fontCourseColorText', sty.courseFontSize || 36, sty.courseFontColor || '#1a1a1a', '#06b6d4');
-  h += fontBlock('📅 Issue Date', 'fontDateSize', 'fontDateColor', 'fontDateColorText', sty.dateFontSize || 28, sty.dateFontColor || '#1a1a1a', '#10b981');
-  h += fontBlock('🏷️ Certificate ID', 'fontCertIdSize', 'fontCertIdColor', 'fontCertIdColorText', sty.certIdFontSize || 28, sty.certIdFontColor || '#1a1a1a', '#f59e0b');
+  h += fontBlock('› Student Name', 'fontNameSize', 'fontNameColor', 'fontNameColorText', sty.nameFontSize || 52, sty.nameFontColor || '#1a1a1a', '#8b5cf6');
+  h += fontBlock('š Course Name', 'fontCourseSize', 'fontCourseColor', 'fontCourseColorText', sty.courseFontSize || 36, sty.courseFontColor || '#1a1a1a', '#06b6d4');
+  h += fontBlock('… Issue Date', 'fontDateSize', 'fontDateColor', 'fontDateColorText', sty.dateFontSize || 28, sty.dateFontColor || '#1a1a1a', '#10b981');
+  h += fontBlock('ðŸ·ï¸ Certificate ID', 'fontCertIdSize', 'fontCertIdColor', 'fontCertIdColorText', sty.certIdFontSize || 28, sty.certIdFontColor || '#1a1a1a', '#f59e0b');
   h += '</div>';
 
   h += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">';
@@ -8539,7 +8539,7 @@ function renderAdminCertTemplateContent() {
 
   // Expiry date
   h += '<div style="padding:12px;background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;margin-top:14px;">';
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-warning);margin-bottom:8px;">📅 Expiry Date (Auto-calculated)</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-warning);margin-bottom:8px;">… Expiry Date (Auto-calculated)</div>';
   h += '<select id="expiryPeriod" class="admin-search" style="padding-left:12px;width:100%;" onchange="redrawCertPreviewCanvas();">';
   ['never','1year','2years','3years'].forEach(v => {
     const label = { never: 'Never Expires', '1year': '1 Year', '2years': '2 Years', '3years': '3 Years' }[v];
@@ -8558,9 +8558,9 @@ function renderAdminCertTemplateContent() {
 
   // Verify URL
   h += '<div style="padding:12px;background:rgba(6,182,212,0.05);border:1px solid rgba(6,182,212,0.2);border-radius:10px;margin-top:14px;">';
-  h += '<div style="font-size:12px;font-weight:700;color:#22d3ee;margin-bottom:8px;">🔗 Verify URL</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:#22d3ee;margin-bottom:8px;">ðŸ”— Verify URL</div>';
   h += '<input type="text" id="verifyUrlBase" value="' + escapeHtml(vrfBase) + '" class="admin-search" style="padding-left:12px;width:100%;" placeholder="e.g., oblixelacademy.com/verify/">';
-  h += '<p style="font-size:11px;color:var(--a-muted);margin-top:6px;">Certificate ID auto-appends → <strong style="color:#22d3ee;">' + escapeHtml(vrfBase) + 'OBX-CCP-TEST123</strong></p>';
+  h += '<p style="font-size:11px;color:var(--a-muted);margin-top:6px;">Certificate ID auto-appends â†’ <strong style="color:#22d3ee;">' + escapeHtml(vrfBase) + 'OBX-CCP-TEST123</strong></p>';
   h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">';
   h += '<div><label style="font-size:10px;color:var(--a-muted);">X: <span id="posVerifyUrlXVal">' + (pos.verifyUrlX || 1180) + '</span></label><input type="range" id="posVerifyUrlX" min="0" max="1600" value="' + (pos.verifyUrlX || 1180) + '" style="width:100%" oninput="document.getElementById(\'posVerifyUrlXVal\').textContent=this.value;redrawCertPreviewCanvas();"></div>';
   h += '<div><label style="font-size:10px;color:var(--a-muted);">Y: <span id="posVerifyUrlYVal">' + (pos.verifyUrlY || 920) + '</span></label><input type="range" id="posVerifyUrlY" min="0" max="1131" value="' + (pos.verifyUrlY || 920) + '" style="width:100%" oninput="document.getElementById(\'posVerifyUrlYVal\').textContent=this.value;redrawCertPreviewCanvas();"></div>';
@@ -8569,7 +8569,7 @@ function renderAdminCertTemplateContent() {
   // Custom text fields
   h += '<div style="padding:12px;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);border-radius:10px;margin-top:14px;">';
   h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">';
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-success);">📝 Custom Text Fields</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-success);"> Custom Text Fields</div>';
   h += '<button class="admin-btn admin-btn-ghost" style="height:28px;font-size:11px;" onclick="window.addCustomTextField()"><i class="fa-solid fa-plus"></i> Add</button>';
   h += '</div>';
   h += '<div id="customTextFieldsContainer"></div>';
@@ -8706,14 +8706,14 @@ async function drawAdminOverviewCharts() {
       const delta = (growth.thisWeek || 0) - (growth.lastWeek || 0);
       const cls = delta >= 0 ? 'up' : 'down';
       dStudents.className = 'admin-kpi-delta ' + cls;
-      dStudents.innerHTML = (delta >= 0 ? '▲ +' : '▼ ') + delta + ' this week';
+      dStudents.innerHTML = (delta >= 0 ? 'â–² +' : 'â–¼ ') + delta + ' this week';
     }
     const dRev = document.getElementById('kpiDeltaRevenue');
     if (dRev && revenue) {
       const delta = (revenue.thisWeek || 0) - (revenue.lastWeek || 0);
       const cls = delta >= 0 ? 'up' : 'down';
       dRev.className = 'admin-kpi-delta ' + cls;
-      dRev.innerHTML = (delta >= 0 ? '▲ +$' : '▼ -$') + Math.abs(delta).toFixed(2) + ' this week';
+      dRev.innerHTML = (delta >= 0 ? 'â–² +$' : 'â–¼ -$') + Math.abs(delta).toFixed(2) + ' this week';
     }
 
     const chartOpts = {
@@ -9096,7 +9096,7 @@ async function showAdminVoucherUsageModal(voucher) {
   let h = '<div id="adminVoucherUsageModal" class="fixed inset-0 bg-black/80 z-[1300] flex items-center justify-center p-4" style="backdrop-filter:blur(4px);">';
   h += '<div class="admin-panel" style="max-width:640px;width:100%;max-height:85vh;overflow-y:auto;margin:0;">';
   h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">';
-  h += '<div class="admin-panel-title" style="margin:0;"><i class="fa-solid fa-ticket"></i> Voucher Usage — <span style="font-family:monospace;color:var(--a-accent-hi);">' + escapeHtml(voucher.code) + '</span></div>';
+  h += '<div class="admin-panel-title" style="margin:0;"><i class="fa-solid fa-ticket"></i> Voucher Usage - <span style="font-family:monospace;color:var(--a-accent-hi);">' + escapeHtml(voucher.code) + '</span></div>';
   h += '<button class="admin-icon-btn" onclick="document.getElementById(\'adminVoucherUsageModal\').remove()"><i class="fa-solid fa-xmark"></i></button>';
   h += '</div>';
   h += '<div id="adminVoucherUsageContent" style="font-size:13px;color:var(--a-meta);">Loading usage...</div>';
@@ -9114,7 +9114,7 @@ async function showAdminVoucherUsageModal(voucher) {
     inner += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;">';
     inner += '<div class="admin-kpi"><div class="admin-kpi-label">Used</div><div class="admin-kpi-value">' + (v.usedCount || 0) + '/' + (v.maxUses || 1) + '</div></div>';
     inner += '<div class="admin-kpi"><div class="admin-kpi-label">Redeemed</div><div class="admin-kpi-value">' + (data.usageCount || 0) + '</div></div>';
-    inner += '<div class="admin-kpi"><div class="admin-kpi-label">Course</div><div class="admin-kpi-value" style="font-size:14px;">' + escapeHtml(v.courseId === 'all' ? 'All' : (v.courseId || '—')) + '</div></div>';
+    inner += '<div class="admin-kpi"><div class="admin-kpi-label">Course</div><div class="admin-kpi-value" style="font-size:14px;">' + escapeHtml(v.courseId === 'all' ? 'All' : (v.courseId || '-')) + '</div></div>';
     inner += '</div>';
 
     if (!usage.length) {
@@ -9128,9 +9128,9 @@ async function showAdminVoucherUsageModal(voucher) {
       for (const u of usage) {
         inner += '<tr>';
         inner += '<td data-label="Student"><strong style="color:var(--a-text)">' + escapeHtml(u.userName) + '</strong><div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(u.userEmail) + '</div></td>';
-        inner += '<td data-label="Course">' + escapeHtml(u.courseId || '—') + '</td>';
+        inner += '<td data-label="Course">' + escapeHtml(u.courseId || '-') + '</td>';
         inner += '<td data-label="Discount"><strong style="color:var(--a-success)">-$' + formatMoney(u.discountAmount || 0) + '</strong></td>';
-        inner += '<td data-label="When">' + (u.completedAt ? new Date(u.completedAt).toLocaleString() : '—') + '</td>';
+        inner += '<td data-label="When">' + (u.completedAt ? new Date(u.completedAt).toLocaleString() : '-') + '</td>';
         inner += '</tr>';
       }
       inner += '</tbody></table>';
@@ -9155,10 +9155,10 @@ function showAdminUserDetails(user) {
   h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><div class="admin-panel-title" style="margin:0;"><i class="fa-solid fa-user"></i> ' + escapeHtml(user.name || '') + '</div><button class="admin-icon-btn" onclick="document.getElementById(\'adminUserDetailsModal\').remove()"><i class="fa-solid fa-xmark"></i></button></div>';
   h += '<div style="font-size:13.5px;color:var(--a-meta);line-height:2;">';
   h += '<div><strong style="color:var(--a-text)">Email:</strong> ' + escapeHtml(user.email || '') + '</div>';
-  h += '<div><strong style="color:var(--a-text)">Role:</strong> ' + (user.isMainAdmin ? '👑 Main Admin' : (user.role === 'admin' ? 'Admin' : 'Student')) + '</div>';
+  h += '<div><strong style="color:var(--a-text)">Role:</strong> ' + (user.isMainAdmin ? 'ðŸ‘‘ Main Admin' : (user.role === 'admin' ? 'Admin' : 'Student')) + '</div>';
   h += '<div><strong style="color:var(--a-text)">Enrolled:</strong> ' + (user.enrolledCourses || 0) + ' course(s)</div>';
   h += '<div><strong style="color:var(--a-text)">Total spent:</strong> $' + formatMoney(user.totalSpent || 0) + '</div>';
-  h += '<div><strong style="color:var(--a-text)">Joined:</strong> ' + (user.createdAt ? new Date(user.createdAt).toLocaleString() : '—') + '</div>';
+  h += '<div><strong style="color:var(--a-text)">Joined:</strong> ' + (user.createdAt ? new Date(user.createdAt).toLocaleString() : '-') + '</div>';
   h += '</div></div></div>';
   document.body.insertAdjacentHTML('beforeend', h);
 }
@@ -9244,7 +9244,7 @@ function showAdminEditLegalNameModal(user) {
     debug('reason=' + JSON.stringify(reason));
 
     if (!firstName || !lastName) {
-      debug('✗ ABORT: names required');
+      debug('âœ— ABORT: names required');
       showToast('Both first and last name required', 'error');
       return;
     }
@@ -9255,7 +9255,7 @@ function showAdminEditLegalNameModal(user) {
 
     try {
       const apiUrl = (window.API_BASE_URL || '/api') + '/admin/users/' + user.id + '/override-legal-name';
-      debug('POST → ' + apiUrl);
+      debug('POST â†’ ' + apiUrl);
 
       const token = localStorage.getItem('auth_token');
       debug('Token present: ' + !!token);
@@ -9278,14 +9278,14 @@ function showAdminEditLegalNameModal(user) {
       try { data = JSON.parse(text); } catch (e) { data = { raw: text }; }
 
       if (!response.ok) {
-        debug('✗ FAILED: ' + (data.error || response.statusText));
+        debug('âœ— FAILED: ' + (data.error || response.statusText));
         showToast('Failed (' + response.status + '): ' + (data.error || 'Unknown error'), 'error');
         saveBtn.disabled = false;
         saveBtn.innerHTML = 'Save';
         return;
       }
 
-      debug('✓ SUCCESS: ' + JSON.stringify(data));
+      debug('âœ“ SUCCESS: ' + JSON.stringify(data));
       showToast('Legal name updated: ' + (data.newName || firstName + ' ' + lastName), 'success');
 
       // Close modal
@@ -9297,7 +9297,7 @@ function showAdminEditLegalNameModal(user) {
       }, 400);
 
     } catch (e) {
-      debug('✗ EXCEPTION: ' + e.message);
+      debug('âœ— EXCEPTION: ' + e.message);
       showToast('Network error: ' + e.message, 'error');
       saveBtn.disabled = false;
       saveBtn.innerHTML = 'Save';
@@ -9310,12 +9310,12 @@ function showAdminEditLegalNameModal(user) {
     try {
       debug('DELETE legal name...');
       await apiRequest('/admin/users/' + user.id + '/legal-name', { method: 'DELETE', body: JSON.stringify({}) });
-      debug('✓ Cleared');
+      debug('âœ“ Cleared');
       showToast('Legal name cleared', 'success');
       document.getElementById('adminEditLegalNameModal').remove();
       setTimeout(() => { if (typeof renderAdmin === 'function') renderAdmin(); }, 400);
     } catch (e) {
-      debug('✗ Clear failed: ' + e.message);
+      debug('âœ— Clear failed: ' + e.message);
       showToast('Failed: ' + e.message, 'error');
     }
   });
@@ -9342,7 +9342,7 @@ async function confirmAndResetPassword(user) {
 async function showAdminCoursePaymentsModal(course) {
   let h = '<div id="adminCoursePaymentsModal" class="fixed inset-0 bg-black/80 z-[1300] flex items-center justify-center p-4" style="backdrop-filter:blur(4px);">';
   h += '<div class="admin-panel" style="max-width:720px;width:100%;max-height:85vh;overflow-y:auto;margin:0;">';
-  h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><div class="admin-panel-title" style="margin:0;"><i class="fa-solid fa-chart-line"></i> ' + escapeHtml(course.name) + ' — Payments</div><button class="admin-icon-btn" onclick="document.getElementById(\'adminCoursePaymentsModal\').remove()"><i class="fa-solid fa-xmark"></i></button></div>';
+  h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><div class="admin-panel-title" style="margin:0;"><i class="fa-solid fa-chart-line"></i> ' + escapeHtml(course.name) + ' - Payments</div><button class="admin-icon-btn" onclick="document.getElementById(\'adminCoursePaymentsModal\').remove()"><i class="fa-solid fa-xmark"></i></button></div>';
   h += '<div id="adminCoursePaymentsContent" style="font-size:13px;color:var(--a-meta);">Loading...</div>';
   h += '</div></div>';
   document.body.insertAdjacentHTML('beforeend', h);
@@ -9362,8 +9362,8 @@ async function showAdminCoursePaymentsModal(course) {
       for (const p of data.payments) {
         inner += '<tr><td data-label="Student"><strong>' + escapeHtml(p.userName) + '</strong><div style="font-size:11px;color:var(--a-muted);">' + escapeHtml(p.userEmail) + '</div></td>';
         inner += '<td data-label="Amount"><strong style="color:var(--a-success)">$' + formatMoney(p.amount) + '</strong></td>';
-        inner += '<td data-label="Method">' + escapeHtml(p.paymentMethod || '—') + '</td>';
-        inner += '<td data-label="When">' + (p.completedAt ? new Date(p.completedAt).toLocaleString() : '—') + '</td></tr>';
+        inner += '<td data-label="Method">' + escapeHtml(p.paymentMethod || '-') + '</td>';
+        inner += '<td data-label="When">' + (p.completedAt ? new Date(p.completedAt).toLocaleString() : '-') + '</td></tr>';
       }
       inner += '</tbody></table>';
     }
@@ -9382,17 +9382,17 @@ async function saveAdminCourseOrder() {
     showToast('Course order saved', 'success');
   } catch (e) { showToast('Failed: ' + e.message, 'error'); }
 }
-console.log('✅ Part 2 (Course Dashboard + Admin Console v13.0 with SAVE BUG FIXED) loaded');
+console.log('âœ… Part 2 (Course Dashboard + Admin Console v13.0 with SAVE BUG FIXED) loaded');
 
 // ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 3 ====================
 // v13.0 FINAL: All Admin Modals, Reset Modals, Edit Privileges, Make/Remove Admin,
 //              AI Teacher Chat, AI Widget Chat, Global Exports, Initialization,
 //              FULL Font Controls for ALL Certificate Elements
-console.log('🚀 Loading Part 3 (Admin Modals, AI Chats, Initialization)');
+console.log('ðŸš€ Loading Part 3 (Admin Modals, AI Chats, Initialization)');
 
 // ==================== DRAG AND DROP FOR COURSE TABLE ====================
 function initDragAndDrop() {
-  // v16 — drag-and-drop for admin course table (reorder on landing page)
+  // v16 - drag-and-drop for admin course table (reorder on landing page)
   var rows = document.querySelectorAll('#adminCourseTableBody .course-drag-row');
   if (rows.length === 0) {
     console.log('[DragDrop] No course rows found');
@@ -9482,7 +9482,7 @@ function initDragAndDrop() {
 
 // ==================== ADMIN MODALS ====================
 function showAddAdminModal() {
-  var m = '<div id="addAdminModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white"><i class="fa-solid fa-crown mr-2"></i> Add Admin</h2><button onclick="closeModal(\'addAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Create a new admin account or promote an existing user.</p><div class="mb-6"><h3 class="font-semibold mb-3 text-yellow-400">Option 1: Create New Admin</h3><div class="space-y-3"><input type="text" id="newAdminName" placeholder="Full name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="email" id="newAdminEmail" placeholder="Email address" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="password" id="newAdminPassword" placeholder="Password (min 5 chars)" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="createNewAdminAccount()" class="w-full bg-yellow-600 hover:bg-yellow-500 py-2 rounded-xl font-bold text-sm transition">➕ Create Admin Account</button></div></div><div class="border-t border-white/10 pt-4"><h3 class="font-semibold mb-3 text-cyan-400">Option 2: Promote Existing User</h3><div class="space-y-3"><input type="text" id="promoteUserEmail" placeholder="Enter user email to promote" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="promoteExistingUser()" class="w-full bg-cyan-600 hover:bg-cyan-500 py-2 rounded-xl font-bold text-sm transition">👑 Promote to Admin</button></div></div><button onclick="closeModal(\'addAdminModal\')" class="w-full glass py-3 rounded-xl font-bold mt-4">Cancel</button></div></div></div>';
+  var m = '<div id="addAdminModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white"><i class="fa-solid fa-crown mr-2"></i> Add Admin</h2><button onclick="closeModal(\'addAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Create a new admin account or promote an existing user.</p><div class="mb-6"><h3 class="font-semibold mb-3 text-yellow-400">Option 1: Create New Admin</h3><div class="space-y-3"><input type="text" id="newAdminName" placeholder="Full name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="email" id="newAdminEmail" placeholder="Email address" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><input type="password" id="newAdminPassword" placeholder="Password (min 5 chars)" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="createNewAdminAccount()" class="w-full bg-yellow-600 hover:bg-yellow-500 py-2 rounded-xl font-bold text-sm transition">âž• Create Admin Account</button></div></div><div class="border-t border-white/10 pt-4"><h3 class="font-semibold mb-3 text-cyan-400">Option 2: Promote Existing User</h3><div class="space-y-3"><input type="text" id="promoteUserEmail" placeholder="Enter user email to promote" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 text-sm focus:border-cyan-400 transition" autocomplete="off"><button onclick="promoteExistingUser()" class="w-full bg-cyan-600 hover:bg-cyan-500 py-2 rounded-xl font-bold text-sm transition">ðŸ‘‘ Promote to Admin</button></div></div><button onclick="closeModal(\'addAdminModal\')" class="w-full glass py-3 rounded-xl font-bold mt-4">Cancel</button></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 }
 
@@ -9519,7 +9519,7 @@ window.createNewAdminAccount = createNewAdminAccount;
 window.promoteExistingUser = promoteExistingUser;
 
 function showAddCourseModal() {
-  var m = '<div id="addCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"><i class="fa-solid fa-plus-circle mr-2"></i> Add New Course</h2><button onclick="closeModal(\'addCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="courseName" placeholder="Course name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="courseDesc" rows="3" placeholder="Course description..." class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></textarea></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Fee *</label><input type="number" step="0.01" min="0" id="coursePrice" placeholder="199" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Icon</label><input type="text" id="courseIcon" placeholder="fa-certificate" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Category</label><select id="courseCategory" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2"><option>Networking</option><option>Cybersecurity</option><option>Cloud Computing</option><option>Development</option><option>AI</option><option>Business</option><option>Professional Skills</option></select></div></div><div class="pt-4 flex gap-3"><button onclick="createNewCourse()" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-xl font-bold">➕ Create Course</button><button onclick="closeModal(\'addCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold text-white">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="addCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold"><i class="fa-solid fa-plus-circle mr-2"></i> Add New Course</h2><button onclick="closeModal(\'addCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="courseName" placeholder="Course name" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="courseDesc" rows="3" placeholder="Course description..." class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></textarea></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Fee *</label><input type="number" step="0.01" min="0" id="coursePrice" placeholder="199" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Icon</label><input type="text" id="courseIcon" placeholder="fa-certificate" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Category</label><select id="courseCategory" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2"><option>Networking</option><option>Cybersecurity</option><option>Cloud Computing</option><option>Development</option><option>AI</option><option>Business</option><option>Professional Skills</option></select></div></div><div class="pt-4 flex gap-3"><button onclick="createNewCourse()" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-xl font-bold">âž• Create Course</button><button onclick="closeModal(\'addCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold text-white">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 }
 
@@ -9543,7 +9543,7 @@ window.showEditCourseModal = function(courseId) {
   var c = coursesData.find(function(x) { return x.id === courseId; });
   if (!c) { showToast('Course not found', 'error'); return; }
   var cp = c.price || c.examPrice || 0;
-  var m = '<div id="editCourseModal" style="color:#fff" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-cyan-600 to-blue-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">✏️ Edit: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'editCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="editCourseName" style="color:#fff" value="' + escapeHtml(c.name) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"><div><label class="block text-sm font-medium mb-1 mt-2" style="color:#fff">Duration</label><input type="text" id="editCourseDuration" style="color:#fff" value="' + (c.duration || '' ) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="e.g. 12 weeks"></div></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Thumbnail Image URL</label><input type="text" id="editCourseImage" style="color:#fff" value="' + escapeHtml(c.bannerImage || '') + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="https://images.unsplash.com/..."></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="editCourseDesc" style="color:#fff" rows="3" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition">' + escapeHtml(c.description || '') + '</textarea></div><div style="padding:14px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:12px;margin-bottom:8px;"><p class="text-xs font-bold uppercase tracking-widest text-purple-300 mb-3">💰 Pricing</p><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-medium mb-1" style="color:#fff">Enroll fee (modules only)</label><input type="number" step="0.01" min="0" id="editCourseEnrollPrice" style="color:#fff" value="' + (c.enrollPrice || c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="10"><p class="text-[10px] text-slate-300 mt-1">Learner pays this to access all modules.</p></div><div><label class="block text-xs font-medium mb-1" style="color:#fff">Exam fee (final exam)</label><input type="number" step="0.01" min="0" id="editCourseExamPrice" style="color:#fff" value="' + (c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="40"><p class="text-[10px] text-slate-300 mt-1">Charged before the certificate exam.</p></div></div><p class="text-[11px] text-slate-300 mt-3">Full course = enroll + exam. Students who enroll see the exam wall when they click Take Final Exam.</p></div><div class="pt-4 flex gap-3"><button onclick="saveEditCourse(\'' + courseId + '\')" class="flex-1 bg-cyan-600 py-3 rounded-xl font-bold text-white">💾 Save Changes</button><button onclick="closeModal(\'editCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="editCourseModal" style="color:#fff" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-cyan-600 to-blue-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">âœï¸ Edit: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'editCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm font-medium mb-1" style="color:#fff">Course Name *</label><input type="text" id="editCourseName" style="color:#fff" value="' + escapeHtml(c.name) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition"><div><label class="block text-sm font-medium mb-1 mt-2" style="color:#fff">Duration</label><input type="text" id="editCourseDuration" style="color:#fff" value="' + (c.duration || '' ) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="e.g. 12 weeks"></div></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Thumbnail Image URL</label><input type="text" id="editCourseImage" style="color:#fff" value="' + escapeHtml(c.bannerImage || '') + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition" placeholder="https://images.unsplash.com/..."></div><div><label class="block text-sm font-medium mb-1" style="color:#fff">Description</label><textarea id="editCourseDesc" style="color:#fff" rows="3" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-4 py-2 focus:border-cyan-400 transition">' + escapeHtml(c.description || '') + '</textarea></div><div style="padding:14px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:12px;margin-bottom:8px;"><p class="text-xs font-bold uppercase tracking-widest text-purple-300 mb-3">ðŸ’° Pricing</p><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-medium mb-1" style="color:#fff">Enroll fee (modules only)</label><input type="number" step="0.01" min="0" id="editCourseEnrollPrice" style="color:#fff" value="' + (c.enrollPrice || c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="10"><p class="text-[10px] text-slate-300 mt-1">Learner pays this to access all modules.</p></div><div><label class="block text-xs font-medium mb-1" style="color:#fff">Exam fee (final exam)</label><input type="number" step="0.01" min="0" id="editCourseExamPrice" style="color:#fff" value="' + (c.examPrice || c.price || 0) + '" class="w-full bg-transparent border border-white/20 text-white rounded-xl px-3 py-2 focus:border-purple-400 transition" placeholder="40"><p class="text-[10px] text-slate-300 mt-1">Charged before the certificate exam.</p></div></div><p class="text-[11px] text-slate-300 mt-3">Full course = enroll + exam. Students who enroll see the exam wall when they click Take Final Exam.</p></div><div class="pt-4 flex gap-3"><button onclick="saveEditCourse(\'' + courseId + '\')" class="flex-1 bg-cyan-600 py-3 rounded-xl font-bold text-white">ðŸ’¾ Save Changes</button><button onclick="closeModal(\'editCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9585,7 +9585,7 @@ window.saveEditCourse = async function(courseId) {
 };
 
 window.showDeleteCourseModal = function(courseId, courseName) {
-  var m = '<div id="deleteCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">⚠️ Delete Course</h2><button onclick="closeModal(\'deleteCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(courseName) + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteCourse(\'' + courseId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
+  var m = '<div id="deleteCourseModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">âš ï¸ Delete Course</h2><button onclick="closeModal(\'deleteCourseModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-book text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(courseName) + '"</strong>?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteCourse(\'' + courseId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Delete</button><button onclick="closeModal(\'deleteCourseModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9609,7 +9609,7 @@ window.showManageVideosModal = function(courseId) {
   for (var i2 = 1; i2 <= tm; i2++) {
     mi += '<div><label class="block text-sm mb-1">Module ' + i2 + '</label><input type="text" id="videoUrl' + i2 + '" value="' + escapeHtml(c['module' + i2 + 'VideoUrl'] || '') + '" placeholder="YouTube URL" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-yellow-400 transition mb-2" autocomplete="off"></div>';
   }
-  var m = '<div id="manageVideosModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-orange-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">📹 Videos: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'manageVideosModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-3">' + mi + '</div><div class="pt-4 flex gap-3"><button onclick="saveCourseVideos(\'' + courseId + '\', ' + tm + ')" class="flex-1 bg-yellow-600 py-3 rounded-xl font-bold">💾 Save All</button><button onclick="closeModal(\'manageVideosModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="manageVideosModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-orange-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">¹ Videos: ' + escapeHtml(c.name) + '</h2><button onclick="closeModal(\'manageVideosModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-3">' + mi + '</div><div class="pt-4 flex gap-3"><button onclick="saveCourseVideos(\'' + courseId + '\', ' + tm + ')" class="flex-1 bg-yellow-600 py-3 rounded-xl font-bold">ðŸ’¾ Save All</button><button onclick="closeModal(\'manageVideosModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9627,7 +9627,7 @@ window.saveCourseVideos = async function(courseId, count) {
 };
 
 function showCreateVoucherModal() {
-  var m = '<div id="createVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🎟️ Create Voucher</h2><button onclick="closeModal(\'createVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Code *</label><input type="text" id="voucherCode" placeholder="SUMMER2026" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase focus:border-cyan-400 transition" autocomplete="off"><button id="genRandomCode" class="mt-1 text-xs text-cyan-400 hover:underline">🎲 Random</button></div><div><label class="block text-sm mb-1">Discount Type *</label><select id="discountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed ($)</option><option value="free">Free (100%)</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="discountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Course</label><select id="voucherCourse" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="all">All Courses</option>' + coursesData.map(function(c2) { return '<option value="' + c2.id + '">' + escapeHtml(c2.name) + '</option>'; }).join('') + '</select></div><div><label class="block text-sm mb-1">Max Uses</label><input type="number" id="maxUses" value="100" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createNewVoucher()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">🎟️ Create</button><button onclick="closeModal(\'createVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="createVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">ðŸŽŸï¸ Create Voucher</h2><button onclick="closeModal(\'createVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Code *</label><input type="text" id="voucherCode" placeholder="SUMMER2026" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase focus:border-cyan-400 transition" autocomplete="off"><button id="genRandomCode" class="mt-1 text-xs text-cyan-400 hover:underline">ðŸŽ² Random</button></div><div><label class="block text-sm mb-1">Discount Type *</label><select id="discountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed ($)</option><option value="free">Free (100%)</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="discountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Course</label><select id="voucherCourse" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="all">All Courses</option>' + coursesData.map(function(c2) { return '<option value="' + c2.id + '">' + escapeHtml(c2.name) + '</option>'; }).join('') + '</select></div><div><label class="block text-sm mb-1">Max Uses</label><input type="number" id="maxUses" value="100" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createNewVoucher()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">ðŸŽŸï¸ Create</button><button onclick="closeModal(\'createVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
   document.getElementById('genRandomCode')?.addEventListener('click', function() {
     var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -9653,7 +9653,7 @@ async function createNewVoucher() {
 }
 
 function showBatchVoucherModal() {
-  var m = '<div id="batchVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">📦 Batch Vouchers</h2><button onclick="closeModal(\'batchVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Prefix *</label><input type="text" id="batchPrefix" placeholder="SUMMER" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase"></div><div><label class="block text-sm mb-1">Count *</label><input type="number" id="batchCount" value="10" min="1" max="500" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Discount Type</label><select id="batchDiscountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage</option><option value="fixed">Fixed</option><option value="free">Free</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="batchDiscountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createBatchVouchers()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">📦 Create</button><button onclick="closeModal(\'batchVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
+  var m = '<div id="batchVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-lg"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">¦ Batch Vouchers</h2><button onclick="closeModal(\'batchVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="space-y-4"><div><label class="block text-sm mb-1">Prefix *</label><input type="text" id="batchPrefix" placeholder="SUMMER" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 uppercase"></div><div><label class="block text-sm mb-1">Count *</label><input type="number" id="batchCount" value="10" min="1" max="500" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div><label class="block text-sm mb-1">Discount Type</label><select id="batchDiscountType" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"><option value="percentage">Percentage</option><option value="fixed">Fixed</option><option value="free">Free</option></select></div><div><label class="block text-sm mb-1">Discount Value</label><input type="number" id="batchDiscountValue" placeholder="20" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2"></div><div class="pt-4 flex gap-3"><button onclick="createBatchVouchers()" class="flex-1 bg-purple-600 py-3 rounded-xl font-bold">¦ Create</button><button onclick="closeModal(\'batchVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 }
 
@@ -9674,14 +9674,14 @@ window.approveCertificateItem = async function(id) { try { await approveCertific
 window.rejectCertificateItem = async function(id) { try { await rejectCertificate(id); showToast('Rejected', 'info'); renderAdmin(); } catch(e) { showToast('Failed', 'error'); } };
 
 window.deleteVoucherItem = function(id) {
-  var m = '<div id="deleteVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🗑️ Delete Voucher</h2><button onclick="closeModal(\'deleteVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-ticket text-5xl text-red-400 mb-3"></i><p>Delete this voucher?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="flex gap-3"><button onclick="confirmDeleteVoucher(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="deleteVoucherModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">ðŸ—‘ï¸ Delete Voucher</h2><button onclick="closeModal(\'deleteVoucherModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-ticket text-5xl text-red-400 mb-3"></i><p>Delete this voucher?</p><p class="text-sm text-gray-400 mt-2">This cannot be undone.</p></div><div class="flex gap-3"><button onclick="confirmDeleteVoucher(\'' + id + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Delete</button><button onclick="closeModal(\'deleteVoucherModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
 window.confirmDeleteVoucher = async function(id) { closeModal('deleteVoucherModal'); try { await deleteVoucher(id); showToast('Voucher deleted', 'success'); renderAdmin(); } catch(e) { showToast('Failed: ' + e.message, 'error'); } };
 
 window.showDeleteUserModal = function(userId, userName) {
-  var m = '<div id="deleteUserModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">🗑️ Delete User</h2><button onclick="closeModal(\'deleteUserModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(userName) + '"</strong>?</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteUserConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteUser(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Delete</button><button onclick="closeModal(\'deleteUserModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="deleteUserModal" class="fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">ðŸ—‘ï¸ Delete User</h2><button onclick="closeModal(\'deleteUserModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user text-5xl text-red-400 mb-3"></i><p>Delete <strong class="text-red-400">"' + escapeHtml(userName) + '"</strong>?</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">DELETE</span>:</label><input type="text" id="deleteUserConfirmInput" placeholder="DELETE" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2" autocomplete="off"></div><div class="flex gap-3"><button onclick="confirmDeleteUser(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Delete</button><button onclick="closeModal(\'deleteUserModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9696,7 +9696,7 @@ window.closeModal = closeModal;
 
 // ==================== SYSTEM RESET MODALS ====================
 window.showResetRevenueModal = function() {
-  var m = '<div id="resetRevenueModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Revenue</h2><button onclick="closeModal(\'resetRevenueModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-dollar-sign text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">permanently delete</strong> all payment records and reset revenue to $0.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetRevenueInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetRevenue()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Revenue</button><button onclick="closeModal(\'resetRevenueModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="resetRevenueModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">âš ï¸ Reset Revenue</h2><button onclick="closeModal(\'resetRevenueModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-dollar-sign text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">permanently delete</strong> all payment records and reset revenue to $0.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetRevenueInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetRevenue()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Reset Revenue</button><button onclick="closeModal(\'resetRevenueModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9707,7 +9707,7 @@ window.confirmResetRevenue = async function() {
 };
 
 window.showResetEnrollmentsModal = function() {
-  var m = '<div id="resetEnrollmentsModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Enrollments</h2><button onclick="closeModal(\'resetEnrollmentsModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-users-slash text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all enrollments</strong> and progress for all users.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetEnrollmentsInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetEnrollments()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Enrollments</button><button onclick="closeModal(\'resetEnrollmentsModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="resetEnrollmentsModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">âš ï¸ Reset Enrollments</h2><button onclick="closeModal(\'resetEnrollmentsModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-users-slash text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all enrollments</strong> and progress for all users.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetEnrollmentsInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetEnrollments()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Reset Enrollments</button><button onclick="closeModal(\'resetEnrollmentsModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9718,7 +9718,7 @@ window.confirmResetEnrollments = async function() {
 };
 
 window.showResetCertificatesModal = function() {
-  var m = '<div id="resetCertificatesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Reset Certificates</h2><button onclick="closeModal(\'resetCertificatesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-certificate text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all certificates</strong> issued to students.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetCertificatesInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetCertificates()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Reset Certificates</button><button onclick="closeModal(\'resetCertificatesModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="resetCertificatesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">âš ï¸ Reset Certificates</h2><button onclick="closeModal(\'resetCertificatesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-certificate text-5xl text-red-400 mb-3"></i><p>This will <strong class="text-red-400">delete all certificates</strong> issued to students.</p><p class="text-sm text-gray-400 mt-2">This cannot be undone!</p></div><div class="mb-4"><label class="block text-sm mb-2">Type <span class="text-red-400 font-bold">RESET</span> to confirm:</label><input type="text" id="resetCertificatesInput" placeholder="RESET" class="w-full bg-transparent border border-red-500/50 rounded-xl px-4 py-2 focus:border-red-400 transition" autocomplete="off"></div><div class="flex gap-3"><button onclick="window.confirmResetCertificates()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Reset Certificates</button><button onclick="closeModal(\'resetCertificatesModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9730,7 +9730,7 @@ window.confirmResetCertificates = async function() {
 
 // ==================== EDIT ADMIN PRIVILEGES MODAL ====================
 window.showEditAdminPrivilegesModal = function(userId, userName, userEmail) {
-  var m = '<div id="editPrivilegesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">⚙️ Edit Admin Privileges</h2><button onclick="closeModal(\'editPrivilegesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-2">Admin: <strong>' + escapeHtml(userName) + '</strong> (' + escapeHtml(userEmail) + ')</p><p class="text-xs text-gray-500 mb-4">Select which permissions this admin has.</p><div class="space-y-3">';
+  var m = '<div id="editPrivilegesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">âš™ï¸ Edit Admin Privileges</h2><button onclick="closeModal(\'editPrivilegesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-2">Admin: <strong>' + escapeHtml(userName) + '</strong> (' + escapeHtml(userEmail) + ')</p><p class="text-xs text-gray-500 mb-4">Select which permissions this admin has.</p><div class="space-y-3">';
   
   var privList = [
     { key: 'manageCourses', label: 'Manage Courses', desc: 'Add, edit, delete courses' },
@@ -9748,7 +9748,7 @@ window.showEditAdminPrivilegesModal = function(userId, userName, userEmail) {
     m += '<label class="flex items-center gap-3 glass p-3 rounded-xl cursor-pointer hover:bg-white/5 transition"><input type="checkbox" id="priv_' + p.key + '" checked class="w-4 h-4"><div><p class="text-sm font-medium">' + p.label + '</p><p class="text-xs text-gray-400">' + p.desc + '</p></div></label>';
   }
   
-  m += '</div><div class="pt-4 flex gap-3"><button onclick="window.saveAdminPrivileges(\'' + userId + '\')" class="flex-1 bg-purple-600 hover:bg-purple-500 py-3 rounded-xl font-bold transition">💾 Save Privileges</button><button onclick="closeModal(\'editPrivilegesModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
+  m += '</div><div class="pt-4 flex gap-3"><button onclick="window.saveAdminPrivileges(\'' + userId + '\')" class="flex-1 bg-purple-600 hover:bg-purple-500 py-3 rounded-xl font-bold transition">ðŸ’¾ Save Privileges</button><button onclick="closeModal(\'editPrivilegesModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9774,7 +9774,7 @@ window.saveAdminPrivileges = async function(userId) {
 
 // ==================== REMOVE ADMIN MODAL ====================
 window.showRemoveAdminModal = function(userId, userName) {
-  var m = '<div id="removeAdminModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">⚠️ Remove Admin</h2><button onclick="closeModal(\'removeAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user-slash text-5xl text-red-400 mb-3"></i><p>Remove admin status from <strong class="text-red-400">' + escapeHtml(userName) + '</strong>?</p><p class="text-sm text-gray-400 mt-2">They will become a regular student.</p></div><div class="flex gap-3"><button onclick="window.confirmRemoveAdmin(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">🗑️ Remove Admin</button><button onclick="closeModal(\'removeAdminModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
+  var m = '<div id="removeAdminModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-md"><div class="bg-gradient-to-r from-red-600 to-red-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-white">âš ï¸ Remove Admin</h2><button onclick="closeModal(\'removeAdminModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><div class="text-center mb-4"><i class="fa-solid fa-user-slash text-5xl text-red-400 mb-3"></i><p>Remove admin status from <strong class="text-red-400">' + escapeHtml(userName) + '</strong>?</p><p class="text-sm text-gray-400 mt-2">They will become a regular student.</p></div><div class="flex gap-3"><button onclick="window.confirmRemoveAdmin(\'' + userId + '\')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">ðŸ—‘ï¸ Remove Admin</button><button onclick="closeModal(\'removeAdminModal\')" class="flex-1 glass py-3 rounded-xl">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9789,7 +9789,7 @@ window.confirmRemoveAdmin = async function(userId) {
 
 // ==================== MAKE ADMIN MODAL (WITH PRIVILEGES) ====================
 window.showMakeAdminModal = function(userId, userName) {
-  var m = '<div id="makeAdminPrivModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-gray-900">👑 Make Admin: ' + escapeHtml(userName) + '</h2><button onclick="closeModal(\'makeAdminPrivModal\')" class="text-gray-900/80 hover:text-gray-900 text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Select which privileges this admin should have.</p><div class="space-y-3">';
+  var m = '<div id="makeAdminPrivModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-yellow-600 to-amber-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold text-gray-900">ðŸ‘‘ Make Admin: ' + escapeHtml(userName) + '</h2><button onclick="closeModal(\'makeAdminPrivModal\')" class="text-gray-900/80 hover:text-gray-900 text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-4">Select which privileges this admin should have.</p><div class="space-y-3">';
   
   var privList2 = [
     { key: 'manageCourses', label: 'Manage Courses', desc: 'Add, edit, delete courses' },
@@ -9808,7 +9808,7 @@ window.showMakeAdminModal = function(userId, userName) {
     m += '<label class="flex items-center gap-3 glass p-3 rounded-xl cursor-pointer hover:bg-white/5 transition"><input type="checkbox" id="makePriv_' + p2.key + '"' + defaultChecked + ' class="w-4 h-4"><div><p class="text-sm font-medium">' + p2.label + '</p><p class="text-xs text-gray-400">' + p2.desc + '</p></div></label>';
   }
   
-  m += '</div><div class="pt-4 flex gap-3"><button onclick="window.confirmMakeAdminWithPrivileges(\'' + userId + '\')" class="flex-1 bg-yellow-600 hover:bg-yellow-500 py-3 rounded-xl font-bold text-gray-900 transition">👑 Make Admin</button><button onclick="closeModal(\'makeAdminPrivModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
+  m += '</div><div class="pt-4 flex gap-3"><button onclick="window.confirmMakeAdminWithPrivileges(\'' + userId + '\')" class="flex-1 bg-yellow-600 hover:bg-yellow-500 py-3 rounded-xl font-bold text-gray-900 transition">ðŸ‘‘ Make Admin</button><button onclick="closeModal(\'makeAdminPrivModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
 
@@ -9838,11 +9838,11 @@ var currentTeacherCourseId = null;
 
 function getTeacherConfig(courseId) {
   var t = {
-    ncp: { name: 'Professor Carlos', title: 'Network Certified Instructor • 12 Years', avatar: '📡', theme: 'ncp', greeting: 'Hello! I\'m Professor Carlos. I specialize in networking certifications. How can I help you master NCP today? 📡\n\nFeel free to ask me about:\n• Subnetting and IP addressing\n• Routing protocols\n• Network security\n• Exam preparation tips' },
-    ccp: { name: 'Professor Sarah Chen', title: 'Computer Science Professor • 15 Years', avatar: '📚', theme: 'ccp', greeting: 'Welcome! I\'m Professor Sarah Chen. Ready to dive into computer science fundamentals? Let\'s learn together! 📚\n\nI can help you with:\n• Computer hardware and architecture\n• Operating systems\n• Programming basics\n• Database concepts' },
-    clp: { name: 'Professor Mike Ross', title: 'Cloud Architect • AWS Certified', avatar: '☁️', theme: 'clp', greeting: 'Hey there! I\'m Professor Mike Ross. The cloud is infinite — let me show you how to master it! ☁️' },
-    aip: { name: 'Professor Nova Turing', title: 'AI Research Scientist', avatar: '🧠', theme: 'aip', greeting: 'Greetings! I\'m Professor Nova Turing. Neural networks, deep learning — let\'s explore AI together! 🧠' },
-    default: { name: 'Professor Sarah Chen', title: 'Senior Instructor', avatar: '📚', theme: 'default', greeting: 'Hello! I\'m here to help you learn.' }
+    ncp: { name: 'Professor Carlos', title: 'Network Certified Instructor â€¢ 12 Years', avatar: '¡', theme: 'ncp', greeting: 'Hello! I\'m Professor Carlos. I specialize in networking certifications. How can I help you master NCP today? ¡\n\nFeel free to ask me about:\nâ€¢ Subnetting and IP addressing\nâ€¢ Routing protocols\nâ€¢ Network security\nâ€¢ Exam preparation tips' },
+    ccp: { name: 'Professor Sarah Chen', title: 'Computer Science Professor â€¢ 15 Years', avatar: 'š', theme: 'ccp', greeting: 'Welcome! I\'m Professor Sarah Chen. Ready to dive into computer science fundamentals? Let\'s learn together! š\n\nI can help you with:\nâ€¢ Computer hardware and architecture\nâ€¢ Operating systems\nâ€¢ Programming basics\nâ€¢ Database concepts' },
+    clp: { name: 'Professor Mike Ross', title: 'Cloud Architect â€¢ AWS Certified', avatar: 'â˜ï¸', theme: 'clp', greeting: 'Hey there! I\'m Professor Mike Ross. The cloud is infinite - let me show you how to master it! â˜ï¸' },
+    aip: { name: 'Professor Nova Turing', title: 'AI Research Scientist', avatar: 'ðŸ§ ', theme: 'aip', greeting: 'Greetings! I\'m Professor Nova Turing. Neural networks, deep learning - let\'s explore AI together! ðŸ§ ' },
+    default: { name: 'Professor Sarah Chen', title: 'Senior Instructor', avatar: 'š', theme: 'default', greeting: 'Hello! I\'m here to help you learn.' }
   };
   return t[courseId] || t.default;
 }
@@ -9889,7 +9889,7 @@ function restoreTeacherChatHistory(courseId, teacher) {
       if (cb) cb.addEventListener('click', function() { navigator.clipboard.writeText(msg.content); showToast('Copied!', 'success'); });
       var lb = d2.querySelector('.ai-like-btn');
       var db = d2.querySelector('.ai-dislike-btn');
-      if (lb) lb.addEventListener('click', function() { lb.classList.add('ai-liked'); if (db) db.classList.remove('ai-disliked'); showToast('Thanks for your feedback! 👍', 'success'); });
+      if (lb) lb.addEventListener('click', function() { lb.classList.add('ai-liked'); if (db) db.classList.remove('ai-disliked'); showToast('Thanks for your feedback! ðŸ‘', 'success'); });
       if (db) db.addEventListener('click', function() { db.classList.add('ai-disliked'); if (lb) lb.classList.remove('ai-liked'); showToast('Thanks for your feedback. We\'ll improve.', 'info'); });
       chatDiv.appendChild(d2);
     }
@@ -9930,7 +9930,7 @@ async function sendTeacherChatMessage() {
     if (cb2) cb2.addEventListener('click', function() { navigator.clipboard.writeText(aiResponse); showToast('Copied!', 'success'); });
     var lb2 = rd.querySelector('.ai-like-btn');
     var db2 = rd.querySelector('.ai-dislike-btn');
-    if (lb2) lb2.addEventListener('click', function() { lb2.classList.add('ai-liked'); if (db2) db2.classList.remove('ai-disliked'); showToast('Thanks for your feedback! 👍', 'success'); });
+    if (lb2) lb2.addEventListener('click', function() { lb2.classList.add('ai-liked'); if (db2) db2.classList.remove('ai-disliked'); showToast('Thanks for your feedback! ðŸ‘', 'success'); });
     if (db2) db2.addEventListener('click', function() { db2.classList.add('ai-disliked'); if (lb2) lb2.classList.remove('ai-liked'); showToast('Thanks for your feedback. We\'ll improve.', 'info'); });
     teacherChatHistory[courseId].push({ role: 'assistant', content: aiResponse });
   } catch (e) { if (dots) dots.remove(); rd.innerHTML = '<p class="text-red-400 text-sm">Sorry, I\'m having trouble responding.</p>'; teacherChatHistory[courseId].push({ role: 'assistant', content: 'Sorry.' }); }
@@ -9970,7 +9970,7 @@ function restoreChatHistory() {
       if (cb3) cb3.addEventListener('click', function() { navigator.clipboard.writeText(msg.content); showToast('Copied!', 'success'); });
       var lb3 = d2.querySelector('.ai-like-btn');
       var db3 = d2.querySelector('.ai-dislike-btn');
-      if (lb3) lb3.addEventListener('click', function() { lb3.classList.add('ai-liked'); if (db3) db3.classList.remove('ai-disliked'); showToast('Thanks for your feedback! 👍', 'success'); });
+      if (lb3) lb3.addEventListener('click', function() { lb3.classList.add('ai-liked'); if (db3) db3.classList.remove('ai-disliked'); showToast('Thanks for your feedback! ðŸ‘', 'success'); });
       if (db3) db3.addEventListener('click', function() { db3.classList.add('ai-disliked'); if (lb3) lb3.classList.remove('ai-liked'); showToast('Thanks for your feedback. We\'ll improve.', 'info'); });
       chatDiv.appendChild(d2);
     }
@@ -10019,7 +10019,7 @@ async function sendAIChatMessage() {
     if (cb4) cb4.addEventListener('click', function() { navigator.clipboard.writeText(result.response); showToast('Copied!', 'success'); });
     var lb4 = rd.querySelector('.ai-like-btn');
     var db4 = rd.querySelector('.ai-dislike-btn');
-    if (lb4) lb4.addEventListener('click', function() { lb4.classList.add('ai-liked'); if (db4) db4.classList.remove('ai-disliked'); showToast('Thanks for your feedback! 👍', 'success'); });
+    if (lb4) lb4.addEventListener('click', function() { lb4.classList.add('ai-liked'); if (db4) db4.classList.remove('ai-disliked'); showToast('Thanks for your feedback! ðŸ‘', 'success'); });
     if (db4) db4.addEventListener('click', function() { db4.classList.add('ai-disliked'); if (lb4) lb4.classList.remove('ai-liked'); showToast('Thanks for your feedback. We\'ll improve.', 'info'); });
   } catch (e) { if (dots) dots.remove(); rd.innerHTML = '<p class="text-red-400 text-sm">AI unavailable.</p>'; }
   chatDiv.scrollTop = chatDiv.scrollHeight;
@@ -10090,7 +10090,7 @@ window.verifyCertificate = function(id) { window.open('/verify/' + id, '_blank')
 
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', async function() {
-  console.log('🚀 obliXel Academy v13.0 - DOM loaded');
+  console.log('ðŸš€ obliXel Academy v13.0 - DOM loaded');
   
   initNavbarAutoHide();
   
@@ -10178,32 +10178,32 @@ document.addEventListener('DOMContentLoaded', async function() {
       // Do NOT re-render to dashboard here - that causes 3rd flash.
       // User stays on landing they already see. Dashboard only when they click Dashboard / Login.
     }).catch(function(e){ console.warn('bg checkAuth failed', e); });
-    console.log('✅ obliXel Academy v13.0 fully initialized - INSTANT');
-    console.log('🎉 ALL FEATURES READY');
+    console.log('âœ… obliXel Academy v13.0 fully initialized - INSTANT');
+    console.log('ðŸŽ‰ ALL FEATURES READY');
   }, 0);
 });
 
-console.log('🎉 obliXel Academy v13.0 - COMPLETE - All 3 Parts Loaded');
-console.log('✅ Main Admin: mutaurijoe@gmail.com');
-console.log('✅ Two-Column Certificate Settings with Sliders');
-console.log('✅ FULL Font Controls for ALL Elements (Name, Course, Date, Cert ID, Expiry, Verify)');
-console.log('✅ Expiry Date with text + period dropdown');
-console.log('✅ Verify URL with auto-appended cert ID');
-console.log('✅ Unlimited Custom Text Fields - add/remove/edit');
-console.log('✅ Position Sliders for ALL elements (X and Y)');
-console.log('✅ Drag-to-Position on Live Canvas');
-console.log('✅ Signature Pad with color/width controls');
-console.log('✅ Gold/Silver/Navy/Black Color Presets');
-console.log('✅ Color presets apply to ALL font color fields');
-console.log('✅ Privilege-based UI rendering');
-console.log('✅ Sub-admin restricted access');
-console.log('✅ System reset controls (Revenue, Enrollments, Certificates)');
-console.log('✅ Edit Admin Privileges');
-console.log('✅ Remove Admin (demote to student)');
-console.log('✅ Make Admin with privilege selection');
-console.log('✅ Legal name banner auto-hide');
-console.log('✅ Blurred professor when certified');
-console.log('✅ Quick action panels with dropdown info');
+console.log('ðŸŽ‰ obliXel Academy v13.0 - COMPLETE - All 3 Parts Loaded');
+console.log('âœ… Main Admin: mutaurijoe@gmail.com');
+console.log('âœ… Two-Column Certificate Settings with Sliders');
+console.log('âœ… FULL Font Controls for ALL Elements (Name, Course, Date, Cert ID, Expiry, Verify)');
+console.log('âœ… Expiry Date with text + period dropdown');
+console.log('âœ… Verify URL with auto-appended cert ID');
+console.log('âœ… Unlimited Custom Text Fields - add/remove/edit');
+console.log('âœ… Position Sliders for ALL elements (X and Y)');
+console.log('âœ… Drag-to-Position on Live Canvas');
+console.log('âœ… Signature Pad with color/width controls');
+console.log('âœ… Gold/Silver/Navy/Black Color Presets');
+console.log('âœ… Color presets apply to ALL font color fields');
+console.log('âœ… Privilege-based UI rendering');
+console.log('âœ… Sub-admin restricted access');
+console.log('âœ… System reset controls (Revenue, Enrollments, Certificates)');
+console.log('âœ… Edit Admin Privileges');
+console.log('âœ… Remove Admin (demote to student)');
+console.log('âœ… Make Admin with privilege selection');
+console.log('âœ… Legal name banner auto-hide');
+console.log('âœ… Blurred professor when certified');
+console.log('âœ… Quick action panels with dropdown info');
 
 // ESC closes quiz
 document.addEventListener('keydown', (e) => {
@@ -10318,7 +10318,7 @@ async function renderCommunity() {
   h += '<div style="width:48px;height:48px;border-radius:12px;background:rgba(37,211,102,0.15);color:#25D366;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;"><i class="fa-brands fa-whatsapp"></i></div>';
   h += '<div style="flex:1;min-width:180px;">';
   h += '<div style="font-size:15px;font-weight:700;color:var(--u-text);">WhatsApp Community</div>';
-  h += '<div style="font-size:13px;color:var(--u-meta);margin-top:2px;">Join 3,000+ students · exam tips, study groups, updates</div>';
+  h += '<div style="font-size:13px;color:var(--u-meta);margin-top:2px;">Join 3,000+ students . exam tips, study groups, updates</div>';
   h += '</div>';
   h += '<a href="https://whatsapp.com/channel/0029Vb8ApfmC6Zvo5QJ5LO3R" target="_blank" class="u-btn"><i class="fa-solid fa-arrow-right"></i> Join</a>';
   h += '</div>';
@@ -10470,10 +10470,10 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
       <div style="flex:1;min-width:0;">
         <div style="opacity:.8;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px;font-weight:700;">Someone shared this with you</div>
         <div style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${course.name}</div>
-        <div style="font-size:11.5px;opacity:.85;margin-top:1px;">From $${price} · Tap to jump</div>
+        <div style="font-size:11.5px;opacity:.85;margin-top:1px;">From $${price} . Tap to jump</div>
       </div>
       <button id="deeplinkJump" style="background:rgba(255,255,255,0.22);border:none;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;font-family:inherit;"><i class="fa-solid fa-arrow-down"></i>Jump</button>
-      <button id="deeplinkClose" style="background:transparent;border:none;color:#fff;width:26px;height:26px;cursor:pointer;font-size:16px;opacity:.7;">✕</button>
+      <button id="deeplinkClose" style="background:transparent;border:none;color:#fff;width:26px;height:26px;cursor:pointer;font-size:16px;opacity:.7;">âœ•</button>
     `;
     document.body.appendChild(banner);
 
@@ -10627,7 +10627,7 @@ function showShareModal(course, url) {
   modal.className = 'fixed inset-0 bg-black/85 z-[1400] flex items-center justify-center p-4';
   modal.style.backdropFilter = 'blur(6px)';
 
-  const shareText = encodeURIComponent(`Check out "${course.name}" on obliXel Academy 🎓`);
+  const shareText = encodeURIComponent(`Check out "${course.name}" on obliXel Academy ðŸŽ“`);
   const urlEnc = encodeURIComponent(url);
 
   modal.innerHTML = `
@@ -10637,7 +10637,7 @@ function showShareModal(course, url) {
           <div style="font-size:11px;color:#71717a;text-transform:uppercase;letter-spacing:.6px;font-weight:700;">Share this course</div>
           <div style="font-size:15px;font-weight:600;margin-top:2px;">${escapeHtml(course.name)}</div>
         </div>
-        <button onclick="document.getElementById('shareModal').remove()" class="text-gray-400 hover:text-white text-2xl" style="line-height:1;">×</button>
+        <button onclick="document.getElementById('shareModal').remove()" class="text-gray-400 hover:text-white text-2xl" style="line-height:1;">Ã—</button>
       </div>
 
       <div class="p-6">
@@ -10766,14 +10766,14 @@ window.showGrantExamAccessModal = async function(user) {
 
     var inner = '<div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--a-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.5px;">Select course</label><select id="grantExamCourse" class="admin-search" style="padding-left:12px;width:100%;margin-top:6px;height:40px;">';
     enrollments.forEach(function(e, idx) {
-      var status = e.examFeePaid ? '✅ Exam Paid' : '❌ Exam Locked';
-      inner += '<option value="' + e.courseId + '" data-paid="' + (e.examFeePaid ? 'true' : 'false') + '">' + escapeHtml(e.courseName || e.courseId) + ' — ' + status + '</option>';
+      var status = e.examFeePaid ? 'âœ… Exam Paid' : 'âŒ Exam Locked';
+      inner += '<option value="' + e.courseId + '" data-paid="' + (e.examFeePaid ? 'true' : 'false') + '">' + escapeHtml(e.courseName || e.courseId) + ' - ' + status + '</option>';
     });
     inner += '</select></div>';
 
     inner += '<div style="padding:12px;background:var(--a-elevated);border-radius:10px;margin-bottom:14px;">';
     inner += '<div style="font-size:12px;color:var(--a-muted);margin-bottom:4px;">Current status</div>';
-    inner += '<div id="grantExamStatus" style="font-size:16px;font-weight:700;">—</div>';
+    inner += '<div id="grantExamStatus" style="font-size:16px;font-weight:700;">-</div>';
     inner += '</div>';
 
     inner += '<div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--a-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.5px;">Reason (audit log)</label><input id="grantExamReason" class="admin-search" style="padding-left:12px;width:100%;margin-top:6px;height:40px;" placeholder="e.g., Cash payment received" autocomplete="off"></div>';
@@ -10791,7 +10791,7 @@ window.showGrantExamAccessModal = async function(user) {
       var opt = sel.options[sel.selectedIndex];
       var paid = opt.getAttribute('data-paid') === 'true';
       var statusEl = document.getElementById('grantExamStatus');
-      statusEl.textContent = paid ? '✅ Exam access UNLOCKED' : '❌ Exam access LOCKED';
+      statusEl.textContent = paid ? 'âœ… Exam access UNLOCKED' : 'âŒ Exam access LOCKED';
       statusEl.style.color = paid ? 'var(--a-success)' : 'var(--a-danger)';
     }
     refreshStatus();
@@ -10841,7 +10841,7 @@ async function showClearRetakeModal(user) {
       h += '<div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--a-muted);text-transform:uppercase;font-weight:700;letter-spacing:.5px;">Course</label>';
       h += '<select id="clearRetakeCourse" class="admin-search" style="width:100%;margin-top:6px;height:40px;">';
       eligible.forEach(function(e) {
-        h += '<option value="' + e.courseId + '">' + escapeHtml(e.courseName || e.courseId) + ' — status: ' + e.status + '</option>';
+        h += '<option value="' + e.courseId + '">' + escapeHtml(e.courseName || e.courseId) + ' - status: ' + e.status + '</option>';
       });
       h += '</select></div>';
 
@@ -10934,7 +10934,7 @@ window.showExamHistoryModal = async function(user) {
   var h = '<div id="examHistoryModal" class="fixed inset-0 bg-black/85 z-[1400] flex items-center justify-center p-4" style="backdrop-filter:blur(6px);">';
   h += '<div class="admin-panel" style="max-width:780px;width:100%;margin:0;max-height:90vh;overflow-y:auto;">';
   h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:sticky;top:0;background:var(--a-panel);padding-bottom:12px;border-bottom:1px solid var(--a-border);z-index:2;">';
-  h += '<div class="admin-panel-title" style="margin:0;"><i class="fa-solid fa-list-check"></i> Exam History — ' + escapeHtml(user.name || user.email) + '</div>';
+  h += '<div class="admin-panel-title" style="margin:0;"><i class="fa-solid fa-list-check"></i> Exam History - ' + escapeHtml(user.name || user.email) + '</div>';
   h += '<button class="admin-icon-btn" onclick="document.getElementById(\'examHistoryModal\').remove()"><i class="fa-solid fa-xmark"></i></button>';
   h += '</div>';
   h += '<div id="examHistoryContent" style="font-size:13px;color:var(--a-meta);">Loading exam history...</div>';
@@ -10965,7 +10965,7 @@ window.showExamHistoryModal = async function(user) {
     inner += '</div>';
 
     attempts.forEach(function(a, i) {
-      var dateStr = a.completedAt ? new Date(a.completedAt).toLocaleString() : '—';
+      var dateStr = a.completedAt ? new Date(a.completedAt).toLocaleString() : '-';
       var statusColor = a.passed ? 'var(--a-success)' : 'var(--a-danger)';
       var statusText = a.passed ? 'PASSED' : 'FAILED';
 
@@ -10974,7 +10974,7 @@ window.showExamHistoryModal = async function(user) {
       // Header
       inner += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">';
       inner += '<div><strong style="color:var(--a-text);font-size:14px;">' + escapeHtml(a.courseName) + '</strong>';
-      inner += '<div style="font-size:11px;color:var(--a-muted);margin-top:2px;">Attempt #' + (attempts.length - i) + ' · ' + dateStr + '</div></div>';
+      inner += '<div style="font-size:11px;color:var(--a-muted);margin-top:2px;">Attempt #' + (attempts.length - i) + ' . ' + dateStr + '</div></div>';
       inner += '<span style="padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:' + (a.passed ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)') + ';color:' + statusColor + ';">' + statusText + '</span>';
       inner += '</div>';
 
@@ -10996,15 +10996,15 @@ window.showExamHistoryModal = async function(user) {
 
         a.questions.forEach(function(q, qIdx) {
           var qcolor = q.isCorrect ? 'var(--a-success)' : 'var(--a-danger)';
-          var qicon = q.isCorrect ? '✅' : '❌';
+          var qicon = q.isCorrect ? 'âœ…' : 'âŒ';
           inner += '<div style="padding:10px 0;border-bottom:1px solid var(--a-border);">';
           inner += '<div style="font-size:12.5px;font-weight:600;color:var(--a-text);margin-bottom:6px;">' + qicon + ' Q' + (qIdx + 1) + '. ' + escapeHtml(q.text || 'Question') + '</div>';
           if (q.options && q.options.length > 0) {
             inner += '<div style="font-size:11px;color:var(--a-muted);margin-left:20px;">';
-            var correctOpt = q.options[q.correct] || '—';
+            var correctOpt = q.options[q.correct] || '-';
             var userOpt = (q.userAnswer >= 0 && q.userAnswer < q.options.length) ? q.options[q.userAnswer] : '(not answered)';
-            inner += '<div style="color:var(--a-success);margin-bottom:2px;">✓ Correct: ' + escapeHtml(correctOpt) + '</div>';
-            inner += '<div style="color:' + qcolor + ';">✗ Chose: ' + escapeHtml(userOpt) + '</div>';
+            inner += '<div style="color:var(--a-success);margin-bottom:2px;">âœ“ Correct: ' + escapeHtml(correctOpt) + '</div>';
+            inner += '<div style="color:' + qcolor + ';">âœ— Chose: ' + escapeHtml(userOpt) + '</div>';
             inner += '</div>';
           }
           inner += '</div>';
@@ -11025,7 +11025,7 @@ window.showExamHistoryModal = async function(user) {
 // ==================== BOOT / INIT (restored) ====================
 async function __obliXelBoot__() {
   try {
-    console.log('🚀 obliXel Academy v13.0 - Booting...');
+    console.log('ðŸš€ obliXel Academy v13.0 - Booting...');
     
     // 0. Check Auth Session
     try {
@@ -11033,10 +11033,10 @@ async function __obliXelBoot__() {
       if (token) {
         const me = await apiRequest('/auth/me');
         currentUser = me.user;
-        console.log('✅ User session restored:', currentUser.email);
+        console.log('âœ… User session restored:', currentUser.email);
       }
     } catch (e) {
-      console.log('ℹ️ No active session or token expired');
+      console.log('â„¹ï¸ No active session or token expired');
       currentUser = null;
       localStorage.removeItem('auth_token');
     }
@@ -11050,16 +11050,16 @@ async function __obliXelBoot__() {
         var alm = document.getElementById('admin-nav-link-mobile');
         if (al) { al.classList.remove('hidden'); al.style.setProperty('display', 'flex', 'important'); }
         if (alm) { alm.classList.remove('hidden'); alm.style.setProperty('display', 'block', 'important'); }
-        console.log('✅ Admin links forcibly shown');
+        console.log('âœ… Admin links forcibly shown');
       }, 100);
     }
 
     // 1. Load courses from API
     try {
       await loadCourses();
-      console.log('✅ Loaded ' + coursesData.length + ' courses');
+      console.log('âœ… Loaded ' + coursesData.length + ' courses');
     } catch (e) {
-      console.warn('⚠️  Course load failed:', e.message);
+      console.warn('âš ï¸  Course load failed:', e.message);
     }
     
     // Load library books
@@ -11067,16 +11067,16 @@ async function __obliXelBoot__() {
       const libRes = await fetch('/api/library');
       const libData = await libRes.json();
       libraryBooksData = libData.books || [];
-      console.log('✅ Loaded ' + libraryBooksData.length + ' library books');
+      console.log('âœ… Loaded ' + libraryBooksData.length + ' library books');
     } catch (e) {
-      console.warn('⚠️  Library load failed:', e.message);
+      console.warn('âš ï¸  Library load failed:', e.message);
       libraryBooksData = [];
     }
     
     // 2. Render landing page
     if (typeof renderLandingPage === 'function') {
       renderLandingPage();
-      console.log('✅ Landing page rendered');
+      console.log('âœ… Landing page rendered');
       
       // Attach library CTA listener
       setTimeout(function() {
@@ -11087,7 +11087,7 @@ async function __obliXelBoot__() {
         }
       }, 100);
     } else {
-      console.error('❌ renderLandingPage not defined');
+      console.error('âŒ renderLandingPage not defined');
     }
     
     // 3. Init AOS animations if available
@@ -11097,9 +11097,9 @@ async function __obliXelBoot__() {
       }
     } catch (e) {}
     
-    console.log('🎉 ALL FEATURES READY');
+    console.log('ðŸŽ‰ ALL FEATURES READY');
   } catch (e) {
-    console.error('❌ Boot failed:', e.message);
+    console.error('âŒ Boot failed:', e.message);
     console.error('Stack:', e.stack);
   }
 }
@@ -11126,14 +11126,14 @@ document.addEventListener('DOMContentLoaded', function() {
       document.documentElement.style.setProperty('background', '#0f172a', 'important');
       return;
     }
-    if(false) root.innerHTML = "\n<div id=\"initialWhiteSkeleton\" style=\"background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0; overflow-x:hidden;\">\n  <style>\n    #mainNavbar { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; }\n    #mainNavbar *, #mainNavbar a, #mainNavbar span, #mainNavbar button { color: #1C1D1F !important; }\n    #navbarLogo { display: flex !important; }\n  </style>\n\n  <!-- REAL HERO SECTION -->\n  <div style=\"width:100vw; min-height:80vh; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display:flex; align-items:center; padding-top: 80px;\">\n    <div style=\"max-width:1280px; margin:0 auto; width:100%; padding:0 24px;\">\n      <p style=\"color:#22d3ee; text-transform:uppercase; letter-spacing:6px; font-size:14px; margin-bottom:24px;\">Future Of Professional Certification</p>\n      <h1 style=\"color:#FFFFFF; font-size:64px; font-weight:900; line-height:1.1; margin-bottom:24px;\">Build Your <span style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent;\">Global Skills</span></h1>\n      <p style=\"color:#e2e8f0; font-size:18px; margin-bottom:40px; max-width:600px;\">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>\n      <div style=\"display:flex; gap:16px; margin-bottom:48px;\">\n        <button style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); color:#FFFFFF; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Start Learning</button>\n        <button style=\"background:#FFFFFF; color:#1C1D1F; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Explore</button>\n      </div>\n      <div style=\"display:grid; grid-template-columns: repeat(4, 1fr); gap:32px; max-width:600px;\">\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">42,000+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Students</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">200+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Certifications</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">98%</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Success</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">40+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Countries</p></div>\n      </div>\n    </div>\n  </div>\n\n  <!-- REAL AI SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding:64px 24px;\">\n    <div style=\"background:#F7F9FA; border:1px solid #E5E7EB; border-radius:24px; padding:40px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin-top:0;\">Reimagine your career<br>in the AI era</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-bottom:24px;\">Future-proof your skills with obliXel Academy. Get certified in weeks, not months. Learn from industry experts and practice with real-world labs.</p>\n      <div style=\"display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px;\">\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Learn AI and emerging tech</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Prep for industry certifications</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Practice with hands-on labs</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Advance your career</div>\n      </div>\n      <a href=\"#certifications\" style=\"color:#7c3aed; font-weight:700; text-decoration:none; font-size:18px;\">Explore Certifications →</a>\n      <p style=\"color:#6A6F73; font-size:14px; margin-top:12px;\">Starting at $15 per certification</p>\n    </div>\n  </div>\n\n  <!-- SKELETON COURSES SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Featured <span style=\"color:#7c3aed;\">Certifications</span></h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Industry-recognized credentials</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n\n  <!-- SKELETON LIBRARY SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">📚 The obliXel Library</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Read exclusive guides, books, and resources.</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n</div>\n";
+    if(false) root.innerHTML = "\n<div id=\"initialWhiteSkeleton\" style=\"background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0; overflow-x:hidden;\">\n  <style>\n    #mainNavbar { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; }\n    #mainNavbar *, #mainNavbar a, #mainNavbar span, #mainNavbar button { color: #1C1D1F !important; }\n    #navbarLogo { display: flex !important; }\n  </style>\n\n  <!-- REAL HERO SECTION -->\n  <div style=\"width:100vw; min-height:80vh; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display:flex; align-items:center; padding-top: 80px;\">\n    <div style=\"max-width:1280px; margin:0 auto; width:100%; padding:0 24px;\">\n      <p style=\"color:#22d3ee; text-transform:uppercase; letter-spacing:6px; font-size:14px; margin-bottom:24px;\">Future Of Professional Certification</p>\n      <h1 style=\"color:#FFFFFF; font-size:64px; font-weight:900; line-height:1.1; margin-bottom:24px;\">Build Your <span style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent;\">Global Skills</span></h1>\n      <p style=\"color:#e2e8f0; font-size:18px; margin-bottom:40px; max-width:600px;\">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>\n      <div style=\"display:flex; gap:16px; margin-bottom:48px;\">\n        <button style=\"background:linear-gradient(90deg, #7c3aed, #06b6d4); color:#FFFFFF; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Start Learning</button>\n        <button style=\"background:#FFFFFF; color:#1C1D1F; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Explore</button>\n      </div>\n      <div style=\"display:grid; grid-template-columns: repeat(4, 1fr); gap:32px; max-width:600px;\">\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">42,000+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Students</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">200+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Certifications</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">98%</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Success</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">40+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Countries</p></div>\n      </div>\n    </div>\n  </div>\n\n  <!-- REAL AI SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding:64px 24px;\">\n    <div style=\"background:#F7F9FA; border:1px solid #E5E7EB; border-radius:24px; padding:40px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin-top:0;\">Reimagine your career<br>in the AI era</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-bottom:24px;\">Future-proof your skills with obliXel Academy. Get certified in weeks, not months. Learn from industry experts and practice with real-world labs.</p>\n      <div style=\"display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px;\">\n        <div style=\"color:#1C1D1F; font-size:16px;\">âœ… Learn AI and emerging tech</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">âœ… Prep for industry certifications</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">âœ… Practice with hands-on labs</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">âœ… Advance your career</div>\n      </div>\n      <a href=\"#certifications\" style=\"color:#7c3aed; font-weight:700; text-decoration:none; font-size:18px;\">Explore Certifications â†’</a>\n      <p style=\"color:#6A6F73; font-size:14px; margin-top:12px;\">Starting at $15 per certification</p>\n    </div>\n  </div>\n\n  <!-- SKELETON COURSES SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Featured <span style=\"color:#7c3aed;\">Certifications</span></h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Industry-recognized credentials</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n\n  <!-- SKELETON LIBRARY SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">š The obliXel Library</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Read exclusive guides, books, and resources.</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n</div>\n";
   }
 });
 // ==============================================================
 
 document.addEventListener('DOMContentLoaded', __obliXelBoot__);
 } else {
-  // DOM already ready — run immediately
+  // DOM already ready - run immediately
   __obliXelBoot__();
 }
 // ==================== BULLETPROOF ADMIN USER.ID PATCH ====================
@@ -11155,15 +11155,15 @@ document.addEventListener('DOMContentLoaded', __obliXelBoot__);
         return origGrant.call(this, user);
       };
     }
-    console.log('✅ [PATCH] Admin modals patched with _id fallback');
+    console.log('âœ… [PATCH] Admin modals patched with _id fallback');
   }, 100);
 })();// ==================== OBLIXEL LIBRARY PAGE ====================
 async function showLibrarySuccessScreen(purchaseId) {
-  // Legacy — redirects to new static page
+  // Legacy - redirects to new static page
   window.location.href = '/library-complete?purchase=' + purchaseId;
 }
 async function renderLibraryPage() {
-  // FORCE dark theme — remove landing-mode and force dark colors
+  // FORCE dark theme - remove landing-mode and force dark colors
   document.body.classList.remove('landing-mode');
   
   
@@ -11225,7 +11225,7 @@ if (currentUser && !window._userLibraryPurchases) {
     }
   } catch (e) {
     console.error('[Library] FETCH FAILED:', e);
-    if (rootEl) rootEl.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Failed to Load Library</h2><p style="color:#6B7280;font-size:14px;">' + e.message + '</p><button onclick="location.reload() " style="margin-top:20px;padding:12px 24px;background:#007AFF;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">🔄 Retry</button></div>';
+    if (rootEl) rootEl.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;"><div style="font-size:48px;margin-bottom:16px;">âš ï¸</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Failed to Load Library</h2><p style="color:#6B7280;font-size:14px;">' + e.message + '</p><button onclick="location.reload() " style="margin-top:20px;padding:12px 24px;background:#007AFF;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">ðŸ”„ Retry</button></div>';
     return;
   }
 
@@ -11240,15 +11240,15 @@ if (currentUser && !window._userLibraryPurchases) {
   h += '</div>';
 
   // HEADER
-  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">📚 The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, business templates, and legal forms. Built for professionals.</p></div>';
+  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#fff;margin-bottom:12px;">š The obliXel Library</h1><p style="font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto;">Exclusive guides, business templates, and legal forms. Built for professionals.</p></div>';
   
   // TABS
   h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
   const tabs = [
-    { id: 'all', label: '📖 All Resources' },
-    { id: 'book', label: '📚 Books & Guides' },
-    { id: 'template', label: '📁 Business Templates' },
-    { id: 'legal', label: '⚖️ Legal Forms' }
+    { id: 'all', label: '– All Resources' },
+    { id: 'book', label: 'š Books & Guides' },
+    { id: 'template', label: ' Business Templates' },
+    { id: 'legal', label: 'âš–ï¸ Legal Forms' }
   ];
   tabs.forEach(t => {
     var isActive = window._activeLibraryTab === t.id;
@@ -11258,7 +11258,7 @@ if (currentUser && !window._userLibraryPurchases) {
   
   // SEARCH
   h += '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px;justify-content:center;">';
-  h += '<input id="librarySearch" type="text" placeholder="🔍 Search resources..." style="width:100%;max-width:600px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:15px;outline:none;" oninput="window.filterLibraryBooks()">';
+  h += '<input id="librarySearch" type="text" placeholder="ðŸ” Search resources..." style="width:100%;max-width:600px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;font-size:15px;outline:none;" oninput="window.filterLibraryBooks()">';
   h += '</div>';
   
   // GRID
@@ -11299,12 +11299,12 @@ function renderLibraryBooks(books) {
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div></div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '📁' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '📄' : '📚') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' · ' + (book.category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? 'âš–ï¸' : book.fileType === 'pdf' ? '„' : 'š') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
-    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' · ' + book.fileSize : '') + '</div>';
+    h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + (book.author || 'obliXel') + (book.fileSize ? ' . ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
-    if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += '📖 Read Free'; } else { h += '🛒 Buy ' + priceTag; }
+    if (isPurchased) { h += 'â¬‡ï¸ Download'; } else if (isFree) { h += '– Read Free'; } else { h += 'ðŸ›’ Buy ' + priceTag; }
     h += '</button></div></div>';
   });
   return h;
@@ -11339,7 +11339,7 @@ window.renderLibraryBooks = renderLibraryBooks;
 
 // GUEST CHECKOUT MODAL
 window.openGuestCheckout = async function(fileId) {
-  console.log('🎯 openGuestCheckout called:', fileId);
+  console.log('ðŸŽ¯ openGuestCheckout called:', fileId);
   var book = (window.libraryBooksData || []).find(function(b) { return b._id === fileId; });
   
   // If not in cache, fetch from backend
@@ -11350,12 +11350,12 @@ window.openGuestCheckout = async function(fileId) {
       var data = await res.json();
       if (data.book) {
         book = data.book;
-        console.log('✅ Fetched book:', book.title);
+        console.log('âœ… Fetched book:', book.title);
       } else {
         throw new Error('Book not found');
       }
     } catch (err) {
-      console.error('❌ Fetch failed:', err.message);
+      console.error('âŒ Fetch failed:', err.message);
       if (typeof showToast === 'function') showToast('Could not load book. Try again.', 'error');
       return;
     }
@@ -11371,7 +11371,7 @@ window.openGuestCheckout = async function(fileId) {
   m += '</div>';
   m += '<div style="padding:0 24px 20px 24px;">';
   m += '<div style="font-size:20px;font-weight:700;color:#111827;margin-bottom:4px;">' + (book.title || 'Resource') + '</div>';
-  m += '<div style="font-size:14px;color:#6B7280;">' + (book.fileType || 'Template') + ' • Secure Download</div>';
+  m += '<div style="font-size:14px;color:#6B7280;">' + (book.fileType || 'Template') + ' â€¢ Secure Download</div>';
   m += '<div style="height:1px;background:#E5E7EB;margin:20px 0;"></div>';
   m += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">';
   m += '<span style="font-size:15px;color:#374151;">Total</span>';
@@ -11388,10 +11388,10 @@ window.openGuestCheckout = async function(fileId) {
     m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Pay With</label>';
     m += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
     var methods = [
-      { id: 'ecocash', label: 'EcoCash', icon: '📱' },
-      { id: 'innbucks', label: 'InnBucks', icon: '🏦' },
-      { id: 'visa', label: 'Visa/MC', icon: '💳' },
-      { id: 'onemoney', label: 'OneMoney', icon: '📱' }
+      { id: 'ecocash', label: 'EcoCash', icon: '±' },
+      { id: 'innbucks', label: 'InnBucks', icon: 'ðŸ¦' },
+      { id: 'visa', label: 'Visa/MC', icon: 'ðŸ’³' },
+      { id: 'onemoney', label: 'OneMoney', icon: '±' }
     ];
     methods.forEach(function(method, i) {
       var isActive = i === 0;
@@ -11402,9 +11402,9 @@ window.openGuestCheckout = async function(fileId) {
     });
     m += '</div></div>';
   }
-  var btnText = isFree ? '📥 Get Free Download' : '🔒 PAY $' + price.toFixed(2);
+  var btnText = isFree ? '¥ Get Free Download' : 'ðŸ”’ PAY $' + price.toFixed(2);
   m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">' + btnText + '</button>';
-  m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">🛡️ 256-bit SSL Encryption • Powered by Linkwa</div>';
+  m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">ðŸ›¡ï¸ 256-bit SSL Encryption â€¢ Powered by Linkwa</div>';
   m += '</div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
 };
@@ -11449,7 +11449,7 @@ window.processGuestCheckout = async function(fileId, isFree) {
   } catch (e) {
     showToast(e.message, 'error');
     btn.disabled = false;
-    btn.innerHTML = isFree ? '📥 Get Free Download' : '🔒 Pay via Linkwa';
+    btn.innerHTML = isFree ? '¥ Get Free Download' : 'ðŸ”’ Pay via Linkwa';
   }
 };
 // ==================== GLOBAL LIBRARY BUY BUTTON LISTENER ====================
@@ -11458,13 +11458,13 @@ document.addEventListener('click', function(e) {
   if (target) {
     e.preventDefault();
     var fileId = target.getAttribute('data-lib-id') || target.getAttribute('data-bookid');
-    console.log('🔥 BUY CLICKED. File ID:', fileId);
+    console.log('ðŸ”¥ BUY CLICKED. File ID:', fileId);
     
     if (typeof window.openGuestCheckout === 'function') {
-      console.log('✅ openGuestCheckout exists. Triggering...');
+      console.log('âœ… openGuestCheckout exists. Triggering...');
       window.openGuestCheckout(fileId);
     } else {
-      console.error('❌ openGuestCheckout is NOT a function!');
+      console.error('âŒ openGuestCheckout is NOT a function!');
       alert('Checkout system is still loading. Please wait a moment and try again.');
     }
   }
@@ -11478,7 +11478,7 @@ document.addEventListener('click', function(e) {
   
   var navTarget = target.getAttribute('data-nav');
   if (navTarget) {
-    console.log('🔀 Nav clicked:', navTarget);
+    console.log('ðŸ”€ Nav clicked:', navTarget);
     if (typeof window.renderPage === 'function') {
       window.renderPage(navTarget);
     }
@@ -11499,7 +11499,7 @@ document.addEventListener('click', function(e) {
         e.preventDefault();
         var target = this.getAttribute('data-nav');
         if (target) {
-          console.log('🔀 Nav clicked:', target);
+          console.log('ðŸ”€ Nav clicked:', target);
           if (typeof window.renderPage === 'function') {
             window.renderPage(target);
           }
@@ -11507,7 +11507,7 @@ document.addEventListener('click', function(e) {
       });
     });
     
-    console.log('✅ Nav handlers attached to', document.querySelectorAll('[data-nav]').length, 'elements');
+    console.log('âœ… Nav handlers attached to', document.querySelectorAll('[data-nav]').length, 'elements');
   }
   
   // Attach immediately if DOM is ready
@@ -11541,7 +11541,7 @@ document.addEventListener('click', function(e) {
   e.stopPropagation();
   
   var target = link.getAttribute('data-nav');
-  console.log('🔀 Nav clicked:', target);
+  console.log('ðŸ”€ Nav clicked:', target);
   
   if (target && typeof window.renderPage === 'function') {
     // Close mobile menu if open
@@ -11551,7 +11551,7 @@ document.addEventListener('click', function(e) {
     window.renderPage(target);
   }
 });
-console.log('✅ Bulletproof nav delegation attached to document.body');
+console.log('âœ… Bulletproof nav delegation attached to document.body');
 
 
 // ==================== GLOBAL NAV CLICK HANDLER (DELEGATION) ====================
@@ -11605,7 +11605,7 @@ document.addEventListener('click', function(e) {
   
 }, false);
 
-console.log('%c✅ Global Nav Click Handler Attached', 'color: lime; font-weight: bold;');
+console.log('%câœ… Global Nav Click Handler Attached', 'color: lime; font-weight: bold;');
 
 window.switchAdminTab = function(tabId) {
   if (typeof _adminState === 'undefined' || !_adminState) {
@@ -11613,7 +11613,7 @@ window.switchAdminTab = function(tabId) {
     return;
   }
   
-  console.log('🔄 Switching admin tab to:', tabId);
+  console.log('ðŸ”„ Switching admin tab to:', tabId);
   _adminState.activeTab = tabId;
   
   // 1. Hide all admin tabs
@@ -11993,7 +11993,7 @@ window.switchLibraryTab = function(tabId) {
 
 // ==================== CONSOLE DEBUGGER ====================
 (function() {
-  console.log('%c🐛 obliXel Debug Mode ACTIVE', 'background:#7c3aed;color:#fff;padding:4px 12px;border-radius:4px;font-weight:bold;font-size:14px;');
+  console.log('%cðŸ› obliXel Debug Mode ACTIVE', 'background:#7c3aed;color:#fff;padding:4px 12px;border-radius:4px;font-weight:bold;font-size:14px;');
   
   // 1. CLICK LOGGER
   document.addEventListener('click', function(e) {
@@ -12469,8 +12469,8 @@ document.addEventListener('click', function(e){
   var html = `
     <div id="adaBoardOverlay">
       <div id="adaBoardHeader">
-        <div id="adaBoardTitle">👩🏾‍🏫 Prof. Ada - Python Teacher</div>
-        <button id="adaBoardExit" onclick="window.closeAdaBoard()">✕ Exit</button>
+        <div id="adaBoardTitle">ðŸ‘©ðŸ¾â€ðŸ« Prof. Ada - Python Teacher</div>
+        <button id="adaBoardExit" onclick="window.closeAdaBoard()">âœ• Exit</button>
       </div>
       <div id="adaBoardArea">
         <svg id="adaBoardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg>
@@ -12478,8 +12478,8 @@ document.addEventListener('click', function(e){
       </div>
       <div id="adaBoardControls">
         <input type="text" id="adaBoardInput" placeholder="Ask Prof. Ada...">
-        <button class="ada-send-btn" id="adaSendBtn" title="Send">➤</button>
-        <button class="ada-play-btn" id="adaPlayBtn">▶ Start Lesson with Ada</button>
+        <button class="ada-send-btn" id="adaSendBtn" title="Send">âž¤</button>
+        <button class="ada-play-btn" id="adaPlayBtn">â–¶ Start Lesson with Ada</button>
       </div>
     </div>
   `;
@@ -12492,7 +12492,7 @@ document.addEventListener('click', function(e){
   window.openAdaBoard = function(moduleId){
     adaState.moduleId = moduleId || 1; adaState.step = 0; adaState.triesLeft = 3;
     document.getElementById('adaBoardOverlay').style.display = 'flex';
-    document.getElementById('adaBoardTitle').textContent = '👩🏾‍🏫 Prof. Ada - Module ' + adaState.moduleId;
+    document.getElementById('adaBoardTitle').textContent = 'ðŸ‘©ðŸ¾â€ðŸ« Prof. Ada - Module ' + adaState.moduleId;
     window.adaClearBoard();
     window.adaPlaceText(50, 80, 'Hi! I am Prof. Ada!', 32, '#fff');
     window.adaPlaceText(50, 130, 'Today we learn Module ' + adaState.moduleId, 22, '#06b6d4');
@@ -12785,15 +12785,15 @@ document.addEventListener('click', function(e){
     var WALL='https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1920&auto=format&fit=crop';
     div.innerHTML = `
       <div id="adaBlackBoard" style="flex:0 0 250px;width:250px;height:100vh;background:#000;border-right:1px solid #222;display:flex;flex-direction:column;position:relative;flex-shrink:0;">
-        <div style="padding:12px 14px;border-bottom:1px solid #1a1a1a;font-size:11px;letter-spacing:.14em;color:#666;font-weight:700;display:flex;justify-content:space-between;"><span>AI TEACHER • LIVE</span><span>BLANK</span></div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:12px;"><div style="width:64px;height:64px;border-radius:50%;border:1px dashed #333;display:grid;place-items:center;font-size:24px;color:#444;">◉</div><div style="font-size:13px;color:#888;">AI Teacher will appear here</div><div style="font-size:11px;color:#555;line-height:1.6;">Black board reserved<br>for AI teacher later.<br>Drag ↔ to see more PC.</div><div style="font-size:11px;color:#888;background:#111;border:1px solid #222;padding:6px 10px;border-radius:999px;">↔ Drag handle</div></div>
-        <div style="padding:10px;"><button id="adaBackHome" style="width:100%;background:#fff;color:#000;border:0;border-radius:8px;padding:10px;font-weight:800;cursor:pointer;">← Back to Oblixel Home</button></div>
-        <div id="adaResizerX" style="position:absolute;top:0;right:-9px;width:18px;height:100%;cursor:ew-resize;z-index:10;display:flex;align-items:center;justify-content:center;"><div style="width:10px;height:70px;background:#2b2b2b;border:1px solid #444;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:9px;">↔</div></div>
+        <div style="padding:12px 14px;border-bottom:1px solid #1a1a1a;font-size:11px;letter-spacing:.14em;color:#666;font-weight:700;display:flex;justify-content:space-between;"><span>AI TEACHER â€¢ LIVE</span><span>BLANK</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:12px;"><div style="width:64px;height:64px;border-radius:50%;border:1px dashed #333;display:grid;place-items:center;font-size:24px;color:#444;">â—‰</div><div style="font-size:13px;color:#888;">AI Teacher will appear here</div><div style="font-size:11px;color:#555;line-height:1.6;">Black board reserved<br>for AI teacher later.<br>Drag â†” to see more PC.</div><div style="font-size:11px;color:#888;background:#111;border:1px solid #222;padding:6px 10px;border-radius:999px;">â†” Drag handle</div></div>
+        <div style="padding:10px;"><button id="adaBackHome" style="width:100%;background:#fff;color:#000;border:0;border-radius:8px;padding:10px;font-weight:800;cursor:pointer;">â† Back to Oblixel Home</button></div>
+        <div id="adaResizerX" style="position:absolute;top:0;right:-9px;width:18px;height:100%;cursor:ew-resize;z-index:10;display:flex;align-items:center;justify-content:center;"><div style="width:10px;height:70px;background:#2b2b2b;border:1px solid #444;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:9px;">â†”</div></div>
       </div>
       <div id="adaPC" style="flex:1;height:100vh;position:relative;overflow:hidden;background:#000;">
         <div id="adaDesktop" style="position:absolute;inset:0;bottom:48px;background-image:url('${WALL}');background-size:cover;background-position:center;overflow:hidden;">
           <div style="position:absolute;inset:0;background:rgba(0,0,0,.08);"></div>
-          <div style="position:absolute;left:16px;top:12px;font-size:11px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:1;">Oblixel PC • Windows 11 Pro • 24H2</div>
+          <div style="position:absolute;left:16px;top:12px;font-size:11px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:1;">Oblixel PC â€¢ Windows 11 Pro â€¢ 24H2</div>
           <div id="adaDesktopIcons" style="position:absolute;left:12px;top:38px;display:flex;flex-direction:column;gap:10px;z-index:2;"></div>
           <div id="adaWinLayer" style="position:absolute;inset:0;z-index:10;pointer-events:none;"></div>
           <div id="adaStartMenu" style="display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:520px;max-height:560px;background:#202020;border-radius:12px;box-shadow:0 10px 50px rgba(0,0,0,.6);z-index:40;padding:16px;color:#fff;overflow-y:auto;">
@@ -12803,13 +12803,13 @@ document.addEventListener('click', function(e){
           <div id="adaQuick" style="display:none;position:absolute;right:10px;bottom:10px;width:360px;background:#202020;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);z-index:40;padding:16px;color:#fff;">
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
               <button data-q="wifi" style="background:#2b2b2b;border:0;border-radius:8px;padding:12px;color:#fff;cursor:pointer;"><img src="${WIFI}" style="width:22px;height:22px;"><br><span style="font-size:11px;">Wi-Fi<br><b id="adaWifiState">Oblixel-WiFi</b></span></button>
-              <button data-q="bt" style="background:#2b2b2b;border:0;border-radius:8px;padding:12px;color:#fff;cursor:pointer;">🔵<br><span style="font-size:11px;">Bluetooth<br><b id="adaBtState">Off</b></span></button>
-              <button data-q="air" style="background:#2b2b2b;border:0;border-radius:8px;padding:12px;color:#fff;cursor:pointer;">✈️<br><span style="font-size:11px;">Airplane<br><b id="adaAirState">Off</b></span></button>
+              <button data-q="bt" style="background:#2b2b2b;border:0;border-radius:8px;padding:12px;color:#fff;cursor:pointer;">ðŸ”µ<br><span style="font-size:11px;">Bluetooth<br><b id="adaBtState">Off</b></span></button>
+              <button data-q="air" style="background:#2b2b2b;border:0;border-radius:8px;padding:12px;color:#fff;cursor:pointer;">âœˆï¸<br><span style="font-size:11px;">Airplane<br><b id="adaAirState">Off</b></span></button>
             </div>
             <div style="margin-top:14px;"><div style="display:flex;gap:8px;align-items:center;font-size:12px;"><img src="${SUN}" style="width:18px;height:18px;"> Brightness <span id="adaBrightVal" style="margin-left:auto;">80%</span></div><input id="adaBright" type="range" min="30" max="100" value="80" style="width:100%;accent-color:#007acc;"></div>
             <div style="margin-top:10px;"><div style="display:flex;gap:8px;align-items:center;font-size:12px;"><img src="${SOUND}" style="width:18px;height:18px;"> Volume <span id="adaVolVal" style="margin-left:auto;">65%</span></div><input id="adaVol" type="range" min="0" max="100" value="65" style="width:100%;accent-color:#007acc;"></div>
             <div style="margin-top:12px;display:flex;gap:8px;align-items:center;background:#2b2b2b;border-radius:8px;padding:10px;"><img src="${BATT}" style="width:22px;height:22px;"> Battery <b>82%</b><span style="margin-left:auto;font-size:11px;color:#aaa;">Plugged in</span></div>
-            <div style="margin-top:12px;display:flex;justify-content:space-between;"><button onclick="document.getElementById('adaQuick').style.display='none'" style="background:#333;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;">Close</button><button id="adaQuickSettings" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;">All Settings ⚙️</button></div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;"><button onclick="document.getElementById('adaQuick').style.display='none'" style="background:#333;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;">Close</button><button id="adaQuickSettings" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;">All Settings âš™ï¸</button></div>
           </div>
           <div id="adaCtx" style="display:none;position:absolute;background:#2b2b2b;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:50;padding:6px 0;width:220px;color:#fff;font-size:13px;"><div class="adaCtxItem" data-act="refresh" style="padding:9px 14px;cursor:pointer;">Refresh</div><div class="adaCtxItem" data-act="vscode" style="padding:9px 14px;cursor:pointer;">Open VS Code</div><div class="adaCtxItem" data-act="explorer" style="padding:9px 14px;cursor:pointer;">Open File Explorer</div><div class="adaCtxItem" data-act="settings" style="padding:9px 14px;cursor:pointer;">Personalize / Settings</div></div>
         </div>
@@ -12822,10 +12822,10 @@ document.addEventListener('click', function(e){
           <button data-task="settings" class="adaTaskBtn" style="background:none;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;"><img src="${SET}" style="width:24px;height:24px;"></button>
           <button data-task="store" class="adaTaskBtn" style="background:none;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;"><img src="${STORE}" style="width:24px;height:24px;"></button>
           <span style="margin-left:auto;display:flex;gap:8px;align-items:center;">
-            <span style="display:flex;gap:4px;align-items:center;font-size:12px;color:#ddd;"><img src="${SUN}" style="width:16px;height:16px;"> 20°C</span>
+            <span style="display:flex;gap:4px;align-items:center;font-size:12px;color:#ddd;"><img src="${SUN}" style="width:16px;height:16px;"> 20Â°C</span>
             <button id="adaTrayBtn" style="background:none;border:0;display:flex;gap:6px;align-items:center;cursor:pointer;padding:6px 8px;border-radius:6px;"><img src="${WIFI}" style="width:18px;height:18px;"><img src="${SOUND}" style="width:18px;height:18px;"><img src="${BATT}" style="width:20px;height:20px;"></button>
             <span id="adaClock" style="text-align:right;line-height:1.2;font-size:12px;color:#ddd;cursor:pointer;">1:02 PM<br><span style="font-size:10px;color:#aaa;">27/11/2026</span></span>
-            <span>🔔</span>
+            <span>ðŸ””</span>
           </span>
         </div>
         <div id="adaToast" style="display:none;position:absolute;right:14px;bottom:60px;background:#222;border:1px solid #444;border-radius:10px;padding:12px 14px;z-index:80;width:320px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4);"></div>
@@ -12858,20 +12858,20 @@ document.addEventListener('click', function(e){
     function makeWindow(id,title,icon,bodyHtml,w,h){
       var layer=document.getElementById('adaWinLayer'); var ex=document.getElementById(id); if(ex){ ex.style.display='flex'; ex.style.zIndex=++winZ; return ex; }
       var wdiv=document.createElement('div'); wdiv.id=id; wdiv.style.cssText='position:absolute;left:20px;top:16px;width:'+w+';height:'+h+';max-width:96%;max-height:92%;background:#1e1e1e;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column;pointer-events:auto;border:1px solid #444;z-index:'+(++winZ);
-      wdiv.innerHTML='<div style="height:36px;background:#323233;display:flex;align-items:center;padding:0 10px;gap:8px;font-size:12px;flex-shrink:0;"><img src="'+icon+'" style="width:18px;height:18px;"><span style="font-weight:600;">'+title+'</span><span style="margin-left:auto;display:flex;gap:6px;"><button data-min style="background:none;border:0;color:#fff;cursor:pointer;padding:2px 8px;">—</button><button data-max style="background:none;border:0;color:#fff;cursor:pointer;padding:2px 8px;">▢</button><button data-close style="background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">✕</button></span></div>'+bodyHtml;
+      wdiv.innerHTML='<div style="height:36px;background:#323233;display:flex;align-items:center;padding:0 10px;gap:8px;font-size:12px;flex-shrink:0;"><img src="'+icon+'" style="width:18px;height:18px;"><span style="font-weight:600;">'+title+'</span><span style="margin-left:auto;display:flex;gap:6px;"><button data-min style="background:none;border:0;color:#fff;cursor:pointer;padding:2px 8px;">-</button><button data-max style="background:none;border:0;color:#fff;cursor:pointer;padding:2px 8px;">â–¢</button><button data-close style="background:#e81123;color:#fff;border:0;border-radius:4px;padding:2px 10px;cursor:pointer;">âœ•</button></span></div>'+bodyHtml;
       layer.appendChild(wdiv);
       wdiv.querySelector('[data-close]').onclick=function(){ wdiv.style.display='none'; };
-      wdiv.querySelector('[data-min]').onclick=function(){ wdiv.style.display='none'; toast(title+' minimized — click its icon to bring it back.'); };
+      wdiv.querySelector('[data-min]').onclick=function(){ wdiv.style.display='none'; toast(title+' minimized - click its icon to bring it back.'); };
       wdiv.querySelector('[data-max]').onclick=function(){ if(wdiv.style.left==='0px'){ wdiv.style.left='20px'; wdiv.style.top='16px'; wdiv.style.width=w; wdiv.style.height=h; } else { wdiv.style.left='0px'; wdiv.style.top='0px'; wdiv.style.width='100%'; wdiv.style.height='100%'; } };
       wdiv.addEventListener('mousedown',function(){ wdiv.style.zIndex=++winZ; });
       return wdiv;
     }
     function openApp(act,name){
-      if(act==='vscode'){ if(!vsInstalled){ toast('VS Code not installed yet.<br>Open Edge → code.visualstudio.com → Download → Install'); openEdge(); return; } openVS(); }
+      if(act==='vscode'){ if(!vsInstalled){ toast('VS Code not installed yet.<br>Open Edge â†’ code.visualstudio.com â†’ Download â†’ Install'); openEdge(); return; } openVS(); }
       else if(act==='edge') openEdge();
       else if(act==='explorer') openExplorer();
       else if(act==='settings') openSettings();
-      else if(act==='store') toast('Microsoft Store — simulated. Search VS Code there too.');
+      else if(act==='store') toast('Microsoft Store - simulated. Search VS Code there too.');
       else if(act==='chrome') openEdge();
     }
     // DESKTOP ICONS
@@ -12887,9 +12887,9 @@ document.addEventListener('click', function(e){
       if(q){
         var hits=APPS.filter(function(a){ return a.name.toLowerCase().indexOf(q)!==-1||a.kw.indexOf(q)!==-1; });
         var fhits=[]; Object.keys(FS).forEach(function(f){ FS[f].forEach(function(fn){ if(fn.toLowerCase().indexOf(q)!==-1) fhits.push({folder:f,file:fn}); }); });
-        c.innerHTML='<div style="font-size:12px;color:#aaa;margin:14px 0 8px;">SEARCH RESULTS</div>'+(hits.length?hits.map(function(a){ return '<div data-start="'+a.act+'" style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer;background:#2b2b2b;margin-bottom:6px;"><img src="'+a.icon+'" style="width:28px;height:28px;"> '+a.name+' <span style="margin-left:auto;font-size:11px;color:#888;">App • Enter to open</span></div>'; }).join(''):'<div style="font-size:13px;color:#888;">No apps found</div>')+(fhits.length?'<div style="font-size:12px;color:#aaa;margin:12px 0 8px;">FILES</div>'+fhits.map(function(f){ return '<div data-openfile="'+f.file+'" style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer;background:#2b2b2b;margin-bottom:6px;">📄 '+f.file+' <span style="margin-left:auto;font-size:11px;color:#888;">'+f.folder+'</span></div>'; }).join(''):'');
+        c.innerHTML='<div style="font-size:12px;color:#aaa;margin:14px 0 8px;">SEARCH RESULTS</div>'+(hits.length?hits.map(function(a){ return '<div data-start="'+a.act+'" style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer;background:#2b2b2b;margin-bottom:6px;"><img src="'+a.icon+'" style="width:28px;height:28px;"> '+a.name+' <span style="margin-left:auto;font-size:11px;color:#888;">App â€¢ Enter to open</span></div>'; }).join(''):'<div style="font-size:13px;color:#888;">No apps found</div>')+(fhits.length?'<div style="font-size:12px;color:#aaa;margin:12px 0 8px;">FILES</div>'+fhits.map(function(f){ return '<div data-openfile="'+f.file+'" style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer;background:#2b2b2b;margin-bottom:6px;">„ '+f.file+' <span style="margin-left:auto;font-size:11px;color:#888;">'+f.folder+'</span></div>'; }).join(''):'');
       } else {
-        c.innerHTML='<div style="display:flex;justify-content:space-between;margin:14px 0 8px;"><span style="font-size:12px;color:#aaa;">Pinned</span><span style="font-size:12px;color:#3794ff;cursor:pointer;">All apps ›</span></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;">'+APPS.map(function(a){ return '<div data-start="'+a.act+'" style="text-align:center;cursor:pointer;padding:10px 4px;border-radius:8px;background:#2b2b2b;"><img src="'+a.icon+'" style="width:32px;height:32px;"><div style="font-size:11px;margin-top:6px;">'+a.name+'</div></div>'; }).join('')+'</div><div style="font-size:12px;color:#aaa;margin:16px 0 8px;">Recommended</div><div style="font-size:12px;line-height:2;color:#ccc;">📄 variables.py — Recently opened<br>📄 calculator.py — Recently opened<br>📁 Downloads — VSCodeSetup.exe</div><div style="display:flex;justify-content:space-between;margin-top:16px;"><span style="display:flex;gap:8px;align-items:center;"><img src="'+USER+'" style="width:22px;height:22px;"> Admin</span><span>⏻ Power</span></div>';
+        c.innerHTML='<div style="display:flex;justify-content:space-between;margin:14px 0 8px;"><span style="font-size:12px;color:#aaa;">Pinned</span><span style="font-size:12px;color:#3794ff;cursor:pointer;">All apps â€º</span></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;">'+APPS.map(function(a){ return '<div data-start="'+a.act+'" style="text-align:center;cursor:pointer;padding:10px 4px;border-radius:8px;background:#2b2b2b;"><img src="'+a.icon+'" style="width:32px;height:32px;"><div style="font-size:11px;margin-top:6px;">'+a.name+'</div></div>'; }).join('')+'</div><div style="font-size:12px;color:#aaa;margin:16px 0 8px;">Recommended</div><div style="font-size:12px;line-height:2;color:#ccc;">„ variables.py - Recently opened<br>„ calculator.py - Recently opened<br> Downloads - VSCodeSetup.exe</div><div style="display:flex;justify-content:space-between;margin-top:16px;"><span style="display:flex;gap:8px;align-items:center;"><img src="'+USER+'" style="width:22px;height:22px;"> Admin</span><span>â» Power</span></div>';
       }
       c.querySelectorAll('[data-start]').forEach(function(el){ el.onclick=function(){ document.getElementById('adaStartMenu').style.display='none'; openApp(el.getAttribute('data-start')); }; });
       c.querySelectorAll('[data-openfile]').forEach(function(el){ el.onclick=function(){ document.getElementById('adaStartMenu').style.display='none'; var f=el.getAttribute('data-openfile'); if(f.indexOf('.py')!==-1){ cur=f; openVS(); } else openExplorer(); }; });
@@ -12911,17 +12911,17 @@ document.addEventListener('click', function(e){
     document.querySelectorAll('.adaCtxItem').forEach(function(it){ it.onclick=function(){ var a=it.getAttribute('data-act'); document.getElementById('adaCtx').style.display='none'; if(a==='vscode') openVS(); else if(a==='explorer') openExplorer(); else if(a==='settings') openSettings(); else toast('Desktop refreshed'); }; });
     // EXPLORER - REAL
     function openExplorer(){
-      var body='<div style="display:flex;flex:1;min-height:0;color:#ddd;"><div style="width:200px;background:#252526;flex-shrink:0;padding:10px;overflow-y:auto;"><div style="font-size:11px;color:#aaa;">HOME</div><div id="adaExpNav" style="margin-top:8px;font-size:13px;"></div></div><div style="flex:1;display:flex;flex-direction:column;min-width:0;"><div style="display:flex;gap:8px;padding:10px;border-bottom:1px solid #333;align-items:center;flex-shrink:0;"><span>← → ↑</span><span style="background:#333;border-radius:6px;padding:7px 10px;flex:1;font-size:12px;">📁 This PC &gt; <b id="adaExpPath" style="color:#fff;">'+curFolder+'</b></span><input id="adaExpSearch" placeholder="Search '+curFolder+'" style="background:#333;border:1px solid #444;border-radius:6px;padding:7px 10px;color:#fff;width:200px;"><button id="adaExpNew" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;">+ New</button></div><div style="display:flex;gap:10px;padding:8px 10px;font-size:11px;color:#aaa;border-bottom:1px solid #333;"><span>New</span><span>Cut</span><span>Copy</span><span>Paste</span><span>Rename</span><span>Share</span><span>Delete</span><span style="margin-left:auto;">View: Tiles ▾</span></div><div id="adaExpFiles" style="flex:1;overflow-y:auto;padding:12px;"></div><div style="padding:8px 12px;font-size:11px;color:#888;border-top:1px solid #333;"><span id="adaExpCount"></span> • Double-click a .py file to open in VS Code • Right-click file for options</div></div></div>';
+      var body='<div style="display:flex;flex:1;min-height:0;color:#ddd;"><div style="width:200px;background:#252526;flex-shrink:0;padding:10px;overflow-y:auto;"><div style="font-size:11px;color:#aaa;">HOME</div><div id="adaExpNav" style="margin-top:8px;font-size:13px;"></div></div><div style="flex:1;display:flex;flex-direction:column;min-width:0;"><div style="display:flex;gap:8px;padding:10px;border-bottom:1px solid #333;align-items:center;flex-shrink:0;"><span>â† â†’ â†‘</span><span style="background:#333;border-radius:6px;padding:7px 10px;flex:1;font-size:12px;"> This PC &gt; <b id="adaExpPath" style="color:#fff;">'+curFolder+'</b></span><input id="adaExpSearch" placeholder="Search '+curFolder+'" style="background:#333;border:1px solid #444;border-radius:6px;padding:7px 10px;color:#fff;width:200px;"><button id="adaExpNew" style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;">+ New</button></div><div style="display:flex;gap:10px;padding:8px 10px;font-size:11px;color:#aaa;border-bottom:1px solid #333;"><span>New</span><span>Cut</span><span>Copy</span><span>Paste</span><span>Rename</span><span>Share</span><span>Delete</span><span style="margin-left:auto;">View: Tiles â–¾</span></div><div id="adaExpFiles" style="flex:1;overflow-y:auto;padding:12px;"></div><div style="padding:8px 12px;font-size:11px;color:#888;border-top:1px solid #333;"><span id="adaExpCount"></span> â€¢ Double-click a .py file to open in VS Code â€¢ Right-click file for options</div></div></div>';
       var w=makeWindow('adaWinExplorer','File Explorer',FOLDER,body,'720px','480px');
-      function renderNav(){ var nav=w.querySelector('#adaExpNav'); var items=['Home','Desktop','Documents','Downloads','Pictures','Music','This PC']; nav.innerHTML=items.map(function(it){ return '<div data-nav="'+it+'" style="padding:8px;border-radius:6px;cursor:pointer;background:'+(it===curFolder||(it==='This PC'&&curFolder==='This PC')?'#37373d':'transparent')+';">'+(it==='This PC'?'🖥️ ':it==='Home'?'🏠 ':'📁 ')+it+'</div>'; }).join(''); nav.querySelectorAll('[data-nav]').forEach(function(el){ el.onclick=function(){ var n=el.getAttribute('data-nav'); if(n==='Home'){ curFolder='Documents'; } else curFolder=n; renderNav(); renderFiles(''); w.querySelector('#adaExpPath').textContent=curFolder; w.querySelector('#adaExpSearch').placeholder='Search '+curFolder; }; }); }
+      function renderNav(){ var nav=w.querySelector('#adaExpNav'); var items=['Home','Desktop','Documents','Downloads','Pictures','Music','This PC']; nav.innerHTML=items.map(function(it){ return '<div data-nav="'+it+'" style="padding:8px;border-radius:6px;cursor:pointer;background:'+(it===curFolder||(it==='This PC'&&curFolder==='This PC')?'#37373d':'transparent')+';">'+(it==='This PC'?'ðŸ–¥ï¸ ':it==='Home'?'ðŸ  ':' ')+it+'</div>'; }).join(''); nav.querySelectorAll('[data-nav]').forEach(function(el){ el.onclick=function(){ var n=el.getAttribute('data-nav'); if(n==='Home'){ curFolder='Documents'; } else curFolder=n; renderNav(); renderFiles(''); w.querySelector('#adaExpPath').textContent=curFolder; w.querySelector('#adaExpSearch').placeholder='Search '+curFolder; }; }); }
       function renderFiles(q){
         var list = curFolder==='This PC' ? ['Local Disk (C:)','Desktop','Documents','Downloads'] : (FS[curFolder]||[]);
         if(q){ list=list.filter(function(f){ return f.toLowerCase().indexOf(q.toLowerCase())!==-1; }); }
         var box=w.querySelector('#adaExpFiles');
-        if(curFolder==='This PC' && !q){ box.innerHTML='<div style="font-size:12px;color:#aaa;margin-bottom:10px;">Devices and drives (1)</div><div style="display:flex;gap:12px;align-items:center;background:#252526;border-radius:8px;padding:14px;"><div style="font-size:32px;">💽</div><div><div style="font-weight:700;color:#fff;">Local Disk (C:)</div><div style="font-size:11px;color:#aaa;">120 GB free of 256 GB</div><div style="width:220px;height:8px;background:#444;border-radius:999px;margin-top:6px;overflow:hidden;"><div style="width:53%;height:100%;background:#007acc;"></div></div></div></div><div style="margin-top:16px;">'+['Desktop','Documents','Downloads'].map(function(f){ return '<div data-nav2="'+f+'" style="padding:10px;background:#252526;border-radius:8px;margin-bottom:6px;cursor:pointer;">📁 '+f+'</div>'; }).join('')+'</div>'; box.querySelectorAll('[data-nav2]').forEach(function(el){ el.onclick=function(){ curFolder=el.getAttribute('data-nav2'); renderNav(); renderFiles(''); w.querySelector('#adaExpPath').textContent=curFolder; }; }); }
-        else { box.innerHTML=list.length?list.map(function(fn){ var isExe=fn.indexOf('.exe')!==-1; var isPy=fn.indexOf('.py')!==-1; return '<div data-file="'+fn+'" style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer;background:#252526;margin-bottom:6px;"><img src="'+(isExe?'https://img.icons8.com/fluency/96/installing-updates.png':isPy?VS:FOLDER)+'" style="width:24px;height:24px;"> <span>'+fn+'</span><span style="margin-left:auto;font-size:11px;color:#888;">'+(isExe?'Application':isPy?'Python File':'File')+' • <button data-del="'+fn+'" style="background:none;border:0;color:#888;cursor:pointer;">Delete</button> <button data-ren="'+fn+'" style="background:none;border:0;color:#888;cursor:pointer;">Rename</button></span></div>'; }).join(''):'<div style="color:#888;padding:20px;text-align:center;">No files found — try another folder or clear search.</div>'; }
+        if(curFolder==='This PC' && !q){ box.innerHTML='<div style="font-size:12px;color:#aaa;margin-bottom:10px;">Devices and drives (1)</div><div style="display:flex;gap:12px;align-items:center;background:#252526;border-radius:8px;padding:14px;"><div style="font-size:32px;">ðŸ’½</div><div><div style="font-weight:700;color:#fff;">Local Disk (C:)</div><div style="font-size:11px;color:#aaa;">120 GB free of 256 GB</div><div style="width:220px;height:8px;background:#444;border-radius:999px;margin-top:6px;overflow:hidden;"><div style="width:53%;height:100%;background:#007acc;"></div></div></div></div><div style="margin-top:16px;">'+['Desktop','Documents','Downloads'].map(function(f){ return '<div data-nav2="'+f+'" style="padding:10px;background:#252526;border-radius:8px;margin-bottom:6px;cursor:pointer;"> '+f+'</div>'; }).join('')+'</div>'; box.querySelectorAll('[data-nav2]').forEach(function(el){ el.onclick=function(){ curFolder=el.getAttribute('data-nav2'); renderNav(); renderFiles(''); w.querySelector('#adaExpPath').textContent=curFolder; }; }); }
+        else { box.innerHTML=list.length?list.map(function(fn){ var isExe=fn.indexOf('.exe')!==-1; var isPy=fn.indexOf('.py')!==-1; return '<div data-file="'+fn+'" style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer;background:#252526;margin-bottom:6px;"><img src="'+(isExe?'https://img.icons8.com/fluency/96/installing-updates.png':isPy?VS:FOLDER)+'" style="width:24px;height:24px;"> <span>'+fn+'</span><span style="margin-left:auto;font-size:11px;color:#888;">'+(isExe?'Application':isPy?'Python File':'File')+' â€¢ <button data-del="'+fn+'" style="background:none;border:0;color:#888;cursor:pointer;">Delete</button> <button data-ren="'+fn+'" style="background:none;border:0;color:#888;cursor:pointer;">Rename</button></span></div>'; }).join(''):'<div style="color:#888;padding:20px;text-align:center;">No files found - try another folder or clear search.</div>'; }
         w.querySelector('#adaExpCount').textContent=list.length+' items';
-        box.querySelectorAll('[data-file]').forEach(function(el){ el.addEventListener('dblclick',function(){ var fn=el.getAttribute('data-file'); if(fn.indexOf('.py')!==-1){ cur=fn; openVS(); } else if(fn==='VSCodeSetup.exe'){ runInstaller(); } else if(fn.indexOf('.txt')!==-1||fn.indexOf('.pdf')!==-1){ toast('Opened <b>'+fn+'</b> — simulated preview'); } else toast('Opened <b>'+fn+'</b>'); }); });
+        box.querySelectorAll('[data-file]').forEach(function(el){ el.addEventListener('dblclick',function(){ var fn=el.getAttribute('data-file'); if(fn.indexOf('.py')!==-1){ cur=fn; openVS(); } else if(fn==='VSCodeSetup.exe'){ runInstaller(); } else if(fn.indexOf('.txt')!==-1||fn.indexOf('.pdf')!==-1){ toast('Opened <b>'+fn+'</b> - simulated preview'); } else toast('Opened <b>'+fn+'</b>'); }); });
         box.querySelectorAll('[data-del]').forEach(function(el){ el.onclick=function(e){ e.stopPropagation(); var fn=el.getAttribute('data-del'); var arr=FS[curFolder]; var i=arr.indexOf(fn); if(i!==-1) arr.splice(i,1); renderFiles(w.querySelector('#adaExpSearch').value); }; });
         box.querySelectorAll('[data-ren]').forEach(function(el){ el.onclick=function(e){ e.stopPropagation(); var fn=el.getAttribute('data-ren'); var nf=prompt('Rename '+fn+' to:',fn); if(!nf||nf===fn) return; var arr=FS[curFolder]; arr[arr.indexOf(fn)]=nf; if(FILES[fn]){ FILES[nf]=FILES[fn]; delete FILES[fn]; if(cur===fn) cur=nf; } renderFiles(''); }; });
       }
@@ -12930,8 +12930,8 @@ document.addEventListener('click', function(e){
       w.querySelector('#adaExpNew').onclick=function(){ var n=prompt('New file name:','new_file.py'); if(!n) return; FS[curFolder].push(n); FILES[n]=''; renderFiles(''); };
     }
     function runInstaller(){
-      toast('<b>VS Code Installer</b><br>Installing Visual Studio Code 1.95.0...<br>Progress: 0% → 100%');
-      setTimeout(function(){ vsInstalled=true; toast('✅ <b>VS Code installed!</b><br>Double-click its desktop icon to open it.'); },1800);
+      toast('<b>VS Code Installer</b><br>Installing Visual Studio Code 1.95.0...<br>Progress: 0% â†’ 100%');
+      setTimeout(function(){ vsInstalled=true; toast('âœ… <b>VS Code installed!</b><br>Double-click its desktop icon to open it.'); },1800);
     }
     // SETTINGS - REAL
     function openSettings(){
@@ -12941,8 +12941,8 @@ document.addEventListener('click', function(e){
       function renderNav(){ var nav=w.querySelector('#adaSetNav'); var items=['System','Bluetooth & devices','Network & internet','Personalization','Apps','Accounts','Time & language','Gaming','Accessibility','Privacy & security','Windows Update']; nav.innerHTML=items.map(function(it){ return '<div data-set="'+it+'" style="padding:9px 10px;border-radius:6px;cursor:pointer;background:'+(it===page?'#37373d':'transparent')+';">'+it+'</div>'; }).join(''); nav.querySelectorAll('[data-set]').forEach(function(el){ el.onclick=function(){ page=el.getAttribute('data-set'); renderNav(); renderPage(); }; }); }
       function renderPage(){
         var b=w.querySelector('#adaSetBody');
-        if(page==='System'){ b.innerHTML='<h2 style="margin:0;color:#fff;">System</h2><p style="color:#aaa;font-size:13px;">Display, sound, notifications, power</p><div style="background:#252526;border-radius:10px;padding:16px;margin-top:14px;"><div style="font-weight:700;color:#fff;">Oblixel-PC</div><div style="font-size:12px;color:#aaa;margin-top:4px;">Device name • Rename</div></div><div style="background:#252526;border-radius:10px;padding:16px;margin-top:10px;"><div style="font-weight:700;color:#fff;">Device specifications</div><div style="font-size:13px;line-height:2;margin-top:6px;">Processor: Intel Core i7-12700H @ 2.30GHz<br>Installed RAM: 16.0 GB<br>System type: 64-bit operating system, x64-based processor<br>Pen and touch: Touch support</div></div><div style="background:#252526;border-radius:10px;padding:16px;margin-top:10px;"><div style="font-weight:700;color:#fff;">Windows specifications</div><div style="font-size:13px;line-height:2;margin-top:6px;">Edition: <b style="color:#fff;">Windows 11 Pro</b><br>Version: <b style="color:#fff;">24H2</b><br>Installed on: 27/11/2026<br>OS build: 26100.1<br>Experience: Windows Feature Experience Pack 1000.26100.1.0</div></div><button data-about style="margin-top:12px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;">Copy specifications</button>'; b.querySelector('[data-about]').onclick=function(){ toast('Specifications copied — Oblixel-PC, Windows 11 Pro 24H2'); }; }
-        else if(page==='Personalization'){ b.innerHTML='<h2 style="margin:0;color:#fff;">Personalization</h2><p style="color:#aaa;">Background, colors, lock screen</p><div style="margin-top:14px;">Current wallpaper:</div><img src="'+WALL+'" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-top:8px;"><div style="display:flex;gap:8px;margin-top:10px;"><button data-wall style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Change to Unsplash Flowers</button><button data-theme style="background:#333;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Dark Theme: On</button></div>'; b.querySelector('[data-wall]').onclick=function(){ toast('Wallpaper changed — real Unsplash photo'); }; b.querySelector('[data-theme]').onclick=function(){ toast('Theme: Dark — already on'); }; }
+        if(page==='System'){ b.innerHTML='<h2 style="margin:0;color:#fff;">System</h2><p style="color:#aaa;font-size:13px;">Display, sound, notifications, power</p><div style="background:#252526;border-radius:10px;padding:16px;margin-top:14px;"><div style="font-weight:700;color:#fff;">Oblixel-PC</div><div style="font-size:12px;color:#aaa;margin-top:4px;">Device name â€¢ Rename</div></div><div style="background:#252526;border-radius:10px;padding:16px;margin-top:10px;"><div style="font-weight:700;color:#fff;">Device specifications</div><div style="font-size:13px;line-height:2;margin-top:6px;">Processor: Intel Core i7-12700H @ 2.30GHz<br>Installed RAM: 16.0 GB<br>System type: 64-bit operating system, x64-based processor<br>Pen and touch: Touch support</div></div><div style="background:#252526;border-radius:10px;padding:16px;margin-top:10px;"><div style="font-weight:700;color:#fff;">Windows specifications</div><div style="font-size:13px;line-height:2;margin-top:6px;">Edition: <b style="color:#fff;">Windows 11 Pro</b><br>Version: <b style="color:#fff;">24H2</b><br>Installed on: 27/11/2026<br>OS build: 26100.1<br>Experience: Windows Feature Experience Pack 1000.26100.1.0</div></div><button data-about style="margin-top:12px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;">Copy specifications</button>'; b.querySelector('[data-about]').onclick=function(){ toast('Specifications copied - Oblixel-PC, Windows 11 Pro 24H2'); }; }
+        else if(page==='Personalization'){ b.innerHTML='<h2 style="margin:0;color:#fff;">Personalization</h2><p style="color:#aaa;">Background, colors, lock screen</p><div style="margin-top:14px;">Current wallpaper:</div><img src="'+WALL+'" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-top:8px;"><div style="display:flex;gap:8px;margin-top:10px;"><button data-wall style="background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Change to Unsplash Flowers</button><button data-theme style="background:#333;color:#fff;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;">Dark Theme: On</button></div>'; b.querySelector('[data-wall]').onclick=function(){ toast('Wallpaper changed - real Unsplash photo'); }; b.querySelector('[data-theme]').onclick=function(){ toast('Theme: Dark - already on'); }; }
         else if(page==='Apps'){ b.innerHTML='<h2 style="margin:0;color:#fff;">Apps</h2><p style="color:#aaa;">Installed apps</p><div style="margin-top:12px;">'+[['Visual Studio Code',VS,'1.95.0'],['Microsoft Edge',EDGE,'124.0'],['Google Chrome',CHROME,'126.0'],['WhatsApp',WHATS,'2.24']].map(function(a){ return '<div style="display:flex;gap:12px;align-items:center;background:#252526;border-radius:8px;padding:12px;margin-bottom:8px;"><img src="'+a[1]+'" style="width:28px;height:28px;"> <b>'+a[0]+'</b> <span style="margin-left:auto;font-size:12px;color:#aaa;">'+a[2]+'</span></div>'; }).join('')+'</div>'; }
         else { b.innerHTML='<h2 style="margin:0;color:#fff;">'+page+'</h2><p style="color:#aaa;margin-top:8px;">This page is simulated for learning.<br><br>Real Windows 11 layout: left rail + right content.<br>Try <b>System</b> for version, <b>Personalization</b> for wallpaper, <b>Apps</b> for installed apps.</p>'; }
       }
@@ -12950,18 +12950,18 @@ document.addEventListener('click', function(e){
     }
     // EDGE - REAL
     function openEdge(){
-      var body='<div style="display:flex;flex-direction:column;flex:1;min-height:0;background:#fff;color:#111;"><div style="display:flex;gap:6px;padding:8px;background:#f1f1f1;align-items:center;"><span>← → ↻</span><div style="display:flex;gap:6px;"><button data-tab="new" style="background:#fff;border:1px solid #ddd;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;">New Tab ✕</button><button data-tab="oblixel" style="background:#e8e8e8;border:1px solid #ddd;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;">Oblixel Academy</button><button data-tab="vs" style="background:#e8e8e8;border:1px solid #ddd;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;">Download VS Code</button></div></div><div style="display:flex;gap:8px;padding:8px;background:#fff;border-bottom:1px solid #eee;align-items:center;"><span>🔒</span><input id="adaEdgeUrl" value="https://code.visualstudio.com" style="flex:1;background:#f1f1f1;border:0;border-radius:999px;padding:9px 14px;outline:none;"><button id="adaEdgeGo" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;">Go</button></div><div id="adaEdgeBody" style="flex:1;overflow-y:auto;padding:20px;"></div></div>';
+      var body='<div style="display:flex;flex-direction:column;flex:1;min-height:0;background:#fff;color:#111;"><div style="display:flex;gap:6px;padding:8px;background:#f1f1f1;align-items:center;"><span>â† â†’ â†»</span><div style="display:flex;gap:6px;"><button data-tab="new" style="background:#fff;border:1px solid #ddd;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;">New Tab âœ•</button><button data-tab="oblixel" style="background:#e8e8e8;border:1px solid #ddd;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;">Oblixel Academy</button><button data-tab="vs" style="background:#e8e8e8;border:1px solid #ddd;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;">Download VS Code</button></div></div><div style="display:flex;gap:8px;padding:8px;background:#fff;border-bottom:1px solid #eee;align-items:center;"><span>ðŸ”’</span><input id="adaEdgeUrl" value="https://code.visualstudio.com" style="flex:1;background:#f1f1f1;border:0;border-radius:999px;padding:9px 14px;outline:none;"><button id="adaEdgeGo" style="background:#007acc;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;">Go</button></div><div id="adaEdgeBody" style="flex:1;overflow-y:auto;padding:20px;"></div></div>';
       var w=makeWindow('adaWinEdge','Microsoft Edge',EDGE,body,'760px','500px');
       function renderEdge(url){
         var b=w.querySelector('#adaEdgeBody'); var u=(url||'newtab').toLowerCase();
         if(u.indexOf('code.visualstudio')!==-1||u.indexOf('vscode')!==-1){
-          b.innerHTML='<div style="max-width:600px;margin:0 auto;text-align:center;"><img src="'+VS+'" style="width:64px;height:64px;"><h1 style="font-size:28px;margin:10px 0 6px;">Visual Studio Code</h1><p style="color:#555;">Code editing. Redefined.<br>Free. Built on open source. Runs everywhere.</p><div style="background:#007acc;color:#fff;border-radius:8px;padding:14px;margin:16px 0;cursor:pointer;font-weight:700;" id="adaDownloadVS">⬇ Download for Windows<br><span style="font-size:12px;font-weight:400;">Stable Build • 1.95.0 • Free</span></div><p style="font-size:12px;color:#888;">By downloading, you agree to the license. This download is simulated inside Oblixel PC — safe for learning.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:14px;"><span style="background:#f1f1f1;border-radius:999px;padding:6px 12px;font-size:12px;">Windows</span><span style="background:#f1f1f1;border-radius:999px;padding:6px 12px;font-size:12px;">Mac</span><span style="background:#f1f1f1;border-radius:999px;padding:6px 12px;font-size:12px;">Linux</span></div><div id="adaDlProgress" style="margin-top:16px;"></div></div>';
+          b.innerHTML='<div style="max-width:600px;margin:0 auto;text-align:center;"><img src="'+VS+'" style="width:64px;height:64px;"><h1 style="font-size:28px;margin:10px 0 6px;">Visual Studio Code</h1><p style="color:#555;">Code editing. Redefined.<br>Free. Built on open source. Runs everywhere.</p><div style="background:#007acc;color:#fff;border-radius:8px;padding:14px;margin:16px 0;cursor:pointer;font-weight:700;" id="adaDownloadVS">â¬‡ Download for Windows<br><span style="font-size:12px;font-weight:400;">Stable Build â€¢ 1.95.0 â€¢ Free</span></div><p style="font-size:12px;color:#888;">By downloading, you agree to the license. This download is simulated inside Oblixel PC - safe for learning.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:14px;"><span style="background:#f1f1f1;border-radius:999px;padding:6px 12px;font-size:12px;">Windows</span><span style="background:#f1f1f1;border-radius:999px;padding:6px 12px;font-size:12px;">Mac</span><span style="background:#f1f1f1;border-radius:999px;padding:6px 12px;font-size:12px;">Linux</span></div><div id="adaDlProgress" style="margin-top:16px;"></div></div>';
           b.querySelector('#adaDownloadVS').onclick=function(){
-            var p=b.querySelector('#adaDlProgress'); p.innerHTML='<div style="background:#f1f1f1;border-radius:999px;height:12px;overflow:hidden;"><div id="adaDlBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="adaDlTxt" style="font-size:12px;margin-top:6px;">Downloading VSCodeSetup.exe — 0%</div>';
-            var pr=0; var iv=setInterval(function(){ pr+=18; var bar=b.querySelector('#adaDlBar'); if(bar) bar.style.width=Math.min(100,pr)+'%'; var t=b.querySelector('#adaDlTxt'); if(t) t.textContent='Downloading VSCodeSetup.exe — '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); if(FS['Downloads'].indexOf('VSCodeSetup.exe')===-1) FS['Downloads'].push('VSCodeSetup.exe'); p.innerHTML='<div style="background:#e6f4ea;border-radius:8px;padding:12px;">✅ Download complete! <b>VSCodeSetup.exe</b> is in Downloads.<br><button id="adaInstallBtn" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">▶ Install Now</button> <button id="adaOpenDl" style="margin-top:8px;background:#333;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">Open Downloads</button></div>'; b.querySelector('#adaInstallBtn').onclick=function(){ runInstaller(); }; b.querySelector('#adaOpenDl').onclick=function(){ curFolder='Downloads'; openExplorer(); }; } },280);
+            var p=b.querySelector('#adaDlProgress'); p.innerHTML='<div style="background:#f1f1f1;border-radius:999px;height:12px;overflow:hidden;"><div id="adaDlBar" style="width:0%;height:100%;background:#007acc;"></div></div><div id="adaDlTxt" style="font-size:12px;margin-top:6px;">Downloading VSCodeSetup.exe - 0%</div>';
+            var pr=0; var iv=setInterval(function(){ pr+=18; var bar=b.querySelector('#adaDlBar'); if(bar) bar.style.width=Math.min(100,pr)+'%'; var t=b.querySelector('#adaDlTxt'); if(t) t.textContent='Downloading VSCodeSetup.exe - '+Math.min(100,pr)+'%'; if(pr>=100){ clearInterval(iv); if(FS['Downloads'].indexOf('VSCodeSetup.exe')===-1) FS['Downloads'].push('VSCodeSetup.exe'); p.innerHTML='<div style="background:#e6f4ea;border-radius:8px;padding:12px;">âœ… Download complete! <b>VSCodeSetup.exe</b> is in Downloads.<br><button id="adaInstallBtn" style="margin-top:8px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">â–¶ Install Now</button> <button id="adaOpenDl" style="margin-top:8px;background:#333;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;">Open Downloads</button></div>'; b.querySelector('#adaInstallBtn').onclick=function(){ runInstaller(); }; b.querySelector('#adaOpenDl').onclick=function(){ curFolder='Downloads'; openExplorer(); }; } },280);
           };
         } else if(u.indexOf('oblixel')!==-1){
-          b.innerHTML='<div style="max-width:600px;margin:0 auto;"><h1>🎓 Oblixel Academy</h1><p>Learn Python from zero to certification.</p><div style="background:#f1f1f1;border-radius:10px;padding:16px;">Python Course • 15 Modules • 7h 30m<br><button style="margin-top:10px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;">Continue Learning</button></div></div>';
+          b.innerHTML='<div style="max-width:600px;margin:0 auto;"><h1>ðŸŽ“ Oblixel Academy</h1><p>Learn Python from zero to certification.</p><div style="background:#f1f1f1;border-radius:10px;padding:16px;">Python Course â€¢ 15 Modules â€¢ 7h 30m<br><button style="margin-top:10px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;">Continue Learning</button></div></div>';
         } else {
           b.innerHTML='<div style="max-width:600px;margin:20px auto;text-align:center;"><img src="'+EDGE+'" style="width:48px;height:48px;"><h2>New Tab</h2><input id="adaEdgeSearch" placeholder="Search the web or type a URL" style="width:100%;background:#f1f1f1;border:0;border-radius:999px;padding:12px 16px;"><div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">'+[['Oblixel','oblixelacademy.com'],['VS Code','code.visualstudio.com'],['GitHub','GitHub.com']].map(function(s){ return '<div data-quick="'+s[1]+'" style="background:#f1f1f1;border-radius:10px;padding:14px;cursor:pointer;flex:1;">'+s[0]+'</div>'; }).join('')+'</div></div>';
           var s=b.querySelector('#adaEdgeSearch'); if(s) s.addEventListener('keydown',function(e){ if(e.key==='Enter'){ w.querySelector('#adaEdgeUrl').value=this.value; renderEdge(this.value); } });
@@ -12976,24 +12976,24 @@ document.addEventListener('click', function(e){
     // VS CODE - REAL
     function openVS(){
       var body='<div style="display:flex;flex-direction:column;flex:1;min-height:0;background:#1e1e1e;color:#cccccc;font-family:Segoe WPC,Segoe UI,sans-serif;">'
-      +'<div style="display:flex;align-items:center;gap:4px;background:#323233;padding:4px 8px;font-size:12px;flex-shrink:0;"><img src="'+VS+'" style="width:16px;height:16px;"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span><input id="adaVSCommand" placeholder="Search" style="margin:0 auto;width:420px;max-width:40%;background:#3c3c3c;border:1px solid #3c3c3c;border-radius:6px;padding:4px 10px;color:#fff;text-align:center;outline:none;"><span style="margin-left:auto;display:flex;gap:6px;"><button data-vs-win="min" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">-</button><button data-vs-win="max" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">□</button><button data-vs-win="close" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">X</button></span></div>'
+      +'<div style="display:flex;align-items:center;gap:4px;background:#323233;padding:4px 8px;font-size:12px;flex-shrink:0;"><img src="'+VS+'" style="width:16px;height:16px;"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span><input id="adaVSCommand" placeholder="Search" style="margin:0 auto;width:420px;max-width:40%;background:#3c3c3c;border:1px solid #3c3c3c;border-radius:6px;padding:4px 10px;color:#fff;text-align:center;outline:none;"><span style="margin-left:auto;display:flex;gap:6px;"><button data-vs-win="min" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">-</button><button data-vs-win="max" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">â–¡</button><button data-vs-win="close" style="background:transparent;border:0;color:#fff;cursor:pointer;padding:2px 8px;">X</button></span></div>'
       +'<div style="display:flex;flex:1;min-height:0;"><div style="width:48px;background:#333333;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:2px;flex-shrink:0;">'
-      +'<button data-vsact="explorer" class="adaVSAct" title="Explorer" style="width:48px;height:48px;background:#1e1e1e;border:0;border-left:2px solid #fff;cursor:pointer;font-size:20px;">📁</button>'
-      +'<button data-vsact="search" class="adaVSAct" title="Search" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">🔍</button>'
-      +'<button data-vsact="git" class="adaVSAct" title="Source Control" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">⑂</button>'
-      +'<button data-vsact="run" class="adaVSAct" title="Run and Debug" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">▶</button>'
-      +'<button data-vsact="ext" class="adaVSAct" title="Extensions" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">⊞</button>'
-      +'<div style="margin-top:auto;display:flex;flex-direction:column;gap:2px;"><button data-vsact="account" class="adaVSAct" title="Accounts" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">👤</button><button data-vsact="manage" class="adaVSAct" title="Manage" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">⚙</button></div></div>'
-      +'<div style="width:230px;background:#252526;flex-shrink:0;padding:10px;overflow-y:auto;"><div style="font-size:11px;letter-spacing:1px;color:#bbbbbb;">EXPLORER</div><div style="font-size:12px;color:#fff;font-weight:700;margin-top:10px;">⌄ OBLIXEL-ACADEMY</div><div id="adaVSFileList" style="margin-top:6px;"></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">OUTLINE</div><div id="adaVSOutline" style="font-size:12px;color:#888;margin-top:6px;">No symbols</div></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">TIMELINE</div><div style="font-size:12px;color:#888;margin-top:6px;">No history</div></div></div>'
-      +'<div style="flex:1;display:flex;flex-direction:column;min-width:0;"><div style="display:flex;background:#252526;align-items:center;flex-shrink:0;"><div id="adaVSTabs" style="display:flex;overflow-x:auto;"></div><button id="adaVSNewFileTop" title="New File" style="background:none;border:0;color:#aaa;padding:6px 10px;cursor:pointer;">+</button><button id="adaVSRunTop" style="margin-left:auto;margin-right:10px;background:#0e8a3e;color:#fff;border:0;border-radius:5px;padding:5px 12px;font-weight:700;cursor:pointer;">▷ Run</button></div><div id="adaVSBread" style="background:#1e1e1e;padding:6px 12px;font-size:12px;color:#888;border-bottom:1px solid #2b2b2b;">Welcome</div><div id="adaVSContent" style="flex:1;overflow-y:auto;background:#1e1e1e;min-height:200px;position:relative;"></div>'
-      +'<div style="height:170px;background:#1e1e1e;border-top:1px solid #333;display:flex;flex-direction:column;flex-shrink:0;"><div style="display:flex;gap:14px;padding:6px 10px;font-size:12px;"><span style="color:#fff;border-bottom:2px solid #fff;padding:6px 2px;">TERMINAL</span><span style="padding:6px 2px;color:#888;">PROBLEMS</span><span style="padding:6px 2px;color:#888;">OUTPUT</span><span style="padding:6px 2px;color:#888;">DEBUG CONSOLE</span><span style="margin-left:auto;"><button id="adaVSClear" style="background:none;border:0;color:#aaa;cursor:pointer;">Clear</button></span></div><div style="display:flex;gap:8px;padding:6px 10px;"><span style="font-family:monospace;font-size:12px;color:#888;padding:8px 0;">PS C:\\\\Oblixel\\\\Python&gt;</span><input id="adaVSTermInput" placeholder="pip install requests • python untitled-1.py • ls" style="flex:1;background:#252526;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaVSTermRun" style="background:#0e8a3e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;">Run</button></div><div id="adaVSTerm" style="flex:1;overflow-y:auto;padding:6px 12px;font-family:Consolas,monospace;font-size:12.5px;white-space:pre-wrap;">PS C:\\\\Oblixel\\\\Python&gt; Ready</div></div>'
-      +'<div style="height:26px;background:#007acc;color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px;font-size:12px;flex-shrink:0;">☰ main* <span id="adaVSPos">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span>Python 3.11</span><span style="margin-left:auto;">✓ 0 ⚠ 0</span><span>🔔 0</span></div></div></div></div>';
+      +'<button data-vsact="explorer" class="adaVSAct" title="Explorer" style="width:48px;height:48px;background:#1e1e1e;border:0;border-left:2px solid #fff;cursor:pointer;font-size:20px;"></button>'
+      +'<button data-vsact="search" class="adaVSAct" title="Search" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">ðŸ”</button>'
+      +'<button data-vsact="git" class="adaVSAct" title="Source Control" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">â‘‚</button>'
+      +'<button data-vsact="run" class="adaVSAct" title="Run and Debug" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">â–¶</button>'
+      +'<button data-vsact="ext" class="adaVSAct" title="Extensions" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">âŠž</button>'
+      +'<div style="margin-top:auto;display:flex;flex-direction:column;gap:2px;"><button data-vsact="account" class="adaVSAct" title="Accounts" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">ðŸ‘¤</button><button data-vsact="manage" class="adaVSAct" title="Manage" style="width:48px;height:48px;background:transparent;border:0;cursor:pointer;font-size:20px;">âš™</button></div></div>'
+      +'<div style="width:230px;background:#252526;flex-shrink:0;padding:10px;overflow-y:auto;"><div style="font-size:11px;letter-spacing:1px;color:#bbbbbb;">EXPLORER</div><div style="font-size:12px;color:#fff;font-weight:700;margin-top:10px;">âŒ„ OBLIXEL-ACADEMY</div><div id="adaVSFileList" style="margin-top:6px;"></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">OUTLINE</div><div id="adaVSOutline" style="font-size:12px;color:#888;margin-top:6px;">No symbols</div></div><div style="margin-top:14px;"><div style="font-size:11px;color:#bbbbbb;">TIMELINE</div><div style="font-size:12px;color:#888;margin-top:6px;">No history</div></div></div>'
+      +'<div style="flex:1;display:flex;flex-direction:column;min-width:0;"><div style="display:flex;background:#252526;align-items:center;flex-shrink:0;"><div id="adaVSTabs" style="display:flex;overflow-x:auto;"></div><button id="adaVSNewFileTop" title="New File" style="background:none;border:0;color:#aaa;padding:6px 10px;cursor:pointer;">+</button><button id="adaVSRunTop" style="margin-left:auto;margin-right:10px;background:#0e8a3e;color:#fff;border:0;border-radius:5px;padding:5px 12px;font-weight:700;cursor:pointer;">â–· Run</button></div><div id="adaVSBread" style="background:#1e1e1e;padding:6px 12px;font-size:12px;color:#888;border-bottom:1px solid #2b2b2b;">Welcome</div><div id="adaVSContent" style="flex:1;overflow-y:auto;background:#1e1e1e;min-height:200px;position:relative;"></div>'
+      +'<div style="height:170px;background:#1e1e1e;border-top:1px solid #333;display:flex;flex-direction:column;flex-shrink:0;"><div style="display:flex;gap:14px;padding:6px 10px;font-size:12px;"><span style="color:#fff;border-bottom:2px solid #fff;padding:6px 2px;">TERMINAL</span><span style="padding:6px 2px;color:#888;">PROBLEMS</span><span style="padding:6px 2px;color:#888;">OUTPUT</span><span style="padding:6px 2px;color:#888;">DEBUG CONSOLE</span><span style="margin-left:auto;"><button id="adaVSClear" style="background:none;border:0;color:#aaa;cursor:pointer;">Clear</button></span></div><div style="display:flex;gap:8px;padding:6px 10px;"><span style="font-family:monospace;font-size:12px;color:#888;padding:8px 0;">PS C:\\\\Oblixel\\\\Python&gt;</span><input id="adaVSTermInput" placeholder="pip install requests â€¢ python untitled-1.py â€¢ ls" style="flex:1;background:#252526;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaVSTermRun" style="background:#0e8a3e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;">Run</button></div><div id="adaVSTerm" style="flex:1;overflow-y:auto;padding:6px 12px;font-family:Consolas,monospace;font-size:12.5px;white-space:pre-wrap;">PS C:\\\\Oblixel\\\\Python&gt; Ready</div></div>'
+      +'<div style="height:26px;background:#007acc;color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px;font-size:12px;flex-shrink:0;">â˜° main* <span id="adaVSPos">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span>Python 3.11</span><span style="margin-left:auto;">âœ“ 0 âš  0</span><span>ðŸ”” 0</span></div></div></div></div>';
       var w=makeWindow('adaWinVS','Welcome - Visual Studio Code',VS,body,'820px','560px');
       if(!w){ return; }
       var winEl=w; if(w && w.parentElement && w.parentElement.id==='adaWinVS') winEl=w.parentElement;
       function closeToPC(){ try{ var win=document.getElementById('adaWinVS'); if(win) win.remove(); }catch(e){} try{ var ov=document.getElementById('adaBoardOverlay'); if(ov){ var pc=ov.querySelector('#adaPC'); if(pc) pc.style.display='block'; } }catch(e){} }
-      function renderVSTabs(){ var tabs=w.querySelector('#adaVSTabs'); if(!tabs) return; tabs.innerHTML='<button data-tab="welcome" style="background:#1e1e1e;color:#fff;border:0;border-top:1px solid #007acc;padding:8px 14px;font-size:12px;cursor:pointer;">Welcome ✕</button>'+Object.keys(FILES).filter(function(f){ return f.indexOf('.py')!==-1; }).map(function(f){ return '<button data-tab="'+f+'" style="background:'+(f===cur?'#1e1e1e':'#2d2d2d')+';color:#fff;border:0;padding:8px 12px;font-size:12px;cursor:pointer;">'+f+(f===cur?' ✕':'')+'</button>'; }).join(''); tabs.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var t2=b.getAttribute('data-tab'); if(t2==='welcome'){ renderWelcome(); } else { cur=t2; renderVSTabs(); renderVSFiles(); renderEditor(); } }; }); }
-      function renderVSFiles(){ var list=w.querySelector('#adaVSFileList'); if(!list) return; var keys=Object.keys(FILES).filter(function(f){ return f.indexOf('.py')!==-1; }); list.innerHTML = keys.length ? keys.map(function(f){ return '<div style="display:flex;"><button data-f="'+f+'" style="flex:1;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:12px;">🐍 '+f+'</button><button data-del="'+f+'" style="background:transparent;border:0;color:#888;cursor:pointer;">✕</button></div>'; }).join('') : '<div style="font-size:12px;color:#888;padding:6px;">No files yet.<br>Click + New File to create your first file.</div>'; list.querySelectorAll('[data-f]').forEach(function(b){ b.onclick=function(){ cur=b.getAttribute('data-f'); renderVSTabs(); renderVSFiles(); renderEditor(); }; }); list.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var f=b.getAttribute('data-del'); delete FILES[f]; if(cur===f) cur=''; renderVSTabs(); renderVSFiles(); renderWelcome(); }; }); var out=w.querySelector('#adaVSOutline'); if(out) out.textContent = cur ? 'File: '+cur : 'No symbols'; }
+      function renderVSTabs(){ var tabs=w.querySelector('#adaVSTabs'); if(!tabs) return; tabs.innerHTML='<button data-tab="welcome" style="background:#1e1e1e;color:#fff;border:0;border-top:1px solid #007acc;padding:8px 14px;font-size:12px;cursor:pointer;">Welcome âœ•</button>'+Object.keys(FILES).filter(function(f){ return f.indexOf('.py')!==-1; }).map(function(f){ return '<button data-tab="'+f+'" style="background:'+(f===cur?'#1e1e1e':'#2d2d2d')+';color:#fff;border:0;padding:8px 12px;font-size:12px;cursor:pointer;">'+f+(f===cur?' âœ•':'')+'</button>'; }).join(''); tabs.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var t2=b.getAttribute('data-tab'); if(t2==='welcome'){ renderWelcome(); } else { cur=t2; renderVSTabs(); renderVSFiles(); renderEditor(); } }; }); }
+      function renderVSFiles(){ var list=w.querySelector('#adaVSFileList'); if(!list) return; var keys=Object.keys(FILES).filter(function(f){ return f.indexOf('.py')!==-1; }); list.innerHTML = keys.length ? keys.map(function(f){ return '<div style="display:flex;"><button data-f="'+f+'" style="flex:1;text-align:left;background:'+(f===cur?'#37373d':'transparent')+';color:#fff;border:0;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:12px;">ðŸ '+f+'</button><button data-del="'+f+'" style="background:transparent;border:0;color:#888;cursor:pointer;">âœ•</button></div>'; }).join('') : '<div style="font-size:12px;color:#888;padding:6px;">No files yet.<br>Click + New File to create your first file.</div>'; list.querySelectorAll('[data-f]').forEach(function(b){ b.onclick=function(){ cur=b.getAttribute('data-f'); renderVSTabs(); renderVSFiles(); renderEditor(); }; }); list.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var f=b.getAttribute('data-del'); delete FILES[f]; if(cur===f) cur=''; renderVSTabs(); renderVSFiles(); renderWelcome(); }; }); var out=w.querySelector('#adaVSOutline'); if(out) out.textContent = cur ? 'File: '+cur : 'No symbols'; }
       function renderWelcome(){ var c=w.querySelector('#adaVSContent'); if(!c) return; var bread=w.querySelector('#adaVSBread'); if(bread) bread.textContent='Welcome'; c.innerHTML='<div style="max-width:680px;margin:0 auto;padding:24px;color:#ccc;"><div style="display:flex;justify-content:space-between;"><div><h1 style="font-size:32px;color:#fff;margin:0;font-weight:300;">Visual Studio Code</h1><p style="color:#999;margin:6px 0;">Editing evolved</p></div><img src="'+VS+'" style="width:48px;height:48px;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px;"><div><b style="color:#fff;">Start</b><div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;"><a data-act="newfile" style="color:#3794ff;cursor:pointer;">New File...</a><a data-act="openfolder" style="color:#3794ff;cursor:pointer;">Open Folder...</a><a data-act="clone" style="color:#3794ff;cursor:pointer;">Clone Git Repository...</a><a data-act="command" style="color:#3794ff;cursor:pointer;">Run a Command...</a></div><div style="margin-top:14px;"><input id="adaVSNewName" placeholder="untitled-1.py" value="untitled-1.py" style="width:100%;background:#252526;border:1px solid #333;border-radius:6px;padding:8px;color:#fff;"><button id="adaVSCreateBtn" style="margin-top:6px;background:#007acc;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;width:100%;">Create File</button></div></div><div><b style="color:#fff;">Recent</b><div style="margin-top:8px;color:#888;font-size:13px;">You have no recent folders, open a folder to start.</div></div></div><div style="margin-top:20px;"><b style="color:#fff;">Walkthroughs</b><div style="display:flex;gap:10px;margin-top:8px;"><div data-walk="start" style="flex:1;background:#252526;border-radius:8px;padding:12px;cursor:pointer;">Get started with VS Code<br><span style="font-size:11px;color:#888;">Create your first file</span></div><div data-walk="fund" style="flex:1;background:#252526;border-radius:8px;padding:12px;cursor:pointer;">Learn the Fundamentals<br><span style="font-size:11px;color:#888;">print() + variables</span></div></div></div></div>'; var inp=c.querySelector('#adaVSNewName'); function doCreate(){ var n=(inp?inp.value.trim():'')||'untitled-1.py'; if(n.indexOf('.py')===-1) n+='.py'; FILES[n]=FILES[n]||''; cur=n; renderVSTabs(); renderVSFiles(); renderEditor(); } var cb=c.querySelector('#adaVSCreateBtn'); if(cb) cb.onclick=doCreate; if(inp) inp.onkeydown=function(e){ if(e.key==='Enter') doCreate(); }; c.querySelectorAll('[data-act]').forEach(function(a){ a.onclick=function(){ var act=a.getAttribute('data-act'); if(act==='newfile'){ var inp2=c.querySelector('#adaVSNewName'); if(inp2) inp2.focus(); } else if(act==='openfolder'){ toast('Open Folder - use New File to create your first file'); } else if(act==='clone'){ toast('Clone - paste a repo URL in Terminal'); } else { var cmd=w.querySelector('#adaVSCommand'); if(cmd) cmd.focus(); } }; }); c.querySelectorAll('[data-walk]').forEach(function(a){ a.onclick=function(){ doCreate(); }; }); }
       function newFile(){ var n='untitled-'+(Object.keys(FILES).filter(function(f){return f.indexOf('.py')!==-1;}).length+1)+'.py'; FILES[n]=''; cur=n; renderVSTabs(); renderVSFiles(); renderEditor(); }
       function renderEditor(){ var c=w.querySelector('#adaVSContent'); if(!c) return; var bread=w.querySelector('#adaVSBread'); if(bread) bread.textContent='OBLIXEL-ACADEMY > '+cur; var code=FILES[cur]||''; c.innerHTML='<div style="display:flex;height:100%;min-height:260px;"><div style="flex:1;position:relative;background:#1e1e1e;"><div id="adaCodeHl" style="position:absolute;inset:0;padding:14px 12px 14px 52px;font-family:Consolas,monospace;font-size:14px;line-height:22px;white-space:pre;pointer-events:none;overflow:hidden;"></div><div id="adaCodeGutter" style="position:absolute;left:0;top:0;bottom:0;width:40px;padding:14px 0;text-align:right;font-family:Consolas,monospace;font-size:14px;line-height:22px;color:#6a6a6a;"></div><textarea id="adaCodeEd" spellcheck="false" style="position:relative;width:100%;height:100%;background:transparent;color:transparent;caret-color:#fff;padding:14px 12px 14px 52px;font-family:Consolas,monospace;font-size:14px;line-height:22px;outline:none;border:0;resize:none;white-space:pre;overflow:auto;">'+esc(code)+'</textarea></div><div style="width:70px;background:#1e1e1e;border-left:1px solid #2b2b2b;padding:8px 4px;font-size:10px;color:#666;">MINIMAP<br><div style="margin-top:8px;opacity:0.6;white-space:pre-wrap;word-break:break-all;">'+esc(code.slice(0,400))+'</div></div></div>'; var ed=c.querySelector('#adaCodeEd'); if(!ed) return; function rend(){ var lines=ed.value.split('\\n'); var upto=ed.value.slice(0,ed.selectionStart||0); var parts=upto.split('\\n'); var pos={line:parts.length,col:upto.length-upto.lastIndexOf('\\n')}; var hlEl=c.querySelector('#adaCodeHl'); if(hlEl) hlEl.innerHTML=lines.map(function(l,i){ return '<div>'+hl(l)+'</div>'; }).join(''); var gut=c.querySelector('#adaCodeGutter'); if(gut) gut.innerHTML=lines.map(function(_,i){ return '<div>'+(i+1)+'</div>'; }).join(''); var posEl=w.querySelector('#adaVSPos'); if(posEl) posEl.textContent='Ln '+pos.line+', Col '+pos.col; } ed.addEventListener('input',function(){ FILES[cur]=ed.value; rend(); }); ed.addEventListener('click',rend); ed.addEventListener('keyup',rend); ed.addEventListener('scroll',function(){ var h=c.querySelector('#adaCodeHl'); if(h) h.scrollTop=ed.scrollTop; var g=c.querySelector('#adaCodeGutter'); if(g) g.scrollTop=ed.scrollTop; }); ed.addEventListener('keydown',function(e){ if(e.key==='Tab'){ e.preventDefault(); var s=ed.selectionStart,en=ed.selectionEnd; ed.value=ed.value.slice(0,s)+'    '+ed.value.slice(en); ed.selectionStart=ed.selectionEnd=s+4; FILES[cur]=ed.value; rend(); } }); rend(); }
@@ -13135,13 +13135,13 @@ document.addEventListener('click', function(e){
         + '<div style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;"><span style="width:14px;height:14px;border-radius:50%;background:#0f6cbd;display:inline-block;"></span>x.com / Real_alex... <span data-eb2-tabx style="cursor:pointer;color:#888;">x</span></div>'
         + '<div style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;">New tab <span data-eb2-tabx style="cursor:pointer;color:#888;">x</span></div>'
         + '<div data-eb2-newtab style="font-size:20px;padding:0 6px;cursor:pointer;">+</div>'
-        + '<div style="margin-left:auto;display:flex;gap:14px;font-size:13px;color:#333;padding-bottom:6px;"><span data-eb2-min style="cursor:pointer;">-</span><span data-eb2-max style="cursor:pointer;">□</span><span data-eb2-close style="cursor:pointer;">X</span></div></div>'
+        + '<div style="margin-left:auto;display:flex;gap:14px;font-size:13px;color:#333;padding-bottom:6px;"><span data-eb2-min style="cursor:pointer;">-</span><span data-eb2-max style="cursor:pointer;">â–¡</span><span data-eb2-close style="cursor:pointer;">X</span></div></div>'
         + '<div style="display:flex;align-items:center;gap:8px;padding:8px;background:#fff;border-bottom:1px solid #e5e5e5;">'
         + '<span data-eb2-back style="cursor:pointer;font-size:16px;color:#666;">&#8592;</span><span data-eb2-fwd style="cursor:pointer;font-size:16px;color:#666;">&#8594;</span><span data-eb2-refresh style="cursor:pointer;font-size:16px;color:#666;">&#8635;</span>'
-        + '<div style="flex:1;background:#f1f3f4;border-radius:999px;padding:8px 14px;display:flex;gap:8px;align-items:center;"><span>🔒</span><input id="eb2Addr" placeholder="Search or enter web address" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;"><span>☆</span><span style="background:#eee;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;">A</span><span>...</span><span style="background:#e8f0fe;border-radius:999px;padding:5px 10px;font-size:12px;">Copilot</span></div></div>'
+        + '<div style="flex:1;background:#f1f3f4;border-radius:999px;padding:8px 14px;display:flex;gap:8px;align-items:center;"><span>ðŸ”’</span><input id="eb2Addr" placeholder="Search or enter web address" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;"><span>â˜†</span><span style="background:#eee;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;">A</span><span>...</span><span style="background:#e8f0fe;border-radius:999px;padding:5px 10px;font-size:12px;">Copilot</span></div></div>'
         + '<div style="display:flex;gap:16px;padding:6px 12px;background:#fff;font-size:12px;color:#333;overflow:hidden;white-space:nowrap;border-bottom:1px solid #eee;"><span>How to run code...</span><span>WA</span><span>GH</span><span>Oblixel Academy</span><span>DeepSeek</span><span>BK</span><span style="margin-left:auto;color:#888;">Show all</span></div>'
         + '<div id="eb2NTP" style="background:#cfd8dc;padding:18px;min-height:420px;">'
-        + '<div style="display:flex;justify-content:space-between;"><span></span><div style="display:flex;gap:12px;align-items:center;font-size:13px;"><span>Harare ☀ 27°C</span><span style="border:1px solid #999;border-radius:6px;padding:4px 10px;background:#fff;">Sign in</span><span>⚙ Page settings</span></div></div>'
+        + '<div style="display:flex;justify-content:space-between;"><span></span><div style="display:flex;gap:12px;align-items:center;font-size:13px;"><span>Harare â˜€ 27Â°C</span><span style="border:1px solid #999;border-radius:6px;padding:4px 10px;background:#fff;">Sign in</span><span>âš™ Page settings</span></div></div>'
         + '<div style="max-width:520px;margin:14px auto;text-align:center;"><input id="eb2Search" placeholder="Search the web" style="width:100%;padding:14px 18px;border-radius:999px;border:0;font-size:15px;box-shadow:0 2px 12px rgba(0,0,0,.15);outline:none;"></div>'
         + '<div style="display:flex;justify-content:center;gap:14px;margin:14px 0;flex-wrap:wrap;text-align:center;font-size:11px;">'
         + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">W</div>WA</div>'
@@ -13158,13 +13158,13 @@ document.addEventListener('click', function(e){
         + '</div>'
         + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
         + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
-        + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27°C</b><div style="font-size:26px;">27°C ☀</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28° 27° 25° 23° 22°</div></div></div>'
+        + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27Â°C</b><div style="font-size:26px;">27Â°C â˜€</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28Â° 27Â° 25Â° 23Â° 22Â°</div></div></div>'
         + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
         + '</div>'
         + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
         + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P5+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div>'
         + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P6+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">World News</b><p style="font-size:12px;">What is happening around the world today</p></div></div>'
-        + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P4+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27°C - perfect day to code outside</p></div></div>'
+        + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P4+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27Â°C - perfect day to code outside</p></div></div>'
         + '</div></div><div id="eb2Results" style="max-width:820px;margin:14px auto;"></div></div></div>';
         var sInp = body.querySelector('#eb2Search');
         var aInp = body.querySelector('#eb2Addr');
@@ -13249,13 +13249,13 @@ document.addEventListener('click', function(e){
       + '<div data-eb-tab style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;"><span style="width:14px;height:14px;border-radius:50%;background:#0f6cbd;display:inline-block;"></span>x.com / Real_alex... <span data-eb-tabx style="cursor:pointer;color:#888;">x</span></div>'
       + '<div data-eb-tab style="background:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;">New tab <span data-eb-tabx style="cursor:pointer;color:#888;">x</span></div>'
       + '<div data-eb-newtab style="font-size:20px;padding:0 6px;cursor:pointer;">+</div>'
-      + '<div style="margin-left:auto;display:flex;gap:14px;font-size:13px;color:#333;padding-bottom:6px;"><span data-eb-min style="cursor:pointer;padding:2px 6px;">-</span><span data-eb-max style="cursor:pointer;padding:2px 6px;">□</span><span data-eb-close style="cursor:pointer;padding:2px 8px;background:#e81123;color:#fff;border-radius:4px;">X</span></div></div>'
+      + '<div style="margin-left:auto;display:flex;gap:14px;font-size:13px;color:#333;padding-bottom:6px;"><span data-eb-min style="cursor:pointer;padding:2px 6px;">-</span><span data-eb-max style="cursor:pointer;padding:2px 6px;">â–¡</span><span data-eb-close style="cursor:pointer;padding:2px 8px;background:#e81123;color:#fff;border-radius:4px;">X</span></div></div>'
       + '<div style="display:flex;align-items:center;gap:8px;padding:8px;background:#fff;border-bottom:1px solid #e5e5e5;">'
       + '<span data-eb-back style="cursor:pointer;font-size:16px;color:#666;">&#8592;</span><span data-eb-fwd style="cursor:pointer;font-size:16px;color:#666;">&#8594;</span><span data-eb-refresh style="cursor:pointer;font-size:16px;color:#666;">&#8635;</span>'
-      + '<div style="flex:1;background:#f1f3f4;border-radius:999px;padding:8px 14px;display:flex;gap:8px;align-items:center;"><span>🔒</span><input id="ebAddr" placeholder="Search or enter web address" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;"><span>☆</span><span style="background:#eee;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;">A</span><span>...</span><span style="background:#e8f0fe;border-radius:999px;padding:5px 10px;font-size:12px;">Copilot</span></div></div>'
+      + '<div style="flex:1;background:#f1f3f4;border-radius:999px;padding:8px 14px;display:flex;gap:8px;align-items:center;"><span>ðŸ”’</span><input id="ebAddr" placeholder="Search or enter web address" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;"><span>â˜†</span><span style="background:#eee;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;">A</span><span>...</span><span style="background:#e8f0fe;border-radius:999px;padding:5px 10px;font-size:12px;">Copilot</span></div></div>'
       + '<div style="display:flex;gap:16px;padding:6px 12px;background:#fff;font-size:12px;color:#333;overflow:hidden;white-space:nowrap;border-bottom:1px solid #eee;"><span data-eb-fav style="cursor:pointer;">How to run code...</span><span data-eb-fav style="cursor:pointer;">WA</span><span data-eb-fav style="cursor:pointer;">GH</span><span data-eb-fav style="cursor:pointer;">Oblixel Academy</span><span data-eb-fav style="cursor:pointer;">DeepSeek</span><span data-eb-fav style="cursor:pointer;">BK</span><span style="margin-left:auto;color:#888;">Show all</span></div>'
       + '<div id="ebNTP" style="background:#cfd8dc;padding:18px;min-height:420px;">'
-      + '<div style="display:flex;justify-content:space-between;"><span></span><div style="display:flex;gap:12px;align-items:center;font-size:13px;"><span>Harare ☀ 27°C</span><span style="border:1px solid #999;border-radius:6px;padding:4px 10px;background:#fff;">Sign in</span><span>⚙ Page settings</span></div></div>'
+      + '<div style="display:flex;justify-content:space-between;"><span></span><div style="display:flex;gap:12px;align-items:center;font-size:13px;"><span>Harare â˜€ 27Â°C</span><span style="border:1px solid #999;border-radius:6px;padding:4px 10px;background:#fff;">Sign in</span><span>âš™ Page settings</span></div></div>'
       + '<div style="max-width:520px;margin:14px auto;text-align:center;"><input id="ebSearch" placeholder="Search the web" style="width:100%;padding:14px 18px;border-radius:999px;border:0;font-size:15px;box-shadow:0 2px 12px rgba(0,0,0,.15);outline:none;"></div>'
       + '<div style="display:flex;justify-content:center;gap:14px;margin:14px 0;flex-wrap:wrap;text-align:center;font-size:11px;">'
       + '<div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">W</div>WA</div>'
@@ -13272,7 +13272,7 @@ document.addEventListener('click', function(e){
       + '</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
       + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
-      + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27°C</b><div style="font-size:26px;">27°C ☀</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28° 27° 25° 23° 22°</div></div></div>'
+      + '<div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P4+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27Â°C</b><div style="font-size:26px;">27Â°C â˜€</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28Â° 27Â° 25Â° 23Â° 22Â°</div></div></div>'
       + '<div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VSC in the search bar above to get your editor.</p></div>'
       + '</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
@@ -13281,7 +13281,7 @@ document.addEventListener('click', function(e){
       + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P7+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Money</b><p style="font-size:12px;">Markets today: what moved and why it matters</p></div></div>'
       + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P8+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Tech</b><p style="font-size:12px;">AI tools every student should know in 2026</p></div></div>'
       + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P9+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Business</b><p style="font-size:12px;">Small businesses in Harare are going digital fast</p></div></div>'
-      + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P4+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27°C - perfect day to code outside</p></div></div>'
+      + '<div style="border-radius:10px;overflow:hidden;"><img src="'+P4+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27Â°C - perfect day to code outside</p></div></div>'
       + '</div></div><div id="ebResults" style="max-width:820px;margin:14px auto;"></div></div></div>';
       var sInp = body.querySelector('#ebSearch');
       var aInp = body.querySelector('#ebAddr');
@@ -13391,8 +13391,8 @@ document.addEventListener('click', function(e){
             + '<div style="background:#fff;border-radius:12px;padding:14px;max-width:820px;margin:auto;">'
             + '<div style="display:flex;gap:12px;font-size:13px;border-bottom:1px solid #eee;padding-bottom:8px;color:#111;"><b style="background:#e8f0fe;border-radius:999px;padding:4px 12px;">Discover</b><span>Sports</span><span>Play</span><span>Money</span><span>Weather</span><span>Watch</span><span style="margin-left:auto;color:#666;">Feed layout | Personalize</span></div>'
             + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">'
-            + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P1+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-Daily Mail¦canonical_name=Daily Mail】 - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b></div></div>'
-            + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P2+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-GoPro¦canonical_name=GoPro】 - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with 【entity-GoPro¦canonical_name=GoPro】 footage</b></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P1+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">ã€entity-Daily MailÂ¦canonical_name=Daily Mailã€‘ - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b></div></div>'
+            + '<div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P2+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">ã€entity-GoProÂ¦canonical_name=GoProã€‘ - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with ã€entity-GoProÂ¦canonical_name=GoProã€‘ footage</b></div></div>'
             + '</div>'
             + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">'
             + '<div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P3+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;color:#111;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving holiday, disrupting flights</p></div></div>'
@@ -13434,7 +13434,7 @@ document.addEventListener('click', function(e){
     }
   }, 800);
 })();
-/* EB-FULL-REAL - Real 【entity-Edge¦canonical_name=Microsoft Edge】 all details, scoped to adaEdgeBody only */
+/* EB-FULL-REAL - Real ã€entity-EdgeÂ¦canonical_name=Microsoft Edgeã€‘ all details, scoped to adaEdgeBody only */
 (function(){
   if(window.__adaEBFull) return;
   window.__adaEBFull = true;
@@ -13456,7 +13456,7 @@ document.addEventListener('click', function(e){
   setInterval(function(){
     var body = document.getElementById('adaEdgeBody');
     if(!body || body.getAttribute('data-eb-full')) return;
-    // Only rebuild once 【entity-Edge¦canonical_name=Microsoft Edge】 window is open
+    // Only rebuild once ã€entity-EdgeÂ¦canonical_name=Microsoft Edgeã€‘ window is open
     if(!body.innerHTML) return;
     body.setAttribute('data-eb-full','1');
     body.style.cssText = 'display:flex;flex-direction:column;flex:1;min-height:0;background:#fff;color:#111;overflow:hidden;';
@@ -13473,7 +13473,7 @@ document.addEventListener('click', function(e){
     + '<button data-eb="forward" title="Forward" style="border:0;background:#f1f3f4;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;opacity:.5;">&#8594;</button>'
     + '<button data-eb="refresh" title="Refresh (F5)" style="border:0;background:#f1f3f4;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#8635;</button>'
     + '<button data-eb="home" title="Home (Alt+Home)" style="border:0;background:transparent;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#8962;</button>'
-    + '<div style="flex:1;display:flex;align-items:center;gap:8px;background:#f1f3f4;border-radius:999px;padding:7px 12px;"><span title="View site information" style="cursor:pointer;">&#128275;</span><input id="ebAddr" value="【entity-edge¦canonical_name=Microsoft Edge】://newtab" style="flex:1;border:0;background:transparent;outline:none;font-size:13px;"><button data-eb="favStar" title="Add to favorites - star" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#9734;</button><button data-eb="reading" title="Reading view" style="border:0;background:transparent;font-size:14px;cursor:pointer;">A</button></div>'
+    + '<div style="flex:1;display:flex;align-items:center;gap:8px;background:#f1f3f4;border-radius:999px;padding:7px 12px;"><span title="View site information" style="cursor:pointer;">&#128275;</span><input id="ebAddr" value="ã€entity-edgeÂ¦canonical_name=Microsoft Edgeã€‘://newtab" style="flex:1;border:0;background:transparent;outline:none;font-size:13px;"><button data-eb="favStar" title="Add to favorites - star" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#9734;</button><button data-eb="reading" title="Reading view" style="border:0;background:transparent;font-size:14px;cursor:pointer;">A</button></div>'
     + '<button data-eb="extensions" title="Extensions - puzzle" style="border:0;background:transparent;font-size:18px;cursor:pointer;">&#129513;</button>'
     + '<button data-eb="copilotBtn" title="Copilot" style="border:0;background:#e8f0fe;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#10024;</button>'
     + '<button data-eb="split" title="Split screen" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#8865;</button>'
@@ -13493,7 +13493,7 @@ document.addEventListener('click', function(e){
     + '<span style="margin-top:auto;cursor:pointer;" data-eb="side" data-t="Sidebar settings" title="Sidebar settings">&#9881;</span></div></div>'
     // 5. STATUS BAR - like real browser bottom
     + '<div style="display:flex;justify-content:space-between;padding:4px 10px;background:#f1f3f4;font-size:11px;color:#666;"><span id="ebStatus">Done | edge://newtab</span><span>100% | Harare | 27 C</span></div>'
-    // 6. POPUPS - ... menu + 【entity-Copilot¦canonical_name=Copilot】 + History + Downloads
+    // 6. POPUPS - ... menu + ã€entity-CopilotÂ¦canonical_name=Copilotã€‘ + History + Downloads
     + '<div id="ebPopup" style="display:none;position:absolute;top:96px;right:60px;width:280px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:99;padding:8px;color:#111;font-size:13px;"></div>';
     var main = body.querySelector('#ebMain');
     function renderNTP(){
@@ -13501,12 +13501,12 @@ document.addEventListener('click', function(e){
       body.querySelector('#ebStatus').textContent = 'Done | edge://newtab';
       main.innerHTML = ''
       + '<div style="position:relative;"><img src="'+P.bg+'" style="width:100%;height:220px;object-fit:cover;"><button data-eb="pageSettings" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border:0;border-radius:8px;padding:6px 10px;cursor:pointer;">&#9881; Page settings</button><div style="position:absolute;top:10px;left:10px;background:rgba(255,255,255,.9);border-radius:8px;padding:6px 10px;font-size:12px;">Harare - 27 C &#9728; Sunny</div></div>'
-      + '<div style="max-width:620px;margin:-40px auto 0;position:relative;text-align:center;padding:0 12px;"><div style="background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:14px;"><div style="font-weight:800;font-size:15px;">&#10024; 【entity-Copilot¦canonical_name=Copilot】 - Ask me anything</div><input id="ebCopilotInput" placeholder="Ask 【entity-Copilot¦canonical_name=Copilot】, or search the web..." style="width:100%;margin-top:8px;padding:12px;border-radius:999px;border:1px solid #ddd;outline:none;"><div style="display:flex;gap:8px;justify-content:center;margin-top:8px;font-size:11px;"><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Search</span><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Chat</span><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Work</span></div></div></div>'
+      + '<div style="max-width:620px;margin:-40px auto 0;position:relative;text-align:center;padding:0 12px;"><div style="background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:14px;"><div style="font-weight:800;font-size:15px;">&#10024; ã€entity-CopilotÂ¦canonical_name=Copilotã€‘ - Ask me anything</div><input id="ebCopilotInput" placeholder="Ask ã€entity-CopilotÂ¦canonical_name=Copilotã€‘, or search the web..." style="width:100%;margin-top:8px;padding:12px;border-radius:999px;border:1px solid #ddd;outline:none;"><div style="display:flex;gap:8px;justify-content:center;margin-top:8px;font-size:11px;"><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Search</span><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Chat</span><span style="background:#f1f3f4;border-radius:999px;padding:4px 10px;">Work</span></div></div></div>'
       + '<div style="max-width:620px;margin:16px auto;text-align:center;"><input id="ebSearch" placeholder="Search the web" style="width:100%;padding:13px 16px;border-radius:999px;border:0;box-shadow:0 2px 12px rgba(0,0,0,.15);outline:none;"></div>'
       + '<div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;font-size:11px;"><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">W</div>WA</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">O</div>Oblixel</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">D</div>DeepSeek</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">B</div>Bing</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">K</div>KY</div><div><div style="width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;">+</div>Add shortcut</div></div>'
       + '<div style="background:#fff;border-radius:12px;padding:14px;max-width:860px;margin:16px auto;">'
       + '<div style="display:flex;gap:10px;font-size:13px;border-bottom:1px solid #eee;padding-bottom:8px;flex-wrap:wrap;"><b style="background:#e8f0fe;border-radius:999px;padding:4px 12px;">Discover</b><span>Sports</span><span>Play</span><span>Money</span><span>Weather</span><span>Watch</span><span style="margin-left:auto;color:#666;">Feed layout | Personalize</span></div>'
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;"><div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P.vaping+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-Daily Mail¦canonical_name=Daily Mail】 - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b><div style="font-size:11px;margin-top:6px;">&#128077; 1.2k &#128172; 84 - Share - Save</div></div></div><div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P.skate+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">【entity-GoPro¦canonical_name=GoPro】 - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with 【entity-GoPro¦canonical_name=GoPro】 footage</b><div style="font-size:11px;margin-top:6px;">&#128077; 3.4k &#128172; 112</div></div></div></div>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;"><div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P.vaping+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">ã€entity-Daily MailÂ¦canonical_name=Daily Mailã€‘ - 2w</div><b style="font-size:13px;">Vaping could raise risk of lung disease in young people. Here are warning signs</b><div style="font-size:11px;margin-top:6px;">&#128077; 1.2k &#128172; 84 - Share - Save</div></div></div><div style="border-radius:10px;overflow:hidden;position:relative;min-height:170px;"><img src="'+P.skate+'" style="width:100%;height:170px;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;"><div style="font-size:11px;">ã€entity-GoProÂ¦canonical_name=GoProã€‘ - 3w</div><b style="font-size:13px;">Chris Ray performs handstand on skateboard with ã€entity-GoProÂ¦canonical_name=GoProã€‘ footage</b><div style="font-size:11px;margin-top:6px;">&#128077; 3.4k &#128172; 112</div></div></div></div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;"><div style="border:1px solid #eee;border-radius:10px;overflow:hidden;"><img src="'+P.news+'" style="width:100%;height:80px;object-fit:cover;"><div style="padding:10px;"><b>Top stories</b><p style="font-size:12px;">Major storm batters US on Thanksgiving, disrupting flights</p></div></div><div style="border-radius:10px;overflow:hidden;position:relative;"><img src="'+P.mountain+'" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div style="position:relative;padding:12px;color:#fff;text-shadow:0 1px 4px #000;"><b>Harare 27 C</b><div style="font-size:26px;">27 C</div><div style="font-size:11px;">Sunset 6:15 PM - Hourly | Daily</div><div style="font-size:11px;">4PM 5PM 6PM 7PM 8PM - 28 27 25 23 22</div></div></div><div style="background:#f1f3f4;border-radius:10px;padding:12px;"><b>Learn to code</b><p style="font-size:12px;">Search for download VS Code in the search bar above to get your editor.</p></div></div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;"><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.gaming+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Gaming</b><p style="font-size:12px;">New games you can play in your browser this week</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.world+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">World News</b><p style="font-size:12px;">What is happening around the world today</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.money+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Money</b><p style="font-size:12px;">Markets today: what moved and why it matters</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.tech+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Tech</b><p style="font-size:12px;">AI tools every student should know in 2026</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.biz+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Business</b><p style="font-size:12px;">Small businesses in Harare are going digital fast</p></div></div><div style="border-radius:10px;overflow:hidden;background:#fff;"><img src="'+P.travel+'" style="width:100%;height:100px;object-fit:cover;"><div style="padding:8px;"><b style="font-size:12px;">Travel - Harare</b><p style="font-size:12px;">Sunny 27 C - perfect day to code outside</p></div></div></div>'
       + '<div style="margin-top:14px;background:#fff8e1;border-radius:10px;padding:10px;font-size:12px;color:#111;">Sponsored - Learn Python at Oblixel Academy - Start Module 1 free today</div></div><div id="ebResults" style="max-width:860px;margin:14px auto;"></div>';
@@ -13557,7 +13557,7 @@ document.addEventListener('click', function(e){
       if(a==='closeTab2'){ document.getElementById('ebTab2').style.display='none'; }
       if(a==='tabGroups'){ alert('Tab groups: New Tab is in Group 1 - Learning'); }
       if(a==='vertical'){ alert('Vertical tabs: tabs would move to left side. Turned ON in real Edge - here tabs stay on top so layout does not break.'); }
-      if(a==='favStar'){ alert('Added to Favorites! Star is now filled. Find it in Favorites bar.'); t.textContent='★'; }
+      if(a==='favStar'){ alert('Added to Favorites! Star is now filled. Find it in Favorites bar.'); t.textContent='â˜…'; }
       if(a==='reading'){ alert('Reading view: clean text mode - like real Edge Immersive Reader.'); }
       if(a==='extensions'){ showPopup('<b>Extensions</b><p>No extensions installed.</p><p>Get extensions from Edge Add-ons store.</p><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'">Close</button>'); }
       if(a==='copilotBtn'){ showPopup('<b>Copilot</b><p>Ask me anything - type in Copilot box on New Tab.</p><p>Try: What is Python?</p><button onclick="document.getElementById(\'ebPopup\').style.display=\'none\'">Close</button>'); }
@@ -13624,7 +13624,7 @@ document.addEventListener('click', function(e){
   function showUAC(){
     var overlay = mk('div','', 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Arial;');
     overlay.id='ebUAC';
-    overlay.innerHTML = '<div style="width:420px;background:#fff;border-radius:8px;overflow:hidden;color:#111;box-shadow:0 20px 60px rgba(0,0,0,.4);"><div style="padding:18px 20px 0;"><div style="display:flex;gap:12px;"><div style="width:44px;height:44px;background:#0078d4;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px;">🛡</div><div><div style="font-size:18px;">User Account Control</div><div style="font-size:13px;color:#555;margin-top:4px;">Do you want to allow this app to make changes to your device?</div></div></div><div style="margin-top:14px;border-top:1px solid #eee;padding-top:10px;font-size:13px;"><b>Visual Studio Code Setup</b><div style="color:#666;">Verified publisher: 【entity-Microsoft Corporation¦canonical_name=Microsoft Edge】</div><div style="color:#666;">File origin: Downloaded from the Internet</div><div style="color:#666;">Program: VSCodeUserSetup-x64-1.95.0.exe</div><div style="color:#0067c0;margin-top:6px;">Show more details</div></div></div><div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;background:#f3f3f3;"><button id="ebUACNo" style="padding:8px 22px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;">No</button><button id="ebUACYes" style="padding:8px 22px;border:0;background:#0067c0;color:#fff;border-radius:4px;cursor:pointer;">Yes</button></div></div>';
+    overlay.innerHTML = '<div style="width:420px;background:#fff;border-radius:8px;overflow:hidden;color:#111;box-shadow:0 20px 60px rgba(0,0,0,.4);"><div style="padding:18px 20px 0;"><div style="display:flex;gap:12px;"><div style="width:44px;height:44px;background:#0078d4;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px;">ðŸ›¡</div><div><div style="font-size:18px;">User Account Control</div><div style="font-size:13px;color:#555;margin-top:4px;">Do you want to allow this app to make changes to your device?</div></div></div><div style="margin-top:14px;border-top:1px solid #eee;padding-top:10px;font-size:13px;"><b>Visual Studio Code Setup</b><div style="color:#666;">Verified publisher: ã€entity-Microsoft CorporationÂ¦canonical_name=Microsoft Edgeã€‘</div><div style="color:#666;">File origin: Downloaded from the Internet</div><div style="color:#666;">Program: VSCodeUserSetup-x64-1.95.0.exe</div><div style="color:#0067c0;margin-top:6px;">Show more details</div></div></div><div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;background:#f3f3f3;"><button id="ebUACNo" style="padding:8px 22px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;">No</button><button id="ebUACYes" style="padding:8px 22px;border:0;background:#0067c0;color:#fff;border-radius:4px;cursor:pointer;">Yes</button></div></div>';
     document.body.appendChild(overlay);
     overlay.querySelector('#ebUACNo').onclick = function(){ overlay.remove(); alert('Install cancelled. Click Open file in Downloads to try again.'); };
     overlay.querySelector('#ebUACYes').onclick = function(){ overlay.remove(); showWizard(0); };
@@ -13765,7 +13765,7 @@ document.addEventListener('click', function(e){
   function showUACV2(){
     var o=document.createElement('div'); o.id='ebUACV2';
     o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Arial;';
-    o.innerHTML='<div style="width:430px;background:#fff;border-radius:8px;overflow:hidden;color:#111;"><div style="padding:18px 20px 0;"><div style="display:flex;gap:12px;"><div style="width:46px;height:46px;background:#0078d4;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;">🛡</div><div><div style="font-size:19px;">User Account Control</div><div style="font-size:13px;color:#555;margin-top:4px;">Do you want to allow this app to make changes to your device?</div></div></div><div style="margin-top:14px;border-top:1px solid #eee;padding-top:10px;font-size:13px;"><b>Visual Studio Code Setup</b><div style="color:#666;">Verified publisher: 【entity-Microsoft Corporation¦canonical_name=Microsoft Corporation】</div><div style="color:#666;">File: VSCodeUserSetup-x64-1.95.0.exe</div><div style="color:#0067c0;margin-top:6px;">Show more details</div></div></div><div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;background:#f3f3f3;"><button id="ebUACNo2" style="padding:8px 22px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;">No</button><button id="ebUACYes2" style="padding:8px 22px;border:0;background:#0067c0;color:#fff;border-radius:4px;cursor:pointer;">Yes</button></div></div>';
+    o.innerHTML='<div style="width:430px;background:#fff;border-radius:8px;overflow:hidden;color:#111;"><div style="padding:18px 20px 0;"><div style="display:flex;gap:12px;"><div style="width:46px;height:46px;background:#0078d4;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;">ðŸ›¡</div><div><div style="font-size:19px;">User Account Control</div><div style="font-size:13px;color:#555;margin-top:4px;">Do you want to allow this app to make changes to your device?</div></div></div><div style="margin-top:14px;border-top:1px solid #eee;padding-top:10px;font-size:13px;"><b>Visual Studio Code Setup</b><div style="color:#666;">Verified publisher: ã€entity-Microsoft CorporationÂ¦canonical_name=Microsoft Corporationã€‘</div><div style="color:#666;">File: VSCodeUserSetup-x64-1.95.0.exe</div><div style="color:#0067c0;margin-top:6px;">Show more details</div></div></div><div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;background:#f3f3f3;"><button id="ebUACNo2" style="padding:8px 22px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;">No</button><button id="ebUACYes2" style="padding:8px 22px;border:0;background:#0067c0;color:#fff;border-radius:4px;cursor:pointer;">Yes</button></div></div>';
     document.body.appendChild(o);
     o.querySelector('#ebUACNo2').onclick=function(){ o.remove(); };
     o.querySelector('#ebUACYes2').onclick=function(){ o.remove(); showWizardV2(0); };
@@ -13778,10 +13778,10 @@ document.addEventListener('click', function(e){
     var left=steps.map(function(s,i){ return '<div style="padding:7px 10px;border-radius:6px;'+(i===step?'background:#e8f0fe;font-weight:700;':'color:#555;')+'">'+(i+1)+'. '+s+'</div>'; }).join('');
     var bodyHTML='';
     if(step===0) bodyHTML='<h2 style="margin:0;">License Agreement</h2><p style="font-size:13px;color:#555;">Please read the following License Agreement.</p><div style="border:1px solid #ddd;height:170px;overflow:auto;padding:10px;font-size:12px;line-height:1.5;">MICROSOFT SOFTWARE LICENSE TERMS - Visual Studio Code<br><br>By using Visual Studio Code, you agree to these terms.<br>1. Use rights. You may use VS Code for development.<br>2. Data. The software may collect usage data.<br>3. Updates. The software may check for updates.</div><label style="display:block;margin-top:12px;"><input type="radio" name="ebLicV2" value="accept" checked> <b>I accept the agreement</b></label><label style="display:block;margin-top:6px;"><input type="radio" name="ebLicV2" value="decline"> I do not accept the agreement</label>';
-    if(step===1) bodyHTML='<h2 style="margin:0;">Select Destination Location</h2><p style="font-size:13px;color:#555;">Where should Visual Studio Code be installed?</p><div style="display:flex;gap:8px;margin-top:12px;"><input value="C:\\Users\\Joel\\AppData\\Local\\Programs\\【entity-Microsoft VS Code¦canonical_name=Microsoft Corporation】" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:4px;"><button style="padding:10px 14px;border:1px solid #ccc;background:#fff;border-radius:4px;">Browse...</button></div><div style="font-size:12px;color:#666;margin-top:8px;">At least 385.4 MB free disk space required - Available: 128.4 GB</div>';
+    if(step===1) bodyHTML='<h2 style="margin:0;">Select Destination Location</h2><p style="font-size:13px;color:#555;">Where should Visual Studio Code be installed?</p><div style="display:flex;gap:8px;margin-top:12px;"><input value="C:\\Users\\Joel\\AppData\\Local\\Programs\\ã€entity-Microsoft VS CodeÂ¦canonical_name=Microsoft Corporationã€‘" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:4px;"><button style="padding:10px 14px;border:1px solid #ccc;background:#fff;border-radius:4px;">Browse...</button></div><div style="font-size:12px;color:#666;margin-top:8px;">At least 385.4 MB free disk space required - Available: 128.4 GB</div>';
     if(step===2) bodyHTML='<h2 style="margin:0;">Select Start Menu Folder</h2><p style="font-size:13px;color:#555;">Where should Setup place shortcuts?</p><input value="Visual Studio Code" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;margin-top:10px;"><label style="display:block;margin-top:10px;font-size:13px;"><input type="checkbox"> Don\'t create a Start Menu folder</label>';
     if(step===3) bodyHTML='<h2 style="margin:0;">Select Additional Tasks</h2><p style="font-size:13px;color:#555;">Which additional tasks should be performed?</p><div style="display:flex;flex-direction:column;gap:10px;font-size:13px;margin-top:12px;"><label><input type="checkbox" checked> Create a desktop icon</label><label><input type="checkbox" checked> Add &quot;Open with Code&quot; to Windows Explorer file context menu</label><label><input type="checkbox" checked> Add &quot;Open with Code&quot; to Windows Explorer directory context menu</label><label><input type="checkbox" checked> Register Code as an editor for supported file types</label><label><input type="checkbox" checked> <b>Add to PATH</b></label></div>';
-    if(step===4) bodyHTML='<h2 style="margin:0;">Ready to Install</h2><p style="font-size:13px;color:#555;">Setup is now ready to begin installing.</p><div style="background:#f8f9fa;border:1px solid #eee;border-radius:8px;padding:12px;font-size:13px;line-height:1.7;"><b>Destination:</b> C:\\Users\\Joel\\AppData\\Local\\Programs\\【entity-Microsoft VS Code¦canonical_name=Microsoft Corporation】<br><b>Start Menu:</b> Visual Studio Code<br><b>Tasks:</b> Desktop icon, Open with Code, Register editor, Add to PATH</div>';
+    if(step===4) bodyHTML='<h2 style="margin:0;">Ready to Install</h2><p style="font-size:13px;color:#555;">Setup is now ready to begin installing.</p><div style="background:#f8f9fa;border:1px solid #eee;border-radius:8px;padding:12px;font-size:13px;line-height:1.7;"><b>Destination:</b> C:\\Users\\Joel\\AppData\\Local\\Programs\\ã€entity-Microsoft VS CodeÂ¦canonical_name=Microsoft Corporationã€‘<br><b>Start Menu:</b> Visual Studio Code<br><b>Tasks:</b> Desktop icon, Open with Code, Register editor, Add to PATH</div>';
     if(step===5) bodyHTML='<h2 style="margin:0;">Installing</h2><p style="font-size:13px;color:#555;">Please wait while Setup installs VS Code.</p><div style="margin-top:16px;"><div style="background:#eee;border-radius:999px;height:14px;"><div id="ebV2InstFill" style="width:0%;height:100%;background:#007acc;border-radius:999px;"></div></div><div id="ebV2InstTxt" style="margin-top:8px;font-size:13px;">Extracting files... 0%</div><div id="ebV2InstFile" style="font-size:12px;color:#888;">Code.exe</div></div>';
     if(step===6) bodyHTML='<h2 style="margin:0;">Completing the Setup Wizard</h2><p style="font-size:13px;color:#555;">Setup has finished installing VS Code.</p><label style="display:block;margin-top:14px;"><input type="checkbox" checked> <b>Launch Visual Studio Code</b></label><p style="font-size:12px;color:#666;">Click Finish. VS Code will open EMPTY - no files yet.</p>';
     o.innerHTML='<div style="width:690px;max-width:94vw;background:#fff;border-radius:8px;overflow:hidden;color:#111;"><div style="display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid #eee;"><img src="'+VS_ICON+'" style="width:28px;height:28px;"><div><b>Setup - Visual Studio Code</b><div style="font-size:12px;color:#666;">Step '+(step+1)+' of 7 - '+steps[step]+'</div></div><button id="ebWizXV2" style="margin-left:auto;border:0;background:transparent;font-size:18px;cursor:pointer;">x</button></div><div style="display:flex;min-height:320px;"><div style="width:195px;background:#f8f9fa;padding:12px;border-right:1px solid #eee;font-size:13px;">'+left+'</div><div style="flex:1;padding:18px;">'+bodyHTML+'</div></div><div style="display:flex;justify-content:space-between;padding:12px 16px;background:#f3f3f3;"><button id="ebWizBackV2" style="padding:8px 18px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;" '+(step===0?'disabled':'')+'>&lt; Back</button><div style="display:flex;gap:8px;"><button id="ebWizCancelV2" style="padding:8px 18px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;">Cancel</button><button id="ebWizNextV2" style="padding:8px 22px;border:0;background:#0067c0;color:#fff;border-radius:4px;cursor:pointer;font-weight:700;">'+(step===6?'Finish':step===4?'Install':step===5?'Installing...':'Next >')+'</button></div></div></div>';
@@ -13831,20 +13831,20 @@ document.addEventListener('click', function(e){
   var VS_ICON = 'https://img.icons8.com/color/96/visual-studio-code-2019.png';
   function ensureToolbar(){
     var body = document.getElementById('adaEdgeBody'); if(!body) return null;
-    // Find toolbar: first row with back/forward buttons - look for container with ←
+    // Find toolbar: first row with back/forward buttons - look for container with â†
     var btns = body.querySelectorAll('button');
     var toolbar = null;
-    for(var i=0;i<btns.length;i++){ var p = btns[i].parentElement; if(p && p.textContent.indexOf('←')!==-1){ toolbar = p; break; } }
+    for(var i=0;i<btns.length;i++){ var p = btns[i].parentElement; if(p && p.textContent.indexOf('â†')!==-1){ toolbar = p; break; } }
     if(!toolbar) return null;
     if(!body.querySelector('#ebDlToolbarBtn')){
       var dlBtn = document.createElement('button'); dlBtn.id='ebDlToolbarBtn';
       dlBtn.title='Downloads - Ctrl+J - Show downloads menu when a download starts';
       dlBtn.style.cssText='border:0;background:transparent;font-size:18px;cursor:pointer;position:relative;padding:4px 8px;';
-      dlBtn.innerHTML='↓<span id="ebDlBadge" style="display:none;position:absolute;top:-2px;right:-2px;background:#0067c0;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px;">1</span>';
+      dlBtn.innerHTML='â†“<span id="ebDlBadge" style="display:none;position:absolute;top:-2px;right:-2px;background:#0067c0;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px;">1</span>';
       dlBtn.onclick=function(e){ e.stopPropagation(); toggleFlyout(); };
       toolbar.appendChild(dlBtn);
       // Also add Home + Favorites + Profile if missing - exact toolbar
-      if(!body.querySelector('#ebHomeBtn')){ var h=document.createElement('button'); h.id='ebHomeBtn'; h.title='Home'; h.style.cssText='border:0;background:transparent;font-size:16px;cursor:pointer;padding:4px 6px;'; h.textContent='⌂'; h.onclick=function(){ var b=document.getElementById('adaEdgeBody'); if(b) b.innerHTML=''; }; toolbar.appendChild(h); }
+      if(!body.querySelector('#ebHomeBtn')){ var h=document.createElement('button'); h.id='ebHomeBtn'; h.title='Home'; h.style.cssText='border:0;background:transparent;font-size:16px;cursor:pointer;padding:4px 6px;'; h.textContent='âŒ‚'; h.onclick=function(){ var b=document.getElementById('adaEdgeBody'); if(b) b.innerHTML=''; }; toolbar.appendChild(h); }
     }
     return toolbar;
   }
@@ -13854,12 +13854,12 @@ document.addEventListener('click', function(e){
     if(f) return f;
     f = document.createElement('div'); f.id='ebDlFlyout';
     f.style.cssText='display:none;position:absolute;top:52px;right:12px;width:340px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:9999;color:#111;font-family:Segoe UI,Arial;overflow:hidden;';
-    f.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;"><b style="font-size:14px;">Downloads</b><div style="display:flex;gap:8px;font-size:12px;"><span id="ebFlyoutSettings" style="cursor:pointer;">⚙</span><span id="ebFlyoutOpenPage" style="cursor:pointer;">Open downloads page - Ctrl+J</span><span id="ebFlyoutClose" style="cursor:pointer;">✕</span></div></div>'
+    f.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;"><b style="font-size:14px;">Downloads</b><div style="display:flex;gap:8px;font-size:12px;"><span id="ebFlyoutSettings" style="cursor:pointer;">âš™</span><span id="ebFlyoutOpenPage" style="cursor:pointer;">Open downloads page - Ctrl+J</span><span id="ebFlyoutClose" style="cursor:pointer;">âœ•</span></div></div>'
     + '<div id="ebFlyoutBody" style="padding:12px 14px;"><div style="font-size:13px;color:#666;">No downloads yet.<br>Download VS Code to see it here.</div></div>'
     + '<div style="padding:10px 14px;background:#f8f9fa;border-top:1px solid #eee;font-size:12px;color:#666;display:flex;justify-content:space-between;"><span>Location: C:\\Users\\Joel\\Downloads</span><span style="cursor:pointer;color:#0067c0;">Change</span></div>';
     body.appendChild(f);
     f.querySelector('#ebFlyoutClose').onclick=function(){ f.style.display='none'; };
-    f.querySelector('#ebFlyoutSettings').onclick=function(){ alert('Downloads settings - 【entity-edge¦canonical_name=Microsoft Edge】://settings/downloads\n✓ Show downloads menu when a download starts - ON\nAsk where to save each file - OFF\nLocation: C:\\Users\\Joel\\Downloads'); };
+    f.querySelector('#ebFlyoutSettings').onclick=function(){ alert('Downloads settings - ã€entity-edgeÂ¦canonical_name=Microsoft Edgeã€‘://settings/downloads\nâœ“ Show downloads menu when a download starts - ON\nAsk where to save each file - OFF\nLocation: C:\\Users\\Joel\\Downloads'); };
     f.querySelector('#ebFlyoutOpenPage').onclick=function(){ alert('Downloads page - edge://downloads\n1 file: VSCodeUserSetup-x64-1.95.0.exe'); };
     return f;
   }
@@ -13875,11 +13875,11 @@ document.addEventListener('click', function(e){
     if(s.status==='idle'){
       bodyEl.innerHTML='<div style="font-size:13px;color:#666;">No downloads yet.<br>Download VS Code to see it here.</div>';
     } else if(s.status==='downloading'){
-      bodyEl.innerHTML='<div style="display:flex;gap:10px;"><img src="'+VS_ICON+'" style="width:36px;height:36px;"><div style="flex:1;"><div style="font-weight:700;font-size:13px;">'+s.file+'</div><div style="font-size:12px;color:#666;">'+s.done.toFixed(1)+' MB of '+s.total+' MB - '+s.speed+' MB/s - '+s.left+'s left</div><div style="background:#eee;border-radius:999px;height:6px;margin-top:6px;"><div style="width:'+s.pct+'%;height:100%;background:#007acc;border-radius:999px;"></div></div><div style="display:flex;gap:10px;margin-top:8px;font-size:12px;"><span id="ebFlyPause" style="cursor:pointer;color:#0067c0;">⏸ Pause</span><span id="ebFlyCancel" style="cursor:pointer;color:#c00;">Cancel</span><span style="color:#666;">'+s.pct+'%</span></div></div></div>';
-      var pause = bodyEl.querySelector('#ebFlyPause'); if(pause) pause.onclick=function(){ window.__ebDlPaused = !window.__ebDlPaused; this.textContent = window.__ebDlPaused ? '▶ Resume' : '⏸ Pause'; };
+      bodyEl.innerHTML='<div style="display:flex;gap:10px;"><img src="'+VS_ICON+'" style="width:36px;height:36px;"><div style="flex:1;"><div style="font-weight:700;font-size:13px;">'+s.file+'</div><div style="font-size:12px;color:#666;">'+s.done.toFixed(1)+' MB of '+s.total+' MB - '+s.speed+' MB/s - '+s.left+'s left</div><div style="background:#eee;border-radius:999px;height:6px;margin-top:6px;"><div style="width:'+s.pct+'%;height:100%;background:#007acc;border-radius:999px;"></div></div><div style="display:flex;gap:10px;margin-top:8px;font-size:12px;"><span id="ebFlyPause" style="cursor:pointer;color:#0067c0;">â¸ Pause</span><span id="ebFlyCancel" style="cursor:pointer;color:#c00;">Cancel</span><span style="color:#666;">'+s.pct+'%</span></div></div></div>';
+      var pause = bodyEl.querySelector('#ebFlyPause'); if(pause) pause.onclick=function(){ window.__ebDlPaused = !window.__ebDlPaused; this.textContent = window.__ebDlPaused ? 'â–¶ Resume' : 'â¸ Pause'; };
       var canc = bodyEl.querySelector('#ebFlyCancel'); if(canc) canc.onclick=function(){ window.__ebDlCancelled = true; s.status='cancelled'; renderFlyout(); };
     } else if(s.status==='done'){
-      bodyEl.innerHTML='<div style="display:flex;gap:10px;"><img src="'+VS_ICON+'" style="width:36px;height:36px;"><div style="flex:1;"><div style="font-weight:700;font-size:13px;">✓ '+s.file+'</div><div style="font-size:12px;color:#666;">98.7 MB - Download complete - Just now</div><div style="display:flex;gap:10px;margin-top:8px;font-size:12px;"><button id="ebFlyOpen" style="background:#0067c0;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;">Open file</button><button id="ebFlyFolder" style="border:1px solid #ccc;background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;">Show in folder</button></div><div style="display:flex;gap:12px;margin-top:8px;font-size:11px;color:#666;"><span style="cursor:pointer;">Copy download link</span><span style="cursor:pointer;">Delete file</span><span style="cursor:pointer;">Remove from list</span></div></div></div>';
+      bodyEl.innerHTML='<div style="display:flex;gap:10px;"><img src="'+VS_ICON+'" style="width:36px;height:36px;"><div style="flex:1;"><div style="font-weight:700;font-size:13px;">âœ“ '+s.file+'</div><div style="font-size:12px;color:#666;">98.7 MB - Download complete - Just now</div><div style="display:flex;gap:10px;margin-top:8px;font-size:12px;"><button id="ebFlyOpen" style="background:#0067c0;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;">Open file</button><button id="ebFlyFolder" style="border:1px solid #ccc;background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;">Show in folder</button></div><div style="display:flex;gap:12px;margin-top:8px;font-size:11px;color:#666;"><span style="cursor:pointer;">Copy download link</span><span style="cursor:pointer;">Delete file</span><span style="cursor:pointer;">Remove from list</span></div></div></div>';
       var openBtn = bodyEl.querySelector('#ebFlyOpen'); if(openBtn) openBtn.onclick=function(){ f.style.display='none'; var ev = new MouseEvent('click',{bubbles:true}); document.dispatchEvent(ev); if(window.__ebDlOnOpen) window.__ebDlOnOpen(); };
       var folderBtn = bodyEl.querySelector('#ebFlyFolder'); if(folderBtn) folderBtn.onclick=function(){ alert('File Explorer - Downloads\n> VSCodeUserSetup-x64-1.95.0.exe  98.7 MB  - Selected\nC:\\Users\\Joel\\Downloads'); };
     } else if(s.status==='cancelled'){
@@ -13892,7 +13892,7 @@ document.addEventListener('click', function(e){
     ensureToolbar(); ensureFlyout();
     var badge = document.getElementById('ebDlBadge');
     var s = window.__ebDlState;
-    if(badge){ badge.style.display = (s.status==='downloading' || s.status==='done') ? 'block' : 'none'; badge.textContent = s.status==='downloading' ? '1' : '✓'; }
+    if(badge){ badge.style.display = (s.status==='downloading' || s.status==='done') ? 'block' : 'none'; badge.textContent = s.status==='downloading' ? '1' : 'âœ“'; }
     // Auto-open flyout when download starts
     if(s.status==='downloading' && !window.__ebFlyAutoOpened){
       window.__ebFlyAutoOpened = true;
@@ -14101,8 +14101,8 @@ var _origSpeak = window.speechSynthesis ? null : null;
 setInterval(function(){
   var ov = document.getElementById('adaBoardOverlay'); if(!ov || ov.style.display==='none') return;
   var sendBtn = ov.querySelector('#adaAskBtn');
-  if(sendBtn && sendBtn.textContent.trim() !== '➤'){
-    sendBtn.textContent = '➤';
+  if(sendBtn && sendBtn.textContent.trim() !== 'âž¤'){
+    sendBtn.textContent = 'âž¤';
     sendBtn.title = 'Send';
     sendBtn.style.cssText = 'background:#0e639c;color:#fff;border:0;border-radius:50%;width:44px;height:44px;min-width:44px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;';
   }
@@ -14122,7 +14122,7 @@ setInterval(function(){
   }
   var mic = ov.querySelector('#adaMicBtn');
   if(mic){
-    mic.textContent = '🎤';
+    mic.textContent = 'ðŸŽ¤';
     mic.title = 'Tap to talk';
     mic.style.cssText = 'width:44px;height:44px;min-width:44px;border-radius:50%;background:#e11d48;color:#fff;border:0;cursor:pointer;font-size:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;';
   }
@@ -14137,8 +14137,8 @@ setInterval(function(){
   if(resizer && !resizer.getAttribute('data-improved')){
     resizer.setAttribute('data-improved','1');
     resizer.style.cssText = 'position:absolute;top:0;right:-10px;width:20px;height:100%;cursor:ew-resize;z-index:20;display:flex;align-items:center;justify-content:center;';
-    var grip = resizer.querySelector('div'); if(grip){ grip.style.cssText = 'width:14px;height:90px;background:#0e639c;border:1px solid #0e639c;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;box-shadow:0 0 12px rgba(14,99,156,0.7);'; grip.textContent='↔'; }
-    resizer.title = 'Drag ↔ to resize Board / PC';
+    var grip = resizer.querySelector('div'); if(grip){ grip.style.cssText = 'width:14px;height:90px;background:#0e639c;border:1px solid #0e639c;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;box-shadow:0 0 12px rgba(14,99,156,0.7);'; grip.textContent='â†”'; }
+    resizer.title = 'Drag â†” to resize Board / PC';
   }
   var board = null;
   var all = ov.querySelectorAll('div'); for(var i=0;i<all.length;i++){ if(all[i].id==='adaResizerX'){ board = all[i].parentElement; break; } }
@@ -14146,7 +14146,7 @@ setInterval(function(){
     var wrap = document.createElement('div');
     wrap.id = 'adaResizeBtns';
     wrap.style.cssText = 'display:flex;gap:6px;margin-top:6px;align-items:center;';
-    wrap.innerHTML = '<span style="color:#888;font-size:11px;">Resize:</span><button id="adaBoardMinus" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">◀ Smaller</button><button id="adaBoardPlus" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">Bigger ▶</button><button id="adaBoardReset" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">Reset</button>';
+    wrap.innerHTML = '<span style="color:#888;font-size:11px;">Resize:</span><button id="adaBoardMinus" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">â—€ Smaller</button><button id="adaBoardPlus" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">Bigger â–¶</button><button id="adaBoardReset" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 12px;cursor:pointer;">Reset</button>';
     var teachRow = ov.querySelector('#adaTeachBtn'); if(teachRow && teachRow.parentElement) teachRow.parentElement.appendChild(wrap);
     wrap.querySelector('#adaBoardMinus').onclick = function(){ var b = board; if(!b) return; var w = b.offsetWidth - 60; if(w<160) w=160; b.style.flex='0 0 '+w+'px'; b.style.width=w+'px'; };
     wrap.querySelector('#adaBoardPlus').onclick = function(){ var b = board; if(!b) return; var w = b.offsetWidth + 60; if(w>700) w=700; b.style.flex='0 0 '+w+'px'; b.style.width=w+'px'; };
@@ -14182,7 +14182,7 @@ setInterval(function(){
     sp.id='adaSplitterBetween';
     sp.title='Drag <-> to resize Board / PC';
     sp.style.cssText='width:22px;min-width:22px;flex:0 0 22px;height:100%;cursor:ew-resize;z-index:30;display:flex;align-items:center;justify-content:center;background:transparent;position:relative;';
-    sp.innerHTML='<div style="width:16px;height:110px;background:#0e639c;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 14px rgba(14,99,156,0.8);border:1px solid #fff;">↔</div>';
+    sp.innerHTML='<div style="width:16px;height:110px;background:#0e639c;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 14px rgba(14,99,156,0.8);border:1px solid #fff;">â†”</div>';
     if(L.board.parentElement) L.board.parentElement.insertBefore(sp, L.pc ? L.pc : null);
     else L.board.after(sp);
     sp.addEventListener('mousedown', function(e){ dragging=true; startX=e.clientX; startBoardW=L.board.offsetWidth; document.body.style.userSelect='none'; document.body.style.cursor='ew-resize'; e.preventDefault(); });
@@ -14376,7 +14376,7 @@ function addMsg(role, text){
 function showCode(code, explain){
   var stage=document.getElementById('metaCodeStage'); if(!stage) return;
   stage.innerHTML=''
-  +'<div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#fff;font-size:13px;">CODE - Watch how it works</b><button id="metaRunCode" style="background:#0e8a3e;color:#fff;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;">▶ Run</button></div>'
+  +'<div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#fff;font-size:13px;">CODE - Watch how it works</b><button id="metaRunCode" style="background:#0e8a3e;color:#fff;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;">â–¶ Run</button></div>'
   +'<pre id="metaCodeText" style="background:#0d1117;border:1px solid #333;border-radius:12px;padding:14px;margin-top:10px;color:#7ee787;font-family:Consolas,monospace;font-size:15px;line-height:1.7;white-space:pre-wrap;min-height:90px;"></pre>'
   +'<div id="metaCodeOut" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px;margin-top:8px;color:#fff;font-family:Consolas,monospace;font-size:14px;">Output will appear here when you press Run</div>'
   +'<div style="color:#888;font-size:12px;margin-top:8px;">'+(explain||'Nova is drawing this for you - read it, then press Run.')+'</div>';
@@ -14396,10 +14396,10 @@ function openMetaUI(moduleId){
   var ov=document.createElement('div'); ov.id='adaBoardOverlay';
   ov.style.cssText='position:fixed;inset:0;z-index:10001;background:#000;color:#fff;display:flex;flex-direction:column;font-family:Inter,sans-serif;';
   ov.innerHTML=''
-  +'<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;"><button id="metaMin" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;">↗</button><div style="text-align:center;"><div style="font-weight:700;">Prof. Nova</div><div id="metaTimer" style="font-size:12px;color:#888;">0:00</div></div><button id="metaSettings" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;">≡</button></div>'
+  +'<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;"><button id="metaMin" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;">â†—</button><div style="text-align:center;"><div style="font-weight:700;">Prof. Nova</div><div id="metaTimer" style="font-size:12px;color:#888;">0:00</div></div><button id="metaSettings" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;">â‰¡</button></div>'
   +'<div id="metaCodeStage" style="margin:0 16px;background:#111;border:1px solid #222;border-radius:16px;padding:14px;min-height:200px;"><div style="color:#fff;font-weight:700;font-size:13px;">CODE - Watch how it works</div><div style="color:#888;font-size:13px;margin-top:8px;">Nova will show code here, draw on it, and show images here - no waveform.</div><div id="metaCodeText" style="font-family:Consolas,monospace;color:#7ee787;margin-top:10px;white-space:pre-wrap;"></div><div style="margin-top:10px;"><button id="metaStartLesson" style="background:#fff;color:#000;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700;">Start Lesson - Human</button></div></div>'
   +'<div id="metaTranscript" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;"></div>'
-  +'<div style="padding:12px 16px 20px;display:flex;justify-content:center;"><div style="display:flex;align-items:center;gap:6px;background:#1a1a1a;border:1px solid #222;border-radius:999px;padding:6px 8px;width:100%;max-width:560px;"><input id="metaAsk" placeholder="Ask Prof. Nova..." style="flex:1;background:transparent;border:0;color:#fff;padding:10px 12px;outline:none;font-size:14px;"><button id="metaKeyboard" title="Type" style="width:42px;height:42px;border-radius:50%;background:#333;color:#fff;border:0;cursor:pointer;font-size:16px;">⌨</button><button id="metaVoice" title="Speak" style="width:42px;height:42px;border-radius:50%;background:#fff;color:#000;border:0;cursor:pointer;font-size:16px;">●</button><button id="metaMicMute" title="Mute mic" style="width:42px;height:42px;border-radius:50%;background:#333;color:#fff;border:0;cursor:pointer;font-size:16px;">🎤</button><button id="metaSend" title="Send" style="width:42px;height:42px;border-radius:50%;background:#0e639c;color:#fff;border:0;cursor:pointer;font-size:18px;">➤</button><button id="metaEnd" title="End" style="width:42px;height:42px;border-radius:50%;background:#e11d48;color:#fff;border:0;cursor:pointer;font-size:16px;">✕</button></div></div>';
+  +'<div style="padding:12px 16px 20px;display:flex;justify-content:center;"><div style="display:flex;align-items:center;gap:6px;background:#1a1a1a;border:1px solid #222;border-radius:999px;padding:6px 8px;width:100%;max-width:560px;"><input id="metaAsk" placeholder="Ask Prof. Nova..." style="flex:1;background:transparent;border:0;color:#fff;padding:10px 12px;outline:none;font-size:14px;"><button id="metaKeyboard" title="Type" style="width:42px;height:42px;border-radius:50%;background:#333;color:#fff;border:0;cursor:pointer;font-size:16px;">âŒ¨</button><button id="metaVoice" title="Speak" style="width:42px;height:42px;border-radius:50%;background:#fff;color:#000;border:0;cursor:pointer;font-size:16px;">â—</button><button id="metaMicMute" title="Mute mic" style="width:42px;height:42px;border-radius:50%;background:#333;color:#fff;border:0;cursor:pointer;font-size:16px;">ðŸŽ¤</button><button id="metaSend" title="Send" style="width:42px;height:42px;border-radius:50%;background:#0e639c;color:#fff;border:0;cursor:pointer;font-size:18px;">âž¤</button><button id="metaEnd" title="End" style="width:42px;height:42px;border-radius:50%;background:#e11d48;color:#fff;border:0;cursor:pointer;font-size:16px;">âœ•</button></div></div>';
   document.body.appendChild(ov); document.body.style.overflow='hidden';
   secs=0; clearInterval(timerIv); timerIv=setInterval(function(){ secs++; var t=document.getElementById('metaTimer'); if(t) t.textContent=fmtTime(secs); }, 1000);
   var hist=getHist();
@@ -14424,7 +14424,7 @@ function openMetaUI(moduleId){
   document.getElementById('metaVoice').onclick=function(){
     try{ var SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ addMsg('nova','Mic not supported - type instead.'); return; } if(!recog){ recog=new SR(); recog.lang='en-US'; } recog.onresult=function(e){ var txt=e.results[0][0].transcript; var inp=document.getElementById('metaAsk'); if(inp) inp.value=txt; addMsg('you', txt); document.getElementById('metaSend').click(); }; recog.start(); addMsg('nova','Listening... speak now.'); }catch(e){ addMsg('nova','Mic blocked - type instead.'); }
   };
-  document.getElementById('metaMicMute').onclick=function(){ speaking=!speaking; this.textContent = speaking?'🎤':'🔇'; if(!speaking&&window.speechSynthesis) window.speechSynthesis.cancel(); };
+  document.getElementById('metaMicMute').onclick=function(){ speaking=!speaking; this.textContent = speaking?'ðŸŽ¤':'ðŸ”‡'; if(!speaking&&window.speechSynthesis) window.speechSynthesis.cancel(); };
   function endCall(){ clearInterval(timerIv); if(window.speechSynthesis) window.speechSynthesis.cancel(); var el=document.getElementById('adaBoardOverlay'); if(el) el.remove(); document.body.style.overflow=''; }
   document.getElementById('metaEnd').onclick=endCall;
   document.getElementById('metaMin').onclick=endCall;
