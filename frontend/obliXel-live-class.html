@@ -116,11 +116,11 @@ window.addEventListener('resize',function(){resizeOrb();createSmoke();});
 
 function setProfessorSpeaking(v){speaking=v;document.getElementById('professorOrb').classList.toggle('speaking',v);}
 
-// ============ SPEECH ============
+// ============ SPEECH (returns Promise) ============
 var currentUtterance = null;
 function speak(text){
   return new Promise(function(resolve){
-    if (!("speechSynthesis" in window)) { resolve(); return; }
+    if (!('speechSynthesis' in window)) { resolve(); return; }
     speechSynthesis.cancel();
     currentUtterance = new SpeechSynthesisUtterance(text);
     currentUtterance.rate = 0.92;
@@ -131,7 +131,7 @@ function speak(text){
     speechSynthesis.speak(currentUtterance);
   });
 }
-function stopSpeaking(){if('speechSynthesis' in window){speechSynthesis.cancel();setProfessorSpeaking(false);}}
+function stopSpeaking(){ if ('speechSynthesis' in window) { speechSynthesis.cancel(); setProfessorSpeaking(false); } }
 
 // ============ BOARD ============
 var app = document.getElementById('app');
@@ -141,14 +141,9 @@ var boardCaption = document.getElementById('boardCaption');
 var consentBar = document.getElementById('consentBar');
 
 function clearBoard(){ boardContent.innerHTML=''; boardCaption.textContent=''; }
+function showLessonBoard(){ lesson.classList.add('show'); app.classList.add('teaching'); requestAnimationFrame(function(){lesson.classList.add('visible')}); }
 
-function showLessonBoard(){
-  lesson.classList.add('show');
-  app.classList.add('teaching');
-  requestAnimationFrame(function(){lesson.classList.add('visible')});
-}
-
-// SVG templates (only used when AI requests them)
+// SVG templates
 function svgNetworkTopology(){
   return '<svg viewBox="0 0 720 390" style="display:block;">' +
     '<path d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315" stroke="#78aaff" stroke-width="2.5" fill="none" stroke-dasharray="7 7"/>' +
@@ -159,7 +154,6 @@ function svgNetworkTopology(){
     '<g transform="translate(535 275)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
     '</svg>';
 }
-
 function svgTcpHandshake(){
   return '<svg viewBox="0 0 720 390" style="display:block;">' +
     '<rect x="100" y="60" width="120" height="60" rx="10" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
@@ -174,21 +168,17 @@ function svgTcpHandshake(){
     '<text x="360" y="330" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="700">ACK</text>' +
     '</svg>';
 }
-
 function svgOsiLayers(){
   var layers = ['Application','Presentation','Session','Transport','Network','Data Link','Physical'];
-  var y = 20;
-  var html = '<svg viewBox="0 0 720 390" style="display:block;">';
+  var y = 20; var html = '<svg viewBox="0 0 720 390" style="display:block;">';
   for (var i = 0; i < layers.length; i++) {
     var colors = ['#7c3aed','#8b5cf6','#a855f7','#d946ef','#ec4899','#f43f5e','#f59e0b'];
     html += '<rect x="180" y="'+y+'" width="360" height="45" rx="6" fill="'+colors[i]+'" opacity="0.85"/>';
     html += '<text x="360" y="'+(y+28)+'" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">'+(i+1)+'. '+layers[i]+'</text>';
     y += 50;
   }
-  html += '</svg>';
-  return html;
+  html += '</svg>'; return html;
 }
-
 function svgDnsFlow(){
   return '<svg viewBox="0 0 720 390" style="display:block;">' +
     '<circle cx="100" cy="100" r="40" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
@@ -201,7 +191,6 @@ function svgDnsFlow(){
     '<line x1="410" y1="100" x2="575" y2="100" stroke="#a855f7" stroke-width="3"/>' +
     '</svg>';
 }
-
 function svgSubnetMask(){
   return '<svg viewBox="0 0 720 390" style="display:block;">' +
     '<text x="360" y="40" text-anchor="middle" fill="#a5c9ff" font-size="18" font-weight="700">IPv4: 192.168.1.10/24</text>' +
@@ -212,36 +201,16 @@ function svgSubnetMask(){
     '</svg>';
 }
 
-var svgTemplates = {
-  network_topology: svgNetworkTopology,
-  tcp_handshake: svgTcpHandshake,
-  osi_layers: svgOsiLayers,
-  dns_flow: svgDnsFlow,
-  subnet_mask: svgSubnetMask
-};
+var svgTemplates = { network_topology: svgNetworkTopology, tcp_handshake: svgTcpHandshake, osi_layers: svgOsiLayers, dns_flow: svgDnsFlow, subnet_mask: svgSubnetMask };
 
 function renderVisual(v){
   if(!v || !v.type) return;
-  if(v.type === 'svg' && svgTemplates[v.template]){
-    boardContent.innerHTML = svgTemplates[v.template]();
-    if(v.caption) boardCaption.textContent = v.caption;
-  } else if(v.type === 'image' && v.query){
-    var img = document.createElement('img');
-    img.src = 'https://source.unsplash.com/featured/800x500/?' + encodeURIComponent(v.query);
-    img.alt = v.query;
-    boardContent.innerHTML = '';
-    boardContent.appendChild(img);
-    if(v.caption) boardCaption.textContent = v.caption;
-  } else if(v.type === 'text'){
-    boardContent.innerHTML = '<div class="text-callout"><h2>'+(v.heading||'')+'</h2><p>'+(v.body||'')+'</p></div>';
-  } else if(v.type === 'clear'){
-    clearBoard();
-  } else if(v.type === 'animate_packet'){
-    animatePacket(v.from, v.to, v.label);
-  } else if(v.type === 'highlight'){
-    var el = document.getElementById(v.target + '-node');
-    if(el){ el.classList.add('node-highlight'); setTimeout(function(){el.classList.remove('node-highlight')}, 2000); }
-  }
+  if(v.type === 'svg' && svgTemplates[v.template]){ boardContent.innerHTML = svgTemplates[v.template](); if(v.caption) boardCaption.textContent = v.caption; }
+  else if(v.type === 'image' && v.query){ var img = document.createElement('img'); img.src = 'https://source.unsplash.com/featured/800x500/?' + encodeURIComponent(v.query); img.alt = v.query; boardContent.innerHTML = ''; boardContent.appendChild(img); if(v.caption) boardCaption.textContent = v.caption; }
+  else if(v.type === 'text'){ boardContent.innerHTML = '<div class="text-callout"><h2>'+(v.heading||'')+'</h2><p>'+(v.body||'')+'</p></div>'; }
+  else if(v.type === 'clear'){ clearBoard(); }
+  else if(v.type === 'animate_packet'){ animatePacket(v.from, v.to, v.label); }
+  else if(v.type === 'highlight'){ var el = document.getElementById(v.target + '-node'); if(el){ el.classList.add('node-highlight'); setTimeout(function(){el.classList.remove('node-highlight')}, 2000); } }
 }
 
 function animatePacket(from, to, label){
@@ -251,9 +220,7 @@ function animatePacket(from, to, label){
   var fromRect = fromEl.getBoundingClientRect();
   var toRect = toEl.getBoundingClientRect();
   var boardRect = document.getElementById('teachingBoard').getBoundingClientRect();
-  var packet = document.createElement('div');
-  packet.className = 'packet';
-  packet.title = label || '';
+  var packet = document.createElement('div'); packet.className = 'packet'; packet.title = label || '';
   packet.style.left = (fromRect.left - boardRect.left + fromRect.width/2) + 'px';
   packet.style.top = (fromRect.top - boardRect.top + fromRect.height/2) + 'px';
   document.getElementById('teachingBoard').appendChild(packet);
@@ -268,198 +235,84 @@ function animatePacket(from, to, label){
 async function callTeach(userMessage){
   if(isBusy) return;
   isBusy = true;
-  document.getElementById("sendBtn").disabled = true;
-  boardCaption.textContent = "Professor Carlos is thinking...";
+  document.getElementById('sendBtn').disabled = true;
+  boardCaption.textContent = 'Professor Carlos is thinking...';
 
-  var url = API_BASE + "/ai/teach";
-  var body = {
-    courseId: courseId,
-    moduleId: moduleId,
-    stage: currentStage,
-    userMessage: userMessage || null,
-    moduleContext: moduleContext,
-    history: chatHistory
-  };
+  var url = API_BASE + '/ai/teach';
+  var body = { courseId: courseId, moduleId: moduleId, stage: currentStage, userMessage: userMessage || null, moduleContext: moduleContext, history: chatHistory };
 
   try {
-    var res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    });
+    var res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!res.ok) {
-      boardCaption.textContent = "Server error " + res.status;
-      isBusy = false;
-      document.getElementById("sendBtn").disabled = false;
-      return;
+      boardCaption.textContent = 'Server error ' + res.status;
+      isBusy = false; document.getElementById('sendBtn').disabled = false; return;
     }
     var rawText = await res.text();
     var data = JSON.parse(rawText);
-    console.log("[Teach] Response:", data.stage);
-
-    currentStage = data.stage || "teaching";
+    currentStage = data.stage || 'teaching';
     if (data.speech) {
-      chatHistory.push({ role: "user", content: userMessage || "start" });
-      chatHistory.push({ role: "assistant", content: data.speech });
-
-      // Step 1: Show board and first visual
+      chatHistory.push({ role: 'user', content: userMessage || 'start' });
+      chatHistory.push({ role: 'assistant', content: data.speech });
       showLessonBoard();
       clearBoard();
-
-      // Step 2: Play any visuals that appear BEFORE speech (e.g., text callouts)
       if (Array.isArray(data.visuals) && data.visuals.length > 0) {
         renderVisual(data.visuals[0]);
       }
-
-      // Step 3: Wait a moment for visual to settle, then speak
       await new Promise(function(r){ setTimeout(r, 500); });
-
       boardCaption.textContent = data.speech;
       await speak(data.speech);
-
-      // Step 4: Show remaining visuals after speech finishes
       if (Array.isArray(data.visuals) && data.visuals.length > 1) {
         for (var i = 1; i < data.visuals.length; i++) {
           renderVisual(data.visuals[i]);
           await new Promise(function(r){ setTimeout(r, 800); });
         }
       }
-
-      // Step 5: Speak the question (if any) AFTER the main speech
       if (data.question) {
-        boardContent.innerHTML = "<div class=\"text-callout\"><h2>Question</h2><p>" + data.question + "</p></div>";
+        boardContent.innerHTML = '<div class="text-callout"><h2>Question</h2><p>' + data.question + '</p></div>';
         await new Promise(function(r){ setTimeout(r, 600); });
         await speak(data.question);
       }
     }
   } catch (e) {
-    console.error("[Teach] Error:", e.message);
-    boardCaption.textContent = "Error: " + e.message;
+    console.error('[Teach] Error:', e.message);
+    boardCaption.textContent = 'Error: ' + e.message;
   } finally {
     isBusy = false;
-    document.getElementById("sendBtn").disabled = false;
+    document.getElementById('sendBtn').disabled = false;
   }
 }
 
-    var data;
-    try {
-      data = JSON.parse(rawText);
-    } catch (parseErr) {
-      console.error("[Teach] JSON parse failed:", parseErr.message);
-      boardCaption.textContent = "Invalid response from server.";
-      isBusy = false;
-      document.getElementById("sendBtn").disabled = false;
-      return;
-    }
-
-    console.log("[Teach] Parsed successfully:", data.stage);
-    currentStage = data.stage || "teaching";
-    if (data.speech) {
-      showLessonBoard();
-      chatHistory.push({ role: "user", content: userMessage || "start" });
-      chatHistory.push({ role: "assistant", content: data.speech });
-      clearBoard();
-      if (Array.isArray(data.visuals)) {
-        data.visuals.forEach(function(v, i){
-          setTimeout(function(){renderVisual(v)}, i * 600);
-        });
-      }
-      boardCaption.textContent = data.speech;
-      speak(data.speech);
-      if (data.question) {
-        setTimeout(function(){
-          boardContent.innerHTML = "<div class=\"text-callout\"><h2>Question</h2><p>" + data.question + "</p></div>";
-          speak(data.question);
-        }, (data.visuals ? data.visuals.length : 0) * 600 + 1500);
-      }
-    }
-  } catch (e) {
-    console.error("[Teach] FETCH FAILED:", e.message);
-    console.error("[Teach] Stack:", e.stack);
-    boardCaption.textContent = "Error: " + e.message;
-  } finally {
-    isBusy = false;
-    document.getElementById("sendBtn").disabled = false;
-  }
-}
-
-// ============ START / CLOSE ============
-function startLesson(){
-  consentBar.style.display = 'none';
-  currentStage = 'teaching';
-  callTeach('Yes, I am ready to learn!');
-}
-
-function closeProfessor(){
-  stopSpeaking();
-  if(window.parent && typeof window.parent.closeLiveClass === 'function'){
-    window.parent.closeLiveClass();
-  }
-}
-
-function resetDemo(){
-  stopSpeaking();
-  clearBoard();
-  chatHistory = [];
-  currentStage = 'greeting';
-  lesson.classList.remove('visible');
-  app.classList.remove('teaching');
-  consentBar.style.display = 'none';
-  setTimeout(function(){lesson.classList.remove('show')}, 450);
-  callTeach(null);
-}
+// ============ START / CLOSE / RESET ============
+function startLesson(){ consentBar.style.display = 'none'; currentStage = 'teaching'; callTeach('Yes, I am ready to learn!'); }
+function closeProfessor(){ stopSpeaking(); if (window.parent && typeof window.parent.closeLiveClass === 'function') { window.parent.closeLiveClass(); } }
+function resetDemo(){ stopSpeaking(); clearBoard(); chatHistory = []; currentStage = 'greeting'; lesson.classList.remove('visible'); app.classList.remove('teaching'); consentBar.style.display = 'none'; setTimeout(function(){lesson.classList.remove('show')}, 450); callTeach(null); }
 
 // ============ MIC ============
-var recognition = null;
-var micActive = false;
+var recognition = null; var micActive = false;
 function toggleMic(){
   var R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!R){ alert('Voice recognition not supported.'); return; }
   if(micActive){ recognition.stop(); micActive=false; document.getElementById('micBtn').style.background='#44454b'; return; }
-  recognition = new R();
-  recognition.lang = 'en-US';
-  recognition.interimResults = false;
-  recognition.onresult = function(e){
-    var t = e.results[0][0].transcript;
-    document.getElementById('question').value = t;
-    callTeach(t);
-    document.getElementById('question').value = '';
-  };
+  recognition = new R(); recognition.lang = 'en-US'; recognition.interimResults = false;
+  recognition.onresult = function(e){ var t = e.results[0][0].transcript; document.getElementById('question').value = t; callTeach(t); document.getElementById('question').value = ''; };
   recognition.onend = function(){ micActive=false; document.getElementById('micBtn').style.background='#44454b'; };
   recognition.onerror = function(){ micActive=false; document.getElementById('micBtn').style.background='#44454b'; };
-  recognition.start();
-  micActive=true;
-  document.getElementById('micBtn').style.background='#ef4444';
+  recognition.start(); micActive=true; document.getElementById('micBtn').style.background='#ef4444';
 }
 
 // ============ FORM ============
-document.getElementById('form').addEventListener('submit', function(e){
-  e.preventDefault();
-  var q = document.getElementById('question').value.trim();
-  if(!q) return;
-  document.getElementById('question').value = '';
-  callTeach(q);
-});
+document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); var q = document.getElementById('question').value.trim(); if(!q) return; document.getElementById('question').value = ''; callTeach(q); });
 
 // ============ BOOT ============
 async function boot(){
   try {
-    var res = await fetch(API_BASE + '/courses/' + courseId + '/modules/' + moduleId + '/progress', {
-      headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || '') }
-    });
+    var res = await fetch(API_BASE + '/courses/' + courseId + '/modules/' + moduleId + '/progress', { headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || '') } });
     var data = await res.json();
-    if(data.module){
-      moduleContext = {
-        courseName: courseId.toUpperCase(),
-        title: data.module.title || ('Module ' + moduleId),
-        description: data.module.description || ''
-      };
-    }
+    if (data.module) { moduleContext = { courseName: courseId.toUpperCase(), title: data.module.title || ('Module ' + moduleId), description: data.module.description || '' }; }
   } catch(e){}
   callTeach(null);
   setTimeout(function(){ consentBar.style.display = 'flex'; }, 5000);
 }
-
 boot();
 </script>
 </body>
