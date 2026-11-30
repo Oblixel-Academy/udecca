@@ -1,4 +1,4 @@
-﻿require("dotenv").config({ path: require('path').join(__dirname, '.env') });
+require("dotenv").config({ path: require('path').join(__dirname, '.env') });
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -93,6 +93,14 @@ app.get('/payment-complete', (req, res) => {
 
 app.get('/payments', (req, res) => {
   res.sendFile(path.join(frontendPath, 'payments.html'));
+});
+
+app.get('/library-complete', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'library-complete.html'));
+});
+
+app.get('/exam-complete', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'exam-complete.html'));
 });
 
 app.get('/general-complete', (req, res) => {
