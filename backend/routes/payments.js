@@ -38,8 +38,8 @@ function buildCallbackUrls(sessionId) {
   const appUrl = process.env.APP_URL || 'http://localhost:5001';
   return {
     returnUrl: `${appUrl}/exam-complete?reference=${sessionId}`,
-    cancelUrl:  `${appUrl}/payment-complete?reason=cancelled&reference=${sessionId}`,
-    failureUrl: `${appUrl}/payment-complete?reason=failed&reference=${sessionId}`,
+    cancelUrl: `${appUrl}/exam-complete?reason=cancelled&reference=${sessionId}`,
+    failureUrl: `${appUrl}/exam-complete?reason=failed&reference=${sessionId}`,
   };
 }
 

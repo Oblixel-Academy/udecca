@@ -336,7 +336,7 @@ router.post('/guest-checkout', async (req, res) => {
     const purchase = await LibraryPurchase.create({ userId: user._id, fileId: book._id, amountPaid: book.price || 0, status: book.price === 0 ? 'paid' : 'pending', downloadToken: crypto.randomBytes(32).toString('hex') });
     if (book.price === 0) { return res.json({ success: true, free: true, downloadToken: purchase.downloadToken, fileId: book._id }); }
     const appUrl = process.env.APP_URL || 'https://oblixelacademy.com';
-    const link = await linkwa.createPaymentLink({ amount: book.price, name: book.title, description: 'Library - ' + book.title, returnUrl: appUrl + '/library-complete?purchase=' + purchase._id, cancelUrl: appUrl + '/library?cancelled=true', failureUrl: appUrl + '/library?failed=true', phone: phone || '', email: email, imageUrl: appUrl + '/favicon.svg' });
+    const link = await linkwa.createPaymentLink({ amount: book.price, name: book.title, description: 'Library - ' + book.title, returnUrl: appUrl + '/library-complete?purchase=' + purchase._id, cancelUrl: appUrl + '/library-complete?purchase=' + purchase._id + '&reason=cancelled', failureUrl: appUrl + '/library-complete?purchase=' + purchase._id + '&reason=failed', phone: phone || '', email: email, imageUrl: appUrl + '/favicon.svg' });
     if (!link.success) return res.status(400).json({ error: link.message || 'Payment failed' });
     purchase.linkwaExternalLinkId = link.externalPaymentLinkId; purchase.linkwaReference = link.externalPaymentLinkId || purchase._id.toString();
     purchase.linkwaShortUrl = link.shortUrl || null;

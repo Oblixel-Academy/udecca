@@ -46,13 +46,16 @@ h1{font-size:24px;font-weight:800;color:#111;margin-bottom:8px;line-height:1.2}
 <script>
 var params = new URLSearchParams(window.location.search);
 var sessionId = params.get('reference');
+var reason = params.get('reason') || '';
 var card = document.getElementById('card');
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
 var checkCount = 0;
 var MAX_CHECKS = 30;
 var pollTimer = null;
 
-if (!sessionId) {
+if (reason === 'cancelled' || reason === 'failed') {
+  renderFailedPayment();
+} else if (!sessionId) {
   renderError('No payment reference found', 'Please go back to the course and try again.');
 } else {
   renderLoading();
@@ -138,6 +141,15 @@ function renderFailed() {
       '<a href="/" class="btn btn-secondary">← Back</a>' +
       '<button class="btn btn-primary" onclick="retryFromScratch()">Check Again</button>' +
     '</div>';
+}
+
+function renderFailedPayment() {
+  card.innerHTML =
+    '<span class="icon failed">❌</span>' +
+    '<h1>Payment Failed</h1>' +
+    '<p class="sub">Your exam payment was not completed.</p>' +
+    '<a href="/" class="btn btn-primary">Try Again</a>' +
+    '<a href="/" class="btn btn-secondary">Go Back to Main Home</a>';
 }
 
 function renderError(title, sub) {
