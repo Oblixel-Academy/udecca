@@ -463,7 +463,7 @@ window.__showExamStartScreen = function(courseId, response) {
           '<div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#6B7280;">Exam Fee</span><span style="font-size:18px;font-weight:800;color:#007AFF;">$' + examFee + ' USD</span></div>' +
           '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment · Unlocks final exam + certificate</div>' +
         '</div>' +
-        '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
+        '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
         '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
         '<button onclick="window.renderCourseDashboard(\'' + courseId + '\')" class="w-full glass px-6 py-3 rounded-xl font-bold text-sm">← Back to course</button>' +
       '</div>' +
@@ -573,7 +573,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
         '<div style="font-size:28px;font-weight:800;color:#007AFF;">$' + feeAmount + ' USD</div>' +
         '<div style="font-size:12px;color:#9CA3AF;margin-top:4px;">30% of course fee · minimum </div>' +
       '</div>' +
-      '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
+      '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
       '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
       '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
       '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm">Cancel</button>' +
@@ -6413,7 +6413,7 @@ window.openCheckout = async (courseId) => {
           </div>
         </div>
 
-        <button id="enrollPayBtn" style="width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $${coursePrice.toFixed(2)} Securely</button>
+        <button id="enrollPayBtn" style="width:100%;padding:16px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $${coursePrice.toFixed(2)} Securely</button>
 
         <div id="autoEnrollStatus" class="hidden" style="margin-top:16px;padding:16px;background:#ECFDF5;border-radius:8px;text-align:center;">
           <p style="color:#10B981;font-weight:700;margin:0;">🎉 Enrolled Successfully!</p>
@@ -8004,7 +8004,7 @@ window.showAdminLibraryUploadModal = function(editId) {
     m += '<input type="file" id="libResourceFile" accept=".pdf,.docx,.xlsx,.pptx,.doc,.xls,.ppt" style="width:100%;padding:8px;border:1px dashed #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;box-sizing:border-box;">';
     m += '<div style="font-size:11px;color:#9CA3AF;margin-top:4px;">' + (b.pdfUrl ? 'Leave empty to keep current file' : 'A file is required') + '</div>';
     m += '</div>';
-    m += '<button id="libSubmitBtn" onclick="window.submitAdminLibraryResource(' + (isEdit ? '\'' + editId + '\'' : 'null') + ')" style="width:100%;padding:14px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">' + (isEdit ? '💾 Save Changes' : '💾 Save & Publish') + '</button>';
+    m += '<button id="libSubmitBtn" onclick="window.submitAdminLibraryResource(' + (isEdit ? '\'' + editId + '\'' : 'null') + ')" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">' + (isEdit ? '💾 Save Changes' : '💾 Save & Publish') + '</button>';
     m += '<div style="text-align:center;margin-top:12px;font-size:12px;color:#9CA3AF;">🛡️ ' + (isEdit ? 'Changes take effect immediately' : 'This resource will be immediately visible in the Library') + '</div>';
     m += '</div></div>';
 
@@ -11237,7 +11237,7 @@ async function showLibrarySuccessScreen(purchaseId) {
     h += '</div>';
 
     // DOWNLOAD BUTTON
-    h += '<a href="' + downloadUrl + '" style="display:block;width:100%;padding:18px;background:#007AFF;color:#FFFFFF;border-radius:10px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box;transition:background 0.2s;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
+    h += '<a href="' + downloadUrl + '" style="display:block;width:100%;padding:18px;background:#111;color:#fff;border-radius:10px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box;transition:background 0.2s;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
     h += '<span style="font-size:20px;margin-right:8px;">⬇️</span> Download Now';
     h += '</a>';
 
@@ -11512,7 +11512,7 @@ window.openGuestCheckout = async function(fileId) {
     m += '</div></div>';
   }
   var btnText = isFree ? '📥 Get Free Download' : '🔒 PAY $' + price.toFixed(2);
-  m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#007AFF;color:#FFFFFF;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">' + btnText + '</button>';
+  m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">' + btnText + '</button>';
   m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">🛡️ 256-bit SSL Encryption • Powered by Linkwa</div>';
   m += '</div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);

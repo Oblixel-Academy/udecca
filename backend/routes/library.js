@@ -271,7 +271,7 @@ router.post('/guest-checkout', async (req, res) => {
     const appUrl = process.env.APP_URL || 'https://oblixelacademy.com';
     const link = await linkwa.createPaymentLink({ amount: book.price, name: book.title, description: 'Library - ' + book.title, returnUrl: appUrl + '/library?success=true&purchase=' + purchase._id, cancelUrl: appUrl + '/library?cancelled=true', failureUrl: appUrl + '/library?failed=true', phone: phone || '', email: email, imageUrl: appUrl + '/favicon.svg' });
     if (!link.success) return res.status(400).json({ error: link.message || 'Payment failed' });
-    purchase.linkwaReference = link.externalPaymentLinkId || purchase._id.toString();
+    purchase.linkwaExternalLinkId = link.externalPaymentLinkId; purchase.linkwaReference = link.externalPaymentLinkId || purchase._id.toString();
     purchase.linkwaShortUrl = link.shortUrl || null;
     await purchase.save();
     res.json({ success: true, paymentUrl: link.checkoutUrl, shortUrl: link.shortUrl, purchaseId: purchase._id });
