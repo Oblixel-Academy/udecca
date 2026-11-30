@@ -125,36 +125,103 @@ router.get('/:id', async (req, res) => {
 // ==================== PURCHASE VERIFY ====================
 router.get('/purchase/:purchaseId/verify', async (req, res) => {
   try {
-    const { short_url, payment_reference } = req.query;
     const purchase = await LibraryPurchase.findById(req.params.purchaseId);
     if (!purchase) return res.status(404).json({ error: 'Purchase not found' });
 
     if (purchase.status === 'paid') {
       const book = await LibraryBook.findById(purchase.fileId);
-      return res.json({ paid: true, status: 'paid', purchase: { _id: purchase._id, status: purchase.status, amountPaid: purchase.amountPaid, downloadToken: purchase.downloadToken, createdAt: purchase.createdAt }, book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize, resourceFileId: book.resourceFileId, resourceFiles: book.resourceFiles || [], totalFiles: book.totalFiles || 0, totalSize: book.totalSize || '' } : null });
+      return res.json({
+        paid: true,
+        status: 'paid',
+        purchase: {
+          _id: purchase._id,
+          status: purchase.status,
+          amountPaid: purchase.amountPaid,
+          downloadToken: purchase.downloadToken,
+          createdAt: purchase.createdAt
+        },
+        book: book ? {
+          _id: book._id,
+          title: book.title,
+          author: book.author,
+          fileType: book.fileType,
+          fileSize: book.fileSize,
+          resourceFileId: book.resourceFileId,
+          resourceFiles: book.resourceFiles || [],
+          totalFiles: book.totalFiles || 0,
+          totalSize: book.totalSize || ''
+        } : null
+      });
     }
 
-    const sUrl = short_url || purchase.linkwaShortUrl;
-    const pRef = payment_reference || purchase.linkwaPaymentReference;
-
-    if (purchase.status === 'pending' && sUrl && pRef) {
+    if (purchase.status === 'pending' && purchase.linkwaReference) {
       try {
-        const result = await linkwa.getPaymentStatus(sUrl, pRef);
-        if (result.success && (result.status === 'PAID' || result.status === 'paid')) {
-          purchase.status = 'paid';
-          purchase.paidAt = new Date();
-          purchase.completedAt = new Date();
-          purchase.linkwaShortUrl = sUrl;
-          purchase.linkwaPaymentReference = pRef;
-          await purchase.save();
-          const book = await LibraryBook.findById(purchase.fileId);
-          return res.json({ paid: true, status: 'paid', verified: true, purchase: { _id: purchase._id, status: 'paid', amountPaid: purchase.amountPaid, downloadToken: purchase.downloadToken, createdAt: purchase.createdAt }, book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize, resourceFileId: book.resourceFileId, resourceFiles: book.resourceFiles || [], totalFiles: book.totalFiles || 0, totalSize: book.totalSize || '' } : null });
+        const stmt = await linkwa.getStatement({ currencyCode: 'USD', perPage: 100, page: 1 });
+        if (stmt.success) {
+          const items = stmt.data || stmt.payments || stmt.statement || stmt.items || [];
+          const match = items.find(function(it) {
+            const ref = it.external_payment_link_id || it.externalPaymentLinkId || it.external_link_id;
+            const st = (it.status || '').toUpperCase();
+            return ref === purchase.linkwaReference && st === 'PAID';
+          });
+          if (match) {
+            purchase.status = 'paid';
+            purchase.paidAt = new Date();
+            purchase.completedAt = new Date();
+            if (match.short_url) purchase.linkwaShortUrl = match.short_url;
+            if (match.payment_reference) purchase.linkwaPaymentReference = match.payment_reference;
+            await purchase.save();
+            const book = await LibraryBook.findById(purchase.fileId);
+            return res.json({
+              paid: true,
+              status: 'paid',
+              verified: true,
+              purchase: {
+                _id: purchase._id,
+                status: 'paid',
+                amountPaid: purchase.amountPaid,
+                downloadToken: purchase.downloadToken,
+                createdAt: purchase.createdAt
+              },
+              book: book ? {
+                _id: book._id,
+                title: book.title,
+                author: book.author,
+                fileType: book.fileType,
+                fileSize: book.fileSize,
+                resourceFileId: book.resourceFileId,
+                resourceFiles: book.resourceFiles || [],
+                totalFiles: book.totalFiles || 0,
+                totalSize: book.totalSize || ''
+              } : null
+            });
+          }
         }
-      } catch (e) { console.warn('[Verify] Linkwa check failed:', e.message); }
+      } catch (e) {
+        console.warn('[Verify] Linkwa statement poll failed:', e.message);
+      }
     }
 
     const book = await LibraryBook.findById(purchase.fileId);
-    return res.json({ paid: false, status: purchase.status, message: 'Payment still processing. Refresh in a moment.', purchase: { _id: purchase._id, status: purchase.status, downloadToken: purchase.downloadToken }, book: book ? { _id: book._id, title: book.title, author: book.author, fileType: book.fileType, fileSize: book.fileSize } : null });
+    return res.json({
+      paid: false,
+      status: purchase.status,
+      message: 'Payment still processing. Checking again shortly.',
+      purchase: {
+        _id: purchase._id,
+        status: purchase.status,
+        amountPaid: purchase.amountPaid,
+        downloadToken: purchase.downloadToken,
+        createdAt: purchase.createdAt
+      },
+      book: book ? {
+        _id: book._id,
+        title: book.title,
+        author: book.author,
+        fileType: book.fileType,
+        fileSize: book.fileSize
+      } : null
+    });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 // ==================== ADMIN: LIST ====================
@@ -269,7 +336,7 @@ router.post('/guest-checkout', async (req, res) => {
     const purchase = await LibraryPurchase.create({ userId: user._id, fileId: book._id, amountPaid: book.price || 0, status: book.price === 0 ? 'paid' : 'pending', downloadToken: crypto.randomBytes(32).toString('hex') });
     if (book.price === 0) { return res.json({ success: true, free: true, downloadToken: purchase.downloadToken, fileId: book._id }); }
     const appUrl = process.env.APP_URL || 'https://oblixelacademy.com';
-    const link = await linkwa.createPaymentLink({ amount: book.price, name: book.title, description: 'Library - ' + book.title, returnUrl: appUrl + '/library?success=true&purchase=' + purchase._id, cancelUrl: appUrl + '/library?cancelled=true', failureUrl: appUrl + '/library?failed=true', phone: phone || '', email: email, imageUrl: appUrl + '/favicon.svg' });
+    const link = await linkwa.createPaymentLink({ amount: book.price, name: book.title, description: 'Library - ' + book.title, returnUrl: appUrl + '/library-complete?purchase=' + purchase._id, cancelUrl: appUrl + '/library?cancelled=true', failureUrl: appUrl + '/library?failed=true', phone: phone || '', email: email, imageUrl: appUrl + '/favicon.svg' });
     if (!link.success) return res.status(400).json({ error: link.message || 'Payment failed' });
     purchase.linkwaExternalLinkId = link.externalPaymentLinkId; purchase.linkwaReference = link.externalPaymentLinkId || purchase._id.toString();
     purchase.linkwaShortUrl = link.shortUrl || null;

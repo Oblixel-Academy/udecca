@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Receipt | obliXel Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:system-ui,-apple-system,sans-serif;background:#F3F4F6;color:#111;min-height:100%}
+.wrap{max-width:560px;margin:0 auto;padding:24px 14px}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:40px 32px;box-shadow:0 4px 6px rgba(0,0,0,0.05)}
+.brand{font-size:20px;font-weight:900;color:#111;margin-bottom:4px;letter-spacing:0.3px}
+.brand span{color:#2563eb}
+.receipt-title{font-size:14px;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:2px;margin-top:24px;margin-bottom:8px}
+.divider{border-top:1px solid #E5E7EB;margin:24px 0}
+.section-title{font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px}
+.row-label{color:#666}
+.row-value{color:#111;font-weight:600;text-align:right;max-width:60%;word-break:break-word}
+.row-value.green{color:#22C55E}
+.row-value.amber{color:#F59E0B}
+.total{font-size:20px;font-weight:800;color:#111;display:flex;justify-content:space-between;padding:12px 0;border-top:2px solid #111;margin-top:8px}
+.fine{font-size:12px;color:#888;text-align:center;margin-top:24px;line-height:1.6}
+.actions{display:flex;gap:10px;margin-top:32px}
+.btn{flex:1;display:block;padding:14px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:#111;color:#fff}
+.btn-secondary{background:#E5E7EB;color:#111}
+.loading{text-align:center;padding:60px 20px;color:#666}
+@media print{
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .card{border:none;box-shadow:none;padding:20px}
+  .actions{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="receipt">
+    <div class="loading">Loading receipt...</div>
+  </div>
+</div>
+
+<script>
+var params = new URLSearchParams(window.location.search);
+var type = params.get('type');
+var id = params.get('id') || params.get('reference');
+var receipt = document.getElementById('receipt');
+var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
+
+if (!type || !id) {
+  receipt.innerHTML = '<div class="loading">Invalid receipt link.</div>';
+} else {
+  fetchReceipt();
+}
+
+async function fetchReceipt() {
+  try {
+    var url = API_BASE + '/payments/receipt/' + type + '/' + id;
+    var res = await fetch(url);
+    if (!res.ok) throw new Error('Receipt not found');
+    var data = await res.json();
+    renderReceipt(data);
+  } catch (e) {
+    receipt.innerHTML = '<div class="loading">Receipt not found: ' + e.message + '</div>';
+  }
+}
+
+function renderReceipt(d) {
+  var itemsHtml = '';
+  if (d.items && d.items.length > 0) {
+    d.items.forEach(function(it) {
+      itemsHtml += '<div class="row"><span class="row-label">' + it.label + '</span><span class="row-value">' + it.value + '</span></div>';
+    });
+  } else {
+    itemsHtml = '<div class="row"><span class="row-label">Item</span><span class="row-value">' + (d.item || 'N/A') + '</span></div>';
+  }
+
+  var statusClass = d.status === 'PAID' ? 'green' : (d.status === 'PENDING' ? 'amber' : '');
+
+  receipt.innerHTML =
+    '<div class="brand">Obli<span>X</span>el Academy</div>' +
+    '<div class="receipt-title">Receipt</div>' +
+    '<div class="divider"></div>' +
+    '<div class="row"><span class="row-label">Receipt #</span><span class="row-value">' + (d.receiptNumber || id) + '</span></div>' +
+    '<div class="row"><span class="row-label">Date</span><span class="row-value">' + (d.date || 'N/A') + '</span></div>' +
+    '<div class="divider"></div>' +
+    '<div class="section-title">Customer</div>' +
+    '<div class="row"><span class="row-label">Name</span><span class="row-value">' + (d.customerName || 'N/A') + '</span></div>' +
+    '<div class="row"><span class="row-label">Email</span><span class="row-value">' + (d.customerEmail || d.customerPhone || 'N/A') + '</span></div>' +
+    '<div class="divider"></div>' +
+    '<div class="section-title">Details</div>' +
+    itemsHtml +
+    '<div class="divider"></div>' +
+    '<div class="row"><span class="row-label">Total Paid</span><span class="row-value">$' + Number(d.amount || 0).toFixed(2) + ' ' + (d.currency || 'USD') + '</span></div>' +
+    '<div class="row"><span class="row-label">Payment Method</span><span class="row-value">' + (d.paymentMethod || 'Linkwa') + '</span></div>' +
+    '<div class="row"><span class="row-label">Transaction ID</span><span class="row-value" style="font-family:monospace;font-size:12px;">' + (d.transactionId || 'N/A') + '</span></div>' +
+    '<div class="row"><span class="row-label">Status</span><span class="row-value ' + statusClass + '">' + (d.status === 'PAID' ? '✅ PAID' : d.status) + '</span></div>' +
+    '<div class="divider"></div>' +
+    '<div class="fine">Thank you for your purchase!<br>oblixelacademy.com · support@oblixelacademy.com</div>' +
+    '<div class="actions">' +
+      '<button class="btn btn-secondary" onclick="window.print()">🖨 Print</button>' +
+      '<button class="btn btn-primary" onclick="window.print()">⬇ Download PDF</button>' +
+    '</div>';
+}
+</script>
+</body>
+</html>

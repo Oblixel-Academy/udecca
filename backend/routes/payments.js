@@ -37,7 +37,7 @@ function buildGeneralCallbackUrls(sessionId) {
 function buildCallbackUrls(sessionId) {
   const appUrl = process.env.APP_URL || 'http://localhost:5001';
   return {
-    returnUrl:  `${appUrl}/payment-complete?reference=${sessionId}`,
+    returnUrl: `${appUrl}/exam-complete?reference=${sessionId}`,
     cancelUrl:  `${appUrl}/payment-complete?reason=cancelled&reference=${sessionId}`,
     failureUrl: `${appUrl}/payment-complete?reason=failed&reference=${sessionId}`,
   };
@@ -896,6 +896,73 @@ router.post('/recover-retake', authenticate, async (req, res) => {
     res.status(500).json({ success: false, message: e.message });
   }
 });
+
+// ==================== RECEIPT ENDPOINT ====================
+router.get('/receipt/:type/:id', async (req, res) => {
+  try {
+    const { type, id } = req.params;
+    const LibraryPurchase = require('../models/LibraryPurchase');
+    const LibraryBook = require('../models/LibraryBook');
+    const GeneralPayment = require('../models/GeneralPayment');
+
+    if (type === 'library') {
+      const purchase = await LibraryPurchase.findById(id);
+      if (!purchase) return res.status(404).json({ error: 'Purchase not found' });
+      const book = await LibraryBook.findById(purchase.fileId);
+      const user = await User.findById(purchase.userId);
+      return res.json({
+        receiptNumber: 'OBX-LIB-' + purchase._id.toString().slice(-8).toUpperCase(),
+        date: purchase.createdAt ? new Date(purchase.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A',
+        customerName: user ? user.name : 'Guest',
+        customerEmail: user ? user.email : '',
+        customerPhone: user ? user.phone : '',
+        item: book ? book.title : 'Library Item',
+        items: [
+          { label: 'Item', value: book ? book.title : 'N/A' },
+          { label: 'Type', value: book ? (book.fileType || 'Book') : 'N/A' },
+          { label: 'Size', value: book ? (book.fileSize || 'N/A') : 'N/A' }
+        ],
+        amount: purchase.amountPaid || 0,
+        currency: 'USD',
+        paymentMethod: 'Linkwa',
+        transactionId: purchase.linkwaReference || purchase._id.toString(),
+        status: purchase.status === 'paid' ? 'PAID' : 'PENDING'
+      });
+    }
+
+    if (type === 'exam') {
+      const payment = await Payment.findOne({ sessionId: id });
+      if (!payment) return res.status(404).json({ error: 'Payment not found' });
+      const user = await User.findById(payment.userId);
+      const course = await Course.findOne({ courseId: payment.courseId });
+      return res.json({
+        receiptNumber: 'OBX-EXM-' + payment._id.toString().slice(-8).toUpperCase(),
+        date: (payment.paidAt || payment.createdAt) ? new Date(payment.paidAt || payment.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A',
+        customerName: user ? user.name : 'Guest',
+        customerEmail: user ? user.email : '',
+        customerPhone: user ? user.phone : '',
+        item: course ? course.name : 'Final Exam',
+        items: [
+          { label: 'Course', value: course ? course.name : 'N/A' },
+          { label: 'Exam', value: 'Final Exam' },
+          { label: 'Type', value: payment.type || 'exam' }
+        ],
+        amount: payment.amount || 0,
+        currency: 'USD',
+        paymentMethod: 'Linkwa',
+        transactionId: payment.linkwaExternalLinkId || payment.sessionId,
+        status: (payment.status === 'completed' || payment.status === 'paid') ? 'PAID' : 'PENDING'
+      });
+    }
+
+    return res.status(400).json({ error: 'Invalid receipt type' });
+  } catch (e) {
+    console.error('[Receipt] Error:', e.message);
+    res.status(500).json({ error: e.message });
+  }
+});
+// ==================== END RECEIPT ====================
+
 module.exports = router;
 module.exports.handleLinkwaWebhook = handleLinkwaWebhook;
 

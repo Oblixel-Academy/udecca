@@ -11159,118 +11159,8 @@ document.addEventListener('DOMContentLoaded', __obliXelBoot__);
   }, 100);
 })();// ==================== OBLIXEL LIBRARY PAGE ====================
 async function showLibrarySuccessScreen(purchaseId) {
-  var root = document.getElementById('app-root');
-  root.innerHTML = '<div style="text-align:center;padding:80px 20px;color:#94a3b8;"><div style="display:inline-block;width:40px;height:40px;border:3px solid #007AFF;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div><p style="margin-top:16px;">Loading your purchase...</p></div>';
-
-  try {
-    var _su = new URLSearchParams(window.location.search);
-    var _shortUrl = _su.get('short_url') || '';
-    var _payRef = _su.get('payment_reference') || '';
-    var _verifyUrl = '/api/library/purchase/' + purchaseId + '/verify';
-    if (_shortUrl || _payRef) {
-      var _q = [];
-      if (_shortUrl) _q.push('short_url=' + encodeURIComponent(_shortUrl));
-      if (_payRef) _q.push('payment_reference=' + encodeURIComponent(_payRef));
-      _verifyUrl += '?' + _q.join('&');
-    }
-    var res = await fetch(_verifyUrl);
-    if (!res.ok) throw new Error('Purchase not found');
-    var data = await res.json();
-
-    var book = data.book;
-    var purchase = data.purchase;
-
-    // If payment is still pending, show a verifying message
-    if (!data.paid) {
-      var root2 = document.getElementById('app-root');
-      root2.innerHTML = '<div style="min-height:100vh;background:#050816;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;"><div style="max-width:560px;width:100%;text-align:center;"><div style="width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(245,158,11,0.4);font-size:40px;">⏳</div><h1 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Payment Processing</h1><p style="font-size:15px;color:#94a3b8;margin:0 0 24px 0;line-height:1.5;">' + (data.message || 'We are waiting for confirmation from the payment provider. This usually takes 30 seconds.') + '</p><button onclick="window.location.reload()" style="padding:14px 32px;background:#007AFF;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">🔄 Refresh to Check</button><div style="margin-top:20px;"><a href="/library" style="color:#94a3b8;font-size:13px;text-decoration:none;">← Back to Library</a></div></div></div>';
-      return;
-    }
-    
-    // Determine icon based on fileType
-    var ICONS=[{name:'This PC',icon:PC,act:'explorer'},{name:'Recycle Bin',icon:BIN,act:'explorer'},{name:'Visual Studio Code',icon:VS,act:'vscode'},{name:'Microsoft Edge',icon:EDGE,act:'edge'},{name:'File Explorer',icon:FOLDER,act:'explorer'},{name:'Settings',icon:SET,act:'settings'},{name:'WhatsApp',icon:WHATS,act:'edge'}];
-    var typeLabels = { book: 'Book', template: 'Template', legal: 'Legal Form', pdf: 'PDF' };
-    var fileIcon = icons[book.fileType] || '📄';
-    var typeLabel = typeLabels[book.fileType] || 'File';
-    
-    // Get file extension from fileType or fallback
-    var fileExt = 'PDF';
-    if (book.fileType === 'template') fileExt = 'Template';
-    else if (book.fileType === 'legal') fileExt = 'PDF';
-    else if (book.fileSize) {
-      // Try to guess from size context
-      fileExt = 'File';
-    }
-    
-    var fileInfo = typeLabel + ' • ' + (book.fileSize || 'Ready to download');
-    
-    // Format purchase date
-    var purchaseDate = new Date(purchase.createdAt);
-    var dateStr = purchaseDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    
-    // Download URL
-    var downloadUrl = '/api/library/download/' + book._id + '?token=' + purchase.downloadToken;
-
-    var h = '<div style="min-height:100vh;background:#050816;padding:40px 20px;display:flex;align-items:flex-start;justify-content:center;">';
-    h += '<div style="max-width:560px;width:100%;">';
-
-    // SUCCESS ICON + HEADER
-    h += '<div style="text-align:center;margin-bottom:32px;">';
-    h += '<div style="width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,#10b981,#059669);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(16,185,129,0.4);">';
-    h += '<svg width="40" height="40" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>';
-    h += '</div>';
-    h += '<h1 style="font-size:28px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;letter-spacing:-0.02em;">Payment Successful!</h1>';
-    h += '<p style="font-size:15px;color:#94a3b8;margin:0;line-height:1.5;">Your purchase is complete and ready to download.</p>';
-    h += '</div>';
-
-    // PRODUCT CARD (WHITE)
-    h += '<div style="background:#FFFFFF;border-radius:16px;padding:28px;box-shadow:0 20px 40px -10px rgba(0,0,0,0.4);margin-bottom:20px;">';
-    
-    // Product header
-    h += '<div style="display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #E5E7EB;margin-bottom:20px;">';
-    h += '<div style="width:64px;height:64px;border-radius:12px;background:#F0F7FF;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">' + fileIcon + '</div>';
-    h += '<div style="flex:1;min-width:0;">';
-    h += '<div style="font-size:18px;font-weight:800;color:#111827;margin-bottom:4px;line-height:1.3;">' + (book.title || 'Resource') + '</div>';
-    h += '<div style="font-size:13px;color:#6B7280;margin-bottom:2px;">' + fileInfo + '</div>';
-    h += '<div style="font-size:11px;color:#9CA3AF;">Purchased ' + dateStr + '</div>';
-    h += '</div>';
-    h += '</div>';
-
-    // DOWNLOAD BUTTON
-    h += '<a href="' + downloadUrl + '" style="display:block;width:100%;padding:18px;background:#111;color:#fff;border-radius:10px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box;transition:background 0.2s;" onmouseover="this.style.background=\'#0062CC\'" onmouseout="this.style.background=\'#007AFF\'">';
-    h += '<span style="font-size:20px;margin-right:8px;">⬇️</span> Download Now';
-    h += '</a>';
-
-    // Trust signal
-    h += '<div style="text-align:center;margin-top:16px;font-size:11px;color:#9CA3AF;">🛡️ Secure download • 256-bit SSL encryption</div>';
-
-    h += '</div>';
-
-    // SAVED HINT
-    h += '<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;">';
-    h += '<span style="font-size:18px;">📌</span>';
-    h += '<span style="font-size:13px;color:#6ee7b7;font-weight:600;">Saved to your Dashboard → My Files</span>';
-    h += '</div>';
-
-    // CTAs
-    h += '<div style="display:flex;gap:12px;margin-bottom:20px;">';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/library\'); window.renderPage(\'library\');" style="flex:1;padding:14px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">← Back to Library</a>';
-    h += '<a onclick="window.history.replaceState({}, \'\', \'/dashboard\'); window.renderPage(\'dashboard\');" style="flex:1;padding:14px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;">Dashboard →</a>';
-    h += '</div>';
-
-    // SUPPORT LINK
-    h += '<div style="text-align:center;font-size:12px;color:#6B7280;padding-top:16px;">';
-    h += 'Need help? <a href="https://wa.me/263714587259" target="_blank" style="color:#25D366;text-decoration:none;font-weight:600;">Contact support on WhatsApp</a>';
-    h += '</div>';
-
-    h += '</div></div>';
-    
-    root.innerHTML = h;
-    window.scrollTo(0, 0);
-  } catch (e) {
-    console.error('[Success screen error]', e);
-    document.getElementById('app-root').innerHTML = '<div style="max-width:500px;margin:60px auto;padding:32px;background:#FFFFFF;border-radius:16px;text-align:center;box-shadow:0 20px 40px -10px rgba(0,0,0,0.4);"><div style="font-size:48px;margin-bottom:16px;">⚠️</div><h2 style="color:#ef4444;margin:0 0 8px 0;">Purchase Not Found</h2><p style="color:#6B7280;font-size:14px;line-height:1.5;">We couldn\'t load your purchase details. If you paid, please contact support.</p><div style="margin-top:20px;"><a href="/library" style="display:inline-block;padding:12px 24px;background:#007AFF;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">← Back to Library</a></div></div>';
-  }
+  // Legacy — redirects to new static page
+  window.location.href = '/library-complete?purchase=' + purchaseId;
 }
 async function renderLibraryPage() {
   // FORCE dark theme — remove landing-mode and force dark colors
@@ -11301,7 +11191,8 @@ async function renderLibraryPage() {
   // === HANDLE POST-PAYMENT SUCCESS REDIRECT ===
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('success') === 'true' && urlParams.get('purchase')) {
-    await showLibrarySuccessScreen(urlParams.get('purchase'));
+    // Linkwa redirects to /library-complete now, but redirect old links too
+    window.location.href = '/library-complete?purchase=' + urlParams.get('purchase');
     return;
   }
   document.body.classList.remove('landing-mode');
