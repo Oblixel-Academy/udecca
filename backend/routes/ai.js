@@ -133,12 +133,12 @@ router.post('/teach', async (req, res) => {
       });
     }
 
-    messages.push({ role: 'user', content: userMessage || 'Start the class with a greeting.' });
+    messages.push({ role: 'user', content: (userMessage || 'Start the class with a greeting.') + "\n\nREMINDER: Respond with ONLY a single valid JSON object matching the schema. No prose, no markdown, no code fences, no explanation." });
 
     const response = await axios.post(DEEPSEEK_API_URL, {
       model: DEEPSEEK_MODEL,
       messages: messages,
-      temperature: 0.7,
+      temperature: 0.55,
       max_tokens: 2400,
       response_format: { type: 'json_object' }
     }, {
@@ -224,6 +224,9 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
+
+
 
 
 
