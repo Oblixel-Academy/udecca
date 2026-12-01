@@ -501,7 +501,7 @@ async function callTeach(userMessage){
     moduleId: moduleId,
     stage: currentStage,
     userMessage: userMessage || null,
-    answeringQuestion: !!answeringAnswer,
+    answeringQuestion: !!awaitingAnswer,
     pendingQuestion: pendingQuestionText || null,
     moduleContext: moduleContext,
     history: chatHistory
@@ -653,6 +653,7 @@ boot();
 </script>
 </body>
 </html>
+
 
 
 
