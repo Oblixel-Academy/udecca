@@ -5029,3 +5029,95 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   align-items: center !important;
   justify-content: center !important;
 }
+
+/* ========================================================
+   LESSON ACTION HUB (Open Full Lesson + Study Notes)
+   ======================================================== */
+
+/* 1. Fix the "Open Full Lesson" button mobile spacing */
+.open-lesson-btn {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4) !important;
+  padding: 16px 20px !important;
+  border-radius: 16px !important;
+  color: white !important;
+  text-decoration: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+.open-lesson-btn .left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.open-lesson-btn .icon {
+  font-size: 24px !important;
+  font-weight: bold !important;
+}
+
+.open-lesson-btn .label {
+  display: flex !important;
+  flex-direction: column !important;
+  text-align: left !important;
+}
+
+.open-lesson-btn .title {
+  font-weight: 800 !important;
+  font-size: 16px !important;
+}
+
+.open-lesson-btn .subtitle {
+  font-size: 12px !important;
+  opacity: 0.8 !important;
+}
+
+/* 2. Fix the "Open Study Notes" button and the Study Notes Card */
+.glass.rounded-2xl.p-6.mb-6 {
+  margin-left: 16px !important;
+  margin-right: 16px !important;
+  width: calc(100vw - 32px) !important;
+  max-width: calc(100vw - 32px) !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 640px) {
+  /* Stack the header and the "Open Study Notes" button on mobile */
+  .glass.rounded-2xl.p-6.mb-6 > .flex.justify-between.items-center.mb-3 {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  /* Make the Study Notes button full width on mobile */
+  #generateNotesBtn {
+    width: 100% !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* Make the Module Exam button full width */
+  #takeQuizBtn {
+    width: 100% !important;
+    padding: 14px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* 3. Desktop spacing reset (keeps desktop looking good) */
+@media (min-width: 768px) {
+  .glass.rounded-2xl.p-6.mb-6 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
