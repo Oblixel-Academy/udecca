@@ -91,8 +91,8 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <section class="lesson" id="lesson">
 <div class="board-wrap">
   <div class="board" id="teachingBoard">
-  <div class="subtitle-box" id="subtitleBox" style="position: sticky; bottom: 0; width: 100%; background: rgba(0,0,0,0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; text-align: center; font-size: 18px; line-height: 1.6; color: #fff; backdrop-filter: blur(4px); z-index: 100; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-top: 20px;">
-      <div id="subtitleText" style="opacity: 0.9;"></div>
+  <div class="subtitle-box" id="subtitleBox" style="width: 100%; padding: 16px; text-align: center; font-size: 15px; line-height: 1.5; color: #cbd5e1; display: none; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div id="subtitleText"></div>
   </div>
 </div>
 </div>
@@ -236,16 +236,13 @@ function speak(text){
   var subBox = document.getElementById('subtitleBox');
   var subText = document.getElementById('subtitleText');
   
+  // Instantly swap text (no typewriter)
   if(subBox && subText && text){ 
     subBox.style.display = 'block'; 
-    subText.textContent = '';
-    var words = text.split(' ');
-    var i = 0;
-    if(window.currentTypeInterval) clearInterval(window.currentTypeInterval);
-    window.currentTypeInterval = setInterval(function() {
-        if (i < words.length) { subText.textContent += words[i] + ' '; i++; } 
-        else { clearInterval(window.currentTypeInterval); }
-    }, 100); // Typewriter speed
+    subText.textContent = text; // Show whole sentence at once
+    // Scroll board to bottom so subtitles are always visible below new SVGs
+    var board = document.getElementById('teachingBoard');
+    if(board) board.scrollTop = board.scrollHeight;
   }
 
   return new Promise(function(resolve){
@@ -257,13 +254,9 @@ function speak(text){
     currentUtterance.onstart = function(){ setOrbState('speaking'); };
     currentUtterance.onend = function(){ 
         setOrbState(awaitingAnswer ? 'listening' : 'idle'); 
-        setTimeout(function(){ 
-            if(subBox) subBox.style.opacity = '0';
-            setTimeout(function(){ if(subBox) { subBox.style.display='none'; } }, 500);
-        }, 2000);
         resolve(); 
     };
-    currentUtterance.onerror = function(){ setOrbState('idle'); if(subBox) subBox.style.display='none'; resolve(); };
+    currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
     speechSynthesis.speak(currentUtterance);
   });
 }
@@ -679,6 +672,9 @@ boot();
 </script>
 </body>
 </html>
+
+
+
 
 
 
