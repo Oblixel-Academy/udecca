@@ -76,6 +76,12 @@ IMPORTANT INSTRUCTIONS:
 - Use dashes (-) for bullet points, not asterisks.
 - Use humour + emojis, keep it fun.
 - NEVER mention exam fee. Only enrollment fee.`;
+    if (answeringQuestion && pendingQuestion) {
+      messages.push({
+        role: 'system',
+        content: 'IMPORTANT: The student is ANSWERING your previous question. The question you asked was: "' + String(pendingQuestion).slice(0,500) + '". Evaluate the student answer, confirm whether it is correct or gently correct it, then CONTINUE the lesson from where you were. Do NOT treat this as a brand new question. Do NOT restart the module.'
+      });
+    }
     const messages = [{ role: 'system', content: systemPrompt }];
     if (history && Array.isArray(history)) {
       history.forEach(function(m){ if (m.role === 'user' || m.role === 'assistant') messages.push({ role: m.role, content: m.content }); });
@@ -93,7 +99,7 @@ IMPORTANT INSTRUCTIONS:
 // ==================== TEACHING ENDPOINT ====================
 router.post('/teach', async (req, res) => {
   try {
-    const { courseId, moduleId, stage, userMessage, moduleContext, history } = req.body;
+    const { courseId, moduleId, stage, userMessage, moduleContext, history, answeringQuestion, pendingQuestion } = req.body;
 
     if (!DEEPSEEK_API_KEY) {
       return res.status(500).json({ error: 'DeepSeek API key not configured.' });
@@ -111,6 +117,12 @@ router.post('/teach', async (req, res) => {
       stage: stage || 'greeting'
     });
 
+    if (answeringQuestion && pendingQuestion) {
+      messages.push({
+        role: 'system',
+        content: 'IMPORTANT: The student is ANSWERING your previous question. The question you asked was: "' + String(pendingQuestion).slice(0,500) + '". Evaluate the student answer, confirm whether it is correct or gently correct it, then CONTINUE the lesson from where you were. Do NOT treat this as a brand new question. Do NOT restart the module.'
+      });
+    }
     const messages = [{ role: 'system', content: systemPrompt }];
 
     if (Array.isArray(history) && history.length > 0) {
@@ -176,6 +188,27 @@ router.post('/teach', async (req, res) => {
         }]
       };
     }
+    // fire-and-forget session persistence
+    try {
+      if (courseId && moduleId) {
+        const LessonSession = require('../models/LessonSession');
+        const uid = (req.user && (req.user._id || req.user.id)) ? String(req.user._id || req.user.id)
+                  : (req.headers['x-user-id'] ? String(req.headers['x-user-id']) : 'anon');
+        const lastSeg = (_safe.segments && _safe.segments[_safe.segments.length - 1]) || {};
+        LessonSession.findOneAndUpdate(
+          { userId: uid, courseId: String(courseId), moduleId: String(moduleId) },
+          { $set: {
+              stage: _safe.stage || stage || 'teaching',
+              history: Array.isArray(history) ? history.slice(-40) : [],
+              pendingQuestion: lastSeg.ask ? (lastSeg.visuals && lastSeg.visuals[0] && lastSeg.visuals[0].body) || null : null,
+              awaitingAnswer: !!lastSeg.ask,
+              lastUpdated: new Date()
+          }},
+          { upsert: true }
+        ).catch(function(){});
+      }
+    } catch(_e) {}
+    
     return res.json(_safe);
     // ---- end inject ----
 
@@ -191,5 +224,6 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
 
 

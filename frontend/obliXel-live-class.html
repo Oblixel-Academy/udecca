@@ -13,7 +13,7 @@ header{height:68px;padding:0 22px;display:flex;align-items:center;justify-conten
 .icon:hover{background:#44454b}
 .icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .prof-name{font-size:13px;color:#94a3b8;font-weight:600;letter-spacing:.5px}
-main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column;overflow:hidden}
+main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column;overflow:hidden}
 .hero{flex:1;min-height:calc(100vh - 190px);display:grid;place-items:center;transition:all .7s ease}
 .orb-container{width:clamp(190px,34vw,320px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#dfeaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#eef4ff 0%,#9db9ff 27%,transparent 53%),linear-gradient(145deg,#2a5bd4,#6f97ff 48%,#dfe8ff 80%,#8fb0ff);box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width .8s ease,height .8s ease}
 .orb-container.speaking{animation:float 3s ease-in-out infinite,pulse 1.5s ease-in-out infinite}
@@ -23,13 +23,13 @@ main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 @keyframes pulse{0%,100%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38}50%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 100px #477dff88}}
 @keyframes listen{0%,100%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 55px #38bdf844}50%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 85px #38bdf888}}
 #smokeCanvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
-.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s;width:100%;margin:0 auto}
+.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s;width:100%;margin:0 auto;max-width:100%}
 .lesson.show{display:block}
 .lesson.visible{opacity:1;transform:none}
 .app.teaching .hero{min-height:95px;flex:none;padding:10px 0 0}
 .app.teaching .orb-container{width:76px;box-shadow:inset -8px -10px 22px #2f52b055,inset 6px 6px 16px #ffffff55,0 0 40px #477dff55}
 .board-wrap{position:relative;width:100%}
-.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;max-height:58vh;overflow-y:auto;overflow-x:hidden;padding:22px;display:flex;flex-direction:column;align-items:stretch;gap:20px;position:relative;scroll-behavior:smooth}
+.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;max-height:70vh;overflow-y:auto;overflow-x:hidden;padding:22px;display:flex;flex-direction:column;align-items:stretch;gap:20px;position:relative;scroll-behavior:smooth}
 .board::-webkit-scrollbar{width:8px}
 .board::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:4px}
 .board-item{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;position:relative}
@@ -123,6 +123,7 @@ var chatHistory = [];
 var currentStage = 'greeting';
 var isBusy = false;
 var awaitingAnswer = false;
+var pendingQuestionText = null;
 
 // ============ ORB SMOKE (cloud, size-aware) ============
 var canvas = document.getElementById('smokeCanvas');
@@ -364,14 +365,40 @@ function renderVisual(v){
     if(v.caption) appendCaption(v.caption);
   }
   else if(v.type==='image'){
-    var img=document.createElement('img');
-    if(v.url) img.src=v.url;
-    else if(v.query) img.src='https://source.unsplash.com/featured/800x500/?'+encodeURIComponent(v.query);
-    else return;
-    img.alt=v.query||'lesson image';
-    img.loading='lazy';
-    appendBoardItem(img);
-    if(v.caption) appendCaption(v.caption);
+    if(v.url){
+      var imgDirect=document.createElement('img');
+      imgDirect.src=v.url; imgDirect.alt=v.caption||'lesson image'; imgDirect.loading='lazy';
+      appendBoardItem(imgDirect);
+      if(v.caption) appendCaption(v.caption);
+      return;
+    }
+    if(!v.query) return;
+    var placeholder=document.createElement('div');
+    placeholder.textContent='Searching for "'+v.query+'"...';
+    placeholder.style.cssText='color:#94a3b8;font-size:13px;padding:20px;text-align:center';
+    var wrapImg=appendBoardItem(placeholder);
+    fetch(API_BASE+'/images/search?q='+encodeURIComponent(v.query))
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var list=(data.images||[]).slice(0,1);
+        if(!list.length){ placeholder.textContent='No image found for "'+v.query+'"'; return; }
+        var item=list[0];
+        var card=document.createElement('div');
+        card.style.cssText='max-width:640px;width:100%;border:1px solid #ffffff18;border-radius:12px;overflow:hidden;background:#0b1220';
+        var im=document.createElement('img');
+        im.src=item.thumb; im.alt=item.title||v.query; im.loading='lazy';
+        im.style.cssText='width:100%;max-height:340px;object-fit:cover;display:block';
+        card.appendChild(im);
+        var meta=document.createElement('div');
+        meta.style.cssText='padding:10px 14px;display:flex;flex-direction:column;gap:4px';
+        var t=document.createElement('div'); t.textContent=item.title||v.query; t.style.cssText='color:#e2e8f0;font-size:13px;font-weight:600';
+        var s=document.createElement('a'); s.href=item.sourceUrl||'#'; s.target='_blank'; s.rel='noopener noreferrer'; s.textContent=item.source||'Source'; s.style.cssText='color:#38bdf8;font-size:12px;text-decoration:none';
+        meta.appendChild(t); meta.appendChild(s);
+        card.appendChild(meta);
+        wrapImg.innerHTML=''; wrapImg.appendChild(card);
+        if(v.caption) appendCaption(v.caption);
+      })
+      .catch(function(){ placeholder.textContent='Image fetch failed'; });
   }
   else if(v.type==='text'){
     var d=document.createElement('div'); d.className='text-callout';
@@ -449,6 +476,7 @@ async function playSegments(segments){
     }
     if(seg.ask){
       awaitingAnswer = true;
+      pendingQuestionText = (seg.visuals && seg.visuals[0] && seg.visuals[0].body) || seg.speech || null;
       setOrbState('listening');
       return; // stop and wait for student
     }
@@ -473,6 +501,8 @@ async function callTeach(userMessage){
     moduleId: moduleId,
     stage: currentStage,
     userMessage: userMessage || null,
+    answeringQuestion: !!answeringAnswer,
+    pendingQuestion: pendingQuestionText || null,
     moduleContext: moduleContext,
     history: chatHistory
   };
@@ -505,9 +535,25 @@ async function callTeach(userMessage){
     isBusy = false;
     document.getElementById('sendBtn').disabled = false;
     if(!awaitingAnswer) setOrbState('idle');
+    saveSession();
   }
 }
 
+
+function saveSession(){
+  try{
+    fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({
+        stage: currentStage,
+        history: chatHistory.slice(-40),
+        pendingQuestion: pendingQuestionText,
+        awaitingAnswer: awaitingAnswer
+      })
+    }).catch(function(){});
+  }catch(e){}
+}
 // ============ START / CLOSE / RESET ============
 function startLesson(){
   consentBar.style.display='none';
@@ -522,6 +568,7 @@ function closeProfessor(){
   }
 }
 function resetDemo(){
+  try{ fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){}); }catch(e){}
   stopSpeaking();
   clearBoard();
   chatHistory=[];
@@ -575,13 +622,40 @@ async function boot(){
       moduleContext={ courseName:courseId.toUpperCase(), title:data.module.title||('Module '+moduleId), description:data.module.description||'' };
     }
   }catch(e){}
-  callTeach(null);
-  setTimeout(function(){ consentBar.style.display='flex'; },5000);
+
+  // try resume session
+  var resumed = false;
+  try{
+    var sres = await fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId);
+    var sdata = await sres.json();
+    if(sdata && sdata.session && sdata.session.history && sdata.session.history.length){
+      chatHistory = sdata.session.history;
+      currentStage = sdata.session.stage || 'teaching';
+      awaitingAnswer = !!sdata.session.awaitingAnswer;
+      pendingQuestionText = sdata.session.pendingQuestion || null;
+      resumed = true;
+      showLessonBoard();
+      if(awaitingAnswer && pendingQuestionText){
+        renderVisual({type:'text', heading:'Continuing — your turn', body: pendingQuestionText});
+        await speak('Welcome back. Last time I asked: ' + pendingQuestionText);
+      } else {
+        await speak('Welcome back. Let us continue where we left off.');
+      }
+    }
+  }catch(e){}
+
+  if(!resumed){
+    callTeach(null);
+    setTimeout(function(){ consentBar.style.display='flex'; },5000);
+  }
 }
 boot();
 </script>
 </body>
 </html>
+
+
+
 
 
 

@@ -1,4 +1,4 @@
-const User = require('./User');
+﻿const User = require('./User');
 const Course = require('./Course');
 const Enrollment = require('./Enrollment');
 const Voucher = require('./Voucher');
@@ -21,3 +21,5 @@ module.exports = {
   ExamAttempt,
   ModuleProgress
 };
+
+
