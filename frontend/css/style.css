@@ -1,4 +1,4 @@
-* {
+﻿* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -1576,7 +1576,7 @@ button.disabled {
   border-color: var(--a-danger);
 }
 
-/* ---------- Row actions menu ("···") ---------- */
+/* ---------- Row actions menu ("Â·Â·Â·") ---------- */
 .admin-row-menu-btn {
   width: 28px;
   height: 28px;
@@ -1678,7 +1678,7 @@ button.disabled {
     grid-template-columns: 1fr;
   }
 
-  /* Table → cards on mobile */
+  /* Table â†’ cards on mobile */
   .admin-table-pro thead { display: none; }
 
   .admin-table-pro tbody tr {
@@ -2439,7 +2439,7 @@ button.disabled {
   .u-course-card { min-width: 180px; max-width: 180px; }
 }
 
-/* ==================== USER v15 — MOBILE FIXES (U7) ==================== */
+/* ==================== USER v15 â€” MOBILE FIXES (U7) ==================== */
 
 /* Fix 1: FAB (Ask Prof Kelvin / Ask AI) floats ABOVE bottom nav */
 @media (max-width: 900px) {
@@ -2465,7 +2465,7 @@ button.disabled {
     font-size: 13.5px;
   }
 
-  /* Fix 3: Continue Learning — allow the action button to wrap below */
+  /* Fix 3: Continue Learning â€” allow the action button to wrap below */
   .u-course-active {
     flex-direction: column;
     align-items: stretch;
@@ -2481,7 +2481,7 @@ button.disabled {
     justify-content: center;
   }
 
-  /* Panel title: make "View all →" wrap neatly */
+  /* Panel title: make "View all â†’" wrap neatly */
   .u-panel-title {
     flex-wrap: wrap;
     gap: 6px;
@@ -2507,7 +2507,7 @@ button.disabled {
   }
 }
 
-/* Also on small tablets — keep FAB out of the way */
+/* Also on small tablets â€” keep FAB out of the way */
 @media (max-width: 1200px) {
   .kelvin-fab {
     bottom: 90px !important;
@@ -2824,7 +2824,7 @@ button.disabled {
 }
 
 .deeplink-highlight::after {
-  content: '🎯 SHARED';
+  content: 'ðŸŽ¯ SHARED';
   position: absolute;
   top: -10px;
   right: 16px;
@@ -3156,7 +3156,7 @@ body.landing-mode #aiChatModal .ai-chat-container {
   box-shadow: 0 20px 60px rgba(0,0,0,0.6) !important;
 }
 
-/* Ensure padding from edges � don't bleed on mobile */
+/* Ensure padding from edges ï¿½ don't bleed on mobile */
 #aiChatModal {
   padding: 24px !important;
 }
@@ -3204,7 +3204,7 @@ body.landing-mode #aiChatModal .ai-chat-container {
   color: #94A3B8 !important;
 }
 
-/* Header keeps its gradient � no override needed */
+/* Header keeps its gradient ï¿½ no override needed */
 
 /* ==================== STATIC SKELETON (white, for initial load) ==================== */
 #initialSkeleton .skeleton {
@@ -3226,7 +3226,7 @@ html[data-theme="light"] #initialSkeleton {
 /* ==================== TEXT CONTRAST FIX ==================== */
 /* Force white text on dark backgrounds for course cards, dashboard, library */
 
-/* Course cards � force white text (unless landing mode active) */
+/* Course cards ï¿½ force white text (unless landing mode active) */
 body:not(.landing-mode) .course-card,
 body:not(.landing-mode) [class*="course-card"],
 body:not(.landing-mode) .u-course-card,
@@ -3255,14 +3255,14 @@ body:not(.landing-mode) .u-course-card .u-course-meta {
   color: #94A3B8 !important;
 }
 
-/* Progress percentages and stats � white */
+/* Progress percentages and stats ï¿½ white */
 body:not(.landing-mode) .u-course-progress,
 body:not(.landing-mode) [class*="progress-text"],
 body:not(.landing-mode) [class*="percentage"] {
   color: #FFFFFF !important;
 }
 
-/* AI MODAL � force dark background + white text */
+/* AI MODAL ï¿½ force dark background + white text */
 #aiChatModal .ai-chat-container,
 body.landing-mode #aiChatModal .ai-chat-container,
 body.auth-mode #aiChatModal .ai-chat-container {
@@ -3313,7 +3313,7 @@ body.landing-mode #aiChatModal .bg-gradient-to-r * {
   color: #94A3B8 !important;
 }
 
-/* Dashboard page � force white text on dark */
+/* Dashboard page ï¿½ force white text on dark */
 body:not(.landing-mode):not(.auth-mode) #app-root {
   color: #FFFFFF;
 }
@@ -3346,7 +3346,7 @@ html[data-theme="dark"] body {
   color: #FFFFFF !important;
 }
 
-/* Static skeleton � white shimmer on white bg */
+/* Static skeleton ï¿½ white shimmer on white bg */
 html[data-theme="light"] #initialSkeleton .skeleton {
   background: linear-gradient(90deg, #F7F9FA 25%, #E5E7EB 50%, #F7F9FA 75%) !important;
   background-size: 200% 100% !important;
@@ -3383,7 +3383,7 @@ html[data-theme="dark"] #initialSkeleton {
   border-radius: 12px !important;
 }
 
-/* The specific white box in the screenshot � target any white-background div inside the modal */
+/* The specific white box in the screenshot ï¿½ target any white-background div inside the modal */
 #aiChatModal .ai-chat-container div[style*="background:#FFFFFF"],
 #aiChatModal .ai-chat-container div[style*="background: #FFFFFF"],
 #aiChatModal .ai-chat-container div[style*="background:#fff"],
@@ -3709,7 +3709,7 @@ form:has(input[type="password"]) {
 /* ==================== LOGOUT BUTTON VISIBILITY ==================== */
 /* Make logout button visible on both white and dark backgrounds */
 
-/* On white theme (landing, login, register) � dark text */
+/* On white theme (landing, login, register) ï¿½ dark text */
 body.landing-mode #logout-btn,
 body.auth-mode #logout-btn {
   color: #DC2626 !important;
@@ -3728,7 +3728,7 @@ body.auth-mode #logout-btn:hover {
   color: #991B1B !important;
 }
 
-/* On dark theme (dashboard, library, admin) � red text on subtle bg */
+/* On dark theme (dashboard, library, admin) ï¿½ red text on subtle bg */
 body:not(.landing-mode):not(.auth-mode) #logout-btn {
   color: #F87171 !important;
   background: rgba(239,68,68,0.1) !important;
@@ -3745,7 +3745,7 @@ body:not(.landing-mode):not(.auth-mode) #logout-btn:hover {
   color: #FCA5A5 !important;
 }
 
-/* Mobile logout � ensure visible */
+/* Mobile logout ï¿½ ensure visible */
 #mobileLogoutBtn {
   color: #F87171 !important;
 }
@@ -4673,24 +4673,7 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
    FINAL LAYOUT FIX (Dashboard, Hero Thumbnail, Circle Text)
    ======================================================== */
 
-/* 1. Stop mobile bleeding on Dashboard and Module views */
-#app-root > div {
-  padding-left: 16px !important;
-  padding-right: 16px !important;
-  box-sizing: border-box !important;
-  max-width: 100vw !important;
-  overflow-x: hidden !important;
-}
 
-/* 2. Center the 100% circle text perfectly */
-.relative.flex.items-center.justify-center > div {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  line-height: 1.1 !important;
-  text-align: center !important;
-}
 .relative.flex.items-center.justify-center h1,
 .relative.flex.items-center.justify-center span {
   margin: 0 !important;
@@ -4724,6 +4707,78 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
 
 /* 4. Desktop adjustments */
 @media (min-width: 768px) {
+  .lesson-hero {
+    margin: 0 0 24px 0 !important;
+  }
+  .lesson-hero-content {
+    padding: 32px !important;
+  }
+}
+
+
+
+/* ========================================================
+   TARGETED FIX (Dashboard Card + Module Hero + Circle)
+   ======================================================== */
+
+/* 1. Mobile Spacing — only applies to the course dashboard's main card */
+.glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative {
+  margin-left: 16px !important;
+  margin-right: 16px !important;
+  box-sizing: border-box !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+/* 2. Fix the progress circle centering — exact flex overlay used in app.js */
+.relative.flex-shrink-0 .absolute.inset-0.flex.flex-col.items-center.justify-center {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+}
+
+.relative.flex-shrink-0 .absolute.inset-0.flex.flex-col.items-center.justify-center span {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 3. Module Hero thumbnail — use a real fallback image + gradient overlay */
+.lesson-hero {
+  margin: 16px !important;
+  border-radius: 24px !important;
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 220px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  /* Fallback image for missing m.imageUrl */
+  background-image: 
+    linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.5) 100%),
+    url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&fit=crop') !important;
+}
+
+.lesson-hero-content {
+  position: relative !important;
+  z-index: 1 !important;
+  padding: 24px !important;
+}
+
+/* 4. Fix the Dashboard card's 15/15 circle layout */
+.glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative > .relative.flex.flex-col {
+  gap: 16px !important;
+}
+
+/* 5. Desktop override (no margins on big screens) */
+@media (min-width: 768px) {
+  .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+  }
   .lesson-hero {
     margin: 0 0 24px 0 !important;
   }
