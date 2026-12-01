@@ -9,46 +9,64 @@
 body{background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 .app{min-height:100vh;background:#000;display:flex;flex-direction:column}
 header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.icon{height:44px;width:44px;border-radius:50%;border:1px solid #ffffff18;background:#303034;color:white;display:grid;place-items:center;cursor:pointer;transition:background 0.2s}
+.icon{height:44px;width:44px;border-radius:50%;border:1px solid #ffffff18;background:#303034;color:white;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .icon:hover{background:#44454b}
-.icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
-.prof-name{font-size:13px;color:#94a3b8;font-weight:600;letter-spacing:0.5px}
+.icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prof-name{font-size:13px;color:#94a3b8;font-weight:600;letter-spacing:.5px}
 main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column;overflow:hidden}
-.hero{flex:1;min-height:calc(100vh - 190px);display:grid;place-items:center;transition:all 0.7s ease}
-.orb-container{width:clamp(190px,34vw,320px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#e0eaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#f4f7ff 0%,#a9c4ff 27%,transparent 53%),linear-gradient(145deg,#3268e4,#709aff 48%,#e4ecff 80%,#9bb8ff);box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width 0.8s ease,height 0.8s ease}
+.hero{flex:1;min-height:calc(100vh - 190px);display:grid;place-items:center;transition:all .7s ease}
+.orb-container{width:clamp(190px,34vw,320px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#dfeaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#eef4ff 0%,#9db9ff 27%,transparent 53%),linear-gradient(145deg,#2a5bd4,#6f97ff 48%,#dfe8ff 80%,#8fb0ff);box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width .8s ease,height .8s ease}
 .orb-container.speaking{animation:float 3s ease-in-out infinite,pulse 1.5s ease-in-out infinite}
+.orb-container.thinking{animation:float 4s ease-in-out infinite}
+.orb-container.listening{animation:float 5s ease-in-out infinite,listen 2s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes pulse{0%,100%{box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38}50%{box-shadow:inset -18px -20px 45px #345ab955,inset 12px 12px 35px #ffffff55,0 0 100px #477dff88}}
+@keyframes pulse{0%,100%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38}50%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 100px #477dff88}}
+@keyframes listen{0%,100%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 55px #38bdf844}50%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 85px #38bdf888}}
 #smokeCanvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
-.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity 0.5s,transform 0.5s;width:100%;margin:0 auto}
+.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s;width:100%;margin:0 auto}
 .lesson.show{display:block}
 .lesson.visible{opacity:1;transform:none}
 .app.teaching .hero{min-height:95px;flex:none;padding:10px 0 0}
 .app.teaching .orb-container{width:76px}
-.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;min-height:390px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.board-wrap{position:relative;width:100%}
+.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;max-height:58vh;overflow-y:auto;overflow-x:hidden;padding:22px;display:flex;flex-direction:column;align-items:stretch;gap:20px;position:relative;scroll-behavior:smooth}
+.board::-webkit-scrollbar{width:8px}
+.board::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:4px}
+.board-item{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;position:relative}
 .board svg{width:min(100%,720px);height:auto;max-height:420px}
 .board img{max-width:100%;max-height:340px;border-radius:12px;object-fit:cover}
-.board .caption{color:#94a3b8;font-size:13px;margin-top:16px;text-align:center;max-width:600px;line-height:1.6}
-.board .text-callout{text-align:center;padding:24px}
-.board .text-callout h2{font-size:32px;font-weight:800;color:#a855f7;margin-bottom:12px}
-.board .text-callout p{font-size:18px;color:#e2e8f0;line-height:1.5}
+.board .caption{color:#94a3b8;font-size:13px;margin-top:10px;text-align:center;max-width:600px;line-height:1.6}
+.board .text-callout{text-align:center;padding:18px}
+.board .text-callout h2{font-size:28px;font-weight:800;color:#a855f7;margin-bottom:10px}
+.board .text-callout p{font-size:17px;color:#e2e8f0;line-height:1.5}
+.board .scenario{background:linear-gradient(135deg,#1e1b4b,#0c1a2e);border:1px solid #7c3aed55;border-radius:16px;padding:22px 24px;max-width:640px;text-align:left}
+.board .scenario h3{font-size:18px;color:#c4b5fd;font-weight:800;margin-bottom:8px}
+.board .scenario p{font-size:15px;color:#cbd5e1;line-height:1.65}
+.board .steps{max-width:640px;width:100%;counter-reset:step;display:flex;flex-direction:column;gap:12px}
+.board .steps .step{display:flex;gap:14px;align-items:flex-start;background:#0f172a;border:1px solid #ffffff12;border-radius:12px;padding:14px 16px}
+.board .steps .step::before{counter-increment:step;content:counter(step);flex-shrink:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.board .steps .step p{color:#e2e8f0;font-size:15px;line-height:1.55}
 .packet{position:absolute;width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:0 0 20px #38bdf8;transition:all 1.5s ease-in-out;z-index:10}
-.node-highlight{filter:drop-shadow(0 0 12px #facc15);transition:filter 0.3s}
+.node-highlight{filter:drop-shadow(0 0 12px #facc15);transition:filter .3s}
+.sketch-path{stroke:#c4b5fd;stroke-width:2.5;fill:none;stroke-dasharray:6 4;stroke-linecap:round;animation:sketch 2s linear forwards}
+@keyframes sketch{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
 .bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 18px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(180deg,transparent,#000 30%)}
 .composer{width:min(740px,100%);height:62px;border:1px solid #ffffff20;background:#303034;border-radius:999px;display:flex;align-items:center;gap:12px;padding:7px 9px 7px 17px}
 .composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;font:inherit}
 .composer input::placeholder{color:#b3b3b8}
-.round{height:45px;width:45px;border-radius:50%;border:0;background:#44454b;color:white;display:grid;place-items:center;font-size:19px;cursor:pointer;transition:background 0.2s}
+.round{height:45px;width:45px;border-radius:50%;border:0;background:#44454b;color:white;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .round:hover{background:#55565c}
+.round svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .send{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
-.send:hover{opacity:0.9}
-.send:disabled{opacity:0.5;cursor:not-allowed}
+.send:hover{opacity:.9}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.mic.recording{background:#ef4444;color:#fff}
 .consent-bar{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:50}
-.consent-btn{padding:14px 28px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:all 0.2s;font-family:inherit}
+.consent-btn{padding:14px 28px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:all .2s;font-family:inherit}
 .consent-yes{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
-.consent-yes:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,0.4)}
+.consent-yes:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,.4)}
 .consent-no{background:#303034;color:#e2e8f0;border:1px solid #ffffff20}
-@media(max-width:600px){main{padding:0 14px 105px}.hero{min-height:calc(100vh - 170px)}.board{min-height:340px;padding:10px}.composer{height:58px}}
+@media(max-width:600px){main{padding:0 14px 105px}.hero{min-height:calc(100vh - 170px)}.board{max-height:52vh;padding:12px;gap:16px}.composer{height:58px}}
 </style>
 </head>
 <body>
@@ -71,9 +89,8 @@ main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 </section>
 
 <section class="lesson" id="lesson">
-<div class="board" id="teachingBoard">
-  <div id="boardContent" style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;"></div>
-  <div class="caption" id="boardCaption"></div>
+<div class="board-wrap">
+  <div class="board" id="teachingBoard"></div>
 </div>
 </section>
 </main>
@@ -85,14 +102,17 @@ main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 
 <div class="bottom">
 <form class="composer" id="form">
-<button class="round" type="button" onclick="resetDemo()" title="Clear">+</button>
+<button class="round" type="button" onclick="resetDemo()" title="Clear board">+</button>
 <input id="question" placeholder="Ask Professor Carlos anything..." autocomplete="off">
-<button class="round" type="button" onclick="toggleMic()" id="micBtn" title="Speak">&#127908;</button>
-<button class="round send" type="submit" id="sendBtn">&#10148;</button>
+<button class="round mic" type="button" onclick="toggleMic()" id="micBtn" title="Speak">
+  <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+</button>
+<button class="round send" type="submit" id="sendBtn">
+  <svg viewBox="0 0 24 24"><path d="M5 12l14-7-7 14-2-5-5-2z"/></svg>
+</button>
 </form>
 </div>
 </div>
-
 <script>
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
 var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
@@ -102,50 +122,131 @@ var moduleContext = { courseName: courseId.toUpperCase(), title: 'Module ' + mod
 var chatHistory = [];
 var currentStage = 'greeting';
 var isBusy = false;
+var awaitingAnswer = false;
 
-// ============ ORB SMOKE ============
+// ============ ORB SMOKE (cloud, not water) ============
 var canvas = document.getElementById('smokeCanvas');
 var ctx = canvas.getContext('2d');
-var particles = [], speaking = false;
+var particles = [];
+var orbState = 'idle';
 
 function resizeOrb(){var r=canvas.getBoundingClientRect();var d=Math.min(window.devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);}
-function createSmoke(){var r=canvas.getBoundingClientRect();particles=Array.from({length:28},function(){return {x:Math.random()*r.width,y:Math.random()*r.height,radius:12+Math.random()*30,dx:(Math.random()-0.5)*0.5,dy:-0.2-Math.random()*0.5,alpha:0.04+Math.random()*0.10};});}
-function animateSmoke(){var w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);for(var i=0;i<particles.length;i++){var p=particles[i];var sp=speaking?2.2:0.7;p.x+=p.dx*sp;p.y+=p.dy*sp;if(p.y<-50){p.y=h+40;p.x=Math.random()*w;}if(p.x<-40)p.x=w+40;if(p.x>w+40)p.x=-40;var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.radius);g.addColorStop(0,'rgba(235,250,255,'+p.alpha+')');g.addColorStop(0.4,'rgba(80,180,255,'+p.alpha+')');g.addColorStop(1,'rgba(0,70,160,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();}requestAnimationFrame(animateSmoke);}
-resizeOrb();createSmoke();animateSmoke();
+function createSmoke(){
+  var r=canvas.getBoundingClientRect();
+  particles=Array.from({length:34},function(){
+    return {
+      x:Math.random()*r.width,
+      y:Math.random()*r.height,
+      radius:14+Math.random()*34,
+      dx:(Math.random()-0.5)*0.4,
+      dy:-0.15-Math.random()*0.45,
+      alpha:0.03+Math.random()*0.09,
+      phase:Math.random()*Math.PI*2
+    };
+  });
+}
+function animateSmoke(t){
+  var w=canvas.clientWidth,h=canvas.clientHeight;
+  ctx.clearRect(0,0,w,h);
+  var speedMul = orbState==='speaking'?2.0:orbState==='thinking'?1.3:orbState==='listening'?0.9:0.6;
+  for(var i=0;i<particles.length;i++){
+    var p=particles[i];
+    var turb=Math.sin((t||0)*0.001+p.phase)*0.15;
+    p.x+=(p.dx*speedMul)+turb;
+    p.y+=p.dy*speedMul;
+    if(orbState==='thinking'){ p.x+=Math.cos((t||0)*0.002+p.phase)*0.4; }
+    if(p.y<-60){ p.y=h+50; p.x=Math.random()*w; }
+    if(p.x<-50)p.x=w+50;
+    if(p.x>w+50)p.x=-50;
+    var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.radius);
+    g.addColorStop(0,'rgba(245,250,255,'+p.alpha+')');
+    g.addColorStop(0.35,'rgba(160,200,255,'+(p.alpha*0.8)+')');
+    g.addColorStop(0.7,'rgba(80,140,230,'+(p.alpha*0.35)+')');
+    g.addColorStop(1,'rgba(20,60,140,0)');
+    ctx.fillStyle=g;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fill();
+  }
+  requestAnimationFrame(animateSmoke);
+}
+resizeOrb();createSmoke();requestAnimationFrame(animateSmoke);
 window.addEventListener('resize',function(){resizeOrb();createSmoke();});
 
-function setProfessorSpeaking(v){speaking=v;document.getElementById('professorOrb').classList.toggle('speaking',v);}
+function setOrbState(s){
+  orbState=s;
+  var orb=document.getElementById('professorOrb');
+  orb.classList.toggle('speaking', s==='speaking');
+  orb.classList.toggle('thinking', s==='thinking');
+  orb.classList.toggle('listening', s==='listening');
+}
 
-// ============ SPEECH (returns Promise) ============
+// ============ SPEECH ============
 var currentUtterance = null;
 function speak(text){
   return new Promise(function(resolve){
-    if (!('speechSynthesis' in window)) { resolve(); return; }
+    if (!('speechSynthesis' in window) || !text) { resolve(); return; }
     speechSynthesis.cancel();
     currentUtterance = new SpeechSynthesisUtterance(text);
-    currentUtterance.rate = 0.92;
-    currentUtterance.pitch = 1.05;
-    currentUtterance.onstart = function(){ setProfessorSpeaking(true); };
-    currentUtterance.onend = function(){ setProfessorSpeaking(false); resolve(); };
-    currentUtterance.onerror = function(){ setProfessorSpeaking(false); resolve(); };
+    currentUtterance.rate = 0.94;
+    currentUtterance.pitch = 1.04;
+    currentUtterance.onstart = function(){ setOrbState('speaking'); };
+    currentUtterance.onend = function(){ setOrbState(awaitingAnswer?'listening':'idle'); resolve(); };
+    currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
     speechSynthesis.speak(currentUtterance);
   });
 }
-function stopSpeaking(){ if ('speechSynthesis' in window) { speechSynthesis.cancel(); setProfessorSpeaking(false); } }
+function stopSpeaking(){ if ('speechSynthesis' in window) { speechSynthesis.cancel(); setOrbState('idle'); } }
 
-// ============ BOARD ============
+// ============ BOARD (scroll + append) ============
 var app = document.getElementById('app');
 var lesson = document.getElementById('lesson');
-var boardContent = document.getElementById('boardContent');
-var boardCaption = document.getElementById('boardCaption');
+var board = document.getElementById('teachingBoard');
 var consentBar = document.getElementById('consentBar');
 
-function clearBoard(){ boardContent.innerHTML=''; boardCaption.textContent=''; }
+function clearBoard(){ board.innerHTML=''; }
 function showLessonBoard(){ lesson.classList.add('show'); app.classList.add('teaching'); requestAnimationFrame(function(){lesson.classList.add('visible')}); }
 
-// SVG templates
+function appendBoardItem(el){
+  var wrap=document.createElement('div');
+  wrap.className='board-item';
+  wrap.appendChild(el);
+  board.appendChild(wrap);
+  board.scrollTop = board.scrollHeight;
+  return wrap;
+}
+function appendCaption(text){
+  if(!text) return;
+  var c=document.createElement('div'); c.className='caption'; c.textContent=text;
+  var last=board.lastElementChild;
+  if(last) last.appendChild(c); else board.appendChild(c);
+}
+
+// ============ SVG SANITIZER ============
+function sanitizeSvg(markup){
+  try{
+    var doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+    var svg = doc.querySelector('svg');
+    if(!svg) return null;
+    var bad = svg.querySelectorAll('script, foreignObject');
+    for(var i=0;i<bad.length;i++) bad[i].remove();
+    var all = svg.querySelectorAll('*');
+    for(var j=0;j<all.length;j++){
+      var el=all[j];
+      for(var k=el.attributes.length-1;k>=0;k--){
+        var a=el.attributes[k];
+        var n=a.name.toLowerCase();
+        if(n.indexOf('on')===0) el.removeAttribute(a.name);
+        if((n==='href'||n==='xlink:href') && !/^#/.test(a.value)) el.removeAttribute(a.name);
+      }
+    }
+    return svg.outerHTML;
+  }catch(e){ return null; }
+}
+
+// ============ SVG TEMPLATES ============
 function svgNetworkTopology(){
-  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+  return '<svg viewBox="0 0 720 390">' +
     '<path d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315" stroke="#78aaff" stroke-width="2.5" fill="none" stroke-dasharray="7 7"/>' +
     '<g id="switch-node" transform="translate(290 145)"><rect width="140" height="95" rx="16" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="18" y="18" width="104" height="35" rx="6" fill="#8abaff" opacity="0.8"/></g>' +
     '<g id="client-node" transform="translate(85 35)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
@@ -155,7 +256,7 @@ function svgNetworkTopology(){
     '</svg>';
 }
 function svgTcpHandshake(){
-  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+  return '<svg viewBox="0 0 720 390">' +
     '<rect x="100" y="60" width="120" height="60" rx="10" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
     '<text x="160" y="95" text-anchor="middle" fill="#a5c9ff" font-size="16" font-weight="700">Client</text>' +
     '<rect x="500" y="60" width="120" height="60" rx="10" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
@@ -169,18 +270,18 @@ function svgTcpHandshake(){
     '</svg>';
 }
 function svgOsiLayers(){
-  var layers = ['Application','Presentation','Session','Transport','Network','Data Link','Physical'];
-  var y = 20; var html = '<svg viewBox="0 0 720 390" style="display:block;">';
-  for (var i = 0; i < layers.length; i++) {
-    var colors = ['#7c3aed','#8b5cf6','#a855f7','#d946ef','#ec4899','#f43f5e','#f59e0b'];
-    html += '<rect x="180" y="'+y+'" width="360" height="45" rx="6" fill="'+colors[i]+'" opacity="0.85"/>';
-    html += '<text x="360" y="'+(y+28)+'" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">'+(i+1)+'. '+layers[i]+'</text>';
-    y += 50;
+  var layers=['Application','Presentation','Session','Transport','Network','Data Link','Physical'];
+  var colors=['#7c3aed','#8b5cf6','#a855f7','#d946ef','#ec4899','#f43f5e','#f59e0b'];
+  var y=20, html='<svg viewBox="0 0 720 390">';
+  for(var i=0;i<layers.length;i++){
+    html+='<rect x="180" y="'+y+'" width="360" height="45" rx="6" fill="'+colors[i]+'" opacity="0.85"/>';
+    html+='<text x="360" y="'+(y+28)+'" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">'+(i+1)+'. '+layers[i]+'</text>';
+    y+=50;
   }
-  html += '</svg>'; return html;
+  return html+'</svg>';
 }
 function svgDnsFlow(){
-  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+  return '<svg viewBox="0 0 720 390">' +
     '<circle cx="100" cy="100" r="40" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
     '<text x="100" y="105" text-anchor="middle" fill="#a5c9ff" font-size="13" font-weight="700">Client</text>' +
     '<circle cx="360" cy="100" r="50" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
@@ -192,7 +293,7 @@ function svgDnsFlow(){
     '</svg>';
 }
 function svgSubnetMask(){
-  return '<svg viewBox="0 0 720 390" style="display:block;">' +
+  return '<svg viewBox="0 0 720 390">' +
     '<text x="360" y="40" text-anchor="middle" fill="#a5c9ff" font-size="18" font-weight="700">IPv4: 192.168.1.10/24</text>' +
     '<rect x="60" y="90" width="600" height="60" rx="8" fill="#0f172a" stroke="#83b3ff" stroke-width="2"/>' +
     '<text x="360" y="128" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="monospace">11000000.10101000.00000001.00001010</text>' +
@@ -200,35 +301,115 @@ function svgSubnetMask(){
     '<text x="360" y="218" text-anchor="middle" fill="#facc15" font-size="20" font-weight="800" font-family="monospace">11111111.11111111.11111111.00000000</text>' +
     '</svg>';
 }
+var svgTemplates={network_topology:svgNetworkTopology,tcp_handshake:svgTcpHandshake,osi_layers:svgOsiLayers,dns_flow:svgDnsFlow,subnet_mask:svgSubnetMask};
 
-var svgTemplates = { network_topology: svgNetworkTopology, tcp_handshake: svgTcpHandshake, osi_layers: svgOsiLayers, dns_flow: svgDnsFlow, subnet_mask: svgSubnetMask };
-
+// ============ VISUAL RENDERER ============
 function renderVisual(v){
   if(!v || !v.type) return;
-  if(v.type === 'svg' && svgTemplates[v.template]){ boardContent.innerHTML = svgTemplates[v.template](); if(v.caption) boardCaption.textContent = v.caption; }
-  else if(v.type === 'image' && v.query){ var img = document.createElement('img'); img.src = 'https://source.unsplash.com/featured/800x500/?' + encodeURIComponent(v.query); img.alt = v.query; boardContent.innerHTML = ''; boardContent.appendChild(img); if(v.caption) boardCaption.textContent = v.caption; }
-  else if(v.type === 'text'){ boardContent.innerHTML = '<div class="text-callout"><h2>'+(v.heading||'')+'</h2><p>'+(v.body||'')+'</p></div>'; }
-  else if(v.type === 'clear'){ clearBoard(); }
-  else if(v.type === 'animate_packet'){ animatePacket(v.from, v.to, v.label); }
-  else if(v.type === 'highlight'){ var el = document.getElementById(v.target + '-node'); if(el){ el.classList.add('node-highlight'); setTimeout(function(){el.classList.remove('node-highlight')}, 2000); } }
+  if(v.type==='clear'){ clearBoard(); return; }
+  if(v.type==='svg'){
+    var el;
+    if(v.template && svgTemplates[v.template]){
+      var holder=document.createElement('div'); holder.innerHTML=svgTemplates[v.template](); el=holder.firstChild;
+    } else if(v.markup){
+      var clean=sanitizeSvg(v.markup);
+      if(!clean) return;
+      var holder2=document.createElement('div'); holder2.innerHTML=clean; el=holder2.firstChild;
+    } else return;
+    appendBoardItem(el);
+    if(v.caption) appendCaption(v.caption);
+  }
+  else if(v.type==='image'){
+    var img=document.createElement('img');
+    if(v.url) img.src=v.url;
+    else if(v.query) img.src='https://source.unsplash.com/featured/800x500/?'+encodeURIComponent(v.query);
+    else return;
+    img.alt=v.query||'lesson image';
+    img.loading='lazy';
+    appendBoardItem(img);
+    if(v.caption) appendCaption(v.caption);
+  }
+  else if(v.type==='text'){
+    var d=document.createElement('div'); d.className='text-callout';
+    d.innerHTML='<h2>'+(v.heading||'')+'</h2><p>'+(v.body||'')+'</p>';
+    appendBoardItem(d);
+  }
+  else if(v.type==='scenario'){
+    var s=document.createElement('div'); s.className='scenario';
+    s.innerHTML='<h3>'+(v.heading||'Imagine this…')+'</h3><p>'+(v.body||'')+'</p>';
+    appendBoardItem(s);
+  }
+  else if(v.type==='steps'){
+    var wrap=document.createElement('div'); wrap.className='steps';
+    var arr=v.items||[];
+    for(var i=0;i<arr.length;i++){ var st=document.createElement('div'); st.className='step'; st.innerHTML='<p>'+arr[i]+'</p>'; wrap.appendChild(st); }
+    appendBoardItem(wrap);
+    if(v.caption) appendCaption(v.caption);
+  }
+  else if(v.type==='drawing'){
+    if(!v.path && !v.paths) return;
+    var paths = v.paths || [v.path];
+    var svg='<svg viewBox="0 0 '+(v.width||720)+' '+(v.height||390)+'">';
+    for(var p=0;p<paths.length;p++){ svg+='<path class="sketch-path" d="'+paths[p]+'"/>'; }
+    svg+='</svg>';
+    var holder3=document.createElement('div'); holder3.innerHTML=svg; appendBoardItem(holder3.firstChild);
+    if(v.caption) appendCaption(v.caption);
+  }
+  else if(v.type==='highlight'){
+    var node=document.getElementById(v.target+'-node');
+    if(node){ node.classList.add('node-highlight'); setTimeout(function(){node.classList.remove('node-highlight')},2200); }
+  }
+  else if(v.type==='animate_packet'){
+    animatePacket(v.from,v.to,v.label,v.color);
+  }
 }
 
-function animatePacket(from, to, label){
-  var fromEl = document.getElementById(from + '-node');
-  var toEl = document.getElementById(to + '-node');
-  if(!fromEl || !toEl) return;
-  var fromRect = fromEl.getBoundingClientRect();
-  var toRect = toEl.getBoundingClientRect();
-  var boardRect = document.getElementById('teachingBoard').getBoundingClientRect();
-  var packet = document.createElement('div'); packet.className = 'packet'; packet.title = label || '';
-  packet.style.left = (fromRect.left - boardRect.left + fromRect.width/2) + 'px';
-  packet.style.top = (fromRect.top - boardRect.top + fromRect.height/2) + 'px';
-  document.getElementById('teachingBoard').appendChild(packet);
+// ============ PACKET ANIMATION ============
+function animatePacket(from,to,label,color){
+  var fromEl=document.getElementById(from+'-node');
+  var toEl=document.getElementById(to+'-node');
+  var boardEl=document.getElementById('teachingBoard');
+  if(!fromEl||!toEl||!boardEl) return;
+  var fromRect=fromEl.getBoundingClientRect();
+  var toRect=toEl.getBoundingClientRect();
+  var boardRect=boardEl.getBoundingClientRect();
+  var packet=document.createElement('div');
+  packet.className='packet';
+  if(color) { packet.style.background=color; packet.style.boxShadow='0 0 20px '+color; }
+  packet.title=label||'';
+  packet.style.left=(fromRect.left-boardRect.left+fromRect.width/2)+'px';
+  packet.style.top=(fromRect.top-boardRect.top+fromRect.height/2)+'px';
+  boardEl.appendChild(packet);
   requestAnimationFrame(function(){
-    packet.style.left = (toRect.left - boardRect.left + toRect.width/2) + 'px';
-    packet.style.top = (toRect.top - boardRect.top + toRect.height/2) + 'px';
+    packet.style.left=(toRect.left-boardRect.left+toRect.width/2)+'px';
+    packet.style.top=(toRect.top-boardRect.top+toRect.height/2)+'px';
   });
-  setTimeout(function(){packet.remove()}, 1800);
+  setTimeout(function(){packet.remove()},1800);
+}
+
+// ============ SEGMENT PLAYER ============
+async function playSegments(segments){
+  for(var i=0;i<segments.length;i++){
+    var seg=segments[i];
+    if(!seg) continue;
+    var visuals=Array.isArray(seg.visuals)?seg.visuals:[];
+    // render visuals first for this segment
+    for(var j=0;j<visuals.length;j++){
+      renderVisual(visuals[j]);
+    }
+    // small beat so visuals land before speech
+    await new Promise(function(r){ setTimeout(r, 350); });
+    if(seg.speech){
+      chatHistory.push({ role:'assistant', content: seg.speech });
+      await speak(seg.speech);
+    }
+    if(seg.ask){
+      awaitingAnswer = true;
+      setOrbState('listening');
+      return; // stop and wait for student
+    }
+    await new Promise(function(r){ setTimeout(r, 300); });
+  }
 }
 
 // ============ TEACHING FLOW ============
@@ -236,82 +417,122 @@ async function callTeach(userMessage){
   if(isBusy) return;
   isBusy = true;
   document.getElementById('sendBtn').disabled = true;
-  boardCaption.textContent = 'Professor Carlos is thinking...';
+  setOrbState('thinking');
+
+  if(userMessage){
+    chatHistory.push({ role:'user', content: userMessage });
+  }
 
   var url = API_BASE + '/ai/teach';
-  var body = { courseId: courseId, moduleId: moduleId, stage: currentStage, userMessage: userMessage || null, moduleContext: moduleContext, history: chatHistory };
+  var body = {
+    courseId: courseId,
+    moduleId: moduleId,
+    stage: currentStage,
+    userMessage: userMessage || null,
+    moduleContext: moduleContext,
+    history: chatHistory
+  };
 
   try {
-    var res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (!res.ok) {
-      boardCaption.textContent = 'Server error ' + res.status;
-      isBusy = false; document.getElementById('sendBtn').disabled = false; return;
+    var res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+    if(!res.ok){
+      setOrbState('idle');
+      isBusy = false; document.getElementById('sendBtn').disabled = false;
+      return;
     }
-    var rawText = await res.text();
-    var data = JSON.parse(rawText);
+    var data = await res.json();
     currentStage = data.stage || 'teaching';
-    if (data.speech) {
-      chatHistory.push({ role: 'user', content: userMessage || 'start' });
-      chatHistory.push({ role: 'assistant', content: data.speech });
-      showLessonBoard();
-      clearBoard();
-      if (Array.isArray(data.visuals) && data.visuals.length > 0) {
-        renderVisual(data.visuals[0]);
-      }
-      await new Promise(function(r){ setTimeout(r, 500); });
-      boardCaption.textContent = data.speech;
-      await speak(data.speech);
-      if (Array.isArray(data.visuals) && data.visuals.length > 1) {
-        for (var i = 1; i < data.visuals.length; i++) {
-          renderVisual(data.visuals[i]);
-          await new Promise(function(r){ setTimeout(r, 800); });
-        }
-      }
-      if (data.question) {
-        boardContent.innerHTML = '<div class="text-callout"><h2>Question</h2><p>' + data.question + '</p></div>';
-        await new Promise(function(r){ setTimeout(r, 600); });
-        await speak(data.question);
-      }
+    showLessonBoard();
+
+    // Support new multi-segment shape
+    if(Array.isArray(data.segments) && data.segments.length){
+      await playSegments(data.segments);
     }
-  } catch (e) {
+    // Fallback: old single speech + visuals
+    else if(data.speech){
+      var segs=[{ speech: data.speech, visuals: data.visuals||[] }];
+      if(data.question){ segs.push({ speech:data.question, ask:true, visuals:[{type:'text',heading:'Your turn',body:data.question}] }); }
+      await playSegments(segs);
+    }
+  } catch(e){
     console.error('[Teach] Error:', e.message);
-    boardCaption.textContent = 'Error: ' + e.message;
+    setOrbState('idle');
   } finally {
     isBusy = false;
     document.getElementById('sendBtn').disabled = false;
+    if(!awaitingAnswer) setOrbState('idle');
   }
 }
 
 // ============ START / CLOSE / RESET ============
-function startLesson(){ consentBar.style.display = 'none'; currentStage = 'teaching'; callTeach('Yes, I am ready to learn!'); }
-function closeProfessor(){ stopSpeaking(); if (window.parent && typeof window.parent.closeLiveClass === 'function') { window.parent.closeLiveClass(); } }
-function resetDemo(){ stopSpeaking(); clearBoard(); chatHistory = []; currentStage = 'greeting'; lesson.classList.remove('visible'); app.classList.remove('teaching'); consentBar.style.display = 'none'; setTimeout(function(){lesson.classList.remove('show')}, 450); callTeach(null); }
+function startLesson(){
+  consentBar.style.display='none';
+  currentStage='teaching';
+  awaitingAnswer=false;
+  callTeach('Yes, I am ready to learn!');
+}
+function closeProfessor(){
+  stopSpeaking();
+  if (window.parent && typeof window.parent.closeLiveClass === 'function') {
+    window.parent.closeLiveClass();
+  }
+}
+function resetDemo(){
+  stopSpeaking();
+  clearBoard();
+  chatHistory=[];
+  currentStage='greeting';
+  awaitingAnswer=false;
+  lesson.classList.remove('visible');
+  app.classList.remove('teaching');
+  consentBar.style.display='none';
+  setTimeout(function(){lesson.classList.remove('show')},450);
+  callTeach(null);
+}
 
 // ============ MIC ============
-var recognition = null; var micActive = false;
+var recognition=null; var micActive=false;
 function toggleMic(){
   var R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!R){ alert('Voice recognition not supported.'); return; }
-  if(micActive){ recognition.stop(); micActive=false; document.getElementById('micBtn').style.background='#44454b'; return; }
-  recognition = new R(); recognition.lang = 'en-US'; recognition.interimResults = false;
-  recognition.onresult = function(e){ var t = e.results[0][0].transcript; document.getElementById('question').value = t; callTeach(t); document.getElementById('question').value = ''; };
-  recognition.onend = function(){ micActive=false; document.getElementById('micBtn').style.background='#44454b'; };
-  recognition.onerror = function(){ micActive=false; document.getElementById('micBtn').style.background='#44454b'; };
-  recognition.start(); micActive=true; document.getElementById('micBtn').style.background='#ef4444';
+  var btn=document.getElementById('micBtn');
+  if(micActive){ recognition.stop(); micActive=false; btn.classList.remove('recording'); return; }
+  recognition=new R(); recognition.lang='en-US'; recognition.interimResults=false;
+  recognition.onresult=function(e){
+    var t=e.results[0][0].transcript;
+    document.getElementById('question').value=t;
+    awaitingAnswer=false;
+    callTeach(t);
+    document.getElementById('question').value='';
+  };
+  recognition.onend=function(){ micActive=false; btn.classList.remove('recording'); };
+  recognition.onerror=function(){ micActive=false; btn.classList.remove('recording'); };
+  recognition.start(); micActive=true; btn.classList.add('recording');
 }
 
 // ============ FORM ============
-document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); var q = document.getElementById('question').value.trim(); if(!q) return; document.getElementById('question').value = ''; callTeach(q); });
+document.getElementById('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var q=document.getElementById('question').value.trim();
+  if(!q) return;
+  document.getElementById('question').value='';
+  awaitingAnswer=false;
+  callTeach(q);
+});
 
 // ============ BOOT ============
 async function boot(){
-  try {
-    var res = await fetch(API_BASE + '/courses/' + courseId + '/modules/' + moduleId + '/progress', { headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || '') } });
+  try{
+    var res = await fetch(API_BASE+'/courses/'+courseId+'/modules/'+moduleId+'/progress', {
+      headers:{ 'Authorization':'Bearer '+(localStorage.getItem('auth_token')||'') }
+    });
     var data = await res.json();
-    if (data.module) { moduleContext = { courseName: courseId.toUpperCase(), title: data.module.title || ('Module ' + moduleId), description: data.module.description || '' }; }
-  } catch(e){}
+    if(data.module){
+      moduleContext={ courseName:courseId.toUpperCase(), title:data.module.title||('Module '+moduleId), description:data.module.description||'' };
+    }
+  }catch(e){}
   callTeach(null);
-  setTimeout(function(){ consentBar.style.display = 'flex'; }, 5000);
+  setTimeout(function(){ consentBar.style.display='flex'; },5000);
 }
 boot();
 </script>
