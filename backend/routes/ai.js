@@ -76,12 +76,7 @@ IMPORTANT INSTRUCTIONS:
 - Use dashes (-) for bullet points, not asterisks.
 - Use humour + emojis, keep it fun.
 - NEVER mention exam fee. Only enrollment fee.`;
-    if (answeringQuestion && pendingQuestion) {
-      messages.push({
-        role: 'system',
-        content: 'IMPORTANT: The student is ANSWERING your previous question. The question you asked was: "' + String(pendingQuestion).slice(0,500) + '". Evaluate the student answer, confirm whether it is correct or gently correct it, then CONTINUE the lesson from where you were. Do NOT treat this as a brand new question. Do NOT restart the module.'
-      });
-    }
+    
     const messages = [{ role: 'system', content: systemPrompt }];
     if (history && Array.isArray(history)) {
       history.forEach(function(m){ if (m.role === 'user' || m.role === 'assistant') messages.push({ role: m.role, content: m.content }); });
@@ -117,12 +112,7 @@ router.post('/teach', async (req, res) => {
       stage: stage || 'greeting'
     });
 
-    if (answeringQuestion && pendingQuestion) {
-      messages.push({
-        role: 'system',
-        content: 'IMPORTANT: The student is ANSWERING your previous question. The question you asked was: "' + String(pendingQuestion).slice(0,500) + '". Evaluate the student answer, confirm whether it is correct or gently correct it, then CONTINUE the lesson from where you were. Do NOT treat this as a brand new question. Do NOT restart the module.'
-      });
-    }
+    
     const messages = [{ role: 'system', content: systemPrompt }];
 
     if (Array.isArray(history) && history.length > 0) {
@@ -224,6 +214,7 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
 
 
 
