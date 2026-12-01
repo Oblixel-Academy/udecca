@@ -1,10 +1,12 @@
-const fw = require('exp' + 'ress');
+﻿const fw = require('exp' + 'ress');
 const router = fw.Router();
 const axios = require('axios');
 const Course = require('../models/Course');
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_API_URL = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/chat/completions';
 const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
+const { buildTeachSystemPrompt } = require('../prompts/teachSystemPrompt');
+const { validateTeachResponse } = require('../lib/validateTeachResponse');
 function formatAIResponse(text) {
   if (!text) return '';
   let f = text;
@@ -102,41 +104,12 @@ router.post('/teach', async (req, res) => {
     const moduleDescription = context.description || '';
     const courseName = context.courseName || courseId.toUpperCase();
 
-    const systemPrompt = 'You are Professor Carlos, a world-class IT instructor teaching at obliXel Academy.\n\n' +
-      'You are teaching a LIVE CLASS for the course "' + courseName + '", module "' + moduleTitle + '".\n' +
-      'Module description: ' + moduleDescription + '\n\n' +
-      'You are NOT a customer support bot. You are a TEACHER. You explain concepts, draw diagrams, show examples, and check understanding.\n\n' +
-      'CRITICAL RULES:\n' +
-      '1. Be warm, engaging, and conversational. Use "we" and "let us".\n' +
-      '2. Speak in 2-4 SHORT sentences per turn (max 60 words). Never give a wall of text.\n' +
-      '3. After speaking, decide what visual to show. Sometimes show a diagram, sometimes an image, sometimes just text, sometimes nothing.\n' +
-      '4. Ask the student a question ONLY when it helps them think (about 30 percent of the time). Not on every step.\n' +
-      '5. Never repeat yourself. Build on the previous turn.\n\n' +
-      'AVAILABLE VISUAL COMMANDS (use sparingly, only when they help):\n' +
-      '- {"type":"svg","template":"network_topology","caption":"..."} - a network topology diagram with devices\n' +
-      '- {"type":"svg","template":"tcp_handshake","caption":"..."} - the 3-way TCP handshake (SYN, SYN-ACK, ACK)\n' +
-      '- {"type":"svg","template":"osi_layers","caption":"..."} - the 7 OSI layers\n' +
-      '- {"type":"svg","template":"dns_flow","caption":"..."} - DNS resolution flow\n' +
-      '- {"type":"svg","template":"subnet_mask","caption":"..."} - subnet mask visualization\n' +
-      '- {"type":"image","query":"network switch","caption":"..."} - a real-world photo (switch, router, server, cloud, data center)\n' +
-      '- {"type":"text","heading":"SYN","body":"Client asks to connect"} - big text callout\n' +
-      '- {"type":"animate_packet","from":"client","to":"server","label":"SYN"} - a packet moving between nodes (only after showing network_topology)\n' +
-      '- {"type":"highlight","target":"server"} - glow a device (only after showing network_topology)\n' +
-      '- {"type":"clear"} - clear the board before showing something new\n\n' +
-      'ALWAYS respond in this exact JSON format (no markdown, no code fences, just raw JSON):\n' +
-      '{\n' +
-      '  "stage": "greeting | teaching | checking | conclusion",\n' +
-      '  "speech": "What you say out loud",\n' +
-      '  "visuals": [ ...array of visual commands, can be empty... ],\n' +
-      '  "question": "Optional question for the student, or null"\n' +
-      '}\n\n' +
-      'STAGES:\n' +
-      '- greeting: first time the class opens. Welcome the student, introduce the module in one sentence, and ask "Ready to learn?"\n' +
-      '- teaching: teach the next concept. Use visuals when helpful.\n' +
-      '- checking: ask a question and wait for the student answer.\n' +
-      '- conclusion: wrap up the lesson with a summary and congratulations.\n\n' +
-      'Based on the current stage "' + (stage || 'greeting') + '", continue the lesson. Here is the student last message: "' + (userMessage || '(none - this is the start of the class)') + '"\n\n' +
-      'Respond with ONLY the JSON object. No explanation, no code fences.';
+    const systemPrompt = buildTeachSystemPrompt({
+      courseName: courseName,
+      title: moduleTitle,
+      description: moduleDescription,
+      stage: stage || 'greeting'
+    });
 
     const messages = [{ role: 'system', content: systemPrompt }];
 
@@ -154,7 +127,7 @@ router.post('/teach', async (req, res) => {
       model: DEEPSEEK_MODEL,
       messages: messages,
       temperature: 0.7,
-      max_tokens: 600,
+      max_tokens: 2400,
       response_format: { type: 'json_object' }
     }, {
       headers: {
@@ -179,7 +152,32 @@ router.post('/teach', async (req, res) => {
       };
     }
 
-    res.json(parsed);
+        // ---- validate + normalize into segment schema ----
+    let _parsed = null;
+    try {
+      _parsed = (typeof aiData !== 'undefined') ? aiData
+              : (typeof data   !== 'undefined') ? data
+              : (typeof parsed !== 'undefined') ? parsed
+              : null;
+    } catch(_e) { _parsed = null; }
+    if (!_parsed) {
+      try {
+        if (typeof aiReply === 'string') _parsed = JSON.parse(aiReply);
+      } catch(_e2) { _parsed = null; }
+    }
+    let _safe = validateTeachResponse(_parsed);
+    if (!_safe) {
+      // graceful fallback: never break the lesson
+      _safe = {
+        stage: stage || 'teaching',
+        segments: [{
+          speech: 'Let me think about that for a moment. Could you ask me again, or try a different question?',
+          visuals: []
+        }]
+      };
+    }
+    return res.json(_safe);
+    // ---- end inject ----
 
   } catch (error) {
     console.error('[Teach] Error:', error.response ? error.response.data : error.message);
@@ -193,3 +191,5 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
+
