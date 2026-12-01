@@ -3838,16 +3838,281 @@ function __renderExamCard(courseId, progress) {
   if (state === 'passed') {
     return '<div class="glass rounded-2xl p-5 border-2 border-emerald-500/60 relative overflow-hidden">' +
       '<div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>' +
-      ''<div class="flex flex-col sm:flex-row items-center gap-4 relative">' +
-'<div class="text-4xl hidden sm:block">🎓</div>' +
-'<div class="flex-1 text-center sm:text-left">' +
-'<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
-'<p class="text-xs text-gray-300 mt-1">All modules complete. Take the exam to earn your certificate.</p>' +
-'<p class="text-xs text-gray-400 mt-1">40 questions . ⏱ 30 minutes . 70% to pass</p>' +
-'</div>' +
-'<button onclick="window.startExamCheck(\'' + courseId + '\')" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold text-sm glow whitespace-nowrap mt-2 sm:mt-0">Start Final Exam</button>' +
-'</div>' +
-'</div>';
+      '<div class="flex flex-col sm:flex-row items-center gap-4 relative">' +
+        '<div class="text-4xl hidden sm:block">🎓</div>' +
+        '<div class="flex-1 text-center sm:text-left">' +
+          '<h3 class="font-black text-lg text-emerald-400">Certified!</h3>' +
+          '<p class="text-xs text-gray-300 mt-1">You passed with <strong class="text-white">' + (es.score || 0) + '%</strong>. Your certificate is ready.</p>' +
+        '</div>' +
+        '<button onclick="renderPage(\'certificates\')" class="bg-gradient-to-r from-emerald-500 to-green-500 px-4 py-2 rounded-xl font-bold text-sm">View Certificate</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  if (state === 'failed_cooldown') {
+    return '<div class="glass rounded-2xl p-5 border-2 border-amber-500/50 relative overflow-hidden cursor-pointer hover:border-amber-400 transition" onclick="__showCooldownFullScreen(\'' + courseId + '\', ' + (es.score || 0) + ', \'' + retakeTimeIso + '\', ' + fee + ')">' +
+      '<div class="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent pointer-events-none"></div>' +
+      '<div class="flex flex-col sm:flex-row items-center gap-4 relative">' +
+        '<div class="text-4xl">⏳</div>' +
+        '<div class="flex-1 text-center sm:text-left">' +
+          '<h3 class="font-black text-lg text-amber-400">Cooldown Active</h3>' +
+          '<p class="text-xs text-gray-300 mt-1">You scored <strong class="text-white">' + (es.score || 0) + '%</strong>. Retake available in <strong class="text-amber-300">' + cdText + '</strong></p>' +
+          '<p class="text-xs text-gray-500 mt-1">Tap to see details</p>' +
+        '</div>' +
+        '<div class="text-amber-400 text-2xl">→</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  if (state === 'failed_fee_required') {
+    return '<div class="glass rounded-2xl p-5 border-2 border-red-500/50 relative overflow-hidden">' +
+      '<div class="absolute inset-0 bg-gradient-to-r from-red-500/5 to-transparent pointer-events-none"></div>' +
+      '<div class="flex flex-col sm:flex-row items-center gap-4 relative">' +
+        '<div class="text-4xl">💰</div>' +
+        '<div class="flex-1 text-center sm:text-left">' +
+          '<h3 class="font-black text-lg text-red-400">Retake Fee Required</h3>' +
+          '<p class="text-xs text-gray-300 mt-1">You scored <strong class="text-white">' + (es.score || 0) + '%</strong>. Pay the retake fee to unlock your next attempt.</p>' +
+          '<p class="text-xs text-cyan-400 mt-1"><strong>' + fee + ' USD</strong> . 30% of course fee</p>' +
+        '</div>' +
+        '<button onclick="__showRetakePaymentScreen(\'' + courseId + '\', ' + fee + ')" class="bg-gradient-to-r from-red-600 to-orange-500 px-4 py-2 rounded-xl font-bold text-sm whitespace-nowrap">Pay &#36;' + fee + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  if (state === 'failed_paid_ready') {
+    return '<div class="glass rounded-2xl p-5 border-2 border-cyan-500/60 glow relative overflow-hidden">' +
+      '<div class="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent pointer-events-none"></div>' +
+      '<div class="flex flex-col sm:flex-row items-center gap-4 relative">' +
+        '<div class="text-4xl">✅</div>' +
+        '<div class="flex-1 text-center sm:text-left">' +
+          '<h3 class="font-black text-lg text-cyan-400">Ready to Retake</h3>' +
+          '<p class="text-xs text-gray-300 mt-1">Payment received. You have <strong class="text-white">1 attempt</strong> ready.</p>' +
+        '</div>' +
+        '<button onclick="window.startExamCheck(\'' + courseId + '\')" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold text-sm glow whitespace-nowrap mt-2 sm:mt-0">Start Final Exam</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  if (progress.examUnlocked) {
+    return '<div class="glass rounded-2xl p-5 border-2 border-purple-500/60 glow relative overflow-hidden">' +
+      '<div class="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-cyan-500/5 pointer-events-none"></div>' +
+      '<div class="flex flex-col sm:flex-row items-center gap-4 relative">' +
+        '<div class="text-4xl hidden sm:block">🎓</div>' +
+        '<div class="flex-1 text-center sm:text-left">' +
+          '<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
+          '<p class="text-xs text-gray-300 mt-1">All modules complete. Take the exam to earn your certificate.</p>' +
+          '<p class="text-xs text-gray-400 mt-1"> 40 questions . ⏱ 30 minutes . 70% to pass</p>' +
+        '</div>' +
+        '<button onclick="window.startExamCheck(\'' + courseId + '\')" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold text-sm glow whitespace-nowrap mt-2 sm:mt-0">Start Final Exam</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  return '';
+}
+
+// __showCooldownFullScreen - pretty full-screen cooldown with live ticking countdown
+window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) {
+  var root = document.getElementById('app-root');
+  if (!root) return;
+  var course = (typeof coursesData !== 'undefined' && coursesData.find(function(c) { return c.id === courseId || c.courseId === courseId; })) || {};
+  var courseName = course.name || String(courseId).toUpperCase();
+  var target = retakeTimeIso ? new Date(retakeTimeIso).getTime() : 0;
+  if (!target || target <= Date.now()) {
+    if (typeof window.startExamCheck === 'function') window.startExamCheck(courseId);
+    return;
+  }
+
+  var initialTotalMs = Math.max(1, target - Date.now());
+  var timerHandle = null;
+
+  function pad(n) { return n < 10 ? ('0' + n) : String(n); }
+
+  function render() {
+    var msLeft = Math.max(0, target - Date.now());
+    var t = Math.max(0, Math.floor(msLeft / 1000));
+    var d = Math.floor(t / 86400);
+    var h = Math.floor((t % 86400) / 3600);
+    var m = Math.floor((t % 3600) / 60);
+    var s = t % 60;
+    var hoursText = d > 0 ? (d + 'd ' + h + 'h ' + m + 'm') : (h > 0 ? (h + 'h ' + m + 'm') : (m + 'm'));
+    var bigText = d > 0
+      ? (d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s))
+      : (pad(h) + ':' + pad(m) + ':' + pad(s));
+    var pct = Math.min(100, Math.max(0, 100 - (msLeft / initialTotalMs) * 100));
+
+    root.innerHTML = '<div class="max-w-2xl mx-auto fade-in py-8">' +
+      '<div class="glass rounded-3xl p-8 text-center relative overflow-hidden">' +
+        '<div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-purple-500/10 pointer-events-none"></div>' +
+        '<div class="relative">' +
+          '<div class="text-6xl mb-4 animate-pulse">⏳</div>' +
+          '<h2 class="text-3xl font-black mb-2">Cooldown Active</h2>' +
+          '<p class="text-sm text-gray-300 mb-6">' + courseName + '</p>' +
+          '<div class="mb-6">' +
+            '<p class="text-xs text-gray-400 uppercase tracking-wider mb-2">Your Score</p>' +
+            '<p class="text-5xl font-black text-red-400">' + score + '%</p>' +
+          '</div>' +
+          '<div class="glass rounded-2xl p-6 mb-4 border-2 border-amber-500/40">' +
+            '<p class="text-sm text-amber-400 font-bold mb-3">⏱ Time Remaining</p>' +
+            '<p class="text-5xl font-black text-white mb-3 font-mono">' + bigText + '</p>' +
+            '<div class="w-full bg-gray-700/50 h-2 rounded-full overflow-hidden mb-3">' +
+              '<div class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-1000" style="width: ' + pct + '%"></div>' +
+            '</div>' +
+            '<p class="text-xs text-gray-400">Roughly ' + hoursText + ' remaining</p>' +
+          '</div>' +
+          '<div class="glass rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
+            '<p class="text-sm font-black text-red-400 mb-2">💰 Retake Fee (after cooldown)</p>' +
+            '<p class="text-3xl font-black text-cyan-400">&#36;' + fee + ' USD</p>' +
+            '<p class="text-xs text-gray-500 mt-1">30% of course fee . Required to unlock next attempt</p>' +
+          '</div>' +
+          '<div class="glass rounded-2xl p-4 mb-6">' +
+            '<p class="text-xs text-gray-400">💡 Use this time to review the module content and prepare for your retake.</p>' +
+          '</div>' +
+          '<button onclick="if (window.__cooldownStop) window.__cooldownStop(); window.renderPage(\'dashboard\')" class="w-full glass px-6 py-3 rounded-xl font-bold">← Back to Dashboard</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  window.__cooldownStop = function() {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  };
+
+  render();
+  timerHandle = setInterval(function() {
+    if (Date.now() >= target) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      if (typeof showToast === 'function') showToast('⏳ Cooldown expired! You can retake now.', 'success');
+      if (typeof window.startExamCheck === 'function') window.startExamCheck(courseId);
+      return;
+    }
+    render();
+  }, 1000);
+};
+
+
+
+
+
+// ==================== OBLIXEL CHALKBOARD (PROFESSOR CARLOS) ====================
+(function() {
+  // --- 1. CSS INJECTION ---
+  var style = document.createElement('style');
+  style.textContent = `
+    #chalkboardOverlay { position: fixed; inset: 0; z-index: 10000; background: #0d1117; display: none; flex-direction: column; font-family: 'Inter', sans-serif; color: #fff; padding-bottom: 80px; }
+    #chalkboardHeader { min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #161b22; gap: 10px; flex-wrap: wrap; }
+    #chalkboardTitle { font-weight: 800; font-size: 16px; flex: 1; min-width: 150px; }
+    .offline-banner { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; display: none; margin: 0 10px; }
+    #chalkboardExit { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    #chalkboardArea { flex: 1; position: relative; overflow: hidden; background: #0d1117; }
+    #chalkboardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    
+    .chalk-group { opacity: 0; transition: opacity 0.5s ease; }
+    .chalk-group.fade-out { opacity: 0 !important; }
+    .chalk-group.visible { opacity: 1; }
+    .chalk-text { fill: #e6edf3; font-family: 'Kalam', 'Caveat', 'Comic Sans MS', cursive, sans-serif; font-weight: 700; letter-spacing: 0.5px; }
+    .chalk-line { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.5s ease-in-out; }
+    .chalk-line.draw { stroke-dashoffset: 0; }
+    
+    /* REAL IMAGE SUPPORT */
+    .chalk-image { opacity: 0; transition: opacity 1s ease; border: 4px solid #fff; border-radius: 12px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+    .chalk-image.visible { opacity: 1; }
+
+    /* THE VIBRATING SIRI ORB */
+    #siriOrbContainer { 
+      position: absolute; width: 140px; height: 140px; border-radius: 50%; 
+      overflow: hidden; box-shadow: 0 0 50px rgba(124,58,237,0.5); 
+      transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
+      background: #000; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    .orb-blob { position: absolute; width: 100%; height: 100%; border-radius: 50%; filter: blur(25px); opacity: 0.8; }
+    .orb-blob-1 { background: #7c3aed; top: -20%; left: -20%; animation: orbSpin1 6s linear infinite; }
+    .orb-blob-2 { background: #06b6d4; bottom: -20%; right: -20%; animation: orbSpin2 8s linear infinite; }
+    .orb-blob-3 { background: #ec4899; top: 20%; left: 20%; animation: orbSpin3 10s linear infinite; }
+    
+    @keyframes orbSpin1 { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+    @keyframes orbSpin2 { 0% { transform: rotate(0deg) scale(1.2); } 50% { transform: rotate(-180deg) scale(1); } 100% { transform: rotate(-360deg) scale(1.2); } }
+    @keyframes orbSpin3 { 0% { transform: rotate(0deg) translate(20px, 0); } 50% { transform: rotate(180deg) translate(0, 20px); } 100% { transform: rotate(360deg) translate(20px, 0); } }
+
+    .orb-speaking { top: calc(100% - 120px) !important; left: calc(100% - 90px) !important; width: 60px !important; height: 60px !important; box-shadow: 0 0 100px rgba(6,182,212,1); opacity: 0.8; }
+    .orb-speaking .orb-blob { animation-duration: 1s; filter: blur(15px); opacity: 1; }
+
+    @keyframes orbVibrate {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      25% { transform: translate(-50%, -52%) scale(1.05); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+      75% { transform: translate(-50%, -48%) scale(1.05); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+    .orb-vibrating { animation: orbVibrate 0.15s infinite !important; }
+
+    #chalkboardControls { min-height: 80px; padding: 12px 16px; background: #161b22; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #chalkboardInput { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; outline: none; }
+    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 20px; flex-shrink: 0; }
+    .send-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
+    .play-btn { background: linear-gradient(90deg,#7c3aed,#06b6d4); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; flex-shrink: 0; }
+
+    @media (max-width: 768px) {
+      #chalkboardOverlay { padding-bottom: 70px; }
+      #chalkboardHeader { flex-direction: column; align-items: flex-start; padding: 10px; }
+      #chalkboardTitle { font-size: 14px; }
+      .offline-banner { font-size: 10px; padding: 4px 8px; margin: 5px 0; }
+      #chalkboardExit { position: absolute; top: 10px; right: 10px; padding: 6px 12px; font-size: 12px; }
+      body.chalkboard-active #mobileBottomNav { display: none !important; }
+      body.chalkboard-active #adminMobileNav { display: none !important; }
+      #chalkboardControls { flex-wrap: wrap; justify-content: center; padding: 10px; }
+      #chalkboardInput { width: 100%; min-width: 0; }
+      .send-btn { width: 40px; height: 40px; }
+      .play-btn { width: 100%; text-align: center; }
+      #siriOrbContainer { width: 100px; height: 100px; }
+      .orb-speaking { top: 20px !important; left: calc(100% - 50px) !important; width: 40px !important; height: 40px !important; }
+    }
+  `;
+  document.head.appendChild(style);
+// Loading spinner for success screen
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(s);
+})();
+// Library pay button hover
+(function(){
+  var s = document.createElement('style');
+  s.textContent = '.lib-pay-btn:hover { background: #0062CC !important; }';
+  document.head.appendChild(s);
+})();
+
+  // --- 2. HTML INJECTION ---
+  var html = `
+    <div id="chalkboardOverlay">
+      <div id="chalkboardHeader">
+        <div id="chalkboardTitle">🎓 Professor Carlos</div>
+        <div class="offline-banner" id="offlineBanner">¡ Lecture Mode: Network is busy</div>
+        <button id="chalkboardExit" onclick="window.closeChalkboard()">✕ Exit</button>
+      </div>
+      <div id="chalkboardArea">
+        <svg id="chalkboardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#06b6d4" />
+    </marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="serverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a3241" />
+      <stop offset="100%" stop-color="#161b22" />
+    </linearGradient>
+  </defs>
+</svg>
+        <div id="siriOrbContainer">
+          <div class="orb-blob orb-blob-1"></div>
+          <div class="orb-blob orb-blob-2"></div>
+          <div class="orb-blob orb-blob-3"></div>
+        </div>
       </div>
       <div id="chalkboardControls">
         <input type="text" id="chalkboardInput" placeholder="Ask Professor Carlos...">
@@ -5411,7 +5676,7 @@ async function renderModulePage(courseId, moduleId) {
         </div>
 
         <!-- Hero -->
-        <div class="lesson-hero" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&fit=crop');">
+        <div class="lesson-hero" style="background-image: url('${m.imageUrl || ''}');">
           <div class="lesson-hero-content">
             <div class="lesson-hero-badges">
               <span class="lesson-badge">Module ${m.moduleId} of ${currentModuleProgress?.totalModules || 15}</span>
@@ -14272,5 +14537,3 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
-
-
