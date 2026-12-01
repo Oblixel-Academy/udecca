@@ -4794,3 +4794,38 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   width: auto !important;
   max-width: calc(100vw - 32px) !important;
 }
+
+/* ========================================================
+   COURSE HEADER CARD FIX (Mobile Spacing + Background Image)
+   ======================================================== */
+
+/* 1. Target the main Course Header card (the one with the 15 modules text) */
+.glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative {
+  margin-left: 16px !important;
+  margin-right: 16px !important;
+  border-radius: 24px !important;
+  max-width: calc(100vw - 32px) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  
+  /* Inject the background picture and a dark gradient overlay */
+  background-image: 
+    linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 100%),
+    url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&fit=crop') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* 2. Make sure the inner content sits above the background image */
+.glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative > .relative {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* 3. Desktop override (no margins on big screens) */
+@media (min-width: 768px) {
+  .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+  }
+}
