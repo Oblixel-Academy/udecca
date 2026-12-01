@@ -13,44 +13,33 @@ header{height:68px;padding:0 22px;display:flex;align-items:center;justify-conten
 .icon:hover{background:#44454b}
 .icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .prof-name{font-size:13px;color:#94a3b8;font-weight:600;letter-spacing:.5px}
-main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column;overflow:hidden}
+main{width:min(1050px,100%);margin:0 auto;flex:1;padding:0 22px 110px;display:flex;flex-direction:column;overflow:hidden}
 .hero{flex:1;min-height:calc(100vh - 190px);display:grid;place-items:center;transition:all .7s ease}
 .orb-container{width:clamp(190px,34vw,320px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 24%,#fff 0%,#dfeaff 16%,transparent 38%),radial-gradient(ellipse at 25% 72%,#eef4ff 0%,#9db9ff 27%,transparent 53%),linear-gradient(145deg,#2a5bd4,#6f97ff 48%,#dfe8ff 80%,#8fb0ff);box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38;animation:float 6s ease-in-out infinite;transition:width .8s ease,height .8s ease}
 .orb-container.speaking{animation:float 3s ease-in-out infinite,pulse 1.5s ease-in-out infinite}
-.orb-container.thinking{animation:float 4s ease-in-out infinite}
-.orb-container.listening{animation:float 5s ease-in-out infinite,listen 2s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes pulse{0%,100%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 65px #477dff38}50%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 100px #477dff88}}
-@keyframes listen{0%,100%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 55px #38bdf844}50%{box-shadow:inset -18px -20px 45px #2f52b055,inset 12px 12px 35px #ffffff55,0 0 85px #38bdf888}}
 #smokeCanvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
-.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s;width:100%;margin:0 auto;max-width:100%}
-.lesson.show{display:block}
+.lesson{display:none;opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s;width:100%;margin:0 auto;flex:1;flex-direction:column}
+.lesson.show{display:flex}
 .lesson.visible{opacity:1;transform:none}
 .app.teaching .hero{min-height:95px;flex:none;padding:10px 0 0}
-.app.teaching .orb-container{width:76px;box-shadow:inset -8px -10px 22px #2f52b055,inset 6px 6px 16px #ffffff55,0 0 40px #477dff55}
-.board-wrap{position:relative;width:100%}
-.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;max-height:70vh;overflow-y:auto;overflow-x:hidden;padding:22px;display:flex;flex-direction:column;align-items:stretch;gap:20px;position:relative;scroll-behavior:smooth}
+.app.teaching .orb-container{width:76px}
+.board-wrap{position:relative;width:100%;flex:1;display:flex;flex-direction:column;min-height:0}
+.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;flex:1;overflow-y:auto;overflow-x:hidden;padding:22px;display:flex;flex-direction:column;align-items:stretch;gap:20px;position:relative;scroll-behavior:smooth}
+/* SUBTITLE OVERLAY */
+.subtitle-box{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:90%;max-width:800px;background:rgba(0,0,0,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px 20px;text-align:center;font-size:18px;line-height:1.6;color:#fff;backdrop-filter:blur(4px);z-index:100;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.5);transition:opacity 0.3s}
+.subtitle-box.active{display:block}
+.subtitle-text{opacity:0.8}
 .board::-webkit-scrollbar{width:8px}
 .board::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:4px}
 .board-item{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;position:relative}
-.board svg{width:min(100%,720px);height:auto;max-height:420px}
-.board img{max-width:100%;max-height:340px;border-radius:12px;object-fit:cover}
-.board .caption{color:#94a3b8;font-size:13px;margin-top:10px;text-align:center;max-width:600px;line-height:1.6}
-.board .text-callout{text-align:center;padding:18px}
-.board .text-callout h2{font-size:28px;font-weight:800;color:#a855f7;margin-bottom:10px}
-.board .text-callout p{font-size:17px;color:#e2e8f0;line-height:1.5}
-.board .scenario{background:linear-gradient(135deg,#1e1b4b,#0c1a2e);border:1px solid #7c3aed55;border-radius:16px;padding:22px 24px;max-width:640px;text-align:left}
-.board .scenario h3{font-size:18px;color:#c4b5fd;font-weight:800;margin-bottom:8px}
-.board .scenario p{font-size:15px;color:#cbd5e1;line-height:1.65}
-.board .steps{max-width:640px;width:100%;counter-reset:step;display:flex;flex-direction:column;gap:12px}
-.board .steps .step{display:flex;gap:14px;align-items:flex-start;background:#0f172a;border:1px solid #ffffff12;border-radius:12px;padding:14px 16px}
-.board .steps .step::before{counter-increment:step;content:counter(step);flex-shrink:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
-.board .steps .step p{color:#e2e8f0;font-size:15px;line-height:1.55}
+.board svg{width:min(100%,800px);height:auto;max-height:600px}
+.board img{max-width:100%;max-height:400px;border-radius:12px;object-fit:cover;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+.board .caption{color:#94a3b8;font-size:14px;margin-top:10px;text-align:center;max-width:600px;line-height:1.6}
 .packet{position:absolute;width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:0 0 20px #38bdf8;transition:all 1.5s ease-in-out;z-index:10}
-.node-highlight{filter:drop-shadow(0 0 12px #facc15);transition:filter .3s}
-.sketch-path{stroke:#c4b5fd;stroke-width:2.5;fill:none;stroke-dasharray:6 4;stroke-linecap:round;animation:sketch 2s linear forwards}
-@keyframes sketch{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
-.bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 18px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(180deg,transparent,#000 30%)}
+.node-highlight{filter:drop-shadow(0 0 15px #facc15);transition:filter .3s}
+.bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 18px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(180deg,transparent,#000 30%);z-index:1000}
 .composer{width:min(740px,100%);height:62px;border:1px solid #ffffff20;background:#303034;border-radius:999px;display:flex;align-items:center;gap:12px;padding:7px 9px 7px 17px}
 .composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;font:inherit}
 .composer input::placeholder{color:#b3b3b8}
@@ -58,15 +47,9 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 .round:hover{background:#55565c}
 .round svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .send{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
-.send:hover{opacity:.9}
 .send:disabled{opacity:.5;cursor:not-allowed}
 .mic.recording{background:#ef4444;color:#fff}
-.consent-bar{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:50}
-.consent-btn{padding:14px 28px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:all .2s;font-family:inherit}
-.consent-yes{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
-.consent-yes:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,.4)}
-.consent-no{background:#303034;color:#e2e8f0;border:1px solid #ffffff20}
-@media(max-width:600px){main{padding:0 14px 105px}.hero{min-height:calc(100vh - 170px)}.board{max-height:52vh;padding:12px;gap:16px}.composer{height:58px}}
+@media(max-width:600px){main{padding:0 14px 105px}.board{padding:12px;gap:16px}.subtitle-box{font-size:15px;padding:10px 14px;bottom:10px}}
 </style>
 </head>
 <body>
@@ -91,18 +74,16 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <section class="lesson" id="lesson">
 <div class="board-wrap">
   <div class="board" id="teachingBoard"></div>
+  <div class="subtitle-box" id="subtitleBox">
+    <div class="subtitle-text" id="subtitleText"></div>
+  </div>
 </div>
 </section>
 </main>
 
-<div class="consent-bar" id="consentBar" style="display:none;">
-  <button class="consent-btn consent-yes" onclick="startLesson()">Ready to learn!</button>
-  <button class="consent-btn consent-no" onclick="closeProfessor()">Not now</button>
-</div>
-
 <div class="bottom">
 <form class="composer" id="form">
-<button class="round" type="button" onclick="resetDemo()" title="Clear board">+</button>
+<button class="round" type="button" onclick="resetDemo()" title="Clear">+</button>
 <input id="question" placeholder="Ask Professor Carlos anything..." autocomplete="off">
 <button class="round mic" type="button" onclick="toggleMic()" id="micBtn" title="Speak">
   <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
@@ -113,6 +94,7 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 </form>
 </div>
 </div>
+
 <script>
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
 var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
@@ -123,151 +105,61 @@ var chatHistory = [];
 var currentStage = 'greeting';
 var isBusy = false;
 var awaitingAnswer = false;
-var pendingQuestionText = null;
 
-// ============ ORB SMOKE (cloud, size-aware) ============
+// ============ ORB SMOKE ============
 var canvas = document.getElementById('smokeCanvas');
 var ctx = canvas.getContext('2d');
 var particles = [];
 var orbState = 'idle';
+function resizeOrb(){var r=canvas.getBoundingClientRect();var d=Math.min(window.devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);}
+function createSmoke(){var r=canvas.getBoundingClientRect();particles=Array.from({length:34},function(){return{x:Math.random()*r.width,y:Math.random()*r.height,radius:14+Math.random()*34,dx:(Math.random()-0.5)*0.4,dy:-0.15-Math.random()*0.45,alpha:0.03+Math.random()*0.09,phase:Math.random()*Math.PI*2};});}
+function animateSmoke(t){var w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);var speedMul=orbState==='speaking'?2.0:0.6;for(var i=0;i<particles.length;i++){var p=particles[i];p.x+=(p.dx*speedMul)+Math.sin((t||0)*0.001+p.phase)*0.15;p.y+=p.dy*speedMul;if(p.y<-60){p.y=h+50;p.x=Math.random()*w;}if(p.x<-50)p.x=w+50;if(p.x>w+50)p.x=-50;var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.radius);g.addColorStop(0,'rgba(245,250,255,'+p.alpha+')');g.addColorStop(0.4,'rgba(160,200,255,'+(p.alpha*0.8)+')');g.addColorStop(1,'rgba(20,60,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();}requestAnimationFrame(animateSmoke);}
+resizeOrb();createSmoke();requestAnimationFrame(animateSmoke);
+window.addEventListener('resize',function(){resizeOrb();createSmoke();});
+function setOrbState(s){orbState=s;var orb=document.getElementById('professorOrb');orb.classList.toggle('speaking',s==='speaking');}
 
-function resizeOrb(){
-  var r = canvas.getBoundingClientRect();
-  var d = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = r.width * d;
-  canvas.height = r.height * d;
-  ctx.setTransform(d, 0, 0, d, 0, 0);
-}
-
-function createSmoke(){
-  var r = canvas.getBoundingClientRect();
-  var minDim = Math.max(Math.min(r.width, r.height), 40);
-  // scale particle count + radius with orb size so small teaching orb still shows motion
-  var count = Math.round(Math.max(26, Math.min(40, minDim / 4)));
-  var baseR = Math.max(6, minDim * 0.12);
-  var spreadR = Math.max(8, minDim * 0.28);
-  particles = Array.from({ length: count }, function(){
-    return {
-      x: Math.random() * r.width,
-      y: Math.random() * r.height,
-      radius: baseR + Math.random() * spreadR,
-      dx: (Math.random() - 0.5) * 0.5,
-      dy: -0.18 - Math.random() * 0.5,
-      alpha: 0.05 + Math.random() * 0.10,
-      phase: Math.random() * Math.PI * 2,
-      wobble: 0.5 + Math.random() * 0.9
-    };
-  });
-}
-
-function animateSmoke(t){
-  var w = canvas.clientWidth, h = canvas.clientHeight;
-  if(w === 0 || h === 0){ requestAnimationFrame(animateSmoke); return; }
-  ctx.clearRect(0, 0, w, h);
-  var speedMul = orbState === 'speaking' ? 2.0
-               : orbState === 'thinking' ? 1.35
-               : orbState === 'listening' ? 0.95
-               : 0.62;
-  for(var i = 0; i < particles.length; i++){
-    var p = particles[i];
-    var turb = Math.sin((t || 0) * 0.0012 + p.phase) * 0.18 * p.wobble;
-    p.x += (p.dx * speedMul) + turb;
-    p.y += p.dy * speedMul;
-    if(orbState === 'thinking'){
-      p.x += Math.cos((t || 0) * 0.002 + p.phase) * 0.5 * p.wobble;
-      p.y += Math.sin((t || 0) * 0.0015 + p.phase) * 0.2;
-    }
-    if(p.y < -60){ p.y = h + 50; p.x = Math.random() * w; }
-    if(p.x < -60) p.x = w + 60;
-    if(p.x > w + 60) p.x = -60;
-    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
-    g.addColorStop(0,   'rgba(248,252,255,' + p.alpha + ')');
-    g.addColorStop(0.35,'rgba(170,205,255,' + (p.alpha * 0.85) + ')');
-    g.addColorStop(0.7, 'rgba(90,145,235,'  + (p.alpha * 0.4) + ')');
-    g.addColorStop(1,   'rgba(20,60,140,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  requestAnimationFrame(animateSmoke);
-}
-
-function bootSmoke(){
-  resizeOrb();
-  createSmoke();
-  requestAnimationFrame(animateSmoke);
-}
-
-// re-seed + resize when orb size changes (idle <-> teaching)
-var _orbResizeObserver = null;
-function watchOrbSize(){
-  var orb = document.getElementById('professorOrb');
-  if(!orb) return;
-  if(_orbResizeObserver){ _orbResizeObserver.disconnect(); }
-  if(typeof ResizeObserver !== 'undefined'){
-    _orbResizeObserver = new ResizeObserver(function(){
-      resizeOrb();
-      createSmoke();
-    });
-    _orbResizeObserver.observe(orb);
-  }
-}
-
-window.addEventListener('resize', function(){ resizeOrb(); createSmoke(); });
-
-function setOrbState(s){
-  orbState = s;
-  var orb = document.getElementById('professorOrb');
-  orb.classList.toggle('speaking',  s === 'speaking');
-  orb.classList.toggle('thinking',  s === 'thinking');
-  orb.classList.toggle('listening', s === 'listening');
-}
-bootSmoke();
-watchOrbSize();
-
-// ============ SPEECH ============
+// ============ SPEECH WITH SUBTITLES ============
 var currentUtterance = null;
 function speak(text){
   return new Promise(function(resolve){
-    if (!('speechSynthesis' in window) || !text) { resolve(); return; }
+    if (!text) { resolve(); return; }
+    
+    // Show Subtitle
+    var subBox = document.getElementById('subtitleBox');
+    var subText = document.getElementById('subtitleText');
+    subBox.classList.add('active');
+    subText.textContent = text;
+
+    if (!('speechSynthesis' in window)) { 
+        setTimeout(function(){ subBox.classList.remove('active'); resolve(); }, 3000); 
+        return; 
+    }
+    
     speechSynthesis.cancel();
     currentUtterance = new SpeechSynthesisUtterance(text);
-    currentUtterance.rate = 0.94;
-    currentUtterance.pitch = 1.04;
+    currentUtterance.rate = 0.95;
+    currentUtterance.pitch = 1.05;
     currentUtterance.onstart = function(){ setOrbState('speaking'); };
-    currentUtterance.onend = function(){ setOrbState(awaitingAnswer?'listening':'idle'); resolve(); };
-    currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
+    currentUtterance.onend = function(){ 
+        setOrbState('idle'); 
+        // Keep subtitle visible for 2 seconds after speaking, then fade
+        setTimeout(function(){ subBox.classList.remove('active'); }, 2000);
+        resolve(); 
+    };
+    currentUtterance.onerror = function(){ setOrbState('idle'); subBox.classList.remove('active'); resolve(); };
     speechSynthesis.speak(currentUtterance);
   });
 }
-function stopSpeaking(){ if ('speechSynthesis' in window) { speechSynthesis.cancel(); setOrbState('idle'); } }
+function stopSpeaking(){ if ('speechSynthesis' in window) { speechSynthesis.cancel(); setOrbState('idle'); document.getElementById('subtitleBox').classList.remove('active'); } }
 
-// ============ BOARD (scroll + append) ============
+// ============ BOARD & SVGs ============
 var app = document.getElementById('app');
 var lesson = document.getElementById('lesson');
 var board = document.getElementById('teachingBoard');
-var consentBar = document.getElementById('consentBar');
-
 function clearBoard(){ board.innerHTML=''; }
 function showLessonBoard(){ lesson.classList.add('show'); app.classList.add('teaching'); requestAnimationFrame(function(){lesson.classList.add('visible')}); }
+function appendBoardItem(el){var wrap=document.createElement('div');wrap.className='board-item';wrap.appendChild(el);board.appendChild(wrap);board.scrollTop = board.scrollHeight;return wrap;}
 
-function appendBoardItem(el){
-  var wrap=document.createElement('div');
-  wrap.className='board-item';
-  wrap.appendChild(el);
-  board.appendChild(wrap);
-  board.scrollTop = board.scrollHeight;
-  return wrap;
-}
-function appendCaption(text){
-  if(!text) return;
-  var c=document.createElement('div'); c.className='caption'; c.textContent=text;
-  var last=board.lastElementChild;
-  if(last) last.appendChild(c); else board.appendChild(c);
-}
-
-// ============ SVG SANITIZER ============
 function sanitizeSvg(markup){
   try{
     var doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
@@ -289,66 +181,6 @@ function sanitizeSvg(markup){
   }catch(e){ return null; }
 }
 
-// ============ SVG TEMPLATES ============
-function svgNetworkTopology(){
-  return '<svg viewBox="0 0 720 390">' +
-    '<path d="M360 190 L135 75 M360 190 L585 75 M360 205 L135 315 M360 205 L585 315" stroke="#78aaff" stroke-width="2.5" fill="none" stroke-dasharray="7 7"/>' +
-    '<g id="switch-node" transform="translate(290 145)"><rect width="140" height="95" rx="16" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="18" y="18" width="104" height="35" rx="6" fill="#8abaff" opacity="0.8"/></g>' +
-    '<g id="client-node" transform="translate(85 35)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
-    '<g id="server-node" transform="translate(535 35)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
-    '<g transform="translate(85 275)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
-    '<g transform="translate(535 275)"><rect width="100" height="75" rx="9" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/><rect x="10" y="9" width="80" height="48" rx="4" fill="#8abaff" opacity="0.8"/></g>' +
-    '</svg>';
-}
-function svgTcpHandshake(){
-  return '<svg viewBox="0 0 720 390">' +
-    '<rect x="100" y="60" width="120" height="60" rx="10" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
-    '<text x="160" y="95" text-anchor="middle" fill="#a5c9ff" font-size="16" font-weight="700">Client</text>' +
-    '<rect x="500" y="60" width="120" height="60" rx="10" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
-    '<text x="560" y="95" text-anchor="middle" fill="#a5c9ff" font-size="16" font-weight="700">Server</text>' +
-    '<line x1="220" y1="150" x2="500" y2="200" stroke="#38bdf8" stroke-width="3"/>' +
-    '<text x="360" y="165" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">SYN</text>' +
-    '<line x1="500" y1="230" x2="220" y2="280" stroke="#a855f7" stroke-width="3"/>' +
-    '<text x="360" y="270" text-anchor="middle" fill="#a855f7" font-size="14" font-weight="700">SYN-ACK</text>' +
-    '<line x1="220" y1="310" x2="500" y2="340" stroke="#22c55e" stroke-width="3"/>' +
-    '<text x="360" y="330" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="700">ACK</text>' +
-    '</svg>';
-}
-function svgOsiLayers(){
-  var layers=['Application','Presentation','Session','Transport','Network','Data Link','Physical'];
-  var colors=['#7c3aed','#8b5cf6','#a855f7','#d946ef','#ec4899','#f43f5e','#f59e0b'];
-  var y=20, html='<svg viewBox="0 0 720 390">';
-  for(var i=0;i<layers.length;i++){
-    html+='<rect x="180" y="'+y+'" width="360" height="45" rx="6" fill="'+colors[i]+'" opacity="0.85"/>';
-    html+='<text x="360" y="'+(y+28)+'" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">'+(i+1)+'. '+layers[i]+'</text>';
-    y+=50;
-  }
-  return html+'</svg>';
-}
-function svgDnsFlow(){
-  return '<svg viewBox="0 0 720 390">' +
-    '<circle cx="100" cy="100" r="40" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
-    '<text x="100" y="105" text-anchor="middle" fill="#a5c9ff" font-size="13" font-weight="700">Client</text>' +
-    '<circle cx="360" cy="100" r="50" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
-    '<text x="360" y="105" text-anchor="middle" fill="#a5c9ff" font-size="13" font-weight="700">Resolver</text>' +
-    '<circle cx="620" cy="100" r="45" fill="#172b4b" stroke="#83b3ff" stroke-width="2"/>' +
-    '<text x="620" y="105" text-anchor="middle" fill="#a5c9ff" font-size="13" font-weight="700">Root</text>' +
-    '<line x1="140" y1="100" x2="310" y2="100" stroke="#38bdf8" stroke-width="3"/>' +
-    '<line x1="410" y1="100" x2="575" y2="100" stroke="#a855f7" stroke-width="3"/>' +
-    '</svg>';
-}
-function svgSubnetMask(){
-  return '<svg viewBox="0 0 720 390">' +
-    '<text x="360" y="40" text-anchor="middle" fill="#a5c9ff" font-size="18" font-weight="700">IPv4: 192.168.1.10/24</text>' +
-    '<rect x="60" y="90" width="600" height="60" rx="8" fill="#0f172a" stroke="#83b3ff" stroke-width="2"/>' +
-    '<text x="360" y="128" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="monospace">11000000.10101000.00000001.00001010</text>' +
-    '<rect x="60" y="180" width="600" height="60" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="2"/>' +
-    '<text x="360" y="218" text-anchor="middle" fill="#facc15" font-size="20" font-weight="800" font-family="monospace">11111111.11111111.11111111.00000000</text>' +
-    '</svg>';
-}
-var svgTemplates={network_topology:svgNetworkTopology,tcp_handshake:svgTcpHandshake,osi_layers:svgOsiLayers,dns_flow:svgDnsFlow,subnet_mask:svgSubnetMask};
-
-// ============ VISUAL RENDERER ============
 function renderVisual(v){
   if(!v || !v.type) return;
   if(v.type==='clear'){ clearBoard(); return; }
@@ -362,90 +194,81 @@ function renderVisual(v){
       var holder2=document.createElement('div'); holder2.innerHTML=clean; el=holder2.firstChild;
     } else return;
     appendBoardItem(el);
-    if(v.caption) appendCaption(v.caption);
+    if(v.caption) { var c=document.createElement('div'); c.className='caption'; c.textContent=v.caption; board.lastElementChild.appendChild(c); }
   }
   else if(v.type==='image'){
-    if(v.url){
-      var imgDirect=document.createElement('img');
-      imgDirect.src=v.url; imgDirect.alt=v.caption||'lesson image'; imgDirect.loading='lazy';
-      appendBoardItem(imgDirect);
-      if(v.caption) appendCaption(v.caption);
-      return;
+    var img=document.createElement('img');
+    var src = v.url ? v.url : (v.query ? '/api/images/search?q='+encodeURIComponent(v.query) : null);
+    if(!src) return;
+    
+    // If it's a search query, we fetch it first
+    if(!v.url && v.query){
+        var placeholder = document.createElement('div');
+        placeholder.textContent = 'Searching for image...';
+        placeholder.style.color = '#94a3b8';
+        var wrapImg = appendBoardItem(placeholder);
+        fetch(src).then(r=>r.json()).then(d=>{
+            if(d.images && d.images.length > 0){
+                img.src = d.images[0].thumb;
+                img.alt = d.images[0].title;
+                img.loading='lazy';
+                wrapImg.innerHTML = '';
+                wrapImg.appendChild(img);
+                if(v.caption) { var c=document.createElement('div'); c.className='caption'; c.textContent=v.caption; wrapImg.appendChild(c); }
+            } else {
+                wrapImg.textContent = 'Image not found.';
+            }
+        }).catch(()=>{ wrapImg.textContent = 'Image error.'; });
+        return;
     }
-    if(!v.query) return;
-    var placeholder=document.createElement('div');
-    placeholder.textContent='Searching for "'+v.query+'"...';
-    placeholder.style.cssText='color:#94a3b8;font-size:13px;padding:20px;text-align:center';
-    var wrapImg=appendBoardItem(placeholder);
-    fetch(API_BASE+'/images/search?q='+encodeURIComponent(v.query))
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        var list=(data.images||[]).slice(0,1);
-        if(!list.length){ placeholder.textContent='No image found for "'+v.query+'"'; return; }
-        var item=list[0];
-        var card=document.createElement('div');
-        card.style.cssText='max-width:640px;width:100%;border:1px solid #ffffff18;border-radius:12px;overflow:hidden;background:#0b1220';
-        var im=document.createElement('img');
-        im.src=item.thumb; im.alt=item.title||v.query; im.loading='lazy';
-        im.style.cssText='width:100%;max-height:340px;object-fit:cover;display:block';
-        card.appendChild(im);
-        var meta=document.createElement('div');
-        meta.style.cssText='padding:10px 14px;display:flex;flex-direction:column;gap:4px';
-        var t=document.createElement('div'); t.textContent=item.title||v.query; t.style.cssText='color:#e2e8f0;font-size:13px;font-weight:600';
-        var s=document.createElement('a'); s.href=item.sourceUrl||'#'; s.target='_blank'; s.rel='noopener noreferrer'; s.textContent=item.source||'Source'; s.style.cssText='color:#38bdf8;font-size:12px;text-decoration:none';
-        meta.appendChild(t); meta.appendChild(s);
-        card.appendChild(meta);
-        wrapImg.innerHTML=''; wrapImg.appendChild(card);
-        if(v.caption) appendCaption(v.caption);
-      })
-      .catch(function(){ placeholder.textContent='Image fetch failed'; });
+    
+    img.src = src;
+    img.loading='lazy';
+    appendBoardItem(img);
+    if(v.caption) { var c=document.createElement('div'); c.className='caption'; c.textContent=v.caption; board.lastElementChild.appendChild(c); }
   }
   else if(v.type==='text'){
-    var d=document.createElement('div'); d.className='text-callout';
-    d.innerHTML='<h2>'+(v.heading||'')+'</h2><p>'+(v.body||'')+'</p>';
+    var d=document.createElement('div'); d.style.textAlign='center'; d.style.padding='20px';
+    d.innerHTML='<h2 style="font-size:28px;color:#a855f7;margin-bottom:10px;">'+(v.heading||'')+'</h2><p style="font-size:18px;color:#e2e8f0;line-height:1.5;">'+(v.body||'')+'</p>';
     appendBoardItem(d);
   }
   else if(v.type==='scenario'){
-    var s=document.createElement('div'); s.className='scenario';
-    s.innerHTML='<h3>'+(v.heading||'Imagine this…')+'</h3><p>'+(v.body||'')+'</p>';
+    var s=document.createElement('div'); s.style.cssText='background:linear-gradient(135deg,#1e1b4b,#0c1a2e);border:1px solid #7c3aed55;border-radius:16px;padding:22px 24px;max-width:640px;text-align:left;width:100%';
+    s.innerHTML='<h3 style="font-size:18px;color:#c4b5fd;font-weight:800;margin-bottom:8px;">'+(v.heading||'Imagine this…')+'</h3><p style="font-size:15px;color:#cbd5e1;line-height:1.65;">'+(v.body||'')+'</p>';
     appendBoardItem(s);
   }
   else if(v.type==='steps'){
-    var wrap=document.createElement('div'); wrap.className='steps';
+    var wrap=document.createElement('div'); wrap.style.cssText='max-width:640px;width:100%;display:flex;flex-direction:column;gap:12px';
     var arr=v.items||[];
-    for(var i=0;i<arr.length;i++){ var st=document.createElement('div'); st.className='step'; st.innerHTML='<p>'+arr[i]+'</p>'; wrap.appendChild(st); }
+    for(var i=0;i<arr.length;i++){ var st=document.createElement('div'); st.style.cssText='display:flex;gap:14px;align-items:flex-start;background:#0f172a;border:1px solid #ffffff12;border-radius:12px;padding:14px 16px'; st.innerHTML='<div style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;">'+(i+1)+'</div><p style="color:#e2e8f0;font-size:15px;line-height:1.55;">'+arr[i]+'</p>'; wrap.appendChild(st); }
     appendBoardItem(wrap);
-    if(v.caption) appendCaption(v.caption);
   }
   else if(v.type==='drawing'){
     if(!v.path && !v.paths) return;
     var paths = v.paths || [v.path];
-    var svg='<svg viewBox="0 0 '+(v.width||720)+' '+(v.height||390)+'">';
-    for(var p=0;p<paths.length;p++){ svg+='<path class="sketch-path" d="'+paths[p]+'"/>'; }
+    var svg='<svg viewBox="0 0 '+(v.width||800)+' '+(v.height||400)+'">';
+    for(var p=0;p<paths.length;p++){ svg+='<path class="sketch-path" d="'+paths[p]+'" stroke="#c4b5fd" stroke-width="2.5" fill="none" stroke-dasharray="6 4" stroke-linecap="round"/>'; }
     svg+='</svg>';
     var holder3=document.createElement('div'); holder3.innerHTML=svg; appendBoardItem(holder3.firstChild);
-    if(v.caption) appendCaption(v.caption);
   }
   else if(v.type==='highlight'){
-    var node=document.getElementById(v.target+'-node');
-    if(node){ node.classList.add('node-highlight'); setTimeout(function(){node.classList.remove('node-highlight')},2200); }
+    var node=document.getElementById(v.target);
+    if(node){ node.classList.add('node-highlight'); setTimeout(function(){node.classList.remove('node-highlight')},2500); }
   }
   else if(v.type==='animate_packet'){
     animatePacket(v.from,v.to,v.label,v.color);
   }
 }
 
-// ============ PACKET ANIMATION ============
 function animatePacket(from,to,label,color){
-  var fromEl=document.getElementById(from+'-node');
-  var toEl=document.getElementById(to+'-node');
+  var fromEl=document.getElementById(from);
+  var toEl=document.getElementById(to);
   var boardEl=document.getElementById('teachingBoard');
   if(!fromEl||!toEl||!boardEl) return;
   var fromRect=fromEl.getBoundingClientRect();
   var toRect=toEl.getBoundingClientRect();
   var boardRect=boardEl.getBoundingClientRect();
-  var packet=document.createElement('div');
-  packet.className='packet';
+  var packet=document.createElement('div'); packet.className='packet';
   if(color) { packet.style.background=color; packet.style.boxShadow='0 0 20px '+color; }
   packet.title=label||'';
   packet.style.left=(fromRect.left-boardRect.left+fromRect.width/2)+'px';
@@ -458,128 +281,49 @@ function animatePacket(from,to,label,color){
   setTimeout(function(){packet.remove()},1800);
 }
 
-// ============ SEGMENT PLAYER ============
+// ============ TEACHING FLOW ============
 async function playSegments(segments){
   for(var i=0;i<segments.length;i++){
-    var seg=segments[i];
-    if(!seg) continue;
+    var seg=segments[i]; if(!seg) continue;
     var visuals=Array.isArray(seg.visuals)?seg.visuals:[];
-    // render visuals first for this segment
-    for(var j=0;j<visuals.length;j++){
-      renderVisual(visuals[j]);
-    }
-    // small beat so visuals land before speech
+    for(var j=0;j<visuals.length;j++){ renderVisual(visuals[j]); }
     await new Promise(function(r){ setTimeout(r, 350); });
-    if(seg.speech){
-      chatHistory.push({ role:'assistant', content: seg.speech });
-      await speak(seg.speech);
-    }
-    if(seg.ask){
-      awaitingAnswer = true;
-      pendingQuestionText = (seg.visuals && seg.visuals[0] && seg.visuals[0].body) || seg.speech || null;
-      setOrbState('listening');
-      return; // stop and wait for student
-    }
+    if(seg.speech){ chatHistory.push({ role:'assistant', content: seg.speech }); await speak(seg.speech); }
+    if(seg.ask){ awaitingAnswer = true; setOrbState('listening'); return; }
     await new Promise(function(r){ setTimeout(r, 300); });
   }
 }
 
-// ============ TEACHING FLOW ============
 async function callTeach(userMessage){
   if(isBusy) return;
   isBusy = true;
   document.getElementById('sendBtn').disabled = true;
   setOrbState('thinking');
 
-  if(userMessage){
-    chatHistory.push({ role:'user', content: userMessage });
-  }
-
-  var url = API_BASE + '/ai/teach';
-  var body = {
-    courseId: courseId,
-    moduleId: moduleId,
-    stage: currentStage,
-    userMessage: userMessage || null,
-    answeringQuestion: !!awaitingAnswer,
-    pendingQuestion: pendingQuestionText || null,
-    moduleContext: moduleContext,
-    history: chatHistory
-  };
+  if(userMessage){ chatHistory.push({ role:'user', content: userMessage }); }
 
   try {
-    var res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
-    if(!res.ok){
-      setOrbState('idle');
-      isBusy = false; document.getElementById('sendBtn').disabled = false;
-      return;
-    }
+    var res = await fetch(API_BASE + '/ai/teach', {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ courseId: courseId, moduleId: moduleId, stage: currentStage, userMessage: userMessage || null, moduleContext: moduleContext, history: chatHistory })
+    });
+    if(!res.ok){ setOrbState('idle'); isBusy=false; document.getElementById('sendBtn').disabled=false; return; }
     var data = await res.json();
     currentStage = data.stage || 'teaching';
     showLessonBoard();
-
-    // Support new multi-segment shape
-    if(Array.isArray(data.segments) && data.segments.length){
-      await playSegments(data.segments);
-    }
-    // Fallback: old single speech + visuals
+    if(Array.isArray(data.segments) && data.segments.length){ await playSegments(data.segments); }
     else if(data.speech){
       var segs=[{ speech: data.speech, visuals: data.visuals||[] }];
       if(data.question){ segs.push({ speech:data.question, ask:true, visuals:[{type:'text',heading:'Your turn',body:data.question}] }); }
       await playSegments(segs);
     }
-  } catch(e){
-    console.error('[Teach] Error:', e.message);
-    setOrbState('idle');
-  } finally {
-    isBusy = false;
-    document.getElementById('sendBtn').disabled = false;
-    if(!awaitingAnswer) setOrbState('idle');
-    saveSession();
-  }
+  } catch(e){ console.error('[Teach] Error:', e.message); setOrbState('idle'); } 
+  finally { isBusy = false; document.getElementById('sendBtn').disabled = false; if(!awaitingAnswer) setOrbState('idle'); }
 }
 
-
-function saveSession(){
-  try{
-    fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId, {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({
-        stage: currentStage,
-        history: chatHistory.slice(-40),
-        pendingQuestion: pendingQuestionText,
-        awaitingAnswer: awaitingAnswer
-      })
-    }).catch(function(){});
-  }catch(e){}
-}
-// ============ START / CLOSE / RESET ============
-function startLesson(){
-  consentBar.style.display='none';
-  currentStage='teaching';
-  awaitingAnswer=false;
-  callTeach('Yes, I am ready to learn!');
-}
-function closeProfessor(){
-  stopSpeaking();
-  if (window.parent && typeof window.parent.closeLiveClass === 'function') {
-    window.parent.closeLiveClass();
-  }
-}
-function resetDemo(){
-  try{ fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){}); }catch(e){}
-  stopSpeaking();
-  clearBoard();
-  chatHistory=[];
-  currentStage='greeting';
-  awaitingAnswer=false;
-  lesson.classList.remove('visible');
-  app.classList.remove('teaching');
-  consentBar.style.display='none';
-  setTimeout(function(){lesson.classList.remove('show')},450);
-  callTeach(null);
-}
+function startLesson(){ currentStage='teaching'; awaitingAnswer=false; callTeach('Yes, I am ready to learn!'); }
+function closeProfessor(){ stopSpeaking(); if(window.parent && typeof window.parent.closeLiveClass === 'function') window.parent.closeLiveClass(); }
+function resetDemo(){ stopSpeaking(); clearBoard(); chatHistory=[]; currentStage='greeting'; awaitingAnswer=false; lesson.classList.remove('visible'); app.classList.remove('teaching'); setTimeout(function(){lesson.classList.remove('show')},450); callTeach(null); }
 
 // ============ MIC ============
 var recognition=null; var micActive=false;
@@ -589,13 +333,7 @@ function toggleMic(){
   var btn=document.getElementById('micBtn');
   if(micActive){ recognition.stop(); micActive=false; btn.classList.remove('recording'); return; }
   recognition=new R(); recognition.lang='en-US'; recognition.interimResults=false;
-  recognition.onresult=function(e){
-    var t=e.results[0][0].transcript;
-    document.getElementById('question').value=t;
-    awaitingAnswer=false;
-    callTeach(t);
-    document.getElementById('question').value='';
-  };
+  recognition.onresult=function(e){ var t=e.results[0][0].transcript; document.getElementById('question').value=t; awaitingAnswer=false; callTeach(t); document.getElementById('question').value=''; };
   recognition.onend=function(){ micActive=false; btn.classList.remove('recording'); };
   recognition.onerror=function(){ micActive=false; btn.classList.remove('recording'); };
   recognition.start(); micActive=true; btn.classList.add('recording');
@@ -611,52 +349,12 @@ document.getElementById('form').addEventListener('submit', function(e){
   callTeach(q);
 });
 
-// ============ BOOT ============
+// ============ BOOT (AUTO GREET) ============
 async function boot(){
-  try{
-    var res = await fetch(API_BASE+'/courses/'+courseId+'/modules/'+moduleId+'/progress', {
-      headers:{ 'Authorization':'Bearer '+(localStorage.getItem('auth_token')||'') }
-    });
-    var data = await res.json();
-    if(data.module){
-      moduleContext={ courseName:courseId.toUpperCase(), title:data.module.title||('Module '+moduleId), description:data.module.description||'' };
-    }
-  }catch(e){}
-
-  // try resume session
-  var resumed = false;
-  try{
-    var sres = await fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId);
-    var sdata = await sres.json();
-    if(sdata && sdata.session && sdata.session.history && sdata.session.history.length){
-      chatHistory = sdata.session.history;
-      currentStage = sdata.session.stage || 'teaching';
-      awaitingAnswer = !!sdata.session.awaitingAnswer;
-      pendingQuestionText = sdata.session.pendingQuestion || null;
-      resumed = true;
-      showLessonBoard();
-      if(awaitingAnswer && pendingQuestionText){
-        renderVisual({type:'text', heading:'Continuing — your turn', body: pendingQuestionText});
-        await speak('Welcome back. Last time I asked: ' + pendingQuestionText);
-      } else {
-        await speak('Welcome back. Let us continue where we left off.');
-      }
-    }
-  }catch(e){}
-
-  if(!resumed){
-    callTeach(null);
-    setTimeout(function(){ consentBar.style.display='flex'; },5000);
-  }
+  // Automatically start the lesson immediately on load
+  callTeach(null); 
 }
 boot();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
