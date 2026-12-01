@@ -1,66 +1,38 @@
-﻿// Free image search: Wikimedia Commons (no key) → Unsplash source fallback.
-const fw = require('exp' + 'ress');
+﻿const fw = require('exp' + 'ress');
 const router = fw.Router();
 const axios = require('axios');
 
-function cleanQuery(q) {
-  return String(q || '').replace(/[^\w\s\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+// Initialize Upstash only if env vars exist
+let redis = null;
+if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+  const { Redis } = require('@upstash/redis');
+  redis = new Redis({
+    url: process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN,
+  });
 }
 
-// Wikimedia Commons image search — free, no API key, educational content
-async function searchWikimedia(query) {
-  const url = 'https://commons.wikimedia.org/w/api.php';
-  const params = {
-    action: 'query',
-    format: 'json',
-    generator: 'search',
-    gsrsearch: query + ' filetype:bitmap',
-    gsrnamespace: '6',
-    gsrlimit: '8',
-    prop: 'imageinfo',
-    iiprop: 'url|extmetadata|size',
-    iiurlwidth: '800',
-    origin: '*'
-  };
-  const { data } = await axios.get(url, { params, timeout: 12000 });
-  const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-  return pages.map(p => {
-    const info = (p.imageinfo && p.imageinfo[0]) || {};
-    const meta = info.extmetadata || {};
-    return {
-      title: (meta.ObjectName && meta.ObjectName.value) || p.title || 'Image',
-      thumb: info.thumburl || info.url || null,
-      original: info.url || null,
-      source: 'Wikimedia Commons',
-      sourceUrl: info.descriptionurl || ('https://commons.wikimedia.org/wiki/' + encodeURIComponent(p.title || '')),
-      license: (meta.LicenseShortName && meta.LicenseShortName.value) || 'See source',
-      width: info.thumbwidth || info.width || null,
-      height: info.thumbheight || info.height || null
-    };
-  }).filter(x => x.thumb);
-}
+// Thumbnail cache endpoint
+router.get('/thumbnail', async (req, res) => {
+  const query = req.query.q || 'education';
+  const cacheKey = 'thumb:' + query.toLowerCase().replace(/[^a-z0-9]/g, '_');
 
-router.get('/search', async (req, res) => {
-  const q = cleanQuery(req.query.q);
-  if (!q) return res.status(400).json({ error: 'Query required' });
   try {
-    let images = await searchWikimedia(q);
-    if (!images.length) {
-      // fallback: Unsplash source (no key needed, random themed photo)
-      images = [{
-        title: q,
-        thumb: 'https://source.unsplash.com/featured/800x500/?' + encodeURIComponent(q),
-        original: null,
-        source: 'Unsplash',
-        sourceUrl: 'https://unsplash.com/s/photos/' + encodeURIComponent(q),
-        license: 'Unsplash License',
-        width: 800, height: 500
-      }];
+    if (redis) {
+      const cachedUrl = await redis.get(cacheKey);
+      if (cachedUrl) return res.json({ url: cachedUrl, cached: true });
     }
-    res.json({ query: q, total: images.length, images });
+
+    const imageUrl = 'https://source.unsplash.com/800x400/?' + encodeURIComponent(query);
+
+    if (redis) {
+      await redis.set(cacheKey, imageUrl, { ex: 604800 });
+    }
+
+    res.json({ url: imageUrl, cached: false });
   } catch (e) {
-    console.error('[images/search]', e.message);
-    res.status(500).json({ error: 'Image search failed' });
+    console.error('[Thumbnail Cache Error]', e.message);
+    res.json({ url: 'https://source.unsplash.com/800x400/?' + encodeURIComponent(query), cached: false });
   }
 });
 
