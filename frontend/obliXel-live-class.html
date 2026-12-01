@@ -236,13 +236,43 @@ function speak(text){
   var subBox = document.getElementById('subtitleBox');
   var subText = document.getElementById('subtitleText');
   
-  // Instantly swap text (no typewriter)
   if(subBox && subText && text){ 
     subBox.style.display = 'block'; 
-    subText.textContent = text; // Show whole sentence at once
-    // Scroll board to bottom so subtitles are always visible below new SVGs
-    var board = document.getElementById('teachingBoard');
-    if(board) board.scrollTop = board.scrollHeight;
+    subText.textContent = '';
+    
+    // Split the sentence into chunks of 5 words
+    var words = text.split(' ');
+    var chunks = [];
+    for (var i = 0; i < words.length; i += 5) {
+        chunks.push(words.slice(i, i + 5).join(' '));
+    }
+    
+    var chunkIndex = 0;
+    
+    // Function to show the next chunk
+    function showNextChunk() {
+        if (chunkIndex < chunks.length) {
+            subText.style.opacity = '0'; // Fade out current text
+            setTimeout(function() {
+                subText.textContent = chunks[chunkIndex]; // Swap text
+                subText.style.opacity = '1'; // Fade in new text
+                chunkIndex++;
+            }, 200); // 200ms fade transition
+        }
+    }
+
+    // Show the first chunk immediately
+    showNextChunk();
+    
+    // Cycle through chunks every 2.5 seconds (adjust this to match speech speed roughly)
+    if(window.currentSubInterval) clearInterval(window.currentSubInterval);
+    window.currentSubInterval = setInterval(function() {
+        if (chunkIndex < chunks.length) {
+            showNextChunk();
+        } else {
+            clearInterval(window.currentSubInterval);
+        }
+    }, 2500); 
   }
 
   return new Promise(function(resolve){
@@ -254,9 +284,12 @@ function speak(text){
     currentUtterance.onstart = function(){ setOrbState('speaking'); };
     currentUtterance.onend = function(){ 
         setOrbState(awaitingAnswer ? 'listening' : 'idle'); 
+        setTimeout(function(){ 
+            if(subBox) subBox.style.display = 'none'; // Hide subtitles when done
+        }, 2000);
         resolve(); 
     };
-    currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
+    currentUtterance.onerror = function(){ setOrbState('idle'); if(subBox) subBox.style.display = 'none'; resolve(); };
     speechSynthesis.speak(currentUtterance);
   });
 }
@@ -597,7 +630,7 @@ function resetDemo(){
   app.classList.remove('teaching');
   consentBar.style.display='none';
   setTimeout(function(){lesson.classList.remove('show')},450);
-  callTeach(null);
+  callTeach("__START_CLASS__");
 }
 
 // ============ MIC ============
@@ -664,7 +697,7 @@ async function boot(){
   }catch(e){}
 
   if(!resumed){
-    callTeach(null);
+    callTeach("__START_CLASS__");
     setTimeout(function(){ consentBar.style.display='flex'; },5000);
   }
 }
@@ -672,6 +705,9 @@ boot();
 </script>
 </body>
 </html>
+
+
+
 
 
 

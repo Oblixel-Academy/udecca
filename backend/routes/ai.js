@@ -123,7 +123,12 @@ router.post('/teach', async (req, res) => {
       });
     }
 
-    messages.push({ role: 'user', content: (userMessage || 'Start the class with a greeting.') + "\n\nREMINDER: Respond with ONLY a single valid JSON object matching the schema. No prose, no markdown, no code fences, no explanation." });
+    // AUTO-GREET OVERRIDE
+    var finalUserMessage = userMessage;
+    if (userMessage === '__START_CLASS__' || !userMessage) {
+        finalUserMessage = 'The class has just started. Say hello warmly to the student, introduce the module in one sentence, and immediately begin teaching the first concept. Do NOT ask if they are ready. Start teaching right away.';
+    }
+    messages.push({ role: 'user', content: (finalUserMessage || 'Start the class with a greeting.') + "\n\nREMINDER: Respond with ONLY a single valid JSON object matching the schema. No prose, no markdown, no code fences, no explanation." });
 
     const response = await axios.post(DEEPSEEK_API_URL, {
       model: DEEPSEEK_MODEL,
@@ -214,6 +219,7 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
 
 
 
