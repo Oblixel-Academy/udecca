@@ -4786,3 +4786,11 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
     padding: 32px !important;
   }
 }
+
+/* Fix Top Bar Spacing on Mobile */
+.sticky.top-2.z-20 {
+  margin-left: 16px !important;
+  margin-right: 16px !important;
+  width: auto !important;
+  max-width: calc(100vw - 32px) !important;
+}

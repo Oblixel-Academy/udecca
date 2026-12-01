@@ -4556,30 +4556,14 @@ async function renderCourseDashboard(courseId) {
           <i class="fa-solid fa-arrow-left mr-1"></i> Back to Dashboard
         </button>
 
-        <div class="glass rounded-3xl p-6 mb-6 overflow-hidden relative">
-          <div class="absolute inset-0 opacity-10" style="background-image: url('${course.bannerImage || ''}'); background-size: cover; background-position: center;"></div>
-          <div class="relative flex flex-col md:flex-row items-center gap-6">
-            <!-- Progress ring -->
-            <div class="relative flex-shrink-0">
-              <svg width="120" height="120" viewBox="0 0 120 120" class="transform -rotate-90">
-                <circle cx="60" cy="60" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
-                <circle cx="60" cy="60" r="${radius}" fill="none" stroke="url(#ringGradient)" stroke-width="8" stroke-linecap="round"
-                        stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" style="transition: stroke-dashoffset 1s ease;"/>
-                <defs>
-                  <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#a855f7"/>
-                    <stop offset="100%" stop-color="#06b6d4"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span class="text-2xl font-black gradient-text">${percent}%</span>
-                <span class="text-xs text-gray-400">${completedCount}/${totalModules}</span>
-              </div>
-            </div>
-
-            <!-- Course info -->
-            <div class="flex-1 text-center md:text-left">
+        <div class="glass rounded-3xl p-0 mb-6 overflow-hidden relative" style="min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid rgba(255,255,255,0.1);">
+    <!-- Dynamic Background Image -->
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://source.unsplash.com/800x400/?${course.name.replace(/ /g, ',')}'); z-index: 0;"></div>
+    <!-- Dark Gradient Overlay for Text Readability -->
+    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent" style="z-index: 1;"></div>
+    
+    <!-- Content -->
+    <div class="relative z-10 p-6 text-left">
               <div class="flex items-center gap-2 justify-center md:justify-start mb-2">
                 <i class="fa-solid ${course.icon || 'fa-certificate'} text-2xl text-purple-400"></i>
                 <span class="text-xs px-3 py-1 glass rounded-full">${course.level || 'Professional'}</span>
@@ -14537,3 +14521,5 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
+
