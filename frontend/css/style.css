@@ -4900,3 +4900,58 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
     text-align: center !important;
   }
 }
+
+/* ========================================================
+   BRUTAL DESKTOP & IMAGE FIX (EXACT CLASSES)
+   ======================================================== */
+
+/* 1. Force padding on the Desktop Modules Grid (fixes left edge kissing) */
+/* This targets the exact inline style grid wrapper in app.js line 4596 */
+#moduleListContainer > div {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. Fix Desktop Wrapper Padding (just in case it bleeds elsewhere) */
+.max-w-6xl {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  max-width: 100vw !important;
+}
+
+/* 3. Force the Course Header image to actually show (Opacity fix) */
+/* We use a highly specific selector to beat Tailwind */
+.glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative {
+  background-image: 
+    linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.3) 100%),
+    url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&fit=crop') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-color: transparent !important;
+}
+
+/* Force the dark overlay div inside the card to be invisible so our gradient shows */
+.glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative > .absolute.inset-0 {
+  display: none !important; 
+}
+
+/* 4. Fix Mobile Spacing (Only on mobile screens) */
+@media (max-width: 767px) {
+  #moduleListContainer > div {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+  
+  .sticky.top-2.z-20 {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+}
