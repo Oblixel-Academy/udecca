@@ -90,7 +90,11 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 
 <section class="lesson" id="lesson">
 <div class="board-wrap">
-  <div class="board" id="teachingBoard"></div>
+  <div class="board" id="teachingBoard">
+  <div class="subtitle-box" id="subtitleBox" style="position: sticky; bottom: 0; width: 100%; background: rgba(0,0,0,0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; text-align: center; font-size: 18px; line-height: 1.6; color: #fff; backdrop-filter: blur(4px); z-index: 100; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-top: 20px;">
+      <div id="subtitleText" style="opacity: 0.9;"></div>
+  </div>
+</div>
 </div>
 </section>
 </main>
@@ -229,15 +233,37 @@ watchOrbSize();
 // ============ SPEECH ============
 var currentUtterance = null;
 function speak(text){
+  var subBox = document.getElementById('subtitleBox');
+  var subText = document.getElementById('subtitleText');
+  
+  if(subBox && subText && text){ 
+    subBox.style.display = 'block'; 
+    subText.textContent = '';
+    var words = text.split(' ');
+    var i = 0;
+    if(window.currentTypeInterval) clearInterval(window.currentTypeInterval);
+    window.currentTypeInterval = setInterval(function() {
+        if (i < words.length) { subText.textContent += words[i] + ' '; i++; } 
+        else { clearInterval(window.currentTypeInterval); }
+    }, 100); // Typewriter speed
+  }
+
   return new Promise(function(resolve){
-    if (!('speechSynthesis' in window) || !text) { var sBox=document.getElementById('subtitleBox'); if(sBox) sBox.style.display='none'; resolve(); return; }
+    if (!('speechSynthesis' in window) || !text) { resolve(); return; }
     speechSynthesis.cancel();
-    var subBox = document.getElementById('subtitleBox'); var subText = document.getElementById('subtitleText'); if(subBox && subText){ subBox.style.display='block'; subBox.style.opacity='1'; subText.textContent=''; var words=text.split(' '); var i=0; if(window.currentTypeInterval) clearInterval(window.currentTypeInterval); window.currentTypeInterval = setInterval(function(){ if(i<words.length){ subText.textContent += words[i] + ' '; i++; } else { clearInterval(window.currentTypeInterval); } }, 100); } currentUtterance = new SpeechSynthesisUtterance(text);
-    currentUtterance.rate = 0.94;
-    currentUtterance.pitch = 1.04;
+    currentUtterance = new SpeechSynthesisUtterance(text);
+    currentUtterance.rate = 0.95;
+    currentUtterance.pitch = 1.05;
     currentUtterance.onstart = function(){ setOrbState('speaking'); };
-    currentUtterance.onend = function(){ setOrbState(awaitingAnswer?'listening':'idle'); var sBox=document.getElementById('subtitleBox'); if(sBox){ sBox.style.opacity='0'; setTimeout(function(){ sBox.style.display='none'; }, 500); } resolve(); };
-    currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
+    currentUtterance.onend = function(){ 
+        setOrbState(awaitingAnswer ? 'listening' : 'idle'); 
+        setTimeout(function(){ 
+            if(subBox) subBox.style.opacity = '0';
+            setTimeout(function(){ if(subBox) { subBox.style.display='none'; } }, 500);
+        }, 2000);
+        resolve(); 
+    };
+    currentUtterance.onerror = function(){ setOrbState('idle'); if(subBox) subBox.style.display='none'; resolve(); };
     speechSynthesis.speak(currentUtterance);
   });
 }
@@ -653,6 +679,7 @@ boot();
 </script>
 </body>
 </html>
+
 
 
 
