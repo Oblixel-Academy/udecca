@@ -5691,7 +5691,7 @@ async function renderModulePage(courseId, moduleId) {
             <div class="left">
               <span class="icon">–</span>
               <div class="label">
-                <span class="title">Open Full Lesson</span>
+                <span class="title">Open Full Notes</span>
                 <span class="subtitle">${readingMin} min read . ${m.lessonContent ? 'Tap to read' : 'Coming soon'}</span>
               </div>
             </div>
@@ -14521,6 +14521,7 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
 
 
 
