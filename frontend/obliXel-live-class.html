@@ -91,8 +91,9 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <section class="lesson" id="lesson">
 <div class="board-wrap">
   <div class="board" id="teachingBoard">
-  <div class="subtitle-box" id="subtitleBox" style="width: 100%; padding: 16px; text-align: center; font-size: 15px; line-height: 1.5; color: #cbd5e1; display: none; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+  <div id="subtitleBox" style="position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 800px; background: rgba(0, 0, 0, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 16px 20px; text-align: center; font-size: 16px; line-height: 1.6; color: #f8fafc; z-index: 9999; display: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);">
       <div id="subtitleText"></div>
+  </div>
   </div>
 </div>
 </div>
@@ -240,39 +241,17 @@ function speak(text){
     subBox.style.display = 'block'; 
     subText.textContent = '';
     
-    // Split the sentence into chunks of 5 words
-    var words = text.split(' ');
-    var chunks = [];
-    for (var i = 0; i < words.length; i += 5) {
-        chunks.push(words.slice(i, i + 5).join(' '));
-    }
-    
-    var chunkIndex = 0;
-    
-    // Function to show the next chunk
-    function showNextChunk() {
-        if (chunkIndex < chunks.length) {
-            subText.style.opacity = '0'; // Fade out current text
-            setTimeout(function() {
-                subText.textContent = chunks[chunkIndex]; // Swap text
-                subText.style.opacity = '1'; // Fade in new text
-                chunkIndex++;
-            }, 200); // 200ms fade transition
+    // Typewriter Effect (Letter by Letter)
+    var i = 0;
+    if(window.currentTypeInterval) clearInterval(window.currentTypeInterval);
+    window.currentTypeInterval = setInterval(function() {
+        if (i < text.length) { 
+            subText.textContent += text.charAt(i); 
+            i++; 
+        } else { 
+            clearInterval(window.currentTypeInterval); 
         }
-    }
-
-    // Show the first chunk immediately
-    showNextChunk();
-    
-    // Cycle through chunks every 2.5 seconds (adjust this to match speech speed roughly)
-    if(window.currentSubInterval) clearInterval(window.currentSubInterval);
-    window.currentSubInterval = setInterval(function() {
-        if (chunkIndex < chunks.length) {
-            showNextChunk();
-        } else {
-            clearInterval(window.currentSubInterval);
-        }
-    }, 2500); 
+    }, 40); // Speed: 40ms per letter
   }
 
   return new Promise(function(resolve){
@@ -284,8 +263,9 @@ function speak(text){
     currentUtterance.onstart = function(){ setOrbState('speaking'); };
     currentUtterance.onend = function(){ 
         setOrbState(awaitingAnswer ? 'listening' : 'idle'); 
+        // Vanish the subtitle when done speaking
         setTimeout(function(){ 
-            if(subBox) subBox.style.display = 'none'; // Hide subtitles when done
+            if(subBox) subBox.style.display = 'none'; 
         }, 2000);
         resolve(); 
     };
@@ -705,6 +685,8 @@ boot();
 </script>
 </body>
 </html>
+
+
 
 
 
