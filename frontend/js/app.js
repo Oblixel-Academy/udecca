@@ -463,7 +463,7 @@ window.__showExamStartScreen = function(courseId, response) {
           '<div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#6B7280;">Exam Fee</span><span style="font-size:18px;font-weight:800;color:#007AFF;">$' + examFee + ' USD</span></div>' +
           '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment . Unlocks final exam + certificate</div>' +
         '</div>' +
-        '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
+        '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:16px;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
         '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
         '<button onclick="window.renderCourseDashboard(\'' + courseId + '\')" class="w-full glass px-6 py-3 rounded-xl font-bold text-sm">← Back to course</button>' +
       '</div>' +
@@ -14521,6 +14521,7 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
 
 
 
