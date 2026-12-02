@@ -1,4 +1,4 @@
-require("dotenv").config({ path: require('path').join(__dirname, '.env') });
+﻿require("dotenv").config({ path: require('path').join(__dirname, '.env') });
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -44,11 +44,11 @@ app.post('/api/payments/linkwa/webhook',
 // ==================== END LINKWA WEBHOOK ====================
 const PORT = process.env.PORT || 5001;
 
-console.log(`\nÃ°Å¸"Â§ ENVIRONMENT CHECK:`);
-console.log(`   DEEPSEEK_API_KEY: ${process.env.DEEPSEEK_API_KEY ? '✅ Present (' + process.env.DEEPSEEK_API_KEY.substring(0, 12) + '...)' : 'Å’ MISSING'}`);
-console.log(`   JWT_SECRET: ${process.env.JWT_SECRET ? '✅ Present' : 'Å’ MISSING'}`);
-console.log(`   MONGODB_URI: ${process.env.MONGODB_URI ? '✅ Present (Atlas)' : 'Å’ MISSING'}`);
-console.log(`   ADMIN_EMAIL: ${process.env.ADMIN_EMAIL || 'Å’ MISSING'}\n`);
+console.log(`\nÃƒÂ°Ã…Â¸"ÂÃ‚Â§ ENVIRONMENT CHECK:`);
+console.log(`   DEEPSEEK_API_KEY: ${process.env.DEEPSEEK_API_KEY ? 'âœ… Present (' + process.env.DEEPSEEK_API_KEY.substring(0, 12) + '...)' : 'ÂÃ…â€™ MISSING'}`);
+console.log(`   JWT_SECRET: ${process.env.JWT_SECRET ? 'âœ… Present' : 'ÂÃ…â€™ MISSING'}`);
+console.log(`   MONGODB_URI: ${process.env.MONGODB_URI ? 'âœ… Present (Atlas)' : 'ÂÃ…â€™ MISSING'}`);
+console.log(`   ADMIN_EMAIL: ${process.env.ADMIN_EMAIL || 'ÂÃ…â€™ MISSING'}\n`);
 
 app.use(cors({
   origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'http://localhost:5001', process.env.FRONTEND_URL],
@@ -57,7 +57,7 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-console.log('📦 Loading route modules...');
+console.log('ðŸ“¦ Loading route modules...');
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/courses', require('./routes/courses'));
 app.use('/api/library', require('./routes/library'));
@@ -84,7 +84,7 @@ app.get('/api/health', (req, res) => {
 });
 
 const frontendPath = path.join(__dirname, '../frontend');
-console.log(`📁 Serving frontend from: ${frontendPath}`);
+console.log(`ðŸ“Â Serving frontend from: ${frontendPath}`);
 app.use(express.static(frontendPath));
 
 app.get('/payment-complete', (req, res) => {
@@ -108,12 +108,12 @@ app.get('/general-complete', (req, res) => {
 });
 
 // ==================== COURSE SHARE LINKS ====================
-// The main /course/:slug route serves the SPA — frontend handles deeplink
+// The main /course/:slug route serves the SPA â€” frontend handles deeplink
 app.get('/course/:slug', (req, res) => {
   res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
-// Short redirects: /ncp → /course/network-certified-professional
+// Short redirects: /ncp â†’ /course/network-certified-professional
 // ONLY match paths that have NO additional slashes (blocks /js/*, /css/*, etc.)
 // EXPLICIT: serve /js and /css statically BEFORE anything else can catch them
 app.use('/js', express.static(require('path').join(__dirname, '../frontend/js')));
@@ -134,7 +134,7 @@ app.get('/:shortId([a-z0-9\-]{2,20})', async (req, res, next) => {
     const Course = require('./models/Course');
     const course = await Course.findOne({ courseId: shortId, isActive: true });
     if (course && course.slug) {
-      console.log(`[SHORT-URL] ${shortId} → /course/${course.slug}`);
+      console.log(`[SHORT-URL] ${shortId} â†’ /course/${course.slug}`);
       return res.redirect(301, '/course/' + course.slug);
     }
   } catch (e) {}
@@ -156,16 +156,16 @@ app.get('/course/:slug/og', async (req, res) => {
     res.send(`<!DOCTYPE html>
 <html><head>
 <meta charset="UTF-8">
-<title>${c.name} — obliXel Academy</title>
+<title>${c.name} â€” obliXel Academy</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:title" content="${c.name} — obliXel Academy">
-<meta property="og:description" content="${desc} · Get certified for $${price}.">
+<meta property="og:title" content="${c.name} â€” obliXel Academy">
+<meta property="og:description" content="${desc} Â· Get certified for $${price}.">
 <meta property="og:image" content="https://www.oblixelacademy.com/favicon-512x512.png">
 <meta property="og:site_name" content="obliXel Academy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${c.name} — obliXel Academy">
-<meta name="twitter:description" content="${desc} · Get certified for $${price}.">
+<meta name="twitter:title" content="${c.name} â€” obliXel Academy">
+<meta name="twitter:description" content="${desc} Â· Get certified for $${price}.">
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
 </head><body>
@@ -188,7 +188,7 @@ app.get('*', (req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error('Å’ Error:', err.stack);
+  console.error('ÂÃ…â€™ Error:', err.stack);
   res.status(500).json({ error: err.message || 'Something went wrong!' });
 });
 
@@ -206,7 +206,7 @@ async function seedDatabase() {
   try {
     const userCount = await User.countDocuments();
     if (userCount === 0) {
-      console.log('👤 No users found. Creating admin user...');
+      console.log('ðŸ‘¤ No users found. Creating admin user...');
       const adminEmail = process.env.ADMIN_EMAIL || 'mutaurijoe@gmail.com';
       const adminPassword = process.env.ADMIN_PASSWORD || 'JOELMUTAURI@2005';
       const salt = await bcrypt.genSalt(10);
@@ -224,9 +224,9 @@ async function seedDatabase() {
         totalSpent: 0,
         enrolledCourses: 0
       });
-      console.log(`✅ Admin user created: ${adminEmail}`);
+      console.log(`âœ… Admin user created: ${adminEmail}`);
     } else {
-      console.log(`👥 ${userCount} users in database`);
+      console.log(`ðŸ‘¥ ${userCount} users in database`);
     }
 
     const existingCourses = await Course.find({}, { courseId: 1 }).lean();
@@ -234,11 +234,11 @@ async function seedDatabase() {
     const seedCoursesList = getSeedCourses();
     const missingCourses = seedCoursesList.filter(c => !existingCourseIds.has(c.courseId));
     if (missingCourses.length > 0) {
-      console.log('🌱 Seeding ' + missingCourses.length + ' new courses...');
+      console.log('ðŸŒ± Seeding ' + missingCourses.length + ' new courses...');
       await Course.insertMany(missingCourses);
-      console.log('✅ Seeded ' + missingCourses.length + ' new courses (' + existingCourses.length + ' already existed)');
+      console.log('âœ… Seeded ' + missingCourses.length + ' new courses (' + existingCourses.length + ' already existed)');
     } else {
-      console.log('📚 ' + existingCourses.length + ' courses in database (all up to date)');
+      console.log('ðŸ“š ' + existingCourses.length + ' courses in database (all up to date)');
     }
     // Clean up legacy course IDs
     await Course.deleteMany({ courseId: { $in: ['ona', 'onp'] } });
@@ -246,14 +246,14 @@ async function seedDatabase() {
     const questionCount = await ExamQuestion.countDocuments();
     if (questionCount < 50) {
       await ExamQuestion.deleteMany({});
-      console.log('📁 Seeding exam questions...');
+      console.log('ðŸ“Â Seeding exam questions...');
       await ExamQuestion.insertMany(getSeedQuestions());
-      console.log(`✅ ${getSeedQuestions().length} exam questions seeded`);
+      console.log(`âœ… ${getSeedQuestions().length} exam questions seeded`);
     } else {
-      console.log(`📁 ${questionCount} exam questions in database`);
+      console.log(`ðŸ“Â ${questionCount} exam questions in database`);
     }
   } catch (error) {
-    console.error('Å’ Seed error:', error.message);
+    console.error('ÂÃ…â€™ Seed error:', error.message);
   }
 }
 
@@ -418,7 +418,7 @@ async function startServer() {
   if (dbConnection) {
     await seedDatabase();
   } else {
-    console.warn('âÅ¡Â Ã¯Â¸Â Running without MongoDB\n');
+    console.warn('Ã¢Ã…Â¡Ã‚Â ÃƒÂ¯Ã‚Â¸Ã‚Â Running without MongoDB\n');
   }
 
   
@@ -435,14 +435,17 @@ app.get('/api/courses', async (req, res) => {
   }
 });
 
+app.use('/api/sessions', require('./routes/sessions'));
+
 app.listen(PORT, () => {
-    console.log(`\nÃ°Å¸Å¡â‚¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
-    console.log(`📚 API: http://localhost:${PORT}/api`);
-    console.log(`Ã°Å¸Å’Â Frontend: http://localhost:${PORT}`);
-    console.log(`Ã°Å¸"Â Verify: http://localhost:${PORT}/verify/:id`);
-    console.log(`   DeepSeek AI: ${process.env.DEEPSEEK_API_KEY ? '✅ Connected' : 'Å’ Fallback'}\n`);
+    console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
+    console.log(`ðŸ“š API: http://localhost:${PORT}/api`);
+    console.log(`ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â Frontend: http://localhost:${PORT}`);
+    console.log(`ÃƒÂ°Ã…Â¸"ÂÃ‚Â Verify: http://localhost:${PORT}/verify/:id`);
+    console.log(`   DeepSeek AI: ${process.env.DEEPSEEK_API_KEY ? 'âœ… Connected' : 'ÂÃ…â€™ Fallback'}\n`);
   });
 }
 
 startServer();
 module.exports = app;
+
