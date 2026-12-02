@@ -155,7 +155,7 @@ router.post('/teach', async (req, res) => {
       timeout: 30000
     });
 
-    const raw = response.data.choices[0].message.content;
+    const raw = response.data.choices[0].message.content; console.log('[DeepDebug] Raw response from DeepSeek:', raw);
     let parsed;
     try {
       const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
@@ -230,6 +230,7 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
 
 
 

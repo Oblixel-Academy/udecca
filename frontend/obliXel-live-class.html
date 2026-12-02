@@ -538,7 +538,7 @@ async function playSegments(segments){
 }
 
 // ============ TEACHING FLOW ============
-async function callTeach(userMessage){
+async function callTeach(userMessage){ console.log("[Professor] callTeach triggered with:", userMessage);
   if(isBusy) return;
   isBusy = true;
   document.getElementById('sendBtn').disabled = true;
@@ -595,7 +595,7 @@ async function callTeach(userMessage){
 
 function saveSession(){
   try{
-    fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId, {
+    console.log("[Professor] Session saving disabled"); Promise.resolve(), {
       method:'POST',
       headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify({
@@ -621,7 +621,7 @@ function closeProfessor(){
   }
 }
 function resetDemo(){
-  try{ fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){}); }catch(e){}
+  try{ console.log("[Professor] Session saving disabled"); Promise.resolve(),{method:'DELETE'}).catch(function(){}); }catch(e){}
   stopSpeaking();
   clearBoard();
   chatHistory=[];
@@ -679,7 +679,7 @@ async function boot(){
   // try resume session
   var resumed = false;
   try{
-    var sres = await fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId);
+    var sres = await console.log("[Professor] Session saving disabled"); Promise.resolve());
     var sdata = await sres.json();
     if(sdata && sdata.session && sdata.session.history && sdata.session.history.length){
       chatHistory = sdata.session.history;
@@ -706,6 +706,7 @@ boot();
 </script>
 </body>
 </html>
+
 
 
 
