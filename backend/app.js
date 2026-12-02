@@ -55,6 +55,7 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
+app.use('/api/sessions', require('./routes/sessions'));
 app.use(express.urlencoded({ extended: true }));
 
 console.log('ðŸ“¦ Loading route modules...');
@@ -435,7 +436,7 @@ app.get('/api/courses', async (req, res) => {
   }
 });
 
-app.use('/api/sessions', require('./routes/sessions'));
+
 
 app.listen(PORT, () => {
     console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
@@ -448,5 +449,6 @@ app.listen(PORT, () => {
 
 startServer();
 module.exports = app;
+
 
 
