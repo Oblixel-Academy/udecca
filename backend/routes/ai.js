@@ -101,16 +101,15 @@ router.post('/teach', async (req, res) => {
     }
 
     const context = moduleContext || {};
-    
     const teacherNames = {
       'ncp': 'Professor Carlos',
+      'oca': 'Professor David',
+      'wdp': 'Professor Alex',
       'ccp': 'Professor Sarah Chen',
       'clp': 'Professor Mike Ross',
-      'aip': 'Professor Nova Turing',
-      'oca': 'Professor David',
-      'wdp': 'Professor Alex'
+      'aip': 'Professor Nova Turing'
     };
-    const teacherName = teacherNames[courseId.toLowerCase()] || 'Professor Sarah';
+    const teacherName = teacherNames[String(courseId).toLowerCase()] || 'Professor Sarah';
     const moduleTitle = context.title || ('Module ' + moduleId);
     const moduleDescription = context.description || '';
     const courseName = context.courseName || courseId.toUpperCase();
@@ -134,12 +133,7 @@ router.post('/teach', async (req, res) => {
       });
     }
 
-    // AUTO-GREET OVERRIDE
-    var finalUserMessage = userMessage;
-    if (userMessage === '__START_CLASS__' || !userMessage) {
-        finalUserMessage = 'The class has just started. Say hello warmly to the student, introduce the module in one sentence, and immediately begin teaching the first concept. Do NOT ask if they are ready. Start teaching right away.';
-    }
-    messages.push({ role: 'user', content: (finalUserMessage || 'Start the class with a greeting.') + "\n\nREMINDER: Respond with ONLY a single valid JSON object matching the schema. No prose, no markdown, no code fences, no explanation." });
+    messages.push({ role: 'user', content: (userMessage || 'Start the class with a greeting.') + "\n\nREMINDER: Respond with ONLY a single valid JSON object matching the schema. No prose, no markdown, no code fences, no explanation." });
 
     const response = await axios.post(DEEPSEEK_API_URL, {
       model: DEEPSEEK_MODEL,
@@ -230,7 +224,6 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
-
 
 
 
