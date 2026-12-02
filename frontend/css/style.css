@@ -5169,3 +5169,43 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   padding: 24px !important;
   box-sizing: border-box !important;
 }
+
+/* ========================================================
+   FIX: M15 TOUCHING CERTIFIED & GREEN TEXT
+   ======================================================== */
+
+/* 1. Push the Certified banner away from the M15 card */
+.bg-emerald-500\/10 {
+  margin-top: 32px !important;
+  margin-bottom: 32px !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. Make the text white inside the Certified banner */
+.bg-emerald-500\/10 h3, 
+.bg-emerald-500\/10 p, 
+.bg-emerald-500\/10 span,
+.bg-emerald-500\/10 div {
+  color: #ffffff !important; /* Force white text */
+}
+
+/* 3. Keep the button green so it stands out */
+.bg-emerald-500\/10 button, 
+.bg-emerald-500\/10 a {
+  color: #ffffff !important;
+  background-color: #10b981 !important; /* Emerald green button */
+  font-weight: bold !important;
+}
+
+/* 4. Mobile View protection */
+@media (max-width: 1023px) {
+  .bg-emerald-500\/10 {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    width: calc(100% - 32px) !important;
+    max-width: calc(100% - 32px) !important;
+    margin-top: 24px !important;
+  }
+}
