@@ -1,4 +1,56 @@
-﻿// ==================== GLOBAL CLICK LOGGER ====================
+﻿
+// ==========================================
+// BRUTAL LIVE CLASS TEACHER NAME FIX
+// ==========================================
+(function() {
+  const teacherMap = {
+    'ncp': 'Professor Carlos',
+    'oca': 'Professor David',
+    'ehp': 'Professor Marcus',
+    'wdp': 'Professor Alex',
+    'aip': 'Professor Nova Turing',
+    'ccp': 'Professor Sarah Chen',
+    'clp': 'Professor Mike Ross'
+  };
+
+  function fixTeacherName() {
+    // Find the specific button title span
+    const titles = document.querySelectorAll('.open-lesson-btn .title');
+    titles.forEach(function(el) {
+      if (el.textContent.includes('Start Live Class with')) {
+        // Extract the courseId from the URL if possible, or default to ncp
+        const urlParams = new URLSearchParams(window.location.search);
+        let courseId = urlParams.get('courseId');
+        
+        // If no courseId in URL, try to guess from the page content or default
+        if (!courseId) {
+           // Look at the visible module text to guess
+           const bodyText = document.body.innerText.toLowerCase();
+           if (bodyText.includes('cybersecurity') || bodyText.includes('oca')) courseId = 'oca';
+           else if (bodyText.includes('artificial intelligence') || bodyText.includes('aip')) courseId = 'aip';
+           else if (bodyText.includes('ethical hacking') || bodyText.includes('ehp')) courseId = 'ehp';
+           else if (bodyText.includes('web development') || bodyText.includes('wdp')) courseId = 'wdp';
+           else courseId = 'ncp';
+        }
+
+        const teacherName = teacherMap[courseId.toLowerCase()] || 'Professor Carlos';
+        const newText = 'Start Live Class with ' + teacherName;
+        
+        if (el.textContent.trim() !== newText) {
+          el.textContent = newText;
+        }
+      }
+    });
+  }
+
+  // Run immediately
+  fixTeacherName();
+
+  // Run whenever the DOM changes (since the dashboard renders dynamically)
+  const observer = new MutationObserver(fixTeacherName);
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+// ==========================================// ==================== GLOBAL CLICK LOGGER ====================
 function fmtPrice(n){ n = Number(n||0); return '$' + (Number.isInteger(n) ? n.toString() : n.toFixed(2)); }
 document.addEventListener('click', function(e) {
   var el = e.target;
@@ -5721,7 +5773,7 @@ async function renderModulePage(courseId, moduleId) {
           </div>
         </div>
 
-        // Map teacher names dynamically
+        
 ${(() => { 
   var t = { ncp: 'Professor Carlos', oca: 'Professor David', ehp: 'Professor Marcus', wdp: 'Professor Alex', aip: 'Professor Nova Turing', ccp: 'Professor Sarah Chen', clp: 'Professor Mike Ross' };
   var teacherName = t[courseId.toLowerCase()] || 'Professor Sarah';
@@ -14527,6 +14579,7 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
 
 
 
