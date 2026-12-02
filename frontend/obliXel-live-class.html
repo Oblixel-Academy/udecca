@@ -91,9 +91,9 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <section class="lesson" id="lesson">
 <div class="board-wrap">
   <div class="board" id="teachingBoard">
-  <div id="subtitleBox" style="position: fixed; bottom: 95px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 800px; background: rgba(0, 0, 0, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 14px 20px; text-align: center; font-size: 15px; line-height: 1.5; color: #f8fafc; z-index: 9999; display: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); white-space: normal;">
-      <div id="subtitleText"></div>
-  </div>
+  <div id="subtitleBox" style="position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 800px; background: rgba(10, 15, 30, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 20px; text-align: center; font-size: 15px; font-weight: 500; line-height: 1.5; color: #f8fafc; z-index: 9999; display: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);">
+  <div id="subtitleText" style="display: inline;"></div>
+</div>
   </div>
 </div>
 </div>
@@ -258,58 +258,106 @@ function speak(text){
   var subBox = document.getElementById('subtitleBox');
   var subText = document.getElementById('subtitleText');
   
-  if(subBox && subText && text){ 
-    subBox.style.display = 'block'; 
-    subText.innerHTML = '';
-    
-    // 1. Split the sentence into words and create spans
-    var words = text.split(' ');
-    for (var i = 0; i < words.length; i++) {
-        var span = document.createElement('span');
-        span.id = 'word-' + i;
-        span.textContent = words[i] + ' ';
-        span.style.transition = 'color 0.2s, opacity 0.2s';
-        span.style.color = '#f8fafc'; // White by default
-        subText.appendChild(span);
-    }
-    subText.style.display = 'flex';
-    subText.style.flexWrap = 'wrap';
-    subText.style.justifyContent = 'center';
-  }
+  if (!subBox || !subText) return new Promise(r => r());
+
+  // 1. Split the paragraph into sentences
+  var sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+  
+  // 2. Clean up sentences and remove empty ones
+  sentences = sentences.map(s => s.trim()).filter(s => s.length > 0);
 
   return new Promise(function(resolve){
     if (!('speechSynthesis' in window) || !text) { resolve(); return; }
+    
     speechSynthesis.cancel();
     currentUtterance = new SpeechSynthesisUtterance(text);
     currentUtterance.rate = 0.95;
     currentUtterance.pitch = 1.05;
-    currentUtterance.onstart = function(){ setOrbState('speaking'); };
     
-    // 2. The Karaoke Effect: Grey out words as they are spoken
+    currentUtterance.onstart = function(){ setOrbState('speaking'); };
+
+    // State for our karaoke sync
+    var currentSentenceIndex = 0;
+    var words = [];
+    var spans = [];
+
+    // Helper to render a sentence
+    function renderSentence(index) {
+        subBox.style.display = 'block';
+        subText.innerHTML = '';
+        words = sentences[index].split(' ');
+        spans = [];
+        
+        for (var i = 0; i < words.length; i++) {
+            var span = document.createElement('span');
+            span.id = 'word-' + i;
+            span.textContent = words[i] + ' ';
+            span.style.transition = 'color 0.1s'; // Fast transition
+            span.style.color = '#f8fafc'; // White by default
+            span.style.display = 'inline'; 
+            subText.appendChild(span);
+            spans.push(span);
+        }
+    }
+
+    // Render the very first sentence immediately
+    renderSentence(0);
+
+    // 3. The Karaoke Engine
     currentUtterance.onboundary = function(event) {
         if (event.name === 'word') {
+            // Find where this character index falls in the entire text
             var charIndex = event.charIndex;
+            
+            // Calculate which sentence this word belongs to
             var charCount = 0;
-            for (var i = 0; i < words.length; i++) {
-                var wordLength = words[i].length + 1; // +1 for space
-                if (charIndex >= charCount && charIndex < charCount + wordLength) {
-                    var span = document.getElementById('word-' + i);
-                    if (span) {
-                        span.style.color = '#64748b'; // Grey out
-                        span.style.opacity = '0.4';
+            var activeSentenceIndex = 0;
+            var wordIndexInSentence = 0;
+
+            for (var s = 0; s < sentences.length; s++) {
+                var sentenceLength = sentences[s].length + 1; // +1 for space between sentences
+                if (charIndex >= charCount && charIndex < charCount + sentenceLength) {
+                    activeSentenceIndex = s;
+                    var relativeChar = charIndex - charCount;
+                    
+                    // Find exact word inside this sentence
+                    var sentenceWords = sentences[s].split(' ');
+                    var wordCharCount = 0;
+                    for (var w = 0; w < sentenceWords.length; w++) {
+                        var wLen = sentenceWords[w].length + 1;
+                        if (relativeChar >= wordCharCount && relativeChar < wordCharCount + wLen) {
+                            wordIndexInSentence = w;
+                            break;
+                        }
+                        wordCharCount += wLen;
                     }
                     break;
                 }
-                charCount += wordLength;
+                charCount += sentenceLength;
+            }
+
+            // If we moved to a new sentence, render it instantly
+            if (activeSentenceIndex !== currentSentenceIndex) {
+                currentSentenceIndex = activeSentenceIndex;
+                renderSentence(currentSentenceIndex);
+            }
+
+            // Grey out the spoken word
+            var span = document.getElementById('word-' + wordIndexInSentence);
+            if (span) {
+                span.style.color = '#64748b'; // Grey
             }
         }
     };
 
     currentUtterance.onend = function(){ 
         setOrbState(awaitingAnswer ? 'listening' : 'idle'); 
-        resolve(); // We don't hide the box! It stays visible and greyed out.
+        // We don't hide the box. It stays there until the next segment's speech starts.
+        resolve(); 
     };
+    
     currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
+    
     speechSynthesis.speak(currentUtterance);
   });
 }
@@ -725,6 +773,8 @@ boot();
 </script>
 </body>
 </html>
+
+
 
 
 
