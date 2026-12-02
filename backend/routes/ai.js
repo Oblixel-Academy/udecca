@@ -92,6 +92,38 @@ IMPORTANT INSTRUCTIONS:
   }
 });
 // ==================== TEACHING ENDPOINT ====================
+
+// ==================== JSON REPAIR HELPER ====================
+function repairJson(str) {
+  // Try direct parse first
+  try { return JSON.parse(str); } catch (e) {}
+
+  // Strip code fences
+  var cleaned = str.replace(/```json/gi, '').replace(/```/g, '').trim();
+
+  // Try again
+  try { return JSON.parse(cleaned); } catch (e) {}
+
+  // If it's truncated, try to fix
+  var openBraces = (cleaned.match(/{/g) || []).length;
+  var closeBraces = (cleaned.match(/}/g) || []).length;
+  var openBrackets = (cleaned.match(/\[/g) || []).length;
+  var closeBrackets = (cleaned.match(/]/g) || []).length;
+
+  // Close missing braces/brackets
+  for (var i = 0; i < (openBraces - closeBraces); i++) cleaned += '}';
+  for (var j = 0; j < (openBrackets - closeBrackets); j++) cleaned += ']';
+
+  try { return JSON.parse(cleaned); } catch (e) {
+    // Last resort: try to extract just the first valid JSON object
+    var match = cleaned.match(/(\{[\s\S]*\})/);
+    if (match) {
+      try { return JSON.parse(match[1]); } catch (e2) {}
+    }
+    return null;
+  }
+}
+// =====================================================
 router.post('/teach', async (req, res) => {
   try {
     const { courseId, moduleId, stage, userMessage, moduleContext, history, answeringQuestion, pendingQuestion } = req.body;
@@ -145,7 +177,7 @@ router.post('/teach', async (req, res) => {
       model: DEEPSEEK_MODEL,
       messages: messages,
       temperature: 0.55,
-      max_tokens: 2400,
+      max_tokens: 8192,
       response_format: { type: 'json_object' }
     }, {
       headers: {
@@ -230,6 +262,7 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
 
 
 
