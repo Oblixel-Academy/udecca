@@ -5734,7 +5734,24 @@ ${(() => {
             <div class="left">
               <span class="icon">&#127891;</span>
               <div class="label">
-                <span class="title">Start Live Class with ${(function(){ var t={ncp:"Professor Carlos",oca:"Professor David",ehp:"Professor Marcus",wdp:"Professor Alex",aip:"Professor Nova Turing",ccp:"Professor Sarah Chen",clp:"Professor Mike Ross"}; var cid = (typeof courseId !== "undefined" && courseId) ? String(courseId).toLowerCase() : (window.location.pathname.split("/")[2] || "ncp"); return t[cid] || "Professor Carlos"; })()}</span>
+                <span class="title">Start Live Class with ${(function(){ 
+  var t = {
+    ncp:"Professor Carlos", cnp:"Professor Carlos", one:"Professor Carlos", sdn:"Professor Carlos", tcp:"Professor Carlos",
+    oca:"Professor David", ocp:"Professor David", oce:"Professor David", nse:"Professor David", csa:"Professor David",
+    cet:"Professor Marcus", ehc:"Professor Marcus",
+    clp:"Professor Mike Ross", aws:"Professor Mike Ross", azr:"Professor Mike Ross", k8s:"Professor Grace", dev:"Professor Grace",
+    wdp:"Professor Alex", fsw:"Professor Alex", pyw:"Professor Alex", jsd:"Professor Rachel", rjp:"Professor Rachel", adp:"Professor Sam",
+    llm:"Professor Victor", aip:"Professor Nova Turing", mlf:"Professor Nova Turing", dlp:"Professor Nova Turing", cvp:"Professor Nova Turing",
+    pyd:"Professor Ada", dap:"Professor Ada", nlp:"Professor Noam", mld:"Professor Noam",
+    hsp:"Professor Tesla", ecp:"Professor Tesla", mcp:"Professor Tesla", "acp-auto":"Professor Tesla",
+    bap:"Professor Sterling", fmp:"Professor Sterling", acp:"Professor Sterling", pmp:"Professor Sterling",
+    hrp:"Professor Regina", csp:"Professor Regina", lcp:"Professor Regina", esp:"Professor Regina",
+    gdp:"Professor Leo", mep:"Professor Leo", dmp:"Professor Chloe", ttp:"Professor Chloe",
+    sqm:"Professor Sarah Chen", bis:"Professor Sarah Chen", ccp:"Professor Sarah Chen"
+  };
+  var cid = (typeof courseId !== "undefined" && courseId) ? String(courseId).toLowerCase() : (window.location.pathname.split("/")[2] || "ncp");
+  return t[cid] || "Professor Carlos"; 
+})()}</span>
                 <span class="subtitle">Ask him anything about this module &#8212; he will teach you live</span>
               </div>
             </div>
@@ -14528,6 +14545,7 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
 
 
 

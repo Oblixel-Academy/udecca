@@ -102,12 +102,18 @@ router.post('/teach', async (req, res) => {
 
     const context = moduleContext || {};
     const teacherNames = {
-      'ncp': 'Professor Carlos',
-      'oca': 'Professor David',
-      'wdp': 'Professor Alex',
-      'ccp': 'Professor Sarah Chen',
-      'clp': 'Professor Mike Ross',
-      'aip': 'Professor Nova Turing'
+      'ncp': 'Professor Carlos', 'cnp': 'Professor Carlos', 'one': 'Professor Carlos', 'sdn': 'Professor Carlos', 'tcp': 'Professor Carlos',
+      'oca': 'Professor David', 'ocp': 'Professor David', 'oce': 'Professor David', 'nse': 'Professor David', 'csa': 'Professor David',
+      'cet': 'Professor Marcus', 'ehc': 'Professor Marcus',
+      'clp': 'Professor Mike Ross', 'aws': 'Professor Mike Ross', 'azr': 'Professor Mike Ross', 'k8s': 'Professor Grace', 'dev': 'Professor Grace',
+      'wdp': 'Professor Alex', 'fsw': 'Professor Alex', 'pyw': 'Professor Alex', 'jsd': 'Professor Rachel', 'rjp': 'Professor Rachel', 'adp': 'Professor Sam',
+      'llm': 'Professor Victor', 'aip': 'Professor Nova Turing', 'mlf': 'Professor Nova Turing', 'dlp': 'Professor Nova Turing', 'cvp': 'Professor Nova Turing',
+      'pyd': 'Professor Ada', 'dap': 'Professor Ada', 'nlp': 'Professor Noam', 'mld': 'Professor Noam',
+      'hsp': 'Professor Tesla', 'ecp': 'Professor Tesla', 'mcp': 'Professor Tesla', 'acp-auto': 'Professor Tesla',
+      'bap': 'Professor Sterling', 'fmp': 'Professor Sterling', 'acp': 'Professor Sterling', 'pmp': 'Professor Sterling',
+      'hrp': 'Professor Regina', 'csp': 'Professor Regina', 'lcp': 'Professor Regina', 'esp': 'Professor Regina',
+      'gdp': 'Professor Leo', 'mep': 'Professor Leo', 'dmp': 'Professor Chloe', 'ttp': 'Professor Chloe',
+      'sqm': 'Professor Sarah Chen', 'bis': 'Professor Sarah Chen', 'ccp': 'Professor Sarah Chen'
     };
     const teacherName = teacherNames[String(courseId).toLowerCase()] || 'Professor Sarah';
     const moduleTitle = context.title || ('Module ' + moduleId);
@@ -224,6 +230,7 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
 
 
 
