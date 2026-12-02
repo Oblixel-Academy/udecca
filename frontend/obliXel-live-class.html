@@ -595,7 +595,7 @@ async function callTeach(userMessage){
 
 function saveSession(){
   try{
-    fetch(API_BASE+'/sessions-disabled/'+courseId+'/'+moduleId, {
+    fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId, {
       method:'POST',
       headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify({
@@ -621,7 +621,7 @@ function closeProfessor(){
   }
 }
 function resetDemo(){
-  try{ fetch(API_BASE+'/sessions-disabled/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){}); }catch(e){}
+  try{ fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){}); }catch(e){}
   stopSpeaking();
   clearBoard();
   chatHistory=[];
@@ -679,7 +679,7 @@ async function boot(){
   // try resume session
   var resumed = false;
   try{
-    var sres = await fetch(API_BASE+'/sessions-disabled/'+courseId+'/'+moduleId);
+    var sres = await fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId);
     var sdata = await sres.json();
     if(sdata && sdata.session && sdata.session.history && sdata.session.history.length){
       chatHistory = sdata.session.history;
