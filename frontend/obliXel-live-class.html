@@ -91,7 +91,7 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <section class="lesson" id="lesson">
 <div class="board-wrap">
   <div class="board" id="teachingBoard">
-  <div id="subtitleBox" style="position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 800px; background: rgba(0, 0, 0, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 16px 20px; text-align: center; font-size: 16px; line-height: 1.6; color: #f8fafc; z-index: 9999; display: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);">
+  <div id="subtitleBox" style="position: fixed; bottom: 95px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 800px; background: rgba(0, 0, 0, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 14px 20px; text-align: center; font-size: 15px; line-height: 1.5; color: #f8fafc; z-index: 9999; display: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); white-space: normal;">
       <div id="subtitleText"></div>
   </div>
   </div>
@@ -260,19 +260,21 @@ function speak(text){
   
   if(subBox && subText && text){ 
     subBox.style.display = 'block'; 
-    subText.textContent = '';
+    subText.innerHTML = '';
     
-    // Typewriter Effect (Letter by Letter)
-    var i = 0;
-    if(window.currentTypeInterval) clearInterval(window.currentTypeInterval);
-    window.currentTypeInterval = setInterval(function() {
-        if (i < text.length) { 
-            subText.textContent += text.charAt(i); 
-            i++; 
-        } else { 
-            clearInterval(window.currentTypeInterval); 
-        }
-    }, 40); // Speed: 40ms per letter
+    // 1. Split the sentence into words and create spans
+    var words = text.split(' ');
+    for (var i = 0; i < words.length; i++) {
+        var span = document.createElement('span');
+        span.id = 'word-' + i;
+        span.textContent = words[i] + ' ';
+        span.style.transition = 'color 0.2s, opacity 0.2s';
+        span.style.color = '#f8fafc'; // White by default
+        subText.appendChild(span);
+    }
+    subText.style.display = 'flex';
+    subText.style.flexWrap = 'wrap';
+    subText.style.justifyContent = 'center';
   }
 
   return new Promise(function(resolve){
@@ -282,15 +284,32 @@ function speak(text){
     currentUtterance.rate = 0.95;
     currentUtterance.pitch = 1.05;
     currentUtterance.onstart = function(){ setOrbState('speaking'); };
+    
+    // 2. The Karaoke Effect: Grey out words as they are spoken
+    currentUtterance.onboundary = function(event) {
+        if (event.name === 'word') {
+            var charIndex = event.charIndex;
+            var charCount = 0;
+            for (var i = 0; i < words.length; i++) {
+                var wordLength = words[i].length + 1; // +1 for space
+                if (charIndex >= charCount && charIndex < charCount + wordLength) {
+                    var span = document.getElementById('word-' + i);
+                    if (span) {
+                        span.style.color = '#64748b'; // Grey out
+                        span.style.opacity = '0.4';
+                    }
+                    break;
+                }
+                charCount += wordLength;
+            }
+        }
+    };
+
     currentUtterance.onend = function(){ 
         setOrbState(awaitingAnswer ? 'listening' : 'idle'); 
-        // Vanish the subtitle when done speaking
-        setTimeout(function(){ 
-            if(subBox) subBox.style.display = 'none'; 
-        }, 2000);
-        resolve(); 
+        resolve(); // We don't hide the box! It stays visible and greyed out.
     };
-    currentUtterance.onerror = function(){ setOrbState('idle'); if(subBox) subBox.style.display = 'none'; resolve(); };
+    currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
     speechSynthesis.speak(currentUtterance);
   });
 }
@@ -706,6 +725,7 @@ boot();
 </script>
 </body>
 </html>
+
 
 
 
