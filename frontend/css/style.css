@@ -5209,3 +5209,48 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
     margin-top: 24px !important;
   }
 }
+
+/* ========================================================
+   EXACT FIX FOR CERTIFIED BANNER (M15 Touching & Green Text)
+   ======================================================== */
+
+/* 1. Add margin to push the Certified banner away from M15 */
+.glass.rounded-2xl.p-5.border-2.border-emerald-500\/60 {
+  margin-top: 32px !important;
+  margin-bottom: 32px !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  border-color: rgba(16, 185, 129, 0.6) !important; /* Keep the green border */
+}
+
+/* 2. Force the text to be white */
+.glass.rounded-2xl.p-5.border-2.border-emerald-500\/60 h3,
+.glass.rounded-2xl.p-5.border-2.border-emerald-500\/60 p,
+.glass.rounded-2xl.p-5.border-2.border-emerald-500\/60 span {
+  color: #ffffff !important; 
+}
+
+/* 3. Keep the score (85%) bold and white */
+.glass.rounded-2xl.p-5.border-2.border-emerald-500\/60 strong {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* 4. Keep the "View Certificate" button green */
+.glass.rounded-2xl.p-5.border-2.border-emerald-500\/60 button {
+  background: linear-gradient(135deg, #10b981, #22c55e) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* 5. Mobile View protection */
+@media (max-width: 1023px) {
+  .glass.rounded-2xl.p-5.border-2.border-emerald-500\/60 {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    width: calc(100% - 32px) !important;
+    max-width: calc(100% - 32px) !important;
+    margin-top: 24px !important;
+  }
+}
