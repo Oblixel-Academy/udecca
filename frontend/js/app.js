@@ -5721,7 +5721,13 @@ async function renderModulePage(courseId, moduleId) {
           </div>
         </div>
 
-        <!-- Live Class with Professor Carlos -->
+        // Map teacher names dynamically
+${(() => { 
+  var t = { ncp: 'Professor Carlos', oca: 'Professor David', ehp: 'Professor Marcus', wdp: 'Professor Alex', aip: 'Professor Nova Turing', ccp: 'Professor Sarah Chen', clp: 'Professor Mike Ross' };
+  var teacherName = t[courseId.toLowerCase()] || 'Professor Sarah';
+  return '';
+})()}
+<!-- Live Class -->
         <div class="mb-6">
           <button class="open-lesson-btn" onclick="window.startLiveClass('${courseId}', ${moduleId})" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.15));border:1px solid rgba(124,58,237,0.3);">
             <div class="left">
@@ -14521,6 +14527,7 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
 
 
 
