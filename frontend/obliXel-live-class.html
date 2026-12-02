@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Professor Carlos | obliXel Academy</title>
+<title>Live Class | obliXel Academy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
@@ -75,7 +75,7 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <button class="icon" onclick="closeProfessor()" aria-label="Close">
 <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
-<div class="prof-name">Professor Carlos</div>
+<div class="prof-name" id="profName">Professor</div>
 <button class="icon" onclick="resetDemo()" aria-label="Reset">
 <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
 </button>
@@ -108,7 +108,7 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <div class="bottom">
 <form class="composer" id="form">
 <button class="round" type="button" onclick="resetDemo()" title="Clear board">+</button>
-<input id="question" placeholder="Ask Professor Carlos anything..." autocomplete="off">
+<input id="question" placeholder="Ask anything..." autocomplete="off">
 <button class="round mic" type="button" onclick="toggleMic()" id="micBtn" title="Speak">
   <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
 </button>
@@ -119,6 +119,27 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 </div>
 </div>
 <script>
+var teacherNames = {
+  'ncp': 'Professor Carlos',
+  'ccp': 'Professor Sarah Chen',
+  'clp': 'Professor Mike Ross',
+  'aip': 'Professor Nova Turing',
+  'oca': 'Professor David (Cybersecurity)',
+  'wdp': 'Professor Alex (Web Dev)'
+};
+var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
+var currentTeacherName = teacherNames[courseId] || 'Professor Sarah';
+
+// Update the UI instantly
+window.addEventListener('DOMContentLoaded', function() {
+  var nameEl = document.getElementById('profName');
+  var inputEl = document.getElementById('question');
+  var subInput = document.getElementById('subInput');
+  if(nameEl) nameEl.textContent = currentTeacherName;
+  if(inputEl) inputEl.placeholder = 'Ask ' + currentTeacherName + ' anything...';
+  
+  document.title = currentTeacherName + ' | obliXel Academy';
+});
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
 var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
 var moduleId = new URLSearchParams(window.location.search).get('moduleId') || '1';
@@ -685,6 +706,7 @@ boot();
 </script>
 </body>
 </html>
+
 
 
 

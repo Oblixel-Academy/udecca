@@ -101,6 +101,16 @@ router.post('/teach', async (req, res) => {
     }
 
     const context = moduleContext || {};
+    
+    const teacherNames = {
+      'ncp': 'Professor Carlos',
+      'ccp': 'Professor Sarah Chen',
+      'clp': 'Professor Mike Ross',
+      'aip': 'Professor Nova Turing',
+      'oca': 'Professor David',
+      'wdp': 'Professor Alex'
+    };
+    const teacherName = teacherNames[courseId.toLowerCase()] || 'Professor Sarah';
     const moduleTitle = context.title || ('Module ' + moduleId);
     const moduleDescription = context.description || '';
     const courseName = context.courseName || courseId.toUpperCase();
@@ -109,7 +119,8 @@ router.post('/teach', async (req, res) => {
       courseName: courseName,
       title: moduleTitle,
       description: moduleDescription,
-      stage: stage || 'greeting'
+      stage: stage || 'greeting',
+      teacherName: teacherName
     });
 
     
@@ -219,6 +230,7 @@ router.post('/teach', async (req, res) => {
 });
 // ==================== END TEACHING ====================
 module.exports = router;
+
 
 
 
