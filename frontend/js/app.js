@@ -5734,7 +5734,7 @@ ${(() => {
             <div class="left">
               <span class="icon">&#127891;</span>
               <div class="label">
-                <span class="title">Start Live Class with ${(() => { const t = {ncp:"Carlos", oca:"David", ehp:"Marcus", wdp:"Alex", aip:"Nova Turing", ccp:"Sarah Chen", clp:"Mike Ross"}; return "Professor " + (t[courseId] || "Carlos"); })()}</span>
+                <span class="title">Start Live Class with ${(function(){ var t={ncp:"Professor Carlos",oca:"Professor David",ehp:"Professor Marcus",wdp:"Professor Alex",aip:"Professor Nova Turing",ccp:"Professor Sarah Chen",clp:"Professor Mike Ross"}; var cid = (typeof courseId !== "undefined" && courseId) ? String(courseId).toLowerCase() : (window.location.pathname.split("/")[2] || "ncp"); return t[cid] || "Professor Carlos"; })()}</span>
                 <span class="subtitle">Ask him anything about this module &#8212; he will teach you live</span>
               </div>
             </div>
@@ -14528,6 +14528,7 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
 
 
 
