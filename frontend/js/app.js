@@ -5727,7 +5727,7 @@ async function renderModulePage(courseId, moduleId) {
             <div class="left">
               <span class="icon">&#127891;</span>
               <div class="label">
-                <span class="title">Start Live Class with Professor Carlos</span>
+                <span class="title">Start Live Class with ${courseId === "oca" ? "Professor David" : courseId === "wdp" ? "Professor Alex" : "Professor Carlos"}</span>
                 <span class="subtitle">Ask him anything about this module &#8212; he will teach you live</span>
               </div>
             </div>
@@ -14521,6 +14521,8 @@ window.closeLiveClass = function() {
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };
+
+
 
 
 
