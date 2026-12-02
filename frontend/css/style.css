@@ -5121,3 +5121,51 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
     max-width: 100% !important;
   }
 }
+
+/* ========================================================
+   DESKTOP DASHBOARD GRID & CERTIFIED BANNER FIX
+   (Mobile is completely untouched)
+   ======================================================== */
+
+/* 1. Fix Desktop Module Grid (Only applies to screens wider than 1024px) */
+@media (min-width: 1024px) {
+  
+  /* Make the main dashboard wider so it doesn't hug the left */
+  .max-w-6xl {
+    max-width: 1400px !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Force the module grid to 3 columns to fill the space */
+  #moduleListContainer > div {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important; 
+  }
+
+  /* Push the "Certified!" banner down so it doesn't touch M15 */
+  /* We target the specific wrapper that holds the banner */
+  .bg-emerald-500\/10 {
+    margin-top: 32px !important;
+    margin-bottom: 32px !important;
+  }
+}
+
+/* 2. Fix the Certified Banner on Mobile (wider than 768px, but narrower than 1024px) */
+@media (max-width: 1023px) {
+  .bg-emerald-500\/10 {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    width: calc(100% - 32px) !important;
+    max-width: calc(100% - 32px) !important;
+    margin-top: 24px !important;
+  }
+}
+
+/* 3. Common Certifed Banner Style (Adjusts text and button spacing) */
+.bg-emerald-500\/10 {
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+}
