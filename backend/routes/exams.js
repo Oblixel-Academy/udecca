@@ -16,7 +16,7 @@ const { parseExpiryPeriod, calculateExpiryDate } = require('../utils/certExpiry'
 const EXAM_PASS_SCORE = 70;
 const COURSE_EXAM_CONFIG = {
   ccp:  { questions: 40, timeLimitSec: 75 * 60 },
-  ncp:  { questions: 30, timeLimitSec: 60 * 60 },
+  ncp:  { questions: 100, timeLimitSec: 120 * 60 },
   clp:  { questions: 20, timeLimitSec: 45 * 60 },
   oca:  { questions: 20, timeLimitSec: 10 * 60 },  // v16: 10 min
   ocp:  { questions: 40, timeLimitSec: 90 * 60 },
