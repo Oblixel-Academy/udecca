@@ -3902,7 +3902,7 @@ function __renderExamCard(courseId, progress) {
         '<div class="flex-1 text-center sm:text-left">' +
           '<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">All modules complete. Take the exam to earn your certificate.</p>' +
-          '<p class="text-xs text-gray-400 mt-1"> 100 questions . ⏱ 120 minutes . 70% to pass</p>' +
+          '<p class="text-xs text-gray-400 mt-1"> 120 questions . ⏱ 45 minutes . 70% to pass</p>' +
         '</div>' +
         '<button onclick="window.startExamCheck(\'' + courseId + '\')" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold text-sm glow whitespace-nowrap mt-2 sm:mt-0">Start Final Exam</button>' +
       '</div>' +
@@ -5803,7 +5803,7 @@ ${(() => {
               </h3>
               <p class="text-sm text-gray-400">
                 ${prog.completed
-                  ? '100 questions . 120 minutes . 70% to pass . 3-day cooldown if you fail'
+                  ? '120 questions . 45 minutes . 70% to pass . 3-day cooldown if you fail'
                   : 'Finish all 15 modules to unlock your certification exam.'}
               </p>
             </div>
