@@ -548,7 +548,40 @@ router.get('/status/:sessionId', async (req, res) => {
       } catch (e) { /* ignore */ }
     }
 
-    const payment = await Payment.findOne({ sessionId });
+    let payment = await Payment.findOne({ sessionId });
+
+    // 🚨 SELF-HEALING: If pending, ask Linkwa directly
+    if (payment && payment.status === 'pending' && payment.linkwaExternalLinkId) {
+      console.log('[STATUS] Payment is pending. Checking Linkwa for external ID:', payment.linkwaExternalLinkId);
+      try {
+        const axios = require('axios');
+        const BASE_URL = process.env.LINKWA_BASE_URL || 'https://linkwa.co.zw/api/v1/third-party';
+        const API_KEY = process.env.LINKWA_API_KEY;
+
+        const response = await axios.get(BASE_URL + '/statement?currency_code=USD&per_page=50&page=1', {
+          headers: { 'Authorization': 'Bearer ' + API_KEY, 'Accept': 'application/json' },
+          timeout: 20000
+        });
+
+        const items = response.data.items || response.data.data || response.data.statement || response.data.payments || [];
+        const match = items.find(it => 
+          it.external_payment_link_id === payment.linkwaExternalLinkId || 
+          it.externalPaymentLinkId === payment.linkwaExternalLinkId
+        );
+
+        if (match && (match.status === 'PAID' || match.status === 'paid' || match.status === 'SUCCESS')) {
+          console.log('[STATUS] ✅ Linkwa says PAID! Updating DB...');
+          payment.status = 'completed';
+          payment.paidAt = new Date();
+          payment.completedAt = new Date();
+          if (match.short_url) payment.linkwaShortUrl = match.short_url;
+          if (match.payment_reference) payment.linkwaPaymentReference = match.payment_reference;
+          await payment.save();
+        }
+      } catch (err) {
+        console.error('[STATUS] Linkwa check failed:', err.message);
+      }
+    }
     if (!payment) return res.status(404).json({ error: 'Payment not found' });
 
     const hasLinkwaProof = short_url && payment_reference;
@@ -652,7 +685,40 @@ router.post('/recover', async (req, res) => {
   if (!sessionId) return res.status(400).json({ success: false, message: 'sessionId required' });
 
   try {
-    const payment = await Payment.findOne({ sessionId });
+    let payment = await Payment.findOne({ sessionId });
+
+    // 🚨 SELF-HEALING: If pending, ask Linkwa directly
+    if (payment && payment.status === 'pending' && payment.linkwaExternalLinkId) {
+      console.log('[STATUS] Payment is pending. Checking Linkwa for external ID:', payment.linkwaExternalLinkId);
+      try {
+        const axios = require('axios');
+        const BASE_URL = process.env.LINKWA_BASE_URL || 'https://linkwa.co.zw/api/v1/third-party';
+        const API_KEY = process.env.LINKWA_API_KEY;
+
+        const response = await axios.get(BASE_URL + '/statement?currency_code=USD&per_page=50&page=1', {
+          headers: { 'Authorization': 'Bearer ' + API_KEY, 'Accept': 'application/json' },
+          timeout: 20000
+        });
+
+        const items = response.data.items || response.data.data || response.data.statement || response.data.payments || [];
+        const match = items.find(it => 
+          it.external_payment_link_id === payment.linkwaExternalLinkId || 
+          it.externalPaymentLinkId === payment.linkwaExternalLinkId
+        );
+
+        if (match && (match.status === 'PAID' || match.status === 'paid' || match.status === 'SUCCESS')) {
+          console.log('[STATUS] ✅ Linkwa says PAID! Updating DB...');
+          payment.status = 'completed';
+          payment.paidAt = new Date();
+          payment.completedAt = new Date();
+          if (match.short_url) payment.linkwaShortUrl = match.short_url;
+          if (match.payment_reference) payment.linkwaPaymentReference = match.payment_reference;
+          await payment.save();
+        }
+      } catch (err) {
+        console.error('[STATUS] Linkwa check failed:', err.message);
+      }
+    }
     if (!payment) return res.status(404).json({ success: false, message: 'Payment not found' });
 
     if (payment.status === 'completed') {
