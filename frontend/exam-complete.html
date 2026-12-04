@@ -50,7 +50,7 @@ var reason = params.get('reason') || '';
 var card = document.getElementById('card');
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
 var checkCount = 0;
-var MAX_CHECKS = 30;
+var MAX_CHECKS = 60;
 var pollTimer = null;
 
 if (reason === 'cancelled' || reason === 'failed') {
@@ -104,7 +104,7 @@ function renderPending(data) {
   card.innerHTML =
     '<span class="icon pending">⏳</span>' +
     '<h1>Payment Pending</h1>' +
-    '<p class="sub">Your Final Exam will unlock once payment is confirmed.<br>Linkwa is still confirming your payment. Checking again automatically.<br><strong>Check ' + (checkCount + 1) + ' of ' + MAX_CHECKS + '.</strong></p>' +
+    '<p class="sub">Your Final Exam will unlock once payment is confirmed.<br>Linkwa is still confirming your payment. This can take up to 2 minutes.<br><strong>Check ' + (checkCount + 1) + ' of ' + MAX_CHECKS + '.</strong></p>' +
     renderMeta(data) +
     '<button class="btn btn-primary" onclick="manualCheck()">🔄 Check Again</button>' +
     '<div class="btn-row">' +

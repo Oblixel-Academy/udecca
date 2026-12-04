@@ -540,7 +540,7 @@ router.get('/status/:sessionId', async (req, res) => {
 
   try {
     let currentUser = null;
-    if (req.headers.authorization?.startsWith('Bearer')) {
+    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
       try {
         const jwt = require('jsonwebtoken');
         const decoded = jwt.verify(req.headers.authorization.split(' ')[1], process.env.JWT_SECRET);
@@ -571,34 +571,62 @@ router.get('/status/:sessionId', async (req, res) => {
       });
     }
 
+    // === METHOD 1: If short_url + payment_reference were passed in URL, use direct API === 
     const sUrl = short_url || payment.linkwaShortUrl;
     const pRef = payment_reference || payment.linkwaPaymentReference;
+    let verified = false;
 
     if (sUrl && pRef) {
-      const result = await linkwa.getPaymentStatus(sUrl, pRef);
-      if (result.success && (result.status === 'PAID' || result.status === 'paid')) {
-        payment.status = 'completed';
-        payment.paidAt = new Date();
-        payment.completedAt = new Date();
-        payment.linkwaShortUrl = sUrl;
-        payment.linkwaPaymentReference = pRef;
-        await payment.save();
+      try {
+        const result = await linkwa.getPaymentStatus(sUrl, pRef);
+        if (result.success && (result.status === 'PAID' || result.status === 'paid')) {
+          verified = true;
+          payment.linkwaShortUrl = sUrl;
+          payment.linkwaPaymentReference = pRef;
+        }
+      } catch (e) { console.warn('[STATUS] Direct API failed:', e.message); }
+    }
 
-        if (payment.type === 'retake') {
-          await __applyRetakePayment(payment);
-        } else {
-          const course = await Course.findOne({ courseId: payment.courseId });
-          if (course) {
-            await enrollUser({
-              userId: payment.userId,
-              course,
-              type: payment.type,
-              amountPaid: payment.amount,
-              originalPrice: payment.originalAmount,
-              voucherCode: null,
-              paymentMethod: 'linkwa'
-            });
+    // === METHOD 2: Fallback — use /statement (matches by external_payment_link_id) === 
+    if (!verified && payment.linkwaExternalLinkId) {
+      try {
+        const stmt = await linkwa.getStatement({ currencyCode: 'USD', perPage: 100, page: 1 });
+        if (stmt.success) {
+          const items = stmt.data || stmt.payments || stmt.statement || stmt.items || [];
+          const match = items.find(function(it) {
+            const ref = it.external_payment_link_id || it.externalPaymentLinkId || it.external_link_id;
+            const st = (it.status || '').toUpperCase();
+            return ref === payment.linkwaExternalLinkId && (st === 'PAID' || st === 'COMPLETED');
+          });
+          if (match) {
+            verified = true;
+            if (match.short_url) payment.linkwaShortUrl = match.short_url;
+            if (match.payment_reference) payment.linkwaPaymentReference = match.payment_reference;
           }
+        }
+      } catch (e) { console.warn('[STATUS] Statement fallback failed:', e.message); }
+    }
+
+    if (verified) {
+      payment.status = 'completed';
+      payment.paidAt = new Date();
+      payment.completedAt = new Date();
+      await payment.save();
+
+      if (payment.type === 'retake') {
+        await __applyRetakePayment(payment);
+      } else {
+        const course = await Course.findOne({ courseId: payment.courseId });
+        if (course) {
+          await enrollUser({
+            userId: payment.userId,
+            course: course,
+            type: payment.type,
+            amountPaid: payment.amount,
+            originalPrice: payment.originalAmount,
+            voucherCode: null,
+            paymentMethod: 'linkwa'
+          });
         }
       }
     }
