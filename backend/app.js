@@ -27,8 +27,12 @@ app.post('/api/payments/linkwa/webhook',
     const rawStr = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : JSON.stringify(req.body);
     console.log('[WEBHOOK] === INCOMING ===');
     console.log('[WEBHOOK] Has signature:', !!signature);
+      try { require('fs').writeFileSync('/tmp/last-webhook.json', rawStr); require('fs').writeFileSync('/tmp/last-signature.txt', signature || ''); console.log('[WEBHOOK] raw-body-dump saved'); } catch(e) {}
     console.log('[WEBHOOK] Body length:', rawStr.length);
     console.log('[WEBHOOK] Body preview:', rawStr.substring(0, 500));
+      console.log('[WEBHOOK] Body b64:', Buffer.from(rawStr,'utf8').toString('base64'));
+      console.log('[WEBHOOK] Sig recv:', signature || 'NONE');
+      console.log('[WEBHOOK] Sig hdr keys:', Object.keys(req.headers).filter(k=>k.includes('sig')||k.includes('linkwa')).join(','));
     try {
       const paymentsRouter = require('./routes/payments');
       const result = await paymentsRouter.handleLinkwaWebhook(req.body, signature);
