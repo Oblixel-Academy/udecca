@@ -881,6 +881,21 @@ async function handleLinkwaWebhook(rawBodyBuffer, signature) {
 
   if (payment.type === 'retake') {
     await __applyRetakePayment(payment);
+  } else if (payment.type === 'exam_fee') { // __examFeeBranch_fixed
+    try {
+      const enr = await Enrollment.findOne({ userId: payment.userId, courseId: payment.courseId });
+      if (enr) {
+        enr.examFeePaid = true;
+        enr.examFeePaidAt = new Date();
+        enr.examFeePaymentId = payment.sessionId;
+        await enr.save();
+        console.log('[WEBHOOK] Exam fee paid -> unlocked exam for', payment.courseId, 'user', payment.userId);
+      } else {
+        console.warn('[WEBHOOK] exam_fee paid but no enrollment for', payment.courseId, 'user', payment.userId);
+      }
+    } catch (e) {
+      console.error('[WEBHOOK] exam_fee hook error:', e.message);
+    }
   } else {
     const course = await Course.findOne({ courseId: payment.courseId });
     if (course) {
@@ -896,7 +911,7 @@ async function handleLinkwaWebhook(rawBodyBuffer, signature) {
     }
   }
 
-  console.log('[WEBHOOK] Enrolled user via Linkwa webhook');
+  console.log('[WEBHOOK] Processed', payment.type, 'for', payment.courseId, 'user', payment.userId);
   return { ok: true, status: 200, message: 'Processed' };
 }
 
