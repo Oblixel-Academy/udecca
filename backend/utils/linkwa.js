@@ -11,6 +11,20 @@ function authHeaders() {
   };
 }
 
+// ---- Cached /statement to respect Linkwa's 10/hour rate limit ----
+let _stmtCache = { data: null, expiresAt: 0 };
+const STMT_CACHE_MS = 15 * 60 * 1000; // 15 minutes
+async function getStatementCached(opts = {}) {
+  if (_stmtCache.data && _stmtCache.expiresAt > Date.now()) {
+    return _stmtCache.data;
+  }
+  const result = await getStatement(opts);
+  if (result.success) {
+    _stmtCache.data = result;
+    _stmtCache.expiresAt = Date.now() + STMT_CACHE_MS;
+  }
+  return result;
+}
 async function createPaymentLink({
   amount, name, description,
   returnUrl, cancelUrl, failureUrl,
@@ -107,22 +121,23 @@ async function getStatement({ currencyCode = 'USD', perPage = 25, page = 1 } = {
 }
 
 function verifySignature(rawBody, signature) {
-  const secret = process.env.LINKWA_WEBHOOK_SECRET;
-  if (!secret) {
-    console.warn('[Linkwa] No webhook secret set — skipping signature check');
-    return true;
-  }
+  const secretRaw = process.env.LINKWA_WEBHOOK_SECRET || '';
+  const secret = secretRaw.trim();
+  console.log('[Linkwa] verify - secret first6:', secret.substring(0,6), '| len:', secret.length, '| sigLen:', (signature||'').length);
+  if (!secret) { console.warn('[Linkwa] No webhook secret'); return true; }
   if (!signature) return false;
-  const expected = crypto
-    .createHmac('sha256', secret)
-    .update(rawBody)
-    .digest('hex');
-  const a = Buffer.from(expected);
-  const b = Buffer.from(String(signature));
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
+  const bodyStr = Buffer.isBuffer(rawBody) ? rawBody.toString('utf8') : String(rawBody);
+  const sig = String(signature).trim();
+  const tries = [];
+  tries.push(['hex-plain', crypto.createHmac('sha256', secret).update(bodyStr).digest('hex')]);
+  tries.push(['b64-plain', crypto.createHmac('sha256', secret).update(bodyStr).digest('base64')]);
+  try { const dec = Buffer.from(secret, 'base64'); if (dec.length>0) tries.push(['hex-b64secret', crypto.createHmac('sha256', dec).update(bodyStr).digest('hex')]); } catch(e) {}
+  for (let [name, exp] of tries) {
+    console.log('[Linkwa] try', name, 'recv:', sig.slice(0,8), 'exp:', exp.slice(0,8), 'match:', sig===exp);
+    if (sig===exp) return true;
+  }
+  return false;
 }
-
 module.exports = {
   createPaymentLink,
   getPaymentStatus,
@@ -130,4 +145,5 @@ module.exports = {
   getBalance,
   getStatement,
   verifySignature,
+  getStatementCached,
 };

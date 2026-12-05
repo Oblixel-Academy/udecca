@@ -1,4 +1,5 @@
 ﻿const express = require('express');
+const statusThrottle = new Map();
 const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
 const Payment = require('../models/Payment');
@@ -552,36 +553,40 @@ router.get('/status/:sessionId', async (req, res) => {
 
     // 🚨 SELF-HEALING: If pending, ask Linkwa directly
     if (payment && payment.status === 'pending' && payment.linkwaExternalLinkId) {
-      console.log('[STATUS] Payment is pending. Checking Linkwa for external ID:', payment.linkwaExternalLinkId);
-      try {
-        const axios = require('axios');
-        const BASE_URL = process.env.LINKWA_BASE_URL || 'https://linkwa.co.zw/api/v1/third-party';
-        const API_KEY = process.env.LINKWA_API_KEY;
-
-        const response = await axios.get(BASE_URL + '/statement?currency_code=USD&per_page=50&page=1', {
-          headers: { 'Authorization': 'Bearer ' + API_KEY, 'Accept': 'application/json' },
-          timeout: 20000
-        });
-
-        const items = response.data.items || response.data.data || response.data.statement || response.data.payments || [];
-        const match = items.find(it => 
-          it.external_payment_link_id === payment.linkwaExternalLinkId || 
-          it.externalPaymentLinkId === payment.linkwaExternalLinkId
-        );
-
-        if (match && (match.status === 'PAID' || match.status === 'paid' || match.status === 'SUCCESS')) {
-          console.log('[STATUS] ✅ Linkwa says PAID! Updating DB...');
-          payment.status = 'completed';
-          payment.paidAt = new Date();
-          payment.completedAt = new Date();
-          if (match.short_url) payment.linkwaShortUrl = match.short_url;
-          if (match.payment_reference) payment.linkwaPaymentReference = match.payment_reference;
-          await payment.save();
+        console.log('[STATUS] Payment is pending. Checking Linkwa for external ID:', payment.linkwaExternalLinkId);
+        try {
+          const stmt = await require('../utils/linkwa').getStatementCached({ currencyCode: 'USD', perPage: 100, page: 1 });
+          if (stmt.success) {
+            const items = stmt.data || stmt.items || stmt.statement || stmt.payments || [];
+            const match = items.find(function(it) {
+              const ref = it.external_payment_link_id || it.externalPaymentLinkId || it.external_link_id;
+              const st = (it.status || '').toUpperCase();
+              return ref === payment.linkwaExternalLinkId && (st === 'PAID' || st === 'COMPLETED' || st === 'SUCCESS');
+            });
+            if (match) {
+              console.log('[STATUS] Linkwa says PAID! Updating DB...');
+              payment.status = 'completed';
+              payment.paidAt = new Date();
+              payment.completedAt = new Date();
+              if (match.short_url) payment.linkwaShortUrl = match.short_url;
+              if (match.payment_reference) payment.linkwaPaymentReference = match.payment_reference;
+              await payment.save();
+              try {
+                const Enrollment = require('../models/Enrollment');
+                const enr = await Enrollment.findOne({ userId: payment.userId, courseId: payment.courseId });
+                if (enr && !enr.examFeePaid) {
+                  enr.examFeePaid = true; enr.examFeePaidAt = new Date(); await enr.save();
+                  console.log('[STATUS] Enrollment examFeePaid flipped true');
+                }
+              } catch (e) { console.warn('[STATUS] Enrollment flip failed:', e.message); }
+            }
+          } else {
+            console.warn('[STATUS] /statement skipped (rate limit or error):', stmt.message);
+          }
+        } catch (err) {
+          console.error('[STATUS] Linkwa check failed:', err.message);
         }
-      } catch (err) {
-        console.error('[STATUS] Linkwa check failed:', err.message);
       }
-    }
     if (!payment) return res.status(404).json({ error: 'Payment not found' });
 
     const hasLinkwaProof = short_url && payment_reference;
@@ -1061,3 +1066,4 @@ module.exports = router;
 module.exports.handleLinkwaWebhook = handleLinkwaWebhook;
 
 // force deploy 2026-10-07T00:12:29
+
