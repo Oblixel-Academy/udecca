@@ -10041,6 +10041,38 @@ window.renderPage = renderPage;
 window.renderCourseDashboard = renderCourseDashboard;
 window.renderModulePage = renderModulePage;
 window.startExam = startExam;
+
+// __autostartExamHook — if exam-complete.html redirected here with ?autostart_exam=xxx,
+// auto-trigger the exam after the app is ready
+(function() {
+  function tryAutostart() {
+    var params = new URLSearchParams(window.location.search);
+    var cid = params.get('autostart_exam');
+    if (!cid) return;
+    if (window.__autostartRan) return;
+    window.__autostartRan = true;
+    // Wait for user auth + app render
+    var tries = 0;
+    var iv = setInterval(function() {
+      tries++;
+      if (typeof window.startExamCheck === 'function' && window.currentUser !== undefined) {
+        clearInterval(iv);
+        console.log('[AUTOSTART] Triggering exam for', cid);
+        // Clean the URL so refresh doesn't retrigger
+        try { history.replaceState({}, '', '/'); } catch(e) {}
+        window.startExamCheck(cid);
+      } else if (tries > 40) {
+        clearInterval(iv);
+        console.warn('[AUTOSTART] Gave up waiting for app to be ready');
+      }
+    }, 250);
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(tryAutostart, 500);
+  } else {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(tryAutostart, 500); });
+  }
+})();
 window.startExamCheck = startExamCheck;
 window.completeModuleAndReturn = completeModuleAndReturn;
 window.retryQuiz = retryQuiz;

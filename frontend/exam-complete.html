@@ -121,7 +121,7 @@ function renderSuccess(data) {
     '<h1>Payment Successful!</h1>' +
     '<p class="sub">Your Final Exam is now unlocked.</p>' +
     renderMeta(data) +
-    '<a href="#" id="startExamBtn" class="btn btn-success">🚀 Start Final Exam</a>' +
+    '<a href="#" id="startExamBtn" class="btn btn-success" onclick="startExamRedirect(event)">🚀 Start Final Exam</a>' +
     '<a href="/receipt.html?type=exam&reference=' + sessionId + '" class="btn btn-primary">📄 Download Receipt</a>' +
     '<div class="btn-row">' +
       '<a href="/" class="btn btn-secondary">← Back to Course</a>' +
@@ -182,36 +182,29 @@ function manualCheck() { checkOnce(); }
 function retryFromScratch() { checkCount = 0; renderLoading(); startPolling(); }
 </script>
 
+
 <script>
-// Wire "Start Final Exam" button — must go to exam page, not home
-window.__lastCourseId = window.__lastCourseId || null;
-document.addEventListener('DOMContentLoaded', function() {
-  var btn = document.getElementById('startExamBtn');
-  if (btn) {
-    btn.addEventListener('click', function(ev) {
-      ev.preventDefault();
-      var cid = window.__lastCourseId || 'ncp';
-      // Try common exam page paths — pick the one that exists in your frontend
-      window.location.href = '/exam.html?course=' + encodeURIComponent(cid);
-    });
-  }
-});
-// Hook into fetch: whenever /payments/status returns, cache courseId
+// __startExamRedirect_v2
+window.__lastCourseId = null;
 (function() {
   var origFetch = window.fetch;
   window.fetch = function() {
-    return origFetch.apply(this, arguments).then(function(r) {
-      var url = (arguments[0] && arguments[0].toString) ? arguments[0].toString() : '';
+    var self = this, args = arguments;
+    return origFetch.apply(self, args).then(function(r) {
+      var url = (args[0] && args[0].toString) ? args[0].toString() : '';
       if (url.indexOf('/payments/status/') !== -1) {
-        var clone = r.clone();
-        clone.json().then(function(d) {
-          if (d && d.courseId) window.__lastCourseId = d.courseId;
-        }).catch(function(){});
+        try { r.clone().json().then(function(d) { if (d && d.courseId) window.__lastCourseId = d.courseId; }).catch(function(){}); } catch(e) {}
       }
       return r;
     });
   };
 })();
+function startExamRedirect(ev) {
+  if (ev) ev.preventDefault();
+  var cid = window.__lastCourseId || new URLSearchParams(window.location.search).get('course') || 'ncp';
+  window.location.href = '/?autostart_exam=' + encodeURIComponent(cid);
+}
+window.startExamRedirect = startExamRedirect;
 </script>
 </body>
 </html>
