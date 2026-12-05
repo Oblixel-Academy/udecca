@@ -10681,9 +10681,9 @@ function showShareModal(course, url) {
       </div>
 
       <div class="p-6">
-        <div style="padding:12px 14px;background:#1c1c2e;border:1px solid #26263a;border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="padding:12px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:16px; /* __shareLinkBoxFix */">
           <i class="fa-solid fa-link" style="color:#a78bfa;font-size:13px;"></i>
-          <div style="flex:1;min-width:0;font-family:monospace;font-size:12px;color:#a1a1aa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(url)}</div>
+          <div style="flex:1;min-width:0;font-family:monospace;font-size:12px;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(url)}</div>
           <button id="shareCopyBtn" style="background:#8b5cf6;border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">
             <i class="fa-solid fa-copy" style="margin-right:4px;"></i>Copy
           </button>
