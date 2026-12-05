@@ -33,6 +33,7 @@ app.post('/api/payments/linkwa/webhook',
       console.log('[WEBHOOK] Body b64:', Buffer.from(rawStr,'utf8').toString('base64'));
       console.log('[WEBHOOK] Sig recv:', signature || 'NONE');
       console.log('[WEBHOOK] Sig hdr keys:', Object.keys(req.headers).filter(k=>k.includes('sig')||k.includes('linkwa')).join(','));
+      console.log('[WEBHOOK] ALL HDRS:', JSON.stringify(req.headers));
     try {
       const paymentsRouter = require('./routes/payments');
       const result = await paymentsRouter.handleLinkwaWebhook(req.body, signature);
