@@ -10692,28 +10692,28 @@ function showShareModal(course, url) {
         <div style="font-size:11px;color:#71717a;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:10px;">Share to</div>
 
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
-          <button onclick="window.open('https://wa.me/?text=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://wa.me/?text=${shareText}%20${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-brands fa-whatsapp" style="font-size:20px;color:#25D366;"></i>WhatsApp
           </button>
-          <button onclick="window.open('mailto:?subject=${shareText}&body=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('mailto:?subject=${shareText}&body=${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-solid fa-envelope" style="font-size:20px;color:#a78bfa;"></i>Email
           </button>
-          <button onclick="window.open('https://twitter.com/intent/tweet?url=${urlEnc}&text=${shareText}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://twitter.com/intent/tweet?url=${urlEnc}&text=${shareText}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-brands fa-x-twitter" style="font-size:20px;color:#fff;"></i>Twitter
           </button>
-          <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-brands fa-facebook" style="font-size:20px;color:#1877F2;"></i>Facebook
           </button>
-          <button onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-brands fa-linkedin" style="font-size:20px;color:#0A66C2;"></i>LinkedIn
           </button>
-          <button onclick="window.open('sms:?body=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('sms:?body=${shareText}%20${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-solid fa-comment-sms" style="font-size:20px;color:#a78bfa;"></i>SMS
           </button>
-          <button id="shareNativeBtn" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button id="shareNativeBtn" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-solid fa-share" style="font-size:20px;color:#a78bfa;"></i>More
           </button>
-          <button onclick="window.open('https://api.whatsapp.com/send?text=${shareText}%20${urlEnc}','_blank')" style="background:#1c1c2e;border:1px solid #26263a;border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+          <button onclick="window.open('https://api.whatsapp.com/send?text=${shareText}%20${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit; /* __shareModalFix */">
             <i class="fa-solid fa-qrcode" style="font-size:20px;color:#a78bfa;"></i>QR
           </button>
         </div>
