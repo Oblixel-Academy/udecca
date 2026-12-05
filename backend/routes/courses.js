@@ -47,7 +47,16 @@ router.get('/', async (req, res) => {
 // Lookup by slug (must be BEFORE /:id so :id doesn't eat it)
 router.get('/by-slug/:slug', async (req, res) => {
   try {
-    const course = await Course.findOne({ slug: req.params.slug.toLowerCase(), isActive: true });
+    const slugParam = req.params.slug.toLowerCase().trim();
+    // __slugFlexMatch — accept slug OR courseId OR slugified-name to survive legacy share links
+    let course = await Course.findOne({ slug: slugParam, isActive: true });
+    if (!course) course = await Course.findOne({ courseId: slugParam, isActive: true });
+    if (!course) {
+      // Build a slug from name for all active courses, match against slugParam
+      const all = await Course.find({ isActive: true }, { name: 1, courseId: 1, slug: 1, abbreviation: 1 });
+      const slugify = str => String(str || '').toLowerCase().replace(/\(([^)]+)\)/g, '$1').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-+/g, '-');
+      course = all.find(c => slugify(c.name) === slugParam || slugify(c.name + '-' + (c.abbreviation || c.courseId || '')) === slugParam);
+    }
     if (!course) return res.status(404).json({ error: 'Course not found' });
 
     res.json({
