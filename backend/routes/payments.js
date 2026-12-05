@@ -35,6 +35,14 @@ function buildGeneralCallbackUrls(sessionId) {
     failureUrl: appUrl + '/general-complete?reason=failed&reference=' + sessionId,
   };
 }
+function buildEnrollCallbackUrls(sessionId) {
+  const appUrl = process.env.APP_URL || 'http://localhost:5001';
+  return {
+    returnUrl:  `${appUrl}/payment-complete?reference=${sessionId}`,
+    cancelUrl:  `${appUrl}/payment-complete?reason=cancelled&reference=${sessionId}`,
+    failureUrl: `${appUrl}/payment-complete?reason=failed&reference=${sessionId}`,
+  };
+}
 function buildCallbackUrls(sessionId) {
   const appUrl = process.env.APP_URL || 'http://localhost:5001';
   return {
@@ -451,7 +459,7 @@ router.post('/initiate', authenticate, async (req, res) => {
     console.log('[INITIATE] Type:', type, '| Amount:', amount, '| enrollPrice:', course.enrollPrice, '| examPrice:', course.examPrice, '| pathPrice:', course.pathPrice);
     const sessionId = `OMX-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
     const appUrl = process.env.APP_URL || 'http://localhost:5001';
-    const urls = buildCallbackUrls(sessionId);
+    const urls = buildEnrollCallbackUrls(sessionId);
 
     console.log('[INITIATE] Calling Linkwa with amount:', amount, 'for course:', course.courseId);
 
