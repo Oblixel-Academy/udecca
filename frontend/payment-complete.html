@@ -1,345 +1,210 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Payment - obliXel Academy</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enrollment Payment | obliXel Academy</title>
 <style>
-  body { background: #0a0a1a; color: #fff; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
-  .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.1); }
-  .gradient-text { background: linear-gradient(90deg,#a855f7,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .spinner { width: 56px; height: 56px; border: 4px solid rgba(168,85,247,0.2); border-top-color: #a855f7; border-radius: 50%; animation: spin 1s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: #06b6d4; animation: pulse 1.2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:system-ui,-apple-system,sans-serif;background:#F3F4F6;color:#111}
+.wrap{max-width:520px;margin:0 auto;padding:20px 14px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brand{font-size:15px;font-weight:800;color:#111;margin-bottom:24px;letter-spacing:0.3px}
+.brand span{color:#2563eb}
+.card{background:#fff;border:2px solid #E5E7EB;border-radius:14px;padding:32px 24px;width:100%;box-shadow:0 4px 6px rgba(0,0,0,0.05);text-align:center}
+.icon{font-size:56px;line-height:1;margin-bottom:16px;display:block}
+.icon.success{color:#22C55E}
+.icon.pending{color:#F59E0B}
+.icon.failed{color:#EF4444}
+.icon.loading{color:#2563eb;animation:spin 1.2s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:24px;font-weight:800;color:#111;margin-bottom:8px;line-height:1.2}
+.sub{font-size:14px;color:#666;margin-bottom:24px;line-height:1.5}
+.meta{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;padding:16px;margin-bottom:24px;text-align:left}
+.meta-row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid #F3F4F6}
+.meta-row:last-child{border-bottom:none}
+.meta-label{color:#666;font-weight:700}
+.meta-value{color:#111;font-weight:600;text-align:right;max-width:60%;word-break:break-word}
+.meta-value.green{color:#22C55E}
+.meta-value.amber{color:#F59E0B}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;text-decoration:none;text-align:center;transition:opacity 0.15s}
+.btn:hover{opacity:0.88}
+.btn-primary{background:#111;color:#fff}
+.btn-success{background:#22C55E;color:#fff}
+.btn-secondary{background:#E5E7EB;color:#111}
+.btn-whatsapp{background:#25D366;color:#fff}
+.btn-row{display:flex;gap:10px;margin-top:8px}
+.btn-row .btn{flex:1;margin-bottom:0}
+.fine{color:#888;font-size:12px;margin-top:12px;line-height:1.5}
 </style>
 </head>
-<body class="flex items-center justify-center p-6">
-
-<div id="app" class="glass rounded-3xl p-8 sm:p-12 max-w-xl w-full text-center">
-
-  <!-- LOADING -->
-  <div id="state-loading">
-    <div class="spinner mx-auto mb-6"></div>
-    <h1 class="text-2xl sm:text-3xl font-black mb-3">Verifying Payment</h1>
-    <p class="text-gray-400 text-sm">Checking with Linkwa, please wait...</p>
-    <div class="flex justify-center gap-2 mt-6">
-      <div class="pulse-dot"></div>
-      <div class="pulse-dot" style="animation-delay:.2s"></div>
-      <div class="pulse-dot" style="animation-delay:.4s"></div>
-    </div>
-  </div>
-
-  <!-- SUCCESS (simple enrollment layout) __enrollSuccessSimple -->
-  <div id="state-success" class="hidden">
-    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-r from-green-400 to-cyan-500 flex items-center justify-center">
-      <i class="fa-solid fa-check text-4xl text-white"></i>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-black mb-3">Payment Confirmed!</h1>
-    <p class="text-gray-400 text-sm mb-1">You're now enrolled in</p>
-    <p id="success-course" class="gradient-text text-xl sm:text-2xl font-black mb-6">-</p>
-    <div class="glass rounded-2xl p-4 text-left text-sm mb-6">
-      <div class="flex justify-between mb-2"><span class="text-gray-400">Amount paid</span><span id="success-amount" class="font-bold">-</span></div>
-      <div class="flex justify-between"><span class="text-gray-400">Reference</span><span id="success-ref" class="font-mono text-xs">-</span></div>
-    </div>
-    <a id="startLearningBtn" href="/?page=dashboard" class="block w-full bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-2xl font-bold mb-3">
-      🎓 Start Learning Now
-    </a>
-    <a href="/" class="block w-full glass py-3 rounded-2xl font-semibold text-sm">← Back to Courses</a>
-  </div>
-
-  <!-- PENDING (paid but webhook slow) -->
-  <div id="state-pending" class="hidden">
-    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-yellow-500/20 flex items-center justify-center">
-      <i class="fa-solid fa-hourglass-half text-4xl text-yellow-400"></i>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-black mb-3">Still Processing</h1>
-    <p class="text-gray-400 text-sm mb-6">EcoCash can take up to 5 minutes. We'll activate your course automatically when it confirms.</p>
-
-    <button onclick="location.reload()" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-2xl font-bold mb-3">
-      <i class="fa-solid fa-rotate mr-2"></i> Check Again
-    </button>
-
-    <button onclick="recoverAccess()" id="recoverBtn" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 py-3 rounded-2xl font-bold mb-3">
-      <i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover Access
-    </button>
-
-    <a id="wa-pending" href="#" target="_blank" class="block w-full glass py-3 rounded-2xl font-semibold text-sm mb-3">
-      <i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Contact Support on WhatsApp
-    </a>
-
-    <a href="/" class="block w-full glass py-3 rounded-2xl font-semibold text-sm">Back to Courses</a>
-
-    <p id="pending-ref" class="text-xs text-gray-500 mt-4 font-mono"></p>
-  </div>
-
-  <!-- FAILED / CANCELLED / USED -->
-  <div id="state-failed" class="hidden">
-    <div id="fail-icon" class="w-20 h-20 mx-auto mb-6 rounded-full bg-red-500/20 flex items-center justify-center">
-      <i class="fa-solid fa-xmark text-4xl text-red-400"></i>
-    </div>
-    <h1 id="fail-title" class="text-2xl sm:text-3xl font-black mb-3">Payment didn't complete</h1>
-    <p id="fail-msg" class="text-gray-400 text-sm mb-6">No charge was made. You can try again.</p>
-
-    <button onclick="tryAgain()" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 py-3 rounded-2xl font-bold mb-3">
-      <i class="fa-solid fa-rotate mr-2"></i> <span id="retry-label">Try Again</span>
-    </button>
-
-    <a id="wa-failed" href="#" target="_blank" class="block w-full glass py-3 rounded-2xl font-semibold text-sm mb-3">
-      <i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Contact Support on WhatsApp
-    </a>
-
-    <a href="/" class="block w-full glass py-3 rounded-2xl font-semibold text-sm">Back to Courses</a>
-
-    <p id="fail-ref" class="text-xs text-gray-500 mt-4 font-mono"></p>
-  </div>
-
+<body>
+<div class="wrap">
+  <div class="brand">Obli<span>X</span>el Academy</div>
+  <div class="card" id="card"></div>
 </div>
 
 <script>
-var SUPPORT_WHATSAPP = '263714587259';
+var params = new URLSearchParams(window.location.search);
+var sessionId = params.get('reference');
+var reason = params.get('reason') || '';
+var card = document.getElementById('card');
+var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
+var checkCount = 0;
+var MAX_CHECKS = 60;
+var pollTimer = null;
 
-var params = new URLSearchParams(location.search);
-var sessionId  = params.get('reference');
-var shortUrl   = params.get('short_url');
-var paymentRef = params.get('payment_reference');
-var reason     = params.get('reason'); // cancelled | failed | used | null
-var GPAY_GUARD = sessionId && sessionId.indexOf('【entity-GPAY¦canonical_name=GPAY】-') === 0;
-if (!GPAY_GUARD) { // 【entity-GPAY¦canonical_name=GPAY】-GUARD
-
-function show(id) {
-  ['loading','success','failed','pending'].forEach(function(s) {
-    var el = document.getElementById('state-' + s);
-    if (el) el.classList.toggle('hidden', s !== id);
-  });
+if (reason === 'cancelled' || reason === 'failed') {
+  renderFailedPayment();
+} else if (!sessionId) {
+  renderError('No payment reference found', 'Please go back to the course and try again.');
+} else {
+  renderLoading();
+  startPolling();
 }
 
-function buildWhatsApp(reason, reference) {
-  var text =
-    'Hi obliXel support, I had a payment issue.%0A%0A' +
-    'Ref: ' + (reference || 'N/A') + '%0A' +
-    'Reason: ' + reason;
-  return 'https://wa.me/' + SUPPORT_WHATSAPP + '?text=' + text;
+function renderLoading() {
+  card.innerHTML =
+    '<span class="icon loading">⟳</span>' +
+    '<h1>Verifying your payment...</h1>' +
+    '<p class="sub">Please wait while we activate your enrollment.<br>This usually takes 5-10 seconds.</p>' +
+    '<div class="fine">Do not close this page.</div>';
 }
 
-function tryAgain() {
-  // If this was an exam fee payment, go back to the course dashboard so user can retry the exam
-  if (sessionId) {
-    fetch('/api/payments/status/' + sessionId).then(r => r.json()).then(d => {
-      if (d && d.type === 'exam_fee' && d.courseId) {
-        window.location.href = '/?page=dashboard&retry_exam=' + encodeURIComponent(d.courseId);
-        return;
-      }
-      window.location.href = '/?retry=1' + (sessionId ? '&ref=' + encodeURIComponent(sessionId) : '');
-    }).catch(() => {
-      window.location.href = '/?retry=1' + (sessionId ? '&ref=' + encodeURIComponent(sessionId) : '');
-    });
-  } else {
-    window.location.href = '/?retry=1';
-  }
-}
-
-async function recoverAccess() {
-  var btn = document.getElementById('recoverBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Checking Linkwa...';
-
-  try {
-    var res = await fetch('/api/payments/recover', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sessionId: sessionId })
-    });
-    var data = await res.json();
-
-    if (data.success && data.status === 'completed') {
-      document.getElementById('success-course').textContent = data.courseName || 'your course';
-      document.getElementById('success-amount').textContent = '$' + Number(data.amount || 0).toFixed(2);
-      document.getElementById('success-ref').textContent = sessionId;
-      show('success');
-      setTimeout(function() {
-        window.location.href = '/?page=dashboard&enrolled=' + encodeURIComponent(data.courseId || '');
-      }, 3500);
+function startPolling() {
+  checkOnce();
+  pollTimer = setInterval(function() {
+    checkCount++;
+    if (checkCount >= MAX_CHECKS) {
+      clearInterval(pollTimer);
+      renderFailed();
       return;
     }
+    checkOnce();
+  }, 2000);
+}
 
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover Access';
-    alert(data.message || 'Payment not found yet. If you were charged, WhatsApp support.');
+async function checkOnce() {
+  try {
+    var token = localStorage.getItem('auth_token');
+    var headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+    var res = await fetch(API_BASE + '/payments/status/' + sessionId, { headers: headers });
+    var data = await res.json();
+    if (data.status === 'completed' || data.status === 'paid') {
+      clearInterval(pollTimer);
+      renderSuccess(data);
+    } else if (checkCount > 0) {
+      renderPending(data);
+    }
   } catch (e) {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover Access';
-    alert('Network error. Please try again or contact support.');
+    console.error('[ExamVerify] Error:', e.message);
   }
 }
 
-function renderFailureState(reason) {
-  var icon = document.getElementById('fail-icon');
-  var title = document.getElementById('fail-title');
-  var msg = document.getElementById('fail-msg');
-  var retryLabel = document.getElementById('retry-label');
-
-  if (reason === 'used') {
-    icon.className = 'w-20 h-20 mx-auto mb-6 rounded-full bg-amber-500/20 flex items-center justify-center';
-    icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-4xl text-amber-400"></i>';
-    title.textContent = 'This payment link was already used';
-    msg.textContent = 'Looks like you already tried to pay, or someone shared this link with you. No problem - click below for a fresh one.';
-    retryLabel.textContent = 'Get a Fresh Payment Link';
-  } else if (reason === 'cancelled') {
-    title.textContent = 'Payment cancelled';
-    msg.textContent = 'You cancelled the payment. You have NOT been charged.';
-  } else {
-    title.textContent = "Payment didn't complete";
-    msg.textContent = 'The payment service had a connection issue. You have NOT been charged.';
-  }
-
-  // v16: Detect exam_fee failure by session prefix
-  var isExamFee = sessionId && sessionId.indexOf('OMX-') === 0;
-  // We can't reliably know the type from URL alone — check via API
-  if (sessionId) {
-    fetch('/api/payments/status/' + sessionId).then(r => r.json()).then(d => {
-      if (d && d.type === 'exam_fee') {
-        // Customize for exam fee
-        title.textContent = 'Exam fee payment failed';
-        msg.textContent = 'Your exam fee payment didn\'t complete. You have NOT been charged. The exam is still locked.';
-        retryLabel.textContent = 'Retry exam fee payment';
-      }
-    }).catch(() => {});
-  }
-
-  document.getElementById('wa-failed').href = buildWhatsApp(reason || 'failed', sessionId);
-  document.getElementById('fail-ref').textContent = sessionId ? ('Ref: ' + sessionId) : '';
-  show('failed');
+function renderPending(data) {
+  card.innerHTML =
+    '<span class="icon pending">⏳</span>' +
+    '<h1>Payment Pending</h1>' +
+    '<p class="sub">Your Final Exam will unlock once payment is confirmed.<br>Linkwa is still confirming your payment. This can take up to 2 minutes.<br><strong>Check ' + (checkCount + 1) + ' of ' + MAX_CHECKS + '.</strong></p>' +
+    renderMeta(data) +
+    '<button class="btn btn-primary" onclick="manualCheck()">🔄 Check Again</button>' +
+    '<div class="btn-row">' +
+      '<a href="/" class="btn btn-secondary">← Back</a>' +
+      '<a href="https://wa.me/263714587259" target="_blank" class="btn btn-secondary">Contact Support</a>' +
+    '</div>';
 }
 
-// ==================== MAIN ====================
-if (reason) {
-  renderFailureState(reason);
-} else if (!sessionId) {
-  renderFailureState('failed');
-} else {
-  (function() {
-    var attempts = 0;
-    var MAX_ATTEMPTS = 20;
-
-    async function check() {
-      attempts++;
-      try {
-        var url = '/api/payments/status/' + sessionId +
-          (shortUrl && paymentRef ? '?short_url=' + shortUrl + '&payment_reference=' + paymentRef : '');
-        var res = await fetch(url);
-        var data = await res.json();
-
-        if (data.status === 'completed' || data.status === 'paid') {
-          // v16: If this was an exam fee payment, redirect back to course
-          if (data.courseId && (data.type === 'exam_fee' || sessionId.indexOf('exam') !== -1)) {
-            document.getElementById('success-course').textContent = data.courseName || 'your course';
-            document.getElementById('success-amount').textContent = '$' + Number(data.amount || 0).toFixed(2);
-            document.getElementById('success-ref').textContent = sessionId;
-            show('success');
-            setTimeout(function() {
-              window.location.href = '/?page=dashboard&exam_paid=' + encodeURIComponent(data.courseId || '');
-            }, 2500);
-            return;
-          }
-          document.getElementById('success-course').textContent = data.courseName || 'your course';
-          document.getElementById('success-amount').textContent = '$' + Number(data.amount || 0).toFixed(2);
-          document.getElementById('success-ref').textContent = sessionId;
-
-          try {
-            sessionStorage.setItem('just_enrolled_course', data.courseId || '');
-            sessionStorage.setItem('just_enrolled_name', data.courseName || '');
-          } catch (e) {}
-
-          show('success');
-          setTimeout(function() {
-            window.location.href = '/?page=dashboard&enrolled=' + encodeURIComponent(data.courseId || '');
-          }, 3500);
-          return;
-        }
-
-        if (data.status === 'failed') {
-          renderFailureState('failed');
-          return;
-        }
-      } catch (e) { /* ignore */ }
-
-      if (attempts >= MAX_ATTEMPTS) {
-        document.getElementById('wa-pending').href = buildWhatsApp('pending', sessionId);
-        document.getElementById('pending-ref').textContent = 'Ref: ' + sessionId;
-        show('pending');
-        return;
-      }
-      setTimeout(check, 3000);
-    }
-
-    check();
-  })();
+function renderSuccess(data) {
+  card.innerHTML =
+    '<span class="icon success">✅</span>' +
+    '<h1>Payment Confirmed!</h1>' +
+    '<p class="sub">You\'re now enrolled in</p>' +
+    '<div class="meta" style="margin-top:0;margin-bottom:16px">' +
+      '<div style="padding:8px 0;text-align:center;font-size:20px;font-weight:800;color:#2563eb">' + (data.courseName || 'your course') + '</div>' +
+    '</div>' +
+    '<div class="meta">' +
+      '<div class="meta-row"><span class="meta-label">Amount Paid</span><span class="meta-value">$' + Number(data.amount || 0).toFixed(2) + '</span></div>' +
+      '<div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + sessionId + '</span></div>' +
+    '</div>' +
+    '<a href="/?page=dashboard" class="btn btn-success">🎓 Start Learning Now</a>' +
+    '<a href="/" class="btn btn-secondary">← Back to Courses</a>';
 }
-} // end GPAY-GUARD
+
+
+function renderFailed() {
+  card.innerHTML =
+    '<span class="icon failed">❌</span>' +
+    '<h1>Payment Not Confirmed</h1>' +
+    '<p class="sub">We could not confirm your payment after 60 seconds.<br>If you already paid, contact support with the reference below.</p>' +
+    '<div class="meta"><div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + sessionId + '</span></div></div>' +
+    '<a href="https://wa.me/263714587259?text=' + encodeURIComponent('Hi, my enrollment payment ' + sessionId + ' is not confirming.') + '" target="_blank" class="btn btn-whatsapp">💬 Contact Support on WhatsApp</a>' +
+    '<div class="btn-row">' +
+      '<a href="/" class="btn btn-secondary">← Back</a>' +
+      '<button class="btn btn-primary" onclick="retryFromScratch()">Check Again</button>' +
+    '</div>';
+}
+
+function renderFailedPayment() {
+  card.innerHTML =
+    '<span class="icon failed">❌</span>' +
+    '<h1>Payment Failed</h1>' +
+    '<p class="sub">Your enrollment payment was not completed.</p>' +
+    '<a href="/" class="btn btn-primary">Try Again</a>' +
+    '<a href="/" class="btn btn-secondary">Go Back to Main Home</a>';
+}
+
+function renderError(title, sub) {
+  card.innerHTML =
+    '<span class="icon failed">❌</span>' +
+    '<h1>' + title + '</h1>' +
+    '<p class="sub">' + sub + '</p>' +
+    '<a href="/" class="btn btn-primary">← Back</a>';
+}
+
+function renderMeta(data) {
+  var meta = data.meta || {};
+  var courseName = meta.courseName || data.courseName || 'Course';
+  var amount = data.amount || meta.amount || 0;
+  var statusLabel = (data.status === 'completed' || data.status === 'paid') ? '✅ PAID' : 'Pending';
+  var statusClass = (data.status === 'completed' || data.status === 'paid') ? 'green' : 'amber';
+  var dateLabel = data.paidAt ? new Date(data.paidAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Pending';
+  return '<div class="meta">' +
+    '<div class="meta-row"><span class="meta-label">Course</span><span class="meta-value">' + courseName + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Exam</span><span class="meta-value">📋 Final Exam · 120 questions · 45 minutes</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Amount Paid</span><span class="meta-value">$' + Number(amount).toFixed(2) + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + sessionId + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Date</span><span class="meta-value">' + dateLabel + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Method</span><span class="meta-value">Linkwa</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Status</span><span class="meta-value ' + statusClass + '">' + statusLabel + '</span></div>' +
+    '</div>';
+}
+
+function manualCheck() { checkOnce(); }
+function retryFromScratch() { checkCount = 0; renderLoading(); startPolling(); }
 </script>
-<script id="【entity-GPAY¦canonical_name=GPAY】-SUCCESS">
-(function(){
-  const ref = new URLSearchParams(location.search).get('reference') || '';
-  if (!ref.startsWith('【entity-GPAY¦canonical_name=GPAY】-')) return;
-  const label = {services:'Services',student:'Student Fees',scholarship:'Scholarship',donations:'Donations',other:'Other'};
-  let attempts = 0;
-  function money(n){ return '$' + Number(n||0).toFixed(2); }
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function receiptHTML(d){
-    const date = d.paidAt ? new Date(d.paidAt).toLocaleString() : new Date().toLocaleString();
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Oblixel Academy Receipt - '+esc(d.sessionId)+'</title><style>body{font-family:system-ui;max-width:560px;margin:30px auto;padding:20px;color:#111}h1{font-size:22px}table{width:100%;border-collapse:collapse;margin:16px 0}td{padding:8px;border-bottom:1px solid #eee}td:first-child{color:#666}.ok{color:#16a34a;font-weight:800}.foot{color:#888;font-size:12px;margin-top:20px}</style></head><body><h1>ObliXel Academy</h1><div class="ok">Payment Successful</div><p>Thank you, '+esc(d.name)+'</p><table><tr><td>Amount Paid</td><td><b>'+money(d.amount)+'</b></td></tr><tr><td>Paying For</td><td>'+esc(label[d.category]||d.category)+'</td></tr><tr><td>Reference</td><td>'+esc(d.sessionId)+'</td></tr><tr><td>Linkwa Reference</td><td>'+esc(d.linkwaPaymentReference||'-')+'</td></tr><tr><td>Date</td><td>'+esc(date)+'</td></tr><tr><td>Method</td><td>Linkwa</td></tr><tr><td>Note</td><td>'+esc(d.note||'-')+'</td></tr></table><p class="foot">Oblixel Academy - oblixelacademy.com - Thank you for your payment.</p></body></html>';
-  }
-  async function load(){
-    attempts++;
-    try{
-      const su = new URLSearchParams(location.search).get('short_url') || '';
-      const pr = new URLSearchParams(location.search).get('payment_reference') || '';
-      const qs = (su && pr) ? ('?short_url=' + encodeURIComponent(su) + '&payment_reference=' + encodeURIComponent(pr)) : '';
-      const r = await fetch('/api/payments/general/status/' + encodeURIComponent(ref) + qs);
-      const d = await r.json();
-      if (!d.success && d.error) throw new Error(d.error);
-      const ok = d.status === 'completed';
-      const date = d.paidAt ? new Date(d.paidAt).toLocaleString() : 'Pending';
-      const pending = !ok && d.status !== 'failed';
-      document.body.innerHTML = '<div style="max-width:520px;margin:0 auto;padding:24px 16px;font-family:system-ui;color:#111;text-align:center">'
-        + '<div style="font-weight:800;font-size:19px;text-align:left">Obli<span style="color:#2563eb">X</span>el Academy</div>'
-        + '<div style="width:72px;height:72px;border-radius:50%;background:'+(ok?'#16a34a':d.status==='failed'?'#dc2626':'#f59e0b')+';color:#fff;font-size:36px;line-height:72px;margin:24px auto 12px">'+(ok?'✓':d.status==='failed'?'X':'!')+'</div>'
-        + '<h1 style="font-size:26px;margin:0">'+(ok?'Payment Successful':d.status==='failed'?'Payment Failed':'Payment Pending')+'</h1>'
-        + '<p style="color:#666">Thank you, '+esc(d.name)+'</p>'
-        + (pending?'<p style="color:#666;font-size:14px">EcoCash can take a few minutes. We are checking again automatically. Check ' + attempts + ' of 30.</p>':'')
-        + '<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;text-align:left;margin:16px 0">'
-        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Amount Paid</span><b>'+money(d.amount)+'</b></div>'
-        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Paying For</span><b>'+esc(label[d.category]||d.category)+'</b></div>'
-        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Reference</span><b>'+esc(d.sessionId)+'</b></div>'
-        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Date</span><span>'+esc(date)+'</span></div>'
-        + '<div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:#666">Method</span><span>Linkwa</span></div>'
-        + '</div>'
-        + (ok?'<button id="dl" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px">Download Receipt</button>':'')
-        + (pending?'<button id="check" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px">Check Again</button>':'')
-        + '<button onclick="location.href=\'/\'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px">Go Back to Main Home</button>'
-        + '<button onclick="location.href=\'/payments\'" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;font-size:16px;font-weight:700;cursor:pointer">Make Another Payment</button>'
-        + '<p style="color:#888;font-size:12px;margin-top:12px">Secure payment via Linkwa - EcoCash - Card - Bank</p></div>';
-      const btn = document.getElementById('dl');
-      if (btn) btn.onclick = function(){
-        const blob = new Blob([receiptHTML(d)], {type:'text/html'});
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'Oblixel-Receipt-' + d.sessionId + '.html';
-        a.click();
-        setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
-      };
-      const chk = document.getElementById('check');
-      if (chk) chk.onclick = function(){ load(); };
-      if (pending && attempts < 30) setTimeout(load, 10000);
-    }catch(e){
-      document.body.innerHTML = '<div style="max-width:520px;margin:40px auto;padding:20px;font-family:system-ui;text-align:center"><h1>Payment Not Found</h1><p style="color:#666">'+esc(e.message)+'</p><button onclick="location.href=\'/payments\'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:700">Back to Payments</button></div>';
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+
+
+<script>
+// __startExamRedirect_v2
+window.__lastCourseId = null;
+(function() {
+  var origFetch = window.fetch;
+  window.fetch = function() {
+    var self = this, args = arguments;
+    return origFetch.apply(self, args).then(function(r) {
+      var url = (args[0] && args[0].toString) ? args[0].toString() : '';
+      if (url.indexOf('/payments/status/') !== -1) {
+        try { r.clone().json().then(function(d) { if (d && d.courseId) window.__lastCourseId = d.courseId; }).catch(function(){}); } catch(e) {}
+      }
+      return r;
+    });
+  };
 })();
+function startExamRedirect(ev) {
+  if (ev) ev.preventDefault();
+  var cid = window.__lastCourseId || new URLSearchParams(window.location.search).get('course') || 'ncp';
+  window.location.href = '/?autostart_exam=' + encodeURIComponent(cid);
+}
+window.startExamRedirect = startExamRedirect;
 </script>
 </body>
 </html>
