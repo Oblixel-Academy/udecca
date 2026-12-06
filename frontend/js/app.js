@@ -7654,6 +7654,18 @@ function renderAdminShell() {
 
   root.innerHTML = html;
 
+  // __initialChartDraw — force chart render on first admin page load (before any tab click)
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      if (typeof window.__drawAdminCharts === 'function') {
+        var _at = _adminState.activeTab || 'overview';
+        if (_at === 'overview' || _at === 'analytics') {
+          try { window.__drawAdminCharts(_at); } catch (e) { console.warn('[chart-draw]', e.message); }
+        }
+      }
+    });
+  });
+
   // Wire up navigation
   document.querySelectorAll('[data-admin-nav]').forEach(el => {
     el.addEventListener('click', () => {
@@ -8738,14 +8750,14 @@ async function drawAdminOverviewCharts() {
       const delta = (growth.thisWeek || 0) - (growth.lastWeek || 0);
       const cls = delta >= 0 ? 'up' : 'down';
       dStudents.className = 'admin-kpi-delta ' + cls;
-      dStudents.innerHTML = (delta >= 0 ? '▲ +' : '▼ ') + delta + ' this week';
+      dStudents.innerHTML = (delta >= 0 ? String.fromCharCode(0x25B2) + " " + delta : String.fromCharCode(0x25BC) + " " + Math.abs(delta)) + " this week"; // __deltaFixV2
     }
     const dRev = document.getElementById('kpiDeltaRevenue');
     if (dRev && revenue) {
       const delta = (revenue.thisWeek || 0) - (revenue.lastWeek || 0);
       const cls = delta >= 0 ? 'up' : 'down';
       dRev.className = 'admin-kpi-delta ' + cls;
-      dRev.innerHTML = (delta >= 0 ? '▲ +$' : '▼ -$') + Math.abs(delta).toFixed(2) + ' this week';
+      dRev.innerHTML = (delta >= 0 ? String.fromCharCode(0x25B2) + " $" + delta.toFixed(2) : String.fromCharCode(0x25BC) + " $" + Math.abs(delta).toFixed(2)) + " this week"; // __deltaFixV2
     }
 
     const chartOpts = {
