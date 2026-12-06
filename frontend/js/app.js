@@ -8750,14 +8750,14 @@ async function drawAdminOverviewCharts() {
       const delta = (growth.thisWeek || 0) - (growth.lastWeek || 0);
       const cls = delta >= 0 ? 'up' : 'down';
       dStudents.className = 'admin-kpi-delta ' + cls;
-      dStudents.innerHTML = (delta >= 0 ? String.fromCharCode(0x25B2) + " " + delta : String.fromCharCode(0x25BC) + " " + Math.abs(delta)) + " this week"; // __deltaFixFinal
+      dStudents.innerHTML = (delta > 0) ? String.fromCharCode(0x25B2) + " " + delta + " new this week" : ""; dStudents.className = "admin-kpi-delta" + (delta > 0 ? " up" : ""); // __deltaPositiveOnly
     }
     const dRev = document.getElementById('kpiDeltaRevenue');
     if (dRev && revenue) {
       const delta = (revenue.thisWeek || 0) - (revenue.lastWeek || 0);
       const cls = delta >= 0 ? 'up' : 'down';
       dRev.className = 'admin-kpi-delta ' + cls;
-      dRev.innerHTML = (delta >= 0 ? String.fromCharCode(0x25B2) + " $" + delta.toFixed(2) : String.fromCharCode(0x25BC) + " $" + Math.abs(delta).toFixed(2)) + " this week"; // __deltaFixFinal
+      dRev.innerHTML = (delta > 0) ? String.fromCharCode(0x25B2) + " $" + delta.toFixed(2) + " this week" : ""; dRev.className = "admin-kpi-delta" + (delta > 0 ? " up" : ""); // __deltaPositiveOnly
     }
 
     const chartOpts = {
