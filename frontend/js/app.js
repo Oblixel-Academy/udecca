@@ -3073,7 +3073,7 @@ function renderLogin() {
 // ==================== MOBILE BOTTOM NAV ====================
 // ==================== ADMIN MOBILE BOTTOM NAV ====================
 function renderAdminMobileNav(activeTab) {
-  var tabs = [
+  var tabs = _filterAdminTabs([ /* __filterApplied */
     { id: 'overview',    icon: 'fa-chart-pie', label: 'Overview' },
     { id: 'users',       icon: 'fa-users',     label: 'Users' },
     { id: 'courses',     icon: 'fa-book',      label: 'Courses' },
@@ -3082,7 +3082,7 @@ function renderAdminMobileNav(activeTab) {
     { id: 'library',     icon: 'fa-book',      label: 'Library' },
     { id: 'analytics',   icon: 'fa-chart-line', label: 'Analytics' },
     { id: 'settings',    icon: 'fa-gear',      label: 'Settings' }
-  ];
+  ]);
 
   var h = '<nav id="adminMobileNav" style="position:fixed;bottom:0;left:0;right:0;height:64px;background:#0f172a;border-top:1px solid rgba(255,255,255,0.1);z-index:9999;display:flex;align-items:center;overflow-x:auto;padding:0 8px;scrollbar-width:none;">';
   
@@ -7530,7 +7530,7 @@ function renderAdminShell() {
   const st = _adminState.stats || {};
   const fin = _adminState.finance || {};
 
-  const tabs = [
+  const tabs = _filterAdminTabs([ /* __filterApplied */
     { id: 'overview',    icon: 'fa-house',            label: 'Overview' },
     { id: 'users',       icon: 'fa-users',            label: 'Users' },
     { id: 'courses',     icon: 'fa-book-open',        label: 'Courses' },
@@ -7539,7 +7539,7 @@ function renderAdminShell() {
     { id: 'library',     icon: 'fa-book',             label: 'Library Vault' },
     { id: 'analytics',   icon: 'fa-chart-line',       label: 'Analytics' },
     { id: 'settings',    icon: 'fa-gear',             label: 'Settings' },
-  ];
+  ]);
 
   let html = '<div class="admin-shell">';
 
