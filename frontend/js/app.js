@@ -9771,6 +9771,13 @@ window.saveAdminPrivileges = async function(userId) {
     systemSettings: document.getElementById('priv_systemSettings')?.checked || false,
     viewFinance: document.getElementById('priv_viewFinance')?.checked || false
   };
+  // __makeAdminGuard — Block if all privileges are unchecked
+  var _anyTrue = Object.values(privileges).some(function(v) { return v === true; });
+  if (!_anyTrue) {
+    if (typeof showToast === 'function') showToast('❌ You must select at least one privilege to make this user an admin.', 'error');
+    return;
+  }
+
   
   try {
     await updateAdminPrivileges(userId, privileges);

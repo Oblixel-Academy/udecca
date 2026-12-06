@@ -627,6 +627,13 @@ router.post('/add-admin', async (req, res) => {
       if (!existingUser) return res.status(404).json({ error: 'User not found' });
       
       existingUser.role = 'admin';
+      // __backendAdminGuard — Block if all privileges are false
+      if (privileges) {
+        const anyTrue = Object.values(privileges).some(v => v === true);
+        if (!anyTrue) {
+          return res.status(400).json({ error: 'You must select at least one privilege to make this user an admin.' });
+        }
+      }
       if (privileges) {
         existingUser.adminPrivileges = {
           manageCourses: privileges.manageCourses !== undefined ? privileges.manageCourses : true,
