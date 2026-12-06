@@ -90,6 +90,30 @@ let navbarVisible = true;
 let userEnrollmentsCache = [];
 let myAdminPrivileges = null;
 
+// __filterAdminTabs — filter admin nav tabs by current admin's privileges (global)
+window._filterAdminTabs = function(tabs) {
+  var cu = (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null;
+  var isMain = !!(cu && cu.isMainAdmin === true);
+  if (isMain) return tabs;
+  var priv = (cu && cu.adminPrivileges) || {};
+  var required = {
+    overview:     null,
+    users:        'manageUsers',
+    courses:      'manageCourses',
+    vouchers:     'manageVouchers',
+    certificates: 'approveCertificates',
+    library:      'manageCourses',
+    analytics:    'viewFinance',
+    settings:     'systemSettings'
+  };
+  return tabs.filter(function(t) {
+    var req = required[t.id];
+    if (req === null) return true;
+    if (req === undefined) return true;
+    return priv[req] === true;
+  });
+};
+
 // Certificate Editor Drag State
 let certDragState = {
   isDragging: false,
@@ -3073,7 +3097,7 @@ function renderLogin() {
 // ==================== MOBILE BOTTOM NAV ====================
 // ==================== ADMIN MOBILE BOTTOM NAV ====================
 function renderAdminMobileNav(activeTab) {
-  var tabs = _filterAdminTabs([ /* __filterApplied */
+  var tabs = window._filterAdminTabs([ /* __filterApplied */
     { id: 'overview',    icon: 'fa-chart-pie', label: 'Overview' },
     { id: 'users',       icon: 'fa-users',     label: 'Users' },
     { id: 'courses',     icon: 'fa-book',      label: 'Courses' },
@@ -7530,7 +7554,7 @@ function renderAdminShell() {
   const st = _adminState.stats || {};
   const fin = _adminState.finance || {};
 
-  const tabs = _filterAdminTabs([ /* __filterApplied */
+  const tabs = window._filterAdminTabs([ /* __filterApplied */
     { id: 'overview',    icon: 'fa-house',            label: 'Overview' },
     { id: 'users',       icon: 'fa-users',            label: 'Users' },
     { id: 'courses',     icon: 'fa-book-open',        label: 'Courses' },
