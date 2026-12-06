@@ -9032,7 +9032,7 @@ function handleAdminUserAction(action, user) {
     case 'clear-retake': showClearRetakeModal(user); break;
     case 'force-pass': showForcePassModal(user); break;
     case 'make-admin': if (window.showMakeAdminModal) showMakeAdminModal(user.id, user.name); break;
-    case 'edit-privileges': if (window.showEditAdminPrivilegesModal) showEditAdminPrivilegesModal(user.id, user.name, user.email); break;
+    case 'edit-privileges': if (window.showEditAdminPrivilegesModal) showEditAdminPrivilegesModal(user.id, user.name, user.email, user.adminPrivileges); break;
     case 'remove-admin': if (window.showRemoveAdminModal) showRemoveAdminModal(user.id, user.name); break;
     case 'delete-user': if (window.showDeleteUserModal) showDeleteUserModal(user.id, user.name); break;
   }
@@ -9737,7 +9737,7 @@ window.confirmResetCertificates = async function() {
 };
 
 // ==================== EDIT ADMIN PRIVILEGES MODAL ====================
-window.showEditAdminPrivilegesModal = function(userId, userName, userEmail) {
+window.showEditAdminPrivilegesModal = function(userId, userName, userEmail, currentPrivileges) { // __privModalFix
   var m = '<div id="editPrivilegesModal" class="fixed inset-0 bg-black/90 z-[1300] flex items-center justify-center p-4" style="backdrop-filter: blur(4px);"><div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex justify-between items-center rounded-t-3xl"><h2 class="text-xl font-bold">⚙ Edit Admin Privileges</h2><button onclick="closeModal(\'editPrivilegesModal\')" class="text-white/80 hover:text-white text-2xl">&times;</button></div><div class="p-6"><p class="text-sm text-gray-400 mb-2">Admin: <strong>' + escapeHtml(userName) + '</strong> (' + escapeHtml(userEmail) + ')</p><p class="text-xs text-gray-500 mb-4">Select which permissions this admin has.</p><div class="space-y-3">';
   
   var privList = [
@@ -9753,7 +9753,7 @@ window.showEditAdminPrivilegesModal = function(userId, userName, userEmail) {
   
   for (var pi = 0; pi < privList.length; pi++) {
     var p = privList[pi];
-    m += '<label class="flex items-center gap-3 glass p-3 rounded-xl cursor-pointer hover:bg-white/5 transition"><input type="checkbox" id="priv_' + p.key + '" checked class="w-4 h-4"><div><p class="text-sm font-medium">' + p.label + '</p><p class="text-xs text-gray-400">' + p.desc + '</p></div></label>';
+    var _isChecked = (currentPrivileges && currentPrivileges[p.key] === true) ? 'checked' : ''; m += '<label class="flex items-center gap-3 glass p-3 rounded-xl cursor-pointer hover:bg-white/5 transition"><input type="checkbox" id="priv_' + p.key + '" ' + _isChecked + ' class="w-4 h-4"><div><p class="text-sm font-medium">' + p.label + '</p><p class="text-xs text-gray-400">' + p.desc + '</p></div></label>';
   }
   
   m += '</div><div class="pt-4 flex gap-3"><button onclick="window.saveAdminPrivileges(\'' + userId + '\')" class="flex-1 bg-purple-600 hover:bg-purple-500 py-3 rounded-xl font-bold transition">💾 Save Privileges</button><button onclick="closeModal(\'editPrivilegesModal\')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button></div></div></div></div>';
