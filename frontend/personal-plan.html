@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Personal Plan | obliXel Academy</title>
+    <!-- The Favicon O -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%238B5CF6%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22white%22 text-anchor=%22middle%22>O</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -34,8 +35,12 @@
         </div>
     </nav>
 
-    <!-- SECTION 1: THE HERO -->
+    <!-- SECTION 1: THE HERO (Your exact code) -->
     <section class="udemy-purple text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full"><path d="M0,100 C30,0 70,0 100,100 Z" fill="#ffffff"/></svg>
+        </div>
+        
         <div class="max-w-7xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center relative z-10">
             <div>
                 <div class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs font-bold mb-6 border border-white/20">
@@ -54,7 +59,7 @@
                     <span class="text-sm text-white/80">Starting at $10.00 per month. Cancel anytime.</span>
                 </div>
             </div>
-            <div class="relative flex justify-center hidden md:flex">
+            <div class="relative flex justify-center">
                 <div class="absolute -bottom-6 -left-6 text-6xl text-yellow-400 z-20 drop-shadow-2xl animate-bounce" style="animation-duration: 3s;">⭐</div>
                 <div class="absolute top-10 -right-4 text-5xl text-cyan-400 z-20 drop-shadow-2xl transform rotate-12">〰️</div>
                 <div class="relative w-full max-w-md">
@@ -65,7 +70,7 @@
         </div>
     </section>
 
-    <!-- SECTION 2: 4 PILLARS -->
+    <!-- SECTION 2: THE 4 PILLARS (Your exact code) -->
     <section class="udemy-dark text-white py-12">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
@@ -87,7 +92,7 @@
         </div>
     </section>
 
-    <!-- SECTION 3: WHY UPGRADE -->
+    <!-- NEW SECTION: WHY UPGRADE (Added Convincing Content) -->
     <section class="py-20 bg-white">
         <div class="max-w-4xl mx-auto px-6 text-center">
             <h2 class="text-3xl md:text-4xl font-black mb-6">Why upgrade to Personal Plan?</h2>
@@ -113,7 +118,7 @@
         </div>
     </section>
 
-    <!-- SECTION 4: SOCIAL PROOF WITH REAL LOGOS -->
+    <!-- SECTION 3: SOCIAL PROOF (Your exact code + Real Logos) -->
     <section class="py-20 bg-gray-50 border-y border-gray-200">
         <div class="max-w-7xl mx-auto px-6">
             <h2 class="text-3xl font-black text-center mb-12">What other learners are saying</h2>
@@ -137,6 +142,7 @@
             
             <div class="text-center">
                 <p class="text-gray-500 font-bold mb-8 uppercase tracking-widest text-sm">Trusted by professionals learning skills for:</p>
+                <!-- Real SVG Logos -->
                 <div class="flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition duration-500">
                     <svg viewBox="0 0 24 24" class="h-10 w-auto" fill="currentColor"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 2.25c5.385 0 9.75 4.365 9.75 9.75s-4.365 9.75-9.75 9.75-9.75-4.365-9.75-9.75 4.365-9.75 9.75-9.75zm0 2.25c-4.142 0-7.5 3.358-7.5 7.5s3.358 7.5 7.5 7.5 7.5-3.358 7.5-7.5-3.358-7.5-7.5-7.5zm0 2.25c2.899 0 5.25 2.351 5.25 5.25s-2.351 5.25-5.25 5.25-5.25-2.351-5.25-5.25 2.351-5.25 5.25-5.25z"/></svg>
                     <svg viewBox="0 0 24 24" class="h-12 w-auto" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm2.404 16.55l-2.711-1.378c-.125-.064-.249-.144-.373-.227v-3.484c.124-.083.248-.163.373-.227l2.711-1.378c.413-.21.844-.32 1.28-.32.636 0 1.258.29 1.732.864l1.502 1.82-1.502 1.82c-.474.574-1.096.864-1.732.864-.436 0-.867-.11-1.28-.32zm-4.808 0c-.413.21-.844.32-1.28.32-.636 0-1.258-.29-1.732-.864l-1.502-1.82 1.502-1.82c.474-.574 1.096-.864 1.732-.864.436 0 .867.11 1.28.32l2.711 1.378c.125.064.249.144.373.227v3.484c-.124.083-.248.163-.373.227l-2.711 1.378zM12 6.182c-.413 0-.844-.11-1.28-.32L8.009 4.484 9.511 2.664c.474-.574 1.096-.864 1.732-.864.436 0 .867.11 1.28.32l2.711 1.378c.125.064.249.144.373.227v3.484c-.124.083-.248.163-.373.227L12.523 8.814c-.413.21-.844.32-1.28.32z"/></svg>
@@ -148,14 +154,29 @@
         </div>
     </section>
 
-    <!-- SECTION 5: PRICING COMPARISON -->
-    <section class="py-24 bg-white" id="checkout">
+    <!-- SECTION 4: DEEP FEATURE (Your exact code) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Learning" class="rounded-2xl shadow-2xl">
+            <div>
+                <h2 class="text-3xl font-black mb-6 leading-tight">Build the AI & IT skills employers are hiring for</h2>
+                <p class="text-gray-600 mb-6 text-lg">Learn to change how work gets done with 50+ courses on Networking, Cybersecurity, AI, and more.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Move from fluency to mastery</strong> — building projects, automating workflows and more.</span></li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span>Refreshed when new models launch and tools change to keep you learning at the pace of change.</span></li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span>Go beyond simple theory to real hands-on workflows.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PRICING COMPARISON (Your exact code) -->
+    <section class="py-24 bg-gray-50" id="checkout">
         <div class="max-w-5xl mx-auto px-6">
             <h2 class="text-4xl font-black text-center mb-16">Choose a plan that works for you</h2>
             
             <div class="grid md:grid-cols-2 gap-8 items-stretch">
-                <!-- Oblixel Pro -->
-                <div class="border-2 border-[#5624d0] rounded-2xl p-8 bg-white relative shadow-2xl transform md:-translate-y-4">
+                <div class="border-2 border-[#5624d0] rounded-2xl p-8 bg-white relative shadow-xl transform md:-translate-y-4">
                     <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#5624d0] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">
                         Best value
                     </div>
@@ -178,7 +199,6 @@
                     </div>
                 </div>
 
-                <!-- Individual Courses -->
                 <div class="border border-gray-200 rounded-2xl p-8 bg-white mt-4 md:mt-0">
                     <h3 class="text-2xl font-bold mb-1">Buy individual courses</h3>
                     <p class="text-gray-500 mb-8">Learn anything</p>
@@ -202,8 +222,8 @@
         </div>
     </section>
 
-    <!-- SECTION 6: WORKING FAQ -->
-    <section class="py-20 bg-gray-50">
+    <!-- SECTION 6: WORKING FAQ (Upgraded from your code to open/close) -->
+    <section class="py-20 bg-white">
         <div class="max-w-3xl mx-auto px-6">
             <h2 class="text-3xl font-black text-center mb-12">Frequently asked questions</h2>
             <div class="space-y-4">
@@ -223,6 +243,13 @@
                 </div>
                 <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
                     <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg p-6 hover:bg-gray-50 transition">
+                        What courses are included in Personal Plan?
+                        <i class="fa-solid fa-chevron-down text-sm faq-icon"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6 text-gray-600">All 50+ courses are included, ranging from entry-level networking to advanced AI and cybersecurity.</div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg p-6 hover:bg-gray-50 transition">
                         How and when will I be billed?
                         <i class="fa-solid fa-chevron-down text-sm faq-icon"></i>
                     </button>
@@ -230,16 +257,16 @@
                 </div>
                 <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
                     <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg p-6 hover:bg-gray-50 transition">
-                        Do I get a certificate when I pass?
+                        How can I cancel my subscription?
                         <i class="fa-solid fa-chevron-down text-sm faq-icon"></i>
                     </button>
-                    <div class="faq-answer px-6 pb-6 text-gray-600">Yes! Once you complete a course and pass the final exam with a score of 70% or higher, you will receive a verified digital certificate that you can add to your LinkedIn profile or resume.</div>
+                    <div class="faq-answer px-6 pb-6 text-gray-600">You can cancel easily from your dashboard settings. Your access will remain active until the end of your billing cycle.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 7: TOP COMPANIES (NEW SPICE) -->
+    <!-- NEW SECTION 7: TOP COMPANIES (Added) -->
     <section class="py-12 bg-white border-t border-gray-200">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <h3 class="text-lg font-bold text-gray-700">Top companies choose <span class="text-[#5624d0]">Oblixel Business</span> to build in-demand career skills.</h3>
@@ -252,7 +279,7 @@
         </div>
     </section>
 
-    <!-- SECTION 8: THE MEGA FOOTER DIRECTORY -->
+    <!-- NEW SECTION 8: THE MEGA FOOTER DIRECTORY (Added) -->
     <footer class="udemy-dark text-white py-16 border-t border-gray-800">
         <div class="max-w-7xl mx-auto px-6">
             

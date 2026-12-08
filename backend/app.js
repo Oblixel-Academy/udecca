@@ -443,6 +443,12 @@ app.get('/api/courses', async (req, res) => {
 
 
 
+
+// Clean URL for Personal Plan
+app.get('/personal-plan', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/personal-plan.html'));
+});
+
 app.listen(PORT, () => {
     console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
     console.log(`ðŸ“š API: http://localhost:${PORT}/api`);
