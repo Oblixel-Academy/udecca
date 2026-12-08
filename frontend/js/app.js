@@ -5713,7 +5713,6 @@ async function renderModulePage(courseId, moduleId) {
           </ul>
         </div>` : ''}
 
-        ''
         <!-- Open Full Lesson Button -->
         <div class="mb-6">
           <button class="open-lesson-btn" onclick="window.openLessonDrawer('${courseId}', ${moduleId})">
