@@ -91,6 +91,12 @@ app.get('/api/health', (req, res) => {
 
 const frontendPath = path.join(__dirname, '../frontend');
 console.log(`ðŸ“Â Serving frontend from: ${frontendPath}`);
+
+// Serve the Personal Plan page directly
+app.get('/personal-plan', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/personal-plan.html'));
+});
+
 app.use(express.static(frontendPath));
 
 app.get('/payment-complete', (req, res) => {
@@ -445,9 +451,6 @@ app.get('/api/courses', async (req, res) => {
 
 
 // Clean URL for Personal Plan
-app.get('/personal-plan', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/personal-plan.html'));
-});
 
 app.listen(PORT, () => {
     console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
