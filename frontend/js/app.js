@@ -1,6 +1,14 @@
 ﻿
 // ==========================================// ==================== GLOBAL CLICK LOGGER ====================
 function fmtPrice(n){ n = Number(n||0); return '$' + (Number.isInteger(n) ? n.toString() : n.toFixed(2)); }
+if (window.location.pathname.includes('personal-plan')) {
+if (window.location.pathname.includes('personal-plan')) {
+    console.log('🛑 Hard stopping app.js execution on static page');
+    throw new Error('HALT_APP_JS_FOR_STATIC_PAGE');
+}
+    console.log('🛑 Hard stopping app.js execution on static page');
+    throw new Error('HALT_APP_JS_FOR_STATIC_PAGE');
+}
 document.addEventListener('click', function(e) {
   var el = e.target;
   var tag = el.tagName;
