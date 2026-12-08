@@ -29,7 +29,7 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 .app.teaching .hero{min-height:95px;flex:none;padding:10px 0 0}
 .app.teaching .orb-container{width:76px;box-shadow:inset -8px -10px 22px #2f52b055,inset 6px 6px 16px #ffffff55,0 0 40px #477dff55}
 .board-wrap{position:relative;width:100%}
-.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;max-height:70vh;overflow-y:auto;overflow-x:hidden;padding:22px;display:flex;flex-direction:column;align-items:stretch;gap:20px;position:relative;scroll-behavior:smooth}
+.board{border:1px solid #ffffff18;background:radial-gradient(ellipse at 50% 45%,#14284b66,transparent 65%),#080b11;border-radius:22px;max-height:65vh;overflow-y:auto;overflow-x:hidden;padding:22px;padding-bottom:80px;display:flex;flex-direction:column;align-items:stretch;gap:20px;position:relative;scroll-behavior:smooth}
 .board::-webkit-scrollbar{width:8px}
 .board::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:4px}
 .board-item{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;position:relative}
@@ -91,9 +91,10 @@ main{width:min(1240px,98vw);margin:0 auto;flex:1;padding:0 22px 110px;display:fl
 <section class="lesson" id="lesson">
 <div class="board-wrap">
   <div class="board" id="teachingBoard">
-  <div id="subtitleBox" style="position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 800px; background: rgba(10, 15, 30, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 20px; text-align: center; font-size: 15px; font-weight: 500; line-height: 1.5; color: #f8fafc; z-index: 9999; display: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);">
-  <div id="subtitleText" style="display: inline;"></div>
-</div>
+  <div id="subtitleBox" style="display: none; width: 100%; background: rgba(10, 15, 30, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 20px; text-align: center; font-size: 15px; font-weight: 500; line-height: 1.5; color: #f8fafc; margin-top: 10px; margin-bottom: 10px;">
+    <div id="subtitleText" style="display: inline;"></div>
+  </div>
+  </div>
   </div>
 </div>
 </div>
@@ -285,6 +286,8 @@ function speak(text){
     function renderSentence(index) {
         subBox.style.display = 'block';
         subText.innerHTML = '';
+        var board = document.getElementById('teachingBoard');
+        if (board) board.scrollTop = board.scrollHeight;
         words = sentences[index].split(' ');
         spans = [];
         
@@ -773,6 +776,7 @@ boot();
 </script>
 </body>
 </html>
+
 
 
 
