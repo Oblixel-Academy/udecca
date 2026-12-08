@@ -10174,6 +10174,13 @@ window.verifyCertificate = function(id) { window.open('/verify/' + id, '_blank')
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', async function() {
   console.log('🚀 obliXel Academy v13.0 - DOM loaded');
+
+  // FIX: Prevent SPA router from hijacking the static personal-plan page
+  if (window.location.pathname.includes('personal-plan')) {
+    console.log('🛑 SPA Router bypassed for /personal-plan');
+    return;
+  }
+
   
   initNavbarAutoHide();
   
