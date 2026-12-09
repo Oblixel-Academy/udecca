@@ -389,10 +389,13 @@ router.post('/submit', authenticate, async (req, res) => {
           const cd = new Date();
           cd.setHours(cd.getHours() + getCooldownHours(enrollment.examAttempts));
           enrollment.cooldownUntil = cd;
+          console.log(`[EXAM] Failed. New cooldown until: ${cd.toLocaleTimeString()} for ${req.user.email}`);
+        } else {
+          console.log(`[EXAM] Failed. Existing cooldown retained: ${enrollment.cooldownUntil.toLocaleTimeString()} for ${req.user.email}`);
         }
         enrollment.status = 'failed';
         enrollment.retakeFeeRequired = true; // __setRetakeOnFail
-        console.log(`[EXAM] Œ Failed. Cooldown until: ${cd.toLocaleTimeString()} for ${req.user.email}`);
+
       }
       await enrollment.save();
     }
