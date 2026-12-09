@@ -119,9 +119,9 @@ router.get('/stats', async (req, res) => {
       Course.countDocuments({ isActive: true }),
       Promise.all([
         Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
-        require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid' } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
-        require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed' } }, { $group: { _id: null, total: { $sum: '$amount' } } }])
-      ]).then(r => [{ total: (r[0][0]?.total||0) + (r[1][0]?.total||0) + (r[2][0]?.total||0) }]), // __allPaymentsFix_v2
+        require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid', createdAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
+        require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed', completedAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amount' } } }])
+      ]).then(r => [{ total: (r[0][0]?.total||0) + (r[1][0]?.total||0) + (r[2][0]?.total||0) }]),
       Certificate.countDocuments({ status: 'pending' }),
       Voucher.countDocuments({ active: true }),
       Enrollment.countDocuments(),
@@ -849,8 +849,8 @@ router.get('/finance', async (req, res) => {
       Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] }, completedAt: { $exists: true } } }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: thisMonth + 1, year: thisYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
       Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] }, completedAt: { $exists: true } } }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: lastMonth + 1, year: lastMonthYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
       Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
-      require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid' } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
-      require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed' } }, { $group: { _id: null, total: { $sum: '$amount' } } }]) // __allPaymentsFix_v3
+      require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid', createdAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
+      require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed', completedAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]) // __allPaymentsFix_v3 __revenueCutoff
     ]);
     res.json({
       thisMonth: thisMonthResult.length > 0 ? Math.round(thisMonthResult[0].total * 100) / 100 : 0,
