@@ -1035,7 +1035,7 @@ router.get('/analytics/activity', async (req, res) => {
 
     const [recentUsers, recentPayments, recentEnrollments, recentLibrary, recentGeneral] = await Promise.all([
       User.find({ role: 'student' }).sort({ createdAt: -1 }).limit(40).select('name createdAt').lean(),
-      Payment.find({ status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(40).select('amount courseId userId completedAt').lean(),
+      Payment.find({ status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(40).select('amount courseId userId completedAt type').lean(),
       Enrollment.find().sort({ createdAt: -1 }).limit(40).select('userId courseId courseName createdAt').lean(),
       require('../models/LibraryPurchase').find({ status: 'paid' }).sort({ createdAt: -1 }).limit(40).select('amountPaid createdAt fileId').populate('fileId', 'title').lean(), // __libBookTitle
       require('../models/GeneralPayment').find({ status: 'completed' }).sort({ completedAt: -1 }).limit(40).select('amount category name note completedAt paidAt').lean() // __allPaymentsFix_v3
@@ -1641,6 +1641,7 @@ router.post('/certificates/:certificateId/status', isMainAdmin, async (req, res)
 });
 
 module.exports = router;
+
 
 
 
