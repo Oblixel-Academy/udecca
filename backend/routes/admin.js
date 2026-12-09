@@ -1043,9 +1043,23 @@ router.get('/analytics/activity', async (req, res) => {
 
     const events = [];
     recentUsers.forEach(u => events.push({ type: 'signup', at: u.createdAt, label: `${u.name} joined` }));
-    recentPayments.forEach(p => events.push({ type: 'payment', at: p.completedAt, label: `Payment of $${p.amount}` }));
+    recentPayments.forEach(p => {
+      const cId = (p.courseId || '').toUpperCase();
+      const amt = Number(p.amount || 0).toFixed(2);
+      let label;
+      if (p.type === 'exam_fee') {
+        label = `${cId} exam payment of ${amt}`;
+      } else if (p.type === 'retake') {
+        label = `${cId} retake fee of ${amt}`;
+      } else if (p.type === 'enroll_only' || p.type === 'learning' || p.type === 'full') {
+        label = `${cId} enrollment fee of ${amt}`;
+      } else {
+        label = `${cId || 'Course'} payment of ${amt}`;
+      }
+      events.push({ type: 'payment', at: p.completedAt, label });
+    }); // __clearLabels
     recentEnrollments.forEach(e => events.push({ type: 'enroll', at: e.createdAt, label: `Enrolled in ${e.courseName}` }));
-    (recentLibrary || []).forEach(l => events.push({ type: 'library', at: l.createdAt, label: `Bought: ${(l.fileId && l.fileId.title) || 'Library book'} ($${Number(l.amountPaid || 0).toFixed(2)})` })); // __libBookTitle __priceFormat
+    (recentLibrary || []).forEach(l => events.push({ type: 'library', at: l.createdAt, label: `Bought: ${(l.fileId && l.fileId.title) || 'Library book'} (Price: $${Number(l.amountPaid || 0).toFixed(2)})` })); // __libBookTitle __priceFormat
     (recentGeneral || []).forEach(g => events.push({ type: 'general', at: g.completedAt || g.paidAt, label: `General payment: ${g.category || 'other'} ($${Number(g.amount || 0).toFixed(2)})` })); // __allPaymentsFix_v3 __priceFormat
 
     events.sort((a, b) => new Date(b.at) - new Date(a.at));
