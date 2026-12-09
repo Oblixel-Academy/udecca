@@ -1036,7 +1036,7 @@ router.get('/analytics/activity', async (req, res) => {
       User.find({ role: 'student' }).sort({ createdAt: -1 }).limit(10).select('name createdAt').lean(),
       Payment.find({ status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(10).select('amount courseId userId completedAt').lean(),
       Enrollment.find().sort({ createdAt: -1 }).limit(10).select('userId courseId courseName createdAt').lean(),
-      require('../models/LibraryPurchase').find({ status: 'paid' }).sort({ createdAt: -1 }).limit(10).select('amountPaid createdAt').lean(),
+      require('../models/LibraryPurchase').find({ status: 'paid' }).sort({ createdAt: -1 }).limit(10).select('amountPaid createdAt fileId').populate('fileId', 'title').lean(), // __libBookTitle
       require('../models/GeneralPayment').find({ status: 'completed' }).sort({ completedAt: -1 }).limit(10).select('amount category name note completedAt paidAt').lean() // __allPaymentsFix_v3
     ]);
 
@@ -1044,7 +1044,7 @@ router.get('/analytics/activity', async (req, res) => {
     recentUsers.forEach(u => events.push({ type: 'signup', at: u.createdAt, label: `${u.name} joined` }));
     recentPayments.forEach(p => events.push({ type: 'payment', at: p.completedAt, label: `Payment of $${p.amount}` }));
     recentEnrollments.forEach(e => events.push({ type: 'enroll', at: e.createdAt, label: `Enrolled in ${e.courseName}` }));
-    (recentLibrary || []).forEach(l => events.push({ type: 'library', at: l.createdAt, label: `Library purchase ($${l.amountPaid})` }));
+    (recentLibrary || []).forEach(l => events.push({ type: 'library', at: l.createdAt, label: `Bought: ${(l.fileId && l.fileId.title) || 'Library book'} (${l.amountPaid})` })); // __libBookTitle
     (recentGeneral || []).forEach(g => events.push({ type: 'general', at: g.completedAt || g.paidAt, label: `General payment: ${g.category || 'other'} ($${g.amount})` })); // __allPaymentsFix_v3
 
     events.sort((a, b) => new Date(b.at) - new Date(a.at));
