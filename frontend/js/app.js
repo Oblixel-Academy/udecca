@@ -3983,11 +3983,11 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           '</div>' +
           '<div class="glass rounded-2xl p-6 mb-4 border-2 border-amber-500/40">' +
             '<p class="text-sm text-amber-400 font-bold mb-3">⏱ Time Remaining</p>' +
-            '<p class="text-5xl font-black text-white mb-3 font-mono">' + bigText + '</p>' +
+            '<p id="cooldownTimer" class="text-5xl font-black text-white mb-3 font-mono">' + bigText + '</p>' +
             '<div class="w-full bg-gray-700/50 h-2 rounded-full overflow-hidden mb-3">' +
-              '<div class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-1000" style="width: ' + pct + '%"></div>' +
+              '<div id="cooldownBar" class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-1000" style="width: ' + pct + '%"></div>' +
             '</div>' +
-            '<p class="text-xs text-gray-400">Roughly ' + hoursText + ' remaining</p>' +
+            '<p id="cooldownSub" class="text-xs text-gray-400">Roughly ' + hoursText + ' remaining</p>' +
           '</div>' +
           '<div class="glass rounded-2xl p-5 mb-6 text-left border-2 border-red-500/40">' +
             '<p class="text-sm font-black text-red-400 mb-2">💰 Retake Fee (after cooldown)</p>' +
@@ -4016,8 +4016,27 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       if (typeof window.startExamCheck === 'function') window.startExamCheck(courseId);
       return;
     }
-    render();
-  }, 1000);
+    try {
+      var _nowMs = Date.now();
+      var _remMs = target - _nowMs;
+      if (_remMs < 0) _remMs = 0;
+      var _totalMs = (typeof start !== 'undefined') ? (target - start) : (_remMs > 0 ? _remMs : 1);
+      if (_totalMs <= 0) _totalMs = 1;
+      var _pctNow = Math.min(100, Math.max(0, ((_totalMs - _remMs) / _totalMs) * 100));
+      var _dNow = Math.floor(_remMs / 86400000);
+      var _hNow = Math.floor((_remMs % 86400000) / 3600000);
+      var _mNow = Math.floor((_remMs % 3600000) / 60000);
+      var _sNow = Math.floor((_remMs % 60000) / 1000);
+      var _bigNow = (_dNow > 0 ? _dNow + 'd ' : '') + String(_hNow).padStart(2,'0') + ':' + String(_mNow).padStart(2,'0') + ':' + String(_sNow).padStart(2,'0');
+      var _subNow = 'Roughly ' + (_dNow > 0 ? _dNow + 'd ' : '') + _hNow + 'h ' + _mNow + 'm remaining';
+      var _elT = document.getElementById('cooldownTimer');
+      if (_elT) _elT.textContent = _bigNow;
+      var _elS = document.getElementById('cooldownSub');
+      if (_elS) _elS.textContent = _subNow;
+      var _elB = document.getElementById('cooldownBar');
+      if (_elB) _elB.style.width = _pctNow + '%';
+    } catch (e) {}
+    }, 1000);
 };
 
 
