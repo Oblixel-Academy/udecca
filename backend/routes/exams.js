@@ -384,9 +384,12 @@ router.post('/submit', authenticate, async (req, res) => {
         
         console.log(`[EXAM] ✅ Certificate auto-issued: ${certificateCode} for ${studentFullName} (${req.user.email})`);
       } else {
-        const cd = new Date();
-        cd.setHours(cd.getHours() + getCooldownHours(enrollment.examAttempts));
-        enrollment.cooldownUntil = cd;
+        // FIX: Only apply a new cooldown if one isn't already active
+        if (!enrollment.cooldownUntil || enrollment.cooldownUntil < new Date()) {
+          const cd = new Date();
+          cd.setHours(cd.getHours() + getCooldownHours(enrollment.examAttempts));
+          enrollment.cooldownUntil = cd;
+        }
         enrollment.status = 'failed';
         enrollment.retakeFeeRequired = true; // __setRetakeOnFail
         console.log(`[EXAM] Œ Failed. Cooldown until: ${cd.toLocaleTimeString()} for ${req.user.email}`);
