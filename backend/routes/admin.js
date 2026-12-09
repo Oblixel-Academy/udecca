@@ -1049,15 +1049,15 @@ router.get('/analytics/activity', async (req, res) => {
       let label;
       // __paymentTypeFix — include all types + dollar sign
       if (p.type === 'exam_fee') {
-        label = `${cId} exam payment of ${amt}`;
+        label = `${cId} exam payment of $${amt}`;
       } else if (p.type === 'exam_only') {
-        label = `${cId} exam-only payment of ${amt}`;
+        label = `${cId} exam-only payment of $${amt}`;
       } else if (p.type === 'retake') {
-        label = `${cId} retake fee of ${amt}`;
+        label = `${cId} retake fee of $${amt}`;
       } else if (p.type === 'enroll_only' || p.type === 'learning' || p.type === 'full') {
-        label = `${cId} enrollment fee of ${amt}`;
+        label = `${cId} enrollment fee of $${amt}`;
       } else {
-        label = `${cId || 'Course'} payment of ${amt}`;
+        label = `${cId || 'Course'} payment of $${amt}`;
       }
       events.push({ type: 'payment', at: p.completedAt, label });
     }); // __clearLabels
@@ -1641,5 +1641,7 @@ router.post('/certificates/:certificateId/status', isMainAdmin, async (req, res)
 });
 
 module.exports = router;
+
+
 
 
