@@ -1047,8 +1047,11 @@ router.get('/analytics/activity', async (req, res) => {
       const cId = (p.courseId || '').toUpperCase();
       const amt = Number(p.amount || 0).toFixed(2);
       let label;
+      // __paymentTypeFix — include all types + dollar sign
       if (p.type === 'exam_fee') {
         label = `${cId} exam payment of ${amt}`;
+      } else if (p.type === 'exam_only') {
+        label = `${cId} exam-only payment of ${amt}`;
       } else if (p.type === 'retake') {
         label = `${cId} retake fee of ${amt}`;
       } else if (p.type === 'enroll_only' || p.type === 'learning' || p.type === 'full') {
