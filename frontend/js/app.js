@@ -3857,7 +3857,7 @@ function __renderExamCard(courseId, progress) {
   var fee = es.retakeFeeAmount || 15;
   var cdH = es.cooldownHoursLeft || 0;
   var cdM = es.cooldownMinutesLeft || 0;
-  var totalMins = cdH * 60 + cdM;
+  var totalMins = cdH * 60;
   var days = Math.floor(totalMins / 1440);
   var hrs = Math.floor((totalMins % 1440) / 60);
   var mins = totalMins % 60;
