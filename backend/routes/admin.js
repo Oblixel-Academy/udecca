@@ -1028,16 +1028,17 @@ router.get('/courses/:courseId/payments', async (req, res) => {
 });
 
 // Recent activity feed
+// __innerLimits — inner queries raised to 40 each
 router.get('/analytics/activity', async (req, res) => {
   try {
-    const limit = Math.min(parseInt(req.query.limit) || 20, 100);
+    const limit = Math.min(parseInt(req.query.limit) || 20, 200); // __activityPagination — max 200 per page
 
     const [recentUsers, recentPayments, recentEnrollments, recentLibrary, recentGeneral] = await Promise.all([
-      User.find({ role: 'student' }).sort({ createdAt: -1 }).limit(10).select('name createdAt').lean(),
-      Payment.find({ status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(10).select('amount courseId userId completedAt').lean(),
-      Enrollment.find().sort({ createdAt: -1 }).limit(10).select('userId courseId courseName createdAt').lean(),
-      require('../models/LibraryPurchase').find({ status: 'paid' }).sort({ createdAt: -1 }).limit(10).select('amountPaid createdAt fileId').populate('fileId', 'title').lean(), // __libBookTitle
-      require('../models/GeneralPayment').find({ status: 'completed' }).sort({ completedAt: -1 }).limit(10).select('amount category name note completedAt paidAt').lean() // __allPaymentsFix_v3
+      User.find({ role: 'student' }).sort({ createdAt: -1 }).limit(40).select('name createdAt').lean(),
+      Payment.find({ status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(40).select('amount courseId userId completedAt').lean(),
+      Enrollment.find().sort({ createdAt: -1 }).limit(40).select('userId courseId courseName createdAt').lean(),
+      require('../models/LibraryPurchase').find({ status: 'paid' }).sort({ createdAt: -1 }).limit(40).select('amountPaid createdAt fileId').populate('fileId', 'title').lean(), // __libBookTitle
+      require('../models/GeneralPayment').find({ status: 'completed' }).sort({ completedAt: -1 }).limit(40).select('amount category name note completedAt paidAt').lean() // __allPaymentsFix_v3
     ]);
 
     const events = [];
@@ -1049,7 +1050,11 @@ router.get('/analytics/activity', async (req, res) => {
 
     events.sort((a, b) => new Date(b.at) - new Date(a.at));
 
-    res.json({ events: events.slice(0, limit) });
+    // __activityPagination — support offset for pagination
+    const offset = Math.max(parseInt(req.query.offset) || 0, 0);
+    const total = events.length;
+    const page = events.slice(offset, offset + limit);
+    res.json({ events: page, total, offset, limit, hasMore: offset + limit < total });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 

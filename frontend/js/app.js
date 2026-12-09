@@ -7745,7 +7745,7 @@ function renderAdminOverviewTab() {
   h += '<div class="admin-panel"><div class="admin-panel-title"><i class="fa-solid fa-book"></i> Revenue by Course</div><div class="admin-chart-wrap"><canvas id="chartRevenueByCourse"></canvas></div></div>';
   h += '</div>';
 
-  h += '<div class="admin-panel"><div class="admin-panel-title"><i class="fa-solid fa-bell"></i> Recent Activity</div><div id="adminActivityFeed" style="color:var(--a-meta);font-size:13px;">Loading...</div></div>';
+  h += '<div class="admin-panel"><div class="admin-panel-title" style="display:flex;justify-content:space-between;align-items:center;"><span><i class="fa-solid fa-bell"></i> Recent Activity</span><button onclick="window.openActivityLogModal()" class="admin-pill-btn" style="font-size:11px;padding:6px 12px;"><i class="fa-solid fa-list"></i> See all</button></div><div id="adminActivityFeed" style="color:var(--a-meta);font-size:13px;">Loading...</div></div>'; // __activitySeeAll
 
   return h;
 }
@@ -14661,3 +14661,85 @@ window.closeLiveClass = function() {
 
 
 
+
+
+// ==================== ACTIVITY LOG MODAL (__activitySeeAll) ====================
+window.openActivityLogModal = function() {
+  if (document.getElementById('activityLogModal')) return;
+
+  const modal = document.createElement('div');
+  modal.id = 'activityLogModal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;';
+  modal.onclick = function(e) { if (e.target === modal) modal.remove(); };
+
+  modal.innerHTML = '<div style="background:#1a1a2e;border:1px solid #35354d;border-radius:16px;width:100%;max-width:720px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #35354d;">' +
+      '<div><div style="font-size:18px;font-weight:800;color:#fff;">All Activity</div><div style="font-size:12px;color:#71717a;margin-top:2px;">Complete history</div></div>' +
+      '<button onclick="document.getElementById(\'activityLogModal\').remove()" style="background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;">×</button>' +
+    '</div>' +
+    '<div id="activityLogList" style="flex:1;overflow-y:auto;padding:16px 20px;color:#fff;"></div>' +
+    '<div id="activityLogFooter" style="padding:12px 20px;border-top:1px solid #35354d;display:flex;justify-content:space-between;align-items:center;">' +
+      '<div id="activityLogCount" style="font-size:12px;color:#71717a;">Loading...</div>' +
+      '<button id="activityLoadMoreBtn" onclick="window.loadMoreActivity()" style="background:#8b5cf6;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;display:none;">Load more</button>' +
+    '</div>' +
+  '</div>';
+
+  document.body.appendChild(modal);
+  window.__activityOffset = 0;
+  window.__activityTotal = 0;
+  window.loadMoreActivity(true);
+};
+
+window.loadMoreActivity = async function(reset) {
+  const list = document.getElementById('activityLogList');
+  const countEl = document.getElementById('activityLogCount');
+  const moreBtn = document.getElementById('activityLoadMoreBtn');
+  if (!list) return;
+
+  if (reset) {
+    window.__activityOffset = 0;
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#71717a;">Loading...</div>';
+  }
+
+  try {
+    const token = localStorage.getItem('auth_token');
+    const res = await fetch('/api/admin/analytics/activity?limit=50&offset=' + window.__activityOffset, {
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    if (reset) list.innerHTML = '';
+    const events = data.events || [];
+    window.__activityTotal = data.total || 0;
+    window.__activityOffset += events.length;
+
+    for (const ev of events) {
+      const el = document.createElement('div');
+      const ago = typeof timeAgo === 'function' ? timeAgo(ev.at) : new Date(ev.at).toLocaleString();
+      let icon = '•';
+      if (ev.type === 'payment') icon = '💰';
+      else if (ev.type === 'signup') icon = '👤';
+      else if (ev.type === 'enroll') icon = '🎓';
+      else if (ev.type === 'library') icon = '📚';
+      else if (ev.type === 'general') icon = '💳';
+      el.style.cssText = 'display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);';
+      el.innerHTML = '<div style="font-size:18px;flex-shrink:0;">' + icon + '</div>' +
+        '<div style="flex:1;"><div style="color:#fff;font-size:13px;">' + (ev.label || '') + '</div>' +
+        '<div style="color:#71717a;font-size:11px;margin-top:2px;">' + ago + '</div></div>';
+      list.appendChild(el);
+    }
+
+    if (countEl) countEl.textContent = 'Showing ' + window.__activityOffset + ' of ' + window.__activityTotal;
+    if (moreBtn) {
+      if (window.__activityOffset >= window.__activityTotal || events.length < 50) {
+        moreBtn.style.display = 'none';
+      } else {
+        moreBtn.style.display = 'inline-block';
+      }
+    }
+  } catch (e) {
+    if (list) list.innerHTML = '<div style="color:#ef4444;padding:20px;">Error: ' + e.message + '</div>';
+    if (countEl) countEl.textContent = 'Failed to load';
+  }
+};
