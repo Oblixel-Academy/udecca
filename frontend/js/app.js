@@ -6453,7 +6453,7 @@ window.openCheckout = async (courseId) => {
           <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">💳 Pay With</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="pay-method-btn" data-method="ecocash" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #007AFF;border-radius:8px;text-align:center;cursor:pointer;background:#F0F7FF;">
-              <div style="font-size:18px;">±</div><div style="font-size:12px;font-weight:600;color:#007AFF;">EcoCash</div>
+              <div style="font-size:18px;">📱</div><div style="font-size:12px;font-weight:600;color:#007AFF;">EcoCash</div>
             </div>
             <div class="pay-method-btn" data-method="innbucks" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
               <div style="font-size:18px;">🏦</div><div style="font-size:12px;font-weight:600;color:#4B5563;">InnBucks</div>
@@ -6462,7 +6462,7 @@ window.openCheckout = async (courseId) => {
               <div style="font-size:18px;">💳</div><div style="font-size:12px;font-weight:600;color:#4B5563;">Visa/MC</div>
             </div>
             <div class="pay-method-btn" data-method="onemoney" onclick="window.selectPayMethod(this)" style="padding:12px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;cursor:pointer;background:#FFFFFF;">
-              <div style="font-size:18px;">±</div><div style="font-size:12px;font-weight:600;color:#4B5563;">OneMoney</div>
+              <div style="font-size:18px;">📱</div><div style="font-size:12px;font-weight:600;color:#4B5563;">OneMoney</div>
             </div>
           </div>
         </div>
@@ -11500,10 +11500,10 @@ window.openGuestCheckout = async function(fileId) {
     m += '<label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">Pay With</label>';
     m += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
     var methods = [
-      { id: 'ecocash', label: 'EcoCash', icon: '±' },
+      { id: 'ecocash', label: 'EcoCash', icon: '📱' },
       { id: 'innbucks', label: 'InnBucks', icon: '🏦' },
       { id: 'visa', label: 'Visa/MC', icon: '💳' },
-      { id: 'onemoney', label: 'OneMoney', icon: '±' }
+      { id: 'onemoney', label: 'OneMoney', icon: '📱' }
     ];
     methods.forEach(function(method, i) {
       var isActive = i === 0;
