@@ -117,7 +117,11 @@ router.get('/stats', async (req, res) => {
     const [totalStudents, totalCourses, totalRevenue, pendingCertificates, activeVouchers, totalEnrollments, totalPayments] = await Promise.all([
       User.countDocuments({ role: 'student' }),
       Course.countDocuments({ isActive: true }),
-      Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
+      Promise.all([
+        Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
+        require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid' } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
+        require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed' } }, { $group: { _id: null, total: { $sum: '$amount' } } }])
+      ]).then(r => [{ total: (r[0][0]?.total||0) + (r[1][0]?.total||0) + (r[2][0]?.total||0) }]), // __allPaymentsFix_v2
       Certificate.countDocuments({ status: 'pending' }),
       Voucher.countDocuments({ active: true }),
       Enrollment.countDocuments(),
@@ -841,15 +845,17 @@ router.get('/finance', async (req, res) => {
     const thisMonth = now.getMonth(); const thisYear = now.getFullYear();
     const lastMonth = thisMonth === 0 ? 11 : thisMonth - 1;
     const lastMonthYear = thisMonth === 0 ? thisYear - 1 : thisYear;
-    const [thisMonthResult, lastMonthResult, totalResult] = await Promise.all([
+    const [thisMonthResult, lastMonthResult, totalResult, libTotalResult, genTotalResult] = await Promise.all([
       Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] }, completedAt: { $exists: true } } }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: thisMonth + 1, year: thisYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
       Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] }, completedAt: { $exists: true } } }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: lastMonth + 1, year: lastMonthYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
-      Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }])
+      Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
+      require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid' } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
+      require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed' } }, { $group: { _id: null, total: { $sum: '$amount' } } }]) // __allPaymentsFix_v3
     ]);
     res.json({
       thisMonth: thisMonthResult.length > 0 ? Math.round(thisMonthResult[0].total * 100) / 100 : 0,
       lastMonth: lastMonthResult.length > 0 ? Math.round(lastMonthResult[0].total * 100) / 100 : 0,
-      total: totalResult.length > 0 ? Math.round(totalResult[0].total * 100) / 100 : 0,
+      total: Math.round(((totalResult[0]?.total || 0) + (libTotalResult[0]?.total || 0) + (genTotalResult[0]?.total || 0)) * 100) / 100, // __allPaymentsFix_v3
       paymentsCount: await Payment.countDocuments({ status: { $in: ['completed', 'paid'] } }),
       enrollmentsCount: await Enrollment.countDocuments()
     });
@@ -1026,16 +1032,20 @@ router.get('/analytics/activity', async (req, res) => {
   try {
     const limit = Math.min(parseInt(req.query.limit) || 20, 100);
 
-    const [recentUsers, recentPayments, recentEnrollments] = await Promise.all([
+    const [recentUsers, recentPayments, recentEnrollments, recentLibrary, recentGeneral] = await Promise.all([
       User.find({ role: 'student' }).sort({ createdAt: -1 }).limit(10).select('name createdAt').lean(),
       Payment.find({ status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(10).select('amount courseId userId completedAt').lean(),
-      Enrollment.find().sort({ createdAt: -1 }).limit(10).select('userId courseId courseName createdAt').lean()
+      Enrollment.find().sort({ createdAt: -1 }).limit(10).select('userId courseId courseName createdAt').lean(),
+      require('../models/LibraryPurchase').find({ status: 'paid' }).sort({ createdAt: -1 }).limit(10).select('amountPaid createdAt').lean(),
+      require('../models/GeneralPayment').find({ status: 'completed' }).sort({ completedAt: -1 }).limit(10).select('amount category name note completedAt paidAt').lean() // __allPaymentsFix_v3
     ]);
 
     const events = [];
     recentUsers.forEach(u => events.push({ type: 'signup', at: u.createdAt, label: `${u.name} joined` }));
     recentPayments.forEach(p => events.push({ type: 'payment', at: p.completedAt, label: `Payment of $${p.amount}` }));
     recentEnrollments.forEach(e => events.push({ type: 'enroll', at: e.createdAt, label: `Enrolled in ${e.courseName}` }));
+    (recentLibrary || []).forEach(l => events.push({ type: 'library', at: l.createdAt, label: `Library purchase ($${l.amountPaid})` }));
+    (recentGeneral || []).forEach(g => events.push({ type: 'general', at: g.completedAt || g.paidAt, label: `General payment: ${g.category || 'other'} ($${g.amount})` })); // __allPaymentsFix_v3
 
     events.sort((a, b) => new Date(b.at) - new Date(a.at));
 
