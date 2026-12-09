@@ -1062,7 +1062,7 @@ router.get('/analytics/activity', async (req, res) => {
       events.push({ type: 'payment', at: p.completedAt, label });
     }); // __clearLabels
     recentEnrollments.forEach(e => events.push({ type: 'enroll', at: e.createdAt, label: `Enrolled in ${e.courseName}` }));
-    (recentLibrary || []).forEach(l => events.push({ type: 'library', at: l.createdAt, label: `Bought: ${(l.fileId && l.fileId.title) || 'Library book'} (Price: $${Number(l.amountPaid || 0).toFixed(2)})` })); // __libBookTitle __priceFormat
+    (recentLibrary || []).forEach(function(l) { var t = (l.fileId && l.fileId.title) || 'Library book'; var amt = Number(l.amountPaid || 0); var p = amt === 0 ? 'Free' : String.fromCharCode(36) + amt.toFixed(2); events.push({ type: 'library', at: l.createdAt, label: 'Bought: ' + t + ' (Price: ' + p + ')' }); }); // __freeLabel
     (recentGeneral || []).forEach(g => events.push({ type: 'general', at: g.completedAt || g.paidAt, label: `General payment: ${g.category || 'other'} ($${Number(g.amount || 0).toFixed(2)})` })); // __allPaymentsFix_v3 __priceFormat
 
     events.sort((a, b) => new Date(b.at) - new Date(a.at));
