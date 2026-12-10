@@ -1447,6 +1447,28 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     }
     .whyus-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.2); }
     .whyus-price { font-size: 13px; color: #94a3b8; margin-top: 16px; }
+    /* __personalPlanCss */
+    .whyus-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .whyus-cta-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 14px;
+      background: transparent;
+      color: #06b6d4;
+      border: 2px solid #06b6d4;
+      font-weight: 800; font-size: 15px;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .whyus-cta-secondary:hover {
+      background: rgba(6, 182, 212, 0.12);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3);
+    }
 
     /* ===== Testimonials ===== */
     .testi-grid {
@@ -1726,7 +1748,10 @@ function renderWhyUsPanel() {
           <div class="whyus-item"><div class="whyus-check"><i class="fa-solid fa-check"></i></div> Practice with hands-on labs</div>
           <div class="whyus-item"><div class="whyus-check"><i class="fa-solid fa-check"></i></div> Advance your career</div>
         </div>
-        <a href="#certifications" class="whyus-cta">Explore Certifications <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="whyus-cta-row">
+          <a href="#certifications" class="whyus-cta">Explore Certifications <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="/personal-plan" class="whyus-cta-secondary">Try Personal Plan <i class="fa-solid fa-arrow-right"></i></a>
+        </div> <!-- __personalPlanBtn -->
         <p class="whyus-price">Starting at $15 per certification</p>
       </div>
     </section>
