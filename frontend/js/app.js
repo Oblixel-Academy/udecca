@@ -7751,6 +7751,7 @@ function switchAdminTab(tabId) {
 function renderAdminOverviewTab() {
   const st = _adminState.stats || {};
   const fin = _adminState.finance || {};
+  const _frozen = _adminState.stats && _adminState.stats.frozenAt; // __frozenOverviewBanner
 
   let h = '';
   h += '<div class="admin-kpi-grid">';
@@ -7759,6 +7760,15 @@ function renderAdminOverviewTab() {
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Revenue</div><div class="admin-kpi-value">$' + formatMoney(fin.total || st.totalRevenue || 0) + '</div><div class="admin-kpi-delta" id="kpiDeltaRevenue">-</div></div>';
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Pending</div><div class="admin-kpi-value">' + _adminState.pending.length + '</div><div class="admin-kpi-delta">certificates</div></div>';
   h += '</div>';
+
+  // __frozenOverviewBanner — show frozen banner if dashboard is frozen
+  if (_frozen) {
+    h += '<div class="admin-panel" style="background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.4);margin-bottom:14px;">';
+    h += '<div style="display:flex;align-items:center;gap:12px;font-size:13.5px;">';
+    h += '<i class="fa-solid fa-snowflake" style="color:#06b6d4;font-size:20px;"></i>';
+    h += '<div><strong style="color:#06b6d4;">❄️ Dashboard Frozen</strong> — showing snapshot from ' + new Date(_frozen).toLocaleString() + '</div>';
+    h += '</div></div>';
+  }
 
   h += '<div class="admin-grid-2">';
   h += '<div class="admin-panel"><div class="admin-panel-title"><i class="fa-solid fa-chart-line"></i> Students Growth (30 days)</div><div class="admin-chart-wrap"><canvas id="chartStudentsGrowth"></canvas></div></div>';
@@ -8217,6 +8227,31 @@ function renderAdminSettingsTab() {
     h += '<span id="toggleRecentActivityKnob" style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s;"></span>';
     h += '</label>';
     h += '</div></div>';
+  }
+
+  // __freezeMyDashboardUI — Freeze my dashboard + System Activities button
+  if (isMain) {
+    h += '<div class="admin-panel" style="margin-bottom:14px;"><div class="admin-panel-title"><i class="fa-solid fa-snowflake"></i> Main Admin Controls</div>';
+    
+    // Freeze my dashboard
+    h += '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:16px;border-bottom:1px solid var(--a-border);">';
+    h += '<div><div style="font-size:14px;font-weight:600;color:var(--a-text);">❄️ Freeze My Dashboard</div>';
+    h += '<div style="font-size:12px;color:var(--a-meta);margin-top:2px;">Freeze your own Overview + Analytics to see stale data. Unfreeze anytime.</div></div>';
+    h += '<label style="position:relative;display:inline-block;width:48px;height:26px;flex-shrink:0;cursor:pointer;">';
+    h += '<input type="checkbox" id="toggleFreezeMyDashboard" onchange="window.toggleFreezeMyDashboard(this.checked)" style="opacity:0;width:0;height:0;">';
+    h += '<span id="freezeMyDashboardSlider" style="position:absolute;top:0;left:0;right:0;bottom:0;background:#475569;border-radius:26px;transition:.2s;"></span>';
+    h += '<span id="freezeMyDashboardKnob" style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s;"></span>';
+    h += '</label>';
+    h += '</div>';
+    
+    // System Activities button
+    h += '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:16px;">';
+    h += '<div><div style="font-size:14px;font-weight:600;color:var(--a-text);">📋 System Activities</div>';
+    h += '<div style="font-size:12px;color:var(--a-meta);margin-top:2px;">View the live activity feed (bypasses freeze)</div></div>';
+    h += '<button onclick="window.openActivityLogModal()" class="admin-pill-btn"><i class="fa-solid fa-list"></i> View</button>';
+    h += '</div>';
+    
+    h += '</div>';
   }
 
   h += '<div class="admin-panel"><div class="admin-panel-title"><i class="fa-solid fa-key"></i> Your Admin Privileges</div>';
@@ -14828,6 +14863,64 @@ window.toggleRecentActivity = async function(enabled) {
       _origSwitch.apply(this, arguments);
       if (tabId === 'settings' && window._adminIsMain) {
         setTimeout(function() { if (typeof window.loadRecentActivitySetting === 'function') window.loadRecentActivitySetting(); }, 200);
+      }
+    };
+  }
+})();
+
+
+// ==================== FREEZE MY DASHBOARD (__freezeMyDashboardUI) ====================
+window.loadFreezeMyDashboardSetting = async function() {
+  try {
+    const res = await apiRequest('/admin/settings/freeze-my-dashboard');
+    const cb = document.getElementById('toggleFreezeMyDashboard');
+    if (cb) cb.checked = res.frozen === true;
+    window.__updateFreezeSlider(res.frozen === true);
+    window.__dashboardFrozen = res.frozen === true;
+  } catch (e) { console.warn('[freeze-setting]', e.message); }
+};
+
+window.__updateFreezeSlider = function(on) {
+  const slider = document.getElementById('freezeMyDashboardSlider');
+  const knob = document.getElementById('freezeMyDashboardKnob');
+  if (slider) slider.style.background = on ? '#06b6d4' : '#475569';
+  if (knob) knob.style.left = on ? '25px' : '3px';
+};
+
+window.toggleFreezeMyDashboard = async function(frozen) {
+  try {
+    window.__updateFreezeSlider(frozen);
+    window.__dashboardFrozen = frozen;
+    await apiRequest('/admin/settings/freeze-my-dashboard', {
+      method: 'POST',
+      body: JSON.stringify({ frozen })
+    });
+    if (typeof showToast === 'function') {
+      showToast(frozen ? '❄️ Dashboard frozen — showing snapshot' : '🔥 Dashboard live', 'success');
+    }
+    // Reload stats and charts
+    setTimeout(function() {
+      if (typeof _adminState !== 'undefined' && _adminState && typeof loadAdminData === 'function') {
+        loadAdminData().then(function() { if (typeof renderAdmin === 'function') renderAdmin(); });
+      }
+    }, 400);
+  } catch (e) {
+    if (typeof showToast === 'function') showToast('Failed: ' + e.message, 'error');
+    const cb = document.getElementById('toggleFreezeMyDashboard');
+    if (cb) cb.checked = !frozen;
+    window.__updateFreezeSlider(!frozen);
+  }
+};
+
+// Auto-load on settings tab
+(function() {
+  var _origSwitch = window.switchAdminTab;
+  if (typeof _origSwitch === 'function' && !window.__switchAdminTabFreezePatched) {
+    window.__switchAdminTabFreezePatched = true;
+    window.switchAdminTab = function(tabId) {
+      _origSwitch.apply(this, arguments);
+      if (tabId === 'settings' && window._adminIsMain) {
+        setTimeout(function() { if (typeof window.loadFreezeMyDashboardSetting === 'function') window.loadFreezeMyDashboardSetting(); }, 250);
       }
     };
   }

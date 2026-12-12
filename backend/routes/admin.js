@@ -114,18 +114,53 @@ const certificateUpload = multer({
 // ==================== STATS ====================
 router.get('/stats', async (req, res) => {
   try {
+    // __statsFreeze — check if main admin self-froze
+    let _frozenAt = null;
+    if (req.user && req.user.isMainAdmin) {
+      try {
+        const SystemSetting = require('../models/SystemSetting');
+        const _fs = await SystemSetting.findOne({ key: 'mainAdminDashboardFrozen' });
+        if (_fs && _fs.value === true && _fs.disabledAt) {
+          _frozenAt = new Date(_fs.disabledAt);
+          console.log('[STATS FROZEN] Main admin frozen at', _frozenAt.toISOString());
+        }
+      } catch (e) { console.warn('[STATS FROZEN]', e.message); }
+    }
+    // __statsFreeze — apply date filters when frozen
+    var _userFilter = { role: 'student' };
+    var _courseFilter = { isActive: true };
+    var _paymentMatch = { status: { $in: ['completed', 'paid'] } };
+    var _certFilter = { status: 'pending' };
+    var _voucherFilter = { active: true };
+    var _enrollFilter = {};
+    var _paymentCountFilter = {};
+    if (_frozenAt) {
+      _userFilter.createdAt = { $lte: _frozenAt };
+      _courseFilter.createdAt = { $lte: _frozenAt };
+      _paymentMatch.completedAt = { $lte: _frozenAt };
+      _certFilter.createdAt = { $lte: _frozenAt };
+      _voucherFilter.createdAt = { $lte: _frozenAt };
+      _enrollFilter.createdAt = { $lte: _frozenAt };
+      _paymentCountFilter.createdAt = { $lte: _frozenAt };
+    }
+    var _libMatch = { status: 'paid', createdAt: { $gte: new Date('2026-12-06T00:00:00Z') } };
+    var _genMatch = { status: 'completed', completedAt: { $gte: new Date('2026-12-06T00:00:00Z') } };
+    if (_frozenAt) {
+      _libMatch.createdAt.$lte = _frozenAt;
+      _genMatch.completedAt.$lte = _frozenAt;
+    }
     const [totalStudents, totalCourses, totalRevenue, pendingCertificates, activeVouchers, totalEnrollments, totalPayments] = await Promise.all([
-      User.countDocuments({ role: 'student' }),
-      Course.countDocuments({ isActive: true }),
+      User.countDocuments(_userFilter),
+      Course.countDocuments(_courseFilter),
       Promise.all([
-        Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
-        require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid', createdAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
-        require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed', completedAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amount' } } }])
+        Payment.aggregate([{ $match: _paymentMatch }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
+        require('../models/LibraryPurchase').aggregate([{ $match: _libMatch }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
+        require('../models/GeneralPayment').aggregate([{ $match: _genMatch }, { $group: { _id: null, total: { $sum: '$amount' } } }])
       ]).then(r => [{ total: (r[0][0]?.total||0) + (r[1][0]?.total||0) + (r[2][0]?.total||0) }]),
-      Certificate.countDocuments({ status: 'pending' }),
-      Voucher.countDocuments({ active: true }),
-      Enrollment.countDocuments(),
-      Payment.countDocuments()
+      Certificate.countDocuments(_certFilter),
+      Voucher.countDocuments(_voucherFilter),
+      Enrollment.countDocuments(_enrollFilter),
+      Payment.countDocuments(_paymentCountFilter)
     ]);
 
     res.json({
@@ -135,12 +170,48 @@ router.get('/stats', async (req, res) => {
       pendingCertificates,
       activeVouchers,
       totalEnrollments,
-      totalPayments
+      totalPayments,
+      frozenAt: _frozenAt ? _frozenAt.toISOString() : null // __statsFreeze
     });
   } catch (error) {
     console.error('[ADMIN] Stats error:', error.message);
     res.status(500).json({ error: error.message });
   }
+});
+
+// ==================== FREEZE MY DASHBOARD (__freezeMyDashboard) ====================
+// GET — read current freeze state
+router.get('/settings/freeze-my-dashboard', authenticate, isAdmin, async (req, res) => {
+  try {
+    const SystemSetting = require('../models/SystemSetting');
+    const setting = await SystemSetting.findOne({ key: 'mainAdminDashboardFrozen' });
+    res.json({
+      frozen: setting ? setting.value === true : false,
+      frozenAt: setting ? setting.disabledAt : null
+    });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// POST — toggle freeze (main admin only)
+router.post('/settings/freeze-my-dashboard', authenticate, isAdmin, isMainAdmin, async (req, res) => {
+  try {
+    const SystemSetting = require('../models/SystemSetting');
+    const frozen = req.body.frozen === true;
+    const setting = await SystemSetting.findOneAndUpdate(
+      { key: 'mainAdminDashboardFrozen' },
+      {
+        $set: {
+          value: frozen,
+          disabledAt: frozen ? new Date() : null,
+          updatedBy: req.user._id,
+          updatedAt: new Date()
+        }
+      },
+      { upsert: true, new: true }
+    );
+    console.log('[ADMIN] Main Dashboard freeze:', frozen ? 'ON' : 'OFF', 'by', req.user.email);
+    res.json({ success: true, frozen, frozenAt: setting.disabledAt });
+  } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 // ==================== GET MY ADMIN PRIVILEGES ====================
@@ -862,6 +933,24 @@ router.get('/finance', async (req, res) => {
   } catch (error) { res.status(500).json({ error: error.message }); }
 });
 
+
+
+// __analyticsFreeze — helper to get freeze cutoff for any admin
+async function _getAnalyticsFreezeCutoff(req) {
+  try {
+    const SystemSetting = require('../models/SystemSetting');
+    // Main admin frozen → use his freeze time
+    if (req.user.isMainAdmin) {
+      const _fs = await SystemSetting.findOne({ key: 'mainAdminDashboardFrozen' });
+      if (_fs && _fs.value === true && _fs.disabledAt) return new Date(_fs.disabledAt);
+      return null;
+    }
+    // Sub-admin — check the sub-admin toggle
+    const _sub = await SystemSetting.findOne({ key: 'recentActivityLive' });
+    if (_sub && _sub.value === false && _sub.disabledAt) return new Date(_sub.disabledAt);
+    return null;
+  } catch (e) { return null; }
+}
 
 // ==================== ANALYTICS v14 ====================
 
