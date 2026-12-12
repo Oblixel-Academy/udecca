@@ -1020,8 +1020,9 @@ router.get('/analytics/revenue-growth', async (req, res) => {
 // Countries distribution
 router.get('/analytics/countries', async (req, res) => {
   try {
+    const _cutoff = await _getAnalyticsFreezeCutoff(req); // __countriesFreeze
     const data = await User.aggregate([
-      { $match: { role: 'student' } },
+      { $match: (function() { var m = { role: 'student' }; if (_cutoff) m.createdAt = { $lte: _cutoff }; return m; })() },
       { $group: {
         _id: { $ifNull: ['$country', 'Unknown'] },
         count: { $sum: 1 }
@@ -1054,8 +1055,9 @@ router.get('/analytics/countries', async (req, res) => {
 // Revenue by course
 router.get('/analytics/revenue-by-course', async (req, res) => {
   try {
+    const _cutoff = await _getAnalyticsFreezeCutoff(req); // __revenueByCourseFreeze
     const data = await Payment.aggregate([
-      { $match: { status: { $in: ['completed', 'paid'] } } },
+      { $match: (function() { var m = { status: { $in: ['completed', 'paid'] } }; if (_cutoff) m.completedAt = { $lte: _cutoff }; return m; })() },
       { $group: {
         _id: '$courseId',
         revenue: { $sum: '$amount' },
@@ -1160,20 +1162,40 @@ router.get('/analytics/activity', async (req, res) => {
     const offset = Math.max(parseInt(req.query.offset) || 0, 0);
     const total = events.length;
     let page = events.slice(offset, offset + limit);
-    // __recentActivityToggle — filter for non-main admins when live feed is disabled
-    if (req.user.role === 'admin' && !req.user.isMainAdmin) {
-      try {
-        const SystemSetting = require('../models/SystemSetting');
+    // __activityMainFreeze — filter for BOTH main admin self-freeze AND sub-admin toggle
+    // __liveBypass — ?live=true skips all filtering (used by System Activities modal)
+    const _isLiveRequest = req.query.live === 'true' || req.query.live === '1';
+    try {
+      if (_isLiveRequest) {
+        console.log('[ACTIVITY] Live bypass — skipping all freeze filters');
+      } else {
+      const SystemSetting = require('../models/SystemSetting');
+      let cutoff = null;
+      
+      if (req.user.isMainAdmin) {
+        // Main admin self-freeze
+        const _fs = await SystemSetting.findOne({ key: 'mainAdminDashboardFrozen' });
+        if (_fs && _fs.value === true && _fs.disabledAt) {
+          cutoff = new Date(_fs.disabledAt);
+          console.log('[ACTIVITY FILTER] Main admin self-frozen at', cutoff.toISOString());
+        }
+      } else if (req.user.role === 'admin') {
+        // Sub-admin — respect the global toggle
         const _setting = await SystemSetting.findOne({ key: 'recentActivityLive' });
         if (_setting && _setting.value === false && _setting.disabledAt) {
-          const cutoff = new Date(_setting.disabledAt);
-          page = page.filter(function(e) {
-            return e.at && new Date(e.at) <= cutoff;
-          });
-          console.log('[ACTIVITY FILTER] Non-main admin — filtering to pre-' + cutoff.toISOString() + ' — ' + page.length + ' events returned');
+          cutoff = new Date(_setting.disabledAt);
+          console.log('[ACTIVITY FILTER] Sub-admin — filtering to pre-' + cutoff.toISOString());
         }
-      } catch (err) { console.warn('[ACTIVITY FILTER] error:', err.message); }
-    }
+      }
+      
+      if (cutoff) {
+        page = page.filter(function(e) {
+          return e.at && new Date(e.at) <= cutoff;
+        });
+        console.log('[ACTIVITY FILTER] After filter:', page.length, 'events');
+      }
+      } // end live bypass else
+    } catch (err) { console.warn('[ACTIVITY FILTER] error:', err.message); }
 
     res.json({ events: page, total, offset, limit, hasMore: offset + limit < total });
   } catch (e) { res.status(500).json({ error: e.message }); }

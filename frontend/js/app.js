@@ -7761,14 +7761,6 @@ function renderAdminOverviewTab() {
   h += '<div class="admin-kpi"><div class="admin-kpi-label">Pending</div><div class="admin-kpi-value">' + _adminState.pending.length + '</div><div class="admin-kpi-delta">certificates</div></div>';
   h += '</div>';
 
-  // __frozenOverviewBanner — show frozen banner if dashboard is frozen
-  if (_frozen) {
-    h += '<div class="admin-panel" style="background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.4);margin-bottom:14px;">';
-    h += '<div style="display:flex;align-items:center;gap:12px;font-size:13.5px;">';
-    h += '<i class="fa-solid fa-snowflake" style="color:#06b6d4;font-size:20px;"></i>';
-    h += '<div><strong style="color:#06b6d4;">❄️ Dashboard Frozen</strong> — showing snapshot from ' + new Date(_frozen).toLocaleString() + '</div>';
-    h += '</div></div>';
-  }
 
   h += '<div class="admin-grid-2">';
   h += '<div class="admin-panel"><div class="admin-panel-title"><i class="fa-solid fa-chart-line"></i> Students Growth (30 days)</div><div class="admin-chart-wrap"><canvas id="chartStudentsGrowth"></canvas></div></div>';
@@ -14777,7 +14769,7 @@ window.loadMoreActivity = async function(reset) {
 
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/admin/analytics/activity?limit=50&offset=' + window.__activityOffset, {
+    const res = await fetch('/api/admin/analytics/activity?limit=50&offset=' + window.__activityOffset + '&live=true', { // __systemActivitiesLive
       headers: { 'Authorization': 'Bearer ' + token }
     });
     const data = await res.json();
