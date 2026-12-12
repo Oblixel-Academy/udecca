@@ -7682,6 +7682,11 @@ function renderAdminShell() {
   html += renderAdminAnalyticsTab();
   html += '</div>';
 
+  // Private Overview tab (__privateOverviewTabRender)
+  html += '<div class="admin-tab' + (_adminState.activeTab === 'private-overview' ? ' active' : '') + '" data-admin-tab="private-overview">';
+  html += renderAdminPrivateOverviewTab();
+  html += '</div>';
+
   // Settings tab
   html += '<div class="admin-tab' + (_adminState.activeTab === 'settings' ? ' active' : '') + '" data-admin-tab="settings">';
   html += renderAdminSettingsTab();
