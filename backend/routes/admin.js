@@ -1070,8 +1070,58 @@ router.get('/analytics/activity', async (req, res) => {
     // __activityPagination — support offset for pagination
     const offset = Math.max(parseInt(req.query.offset) || 0, 0);
     const total = events.length;
-    const page = events.slice(offset, offset + limit);
+    let page = events.slice(offset, offset + limit);
+    // __recentActivityToggle — filter for non-main admins when live feed is disabled
+    if (req.user.role === 'admin' && !req.user.isMainAdmin) {
+      try {
+        const SystemSetting = require('../models/SystemSetting');
+        const _setting = await SystemSetting.findOne({ key: 'recentActivityLive' });
+        if (_setting && _setting.value === false && _setting.disabledAt) {
+          const cutoff = new Date(_setting.disabledAt);
+          page = page.filter(function(e) {
+            return e.at && new Date(e.at) <= cutoff;
+          });
+          console.log('[ACTIVITY FILTER] Non-main admin — filtering to pre-' + cutoff.toISOString() + ' — ' + page.length + ' events returned');
+        }
+      } catch (err) { console.warn('[ACTIVITY FILTER] error:', err.message); }
+    }
+
     res.json({ events: page, total, offset, limit, hasMore: offset + limit < total });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ==================== RECENT ACTIVITY SETTINGS (__recentActivityToggle) ====================
+// GET — any admin can read the setting state
+router.get('/settings/recent-activity', authenticate, isAdmin, async (req, res) => {
+  try {
+    const SystemSetting = require('../models/SystemSetting');
+    const setting = await SystemSetting.findOne({ key: 'recentActivityLive' });
+    res.json({
+      recentActivityLive: setting ? setting.value !== false : true,
+      disabledAt: setting ? setting.disabledAt : null
+    });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// POST — only main admin can change it
+router.post('/settings/recent-activity', authenticate, isAdmin, isMainAdmin, async (req, res) => {
+  try {
+    const SystemSetting = require('../models/SystemSetting');
+    const enabled = req.body.enabled === true;
+    const setting = await SystemSetting.findOneAndUpdate(
+      { key: 'recentActivityLive' },
+      {
+        $set: {
+          value: enabled,
+          disabledAt: enabled ? null : new Date(),
+          updatedBy: req.user._id,
+          updatedAt: new Date()
+        }
+      },
+      { upsert: true, new: true }
+    );
+    console.log('[ADMIN] Recent Activity toggle:', enabled ? 'ON' : 'OFF', 'by', req.user.email, enabled ? '' : '(disabledAt: ' + setting.disabledAt + ')');
+    res.json({ success: true, recentActivityLive: enabled, disabledAt: setting.disabledAt });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 

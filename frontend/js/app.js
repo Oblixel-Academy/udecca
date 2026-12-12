@@ -8205,6 +8205,20 @@ function renderAdminSettingsTab() {
   h += '</div>'; // end grid
 
   // Privileges
+  // __recentActivityToggleUI — Main Admin Control: Recent Activity live/stale
+  if (isMain) {
+    h += '<div class="admin-panel" style="margin-bottom:14px;"><div class="admin-panel-title"><i class="fa-solid fa-crown"></i> Main Admin Controls</div>';
+    h += '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:16px;">';
+    h += '<div><div style="font-size:14px;font-weight:600;color:var(--a-text);">Allow Sub-Admins to see Live Recent Activity</div>';
+    h += '<div style="font-size:12px;color:var(--a-meta);margin-top:2px;">When OFF, sub-admins see stale data frozen at the moment you toggled it off.</div></div>';
+    h += '<label style="position:relative;display:inline-block;width:48px;height:26px;flex-shrink:0;cursor:pointer;">';
+    h += '<input type="checkbox" id="toggleRecentActivity" onchange="window.toggleRecentActivity(this.checked)" style="opacity:0;width:0;height:0;">';
+    h += '<span id="toggleRecentActivitySlider" style="position:absolute;top:0;left:0;right:0;bottom:0;background:#475569;border-radius:26px;transition:.2s;"></span>';
+    h += '<span id="toggleRecentActivityKnob" style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s;"></span>';
+    h += '</label>';
+    h += '</div></div>';
+  }
+
   h += '<div class="admin-panel"><div class="admin-panel-title"><i class="fa-solid fa-key"></i> Your Admin Privileges</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">';
   const privList = [
@@ -14768,3 +14782,53 @@ window.loadMoreActivity = async function(reset) {
     if (countEl) countEl.textContent = 'Failed to load';
   }
 };
+
+
+// ==================== RECENT ACTIVITY TOGGLE (__recentActivityToggleUI) ====================
+window.loadRecentActivitySetting = async function() {
+  try {
+    const res = await apiRequest('/admin/settings/recent-activity');
+    const checkbox = document.getElementById('toggleRecentActivity');
+    if (checkbox) checkbox.checked = res.recentActivityLive;
+    window.__updateRecentActivitySlider(res.recentActivityLive);
+  } catch (e) { console.warn('[recent-activity-setting]', e.message); }
+};
+
+window.__updateRecentActivitySlider = function(on) {
+  const slider = document.getElementById('toggleRecentActivitySlider');
+  const knob = document.getElementById('toggleRecentActivityKnob');
+  if (slider) slider.style.background = on ? '#8b5cf6' : '#475569';
+  if (knob) knob.style.left = on ? '25px' : '3px';
+};
+
+window.toggleRecentActivity = async function(enabled) {
+  try {
+    window.__updateRecentActivitySlider(enabled);
+    await apiRequest('/admin/settings/recent-activity', {
+      method: 'POST',
+      body: JSON.stringify({ enabled })
+    });
+    if (typeof showToast === 'function') {
+      showToast(enabled ? '✅ Live activity enabled for sub-admins' : '⏸ Activity feed frozen for sub-admins', 'success');
+    }
+  } catch (e) {
+    if (typeof showToast === 'function') showToast('Failed: ' + e.message, 'error');
+    const checkbox = document.getElementById('toggleRecentActivity');
+    if (checkbox) checkbox.checked = !enabled;
+    window.__updateRecentActivitySlider(!enabled);
+  }
+};
+
+// Auto-load on settings tab
+(function() {
+  var _origSwitch = window.switchAdminTab;
+  if (typeof _origSwitch === 'function' && !window.__switchAdminTabPatched) {
+    window.__switchAdminTabPatched = true;
+    window.switchAdminTab = function(tabId) {
+      _origSwitch.apply(this, arguments);
+      if (tabId === 'settings' && window._adminIsMain) {
+        setTimeout(function() { if (typeof window.loadRecentActivitySetting === 'function') window.loadRecentActivitySetting(); }, 200);
+      }
+    };
+  }
+})();
