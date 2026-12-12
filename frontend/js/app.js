@@ -7609,6 +7609,7 @@ function renderAdminShell() {
     { id: 'certificates',icon: 'fa-certificate',      label: 'Certificates' },
     { id: 'library',     icon: 'fa-book',             label: 'Library Vault' },
     { id: 'analytics',   icon: 'fa-chart-line',       label: 'Analytics' },
+    { id: 'private-overview', icon: 'fa-shield-halved', label: 'Private' },
     { id: 'settings',    icon: 'fa-gear',             label: 'Settings' },
   ]);
 
@@ -14914,6 +14915,222 @@ window.toggleFreezeMyDashboard = async function(frozen) {
       if (tabId === 'settings' && window._adminIsMain) {
         setTimeout(function() { if (typeof window.loadFreezeMyDashboardSetting === 'function') window.loadFreezeMyDashboardSetting(); }, 250);
       }
+    };
+  }
+})();
+
+// ==================== PRIVATE OVERVIEW (__privateOverviewUI) ====================
+function renderAdminPrivateOverviewTab() {
+  const isMain = window._adminIsMain;
+  if (!isMain) {
+    return '<div class="admin-panel" style="text-align:center;padding:40px;"><i class="fa-solid fa-lock" style="font-size:48px;color:var(--a-muted);margin-bottom:16px;display:block;"></i><p style="color:var(--a-meta);">Private Overview is only available to the Main Admin.</p></div>';
+  }
+  let h = '';
+  h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">';
+  h += '<div style="display:flex;align-items:center;gap:10px;"><span style="display:inline-block;width:10px;height:10px;background:#22c55e;border-radius:50%;box-shadow:0 0 12px #22c55e;"></span><span style="font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;color:#22c55e;">LIVE</span><span style="font-size:12px;color:var(--a-meta);">· bypasses freeze</span></div>';
+  h += '<div style="display:flex;gap:8px;"><span id="privateLastUpdated" style="font-size:12px;color:var(--a-meta);align-self:center;"></span><button onclick="window.loadPrivateOverview(true)" class="admin-pill-btn" style="font-size:11px;"><i class="fa-solid fa-rotate"></i> Refresh</button></div>';
+  h += '</div>';
+  h += '<div class="admin-kpi-grid" id="privateKpiGrid">';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Total Events</div><div class="admin-kpi-value" id="privTotalEvents">-</div><div class="admin-kpi-delta">all time</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Payments</div><div class="admin-kpi-value" id="privPayments">-</div><div class="admin-kpi-delta" id="privPaymentsSum">-</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Enrollments</div><div class="admin-kpi-value" id="privEnrollments">-</div><div class="admin-kpi-delta">course joins</div></div>';
+  h += '<div class="admin-kpi"><div class="admin-kpi-label">Library Sales</div><div class="admin-kpi-value" id="privLibrary">-</div><div class="admin-kpi-delta" id="privLibrarySum">-</div></div>';
+  h += '</div>';
+  h += '<div class="admin-panel" style="margin-bottom:16px;">';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
+  h += '<div class="admin-search-wrap" style="flex:1;min-width:200px;"><i class="fa-solid fa-magnifying-glass"></i><input type="text" class="admin-search" id="privSearch" placeholder="Search users, courses, amounts..." oninput="window.filterPrivateActivity()"></div>';
+  h += '<select id="privTypeFilter" class="admin-search" style="width:auto;padding-left:12px;" onchange="window.filterPrivateActivity()"><option value="">All Types</option><option value="payment">Payments</option><option value="enroll">Enrollments</option><option value="library">Library</option><option value="general">General</option><option value="signup">Signups</option></select>';
+  h += '<select id="privDateFilter" class="admin-search" style="width:auto;padding-left:12px;" onchange="window.filterPrivateActivity()"><option value="">All Time</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>';
+  h += '</div>';
+  h += '<div id="privBulkBar" style="margin-top:10px;display:none;"><button onclick="window.showBulkDeleteModal()" class="admin-btn admin-btn-danger" style="font-size:12px;"><i class="fa-solid fa-trash"></i> Delete Selected (<span id="privSelectedCount">0</span>)</button></div>';
+  h += '</div>';
+  h += '<div class="admin-panel"><div class="admin-panel-title" style="display:flex;justify-content:space-between;align-items:center;"><span><i class="fa-solid fa-list-check"></i> Activity Log</span><span id="privActivityCount" style="font-size:12px;color:var(--a-meta);">Loading...</span></div>';
+  h += '<div id="privActivityList" style="font-size:13px;color:var(--a-meta);">Loading...</div>';
+  h += '</div>';
+  return h;
+}
+
+window.__privActivity = [];
+window.__privSelected = new Set();
+window.__privPaused = false;
+window.__privTimer = null;
+
+window.loadPrivateOverview = async function(reset) {
+  if (!window._adminIsMain) return;
+  try {
+    const kpi = await apiRequest('/admin/private-overview');
+    const setText = function(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText('privTotalEvents', kpi.totalEvents || 0);
+    setText('privPayments', (kpi.payments && kpi.payments.count) || 0);
+    setText('privPaymentsSum', '$' + formatMoney((kpi.payments && kpi.payments.sum) || 0));
+    setText('privEnrollments', (kpi.enrollments && kpi.enrollments.count) || 0);
+    setText('privLibrary', (kpi.library && kpi.library.count) || 0);
+    setText('privLibrarySum', '$' + formatMoney((kpi.library && kpi.library.sum) || 0));
+  } catch (e) { console.warn('[priv-kpi]', e.message); }
+  try {
+    const token = localStorage.getItem('auth_token');
+    const res = await fetch('/api/admin/analytics/activity?limit=200&live=true', { headers: { 'Authorization': 'Bearer ' + token } });
+    const data = await res.json();
+    window.__privActivity = data.events || [];
+    window.renderPrivateActivityList();
+    const lu = document.getElementById('privateLastUpdated');
+    if (lu) lu.textContent = 'Updated ' + new Date().toLocaleTimeString();
+  } catch (e) {
+    const list = document.getElementById('privActivityList');
+    if (list) list.innerHTML = '<p style="color:#ef4444;">Failed: ' + e.message + '</p>';
+  }
+};
+
+window.renderPrivateActivityList = function() {
+  const list = document.getElementById('privActivityList');
+  if (!list) return;
+  const search = (document.getElementById('privSearch') && document.getElementById('privSearch').value || '').toLowerCase();
+  const typeFilter = document.getElementById('privTypeFilter') && document.getElementById('privTypeFilter').value || '';
+  const dateFilter = document.getElementById('privDateFilter') && document.getElementById('privDateFilter').value || '';
+  let filtered = window.__privActivity.filter(function(e) {
+    if (typeFilter && e.type !== typeFilter) return false;
+    if (dateFilter) { const days = parseInt(dateFilter); const cutoff = Date.now() - days * 24 * 60 * 60 * 1000; if (new Date(e.at).getTime() < cutoff) return false; }
+    if (search && String(e.label || '').toLowerCase().indexOf(search) === -1) return false;
+    return true;
+  });
+  const countEl = document.getElementById('privActivityCount');
+  if (countEl) countEl.textContent = filtered.length + ' of ' + window.__privActivity.length + ' events';
+  if (!filtered.length) { list.innerHTML = '<p style="padding:24px;text-align:center;color:var(--a-meta);">No activity matches filters.</p>'; return; }
+  const iconMap = { payment: '💰', enroll: '🎓', library: '📚', signup: '👤', general: '💳' };
+  const sourceMap = { payment: 'Payment', enroll: 'Enrollment', library: 'LibraryPurchase', signup: 'User', general: 'GeneralPayment' };
+  let h = '<table class="admin-table-pro"><thead><tr><th style="width:32px;"><input type="checkbox" id="privSelectAll" onchange="window.toggleSelectAll(this.checked)"></th><th style="width:40px;"></th><th>Activity</th><th>User</th><th>When</th><th style="text-align:right;">Actions</th></tr></thead><tbody>';
+  for (let _i = 0; _i < filtered.length; _i++) {
+    const ev = filtered[_i];
+    const icon = iconMap[ev.type] || '.';
+    const isSelected = window.__privSelected.has(ev._id);
+    const canDelete = ev.type !== 'signup';
+    const ago = (typeof timeAgo === 'function') ? timeAgo(ev.at) : new Date(ev.at).toLocaleString();
+    h += '<tr' + (isSelected ? ' style="background:rgba(139,92,246,0.08);"' : '') + '>';
+    h += '<td><input type="checkbox" ' + (isSelected ? 'checked' : '') + ' onchange="window.toggleSelect(' + String.fromCharCode(39) + ev._id + String.fromCharCode(39) + ', this.checked)"></td>';
+    h += '<td style="font-size:20px;">' + icon + '</td>';
+    h += '<td><div style="font-weight:600;color:var(--a-text);">' + (ev.label || '') + '</div><div style="font-size:11px;color:var(--a-meta);margin-top:2px;">' + sourceMap[ev.type] + '</div></td>';
+    h += '<td style="font-size:12px;color:var(--a-meta);">' + (ev.userId ? '<button onclick="window.openUserDetailsById(' + String.fromCharCode(39) + ev.userId + String.fromCharCode(39) + ')" style="background:none;border:none;color:var(--a-accent-hi);cursor:pointer;text-decoration:underline;font-size:12px;">View</button>' : '—') + '</td>';
+    h += '<td style="font-size:12px;color:var(--a-meta);">' + ago + '</td>';
+    h += '<td style="text-align:right;">';
+    if (canDelete) h += '<button onclick="window.showDeleteActivityModal(' + String.fromCharCode(39) + ev._id + String.fromCharCode(39) + ', ' + String.fromCharCode(39) + sourceMap[ev.type] + String.fromCharCode(39) + ')" class="admin-pill-btn admin-btn-danger" style="font-size:11px;padding:4px 8px;" title="Delete"><i class="fa-solid fa-trash"></i></button>';
+    else h += '<span style="font-size:11px;color:var(--a-muted);">View user to delete</span>';
+    h += '</td></tr>';
+  }
+  h += '</tbody></table>';
+  list.innerHTML = h;
+  const bar = document.getElementById('privBulkBar');
+  const cnt = document.getElementById('privSelectedCount');
+  if (bar) bar.style.display = window.__privSelected.size > 0 ? 'block' : 'none';
+  if (cnt) cnt.textContent = window.__privSelected.size;
+};
+
+window.filterPrivateActivity = function() { window.renderPrivateActivityList(); };
+window.toggleSelect = function(id, checked) { if (checked) window.__privSelected.add(id); else window.__privSelected.delete(id); window.renderPrivateActivityList(); };
+window.toggleSelectAll = function(checked) {
+  if (checked) { window.__privActivity.forEach(function(e) { if (e.type !== 'signup') window.__privSelected.add(e._id); }); }
+  else { window.__privSelected.clear(); }
+  window.renderPrivateActivityList();
+};
+
+window.showDeleteActivityModal = function(id, source) {
+  window.__privPaused = true;
+  var m = '<div id="privDeleteModal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;"><div style="background:#1a1a2e;border:1px solid #ef4444;border-radius:16px;max-width:480px;width:100%;padding:24px;"><div style="font-size:20px;font-weight:800;color:#ef4444;margin-bottom:8px;">⚠️ Delete Activity?</div><p style="color:#71717a;font-size:12px;margin-bottom:20px;">Source: ' + source + ' · This cannot be undone.</p>';
+  m += '<div style="display:flex;gap:10px;"><button onclick="window.cancelPrivModal()" style="flex:1;padding:12px;background:#333;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Cancel</button>';
+  m += '<button onclick="window.confirmDeleteActivity(' + String.fromCharCode(39) + id + String.fromCharCode(39) + ', ' + String.fromCharCode(39) + source + String.fromCharCode(39) + ')" style="flex:1;padding:12px;background:#ef4444;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Delete Permanently</button></div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', m);
+};
+
+window.cancelPrivModal = function() {
+  var el = document.getElementById('privDeleteModal'); if (el) el.remove();
+  el = document.getElementById('privBulkDeleteModal'); if (el) el.remove();
+  el = document.getElementById('privUserModal'); if (el) el.remove();
+  window.__privPaused = false;
+};
+
+window.confirmDeleteActivity = async function(id, source) {
+  try {
+    await apiRequest('/admin/activity/' + source + '/' + id, { method: 'DELETE' });
+    window.cancelPrivModal();
+    window.__privSelected.delete(id);
+    if (typeof showToast === 'function') showToast('✅ Activity deleted', 'success');
+    window.loadPrivateOverview();
+  } catch (e) { if (typeof showToast === 'function') showToast('Failed: ' + e.message, 'error'); }
+};
+
+window.showBulkDeleteModal = function() {
+  window.__privPaused = true;
+  var count = window.__privSelected.size;
+  if (!count) return;
+  var m = '<div id="privBulkDeleteModal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;"><div style="background:#1a1a2e;border:1px solid #ef4444;border-radius:16px;max-width:480px;width:100%;padding:24px;"><div style="font-size:20px;font-weight:800;color:#ef4444;margin-bottom:8px;">⚠️ Delete ' + count + ' Activities?</div><p style="color:#71717a;font-size:13px;margin-bottom:20px;">All selected will be permanently deleted. Signup rows skipped (delete via View User).</p>';
+  m += '<div style="display:flex;gap:10px;"><button onclick="window.cancelPrivModal()" style="flex:1;padding:12px;background:#333;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Cancel</button>';
+  m += '<button onclick="window.confirmBulkDelete()" style="flex:1;padding:12px;background:#ef4444;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Delete All</button></div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', m);
+};
+
+window.confirmBulkDelete = async function() {
+  var items = [];
+  var sourceMap = { payment: 'Payment', enroll: 'Enrollment', library: 'LibraryPurchase', general: 'GeneralPayment' };
+  window.__privSelected.forEach(function(id) {
+    var ev = window.__privActivity.find(function(e) { return e._id === id; });
+    if (ev && ev.type !== 'signup') items.push({ id: ev._id, source: sourceMap[ev.type] });
+  });
+  try {
+    var res = await apiRequest('/admin/activity/bulk-delete', { method: 'POST', body: JSON.stringify({ items: items }) });
+    window.cancelPrivModal();
+    window.__privSelected.clear();
+    if (typeof showToast === 'function') showToast('✅ ' + res.deleted + ' deleted' + (res.failed ? ', ' + res.failed + ' failed' : ''), 'success');
+    window.loadPrivateOverview();
+  } catch (e) { if (typeof showToast === 'function') showToast('Failed: ' + e.message, 'error'); }
+};
+
+window.openUserDetailsById = async function(userId) {
+  window.__privPaused = true;
+  var m = '<div id="privUserModal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;"><div style="background:#1a1a2e;border:1px solid #8b5cf6;border-radius:16px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><h2 style="font-size:20px;font-weight:800;color:#fff;">👤 User Details</h2><button onclick="window.cancelPrivModal()" style="background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;">×</button></div><div id="privUserContent" style="color:#fff;">Loading...</div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', m);
+  try {
+    var data = await apiRequest('/admin/activity/user/' + userId);
+    var u = data.user || {};
+    var st = data.stats || {};
+    var h = '<div style="padding:12px;background:rgba(139,92,246,0.08);border-radius:10px;margin-bottom:16px;"><div style="font-size:16px;font-weight:700;">' + escapeHtml(u.name || u.email || 'User') + '</div><div style="font-size:13px;color:#a1a1aa;">' + escapeHtml(u.email || '') + '</div><div style="font-size:12px;color:#71717a;margin-top:6px;">Joined ' + (u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '—') + '</div></div>';
+    h += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">';
+    h += '<div style="padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;text-align:center;"><div style="font-size:20px;font-weight:800;">' + (st.payments || 0) + '</div><div style="font-size:11px;color:#71717a;">Payments</div></div>';
+    h += '<div style="padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;text-align:center;"><div style="font-size:20px;font-weight:800;">$' + formatMoney(st.totalSpent || 0) + '</div><div style="font-size:11px;color:#71717a;">Spent</div></div>';
+    h += '<div style="padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;text-align:center;"><div style="font-size:20px;font-weight:800;">' + (st.enrollments || 0) + '</div><div style="font-size:11px;color:#71717a;">Enrollments</div></div>';
+    h += '</div>';
+    h += '<div style="display:flex;gap:10px;"><button onclick="window.cancelPrivModal()" style="flex:1;padding:12px;background:#333;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Close</button>';
+    h += '<button onclick="window.confirmDeleteUser(' + String.fromCharCode(39) + userId + String.fromCharCode(39) + ')" style="flex:1;padding:12px;background:#ef4444;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">🗑️ Delete Account</button></div>';
+    document.getElementById('privUserContent').innerHTML = h;
+  } catch (e) { document.getElementById('privUserContent').innerHTML = '<p style="color:#ef4444;">Failed: ' + e.message + '</p>'; }
+};
+
+window.confirmDeleteUser = async function(userId) {
+  var typed = prompt('Type OK to confirm account deletion');
+  if (typed !== 'OK') return;
+  try {
+    await apiRequest('/admin/users/' + userId, { method: 'DELETE' });
+    window.cancelPrivModal();
+    if (typeof showToast === 'function') showToast('✅ User deleted', 'success');
+    window.loadPrivateOverview();
+  } catch (e) { if (typeof showToast === 'function') showToast('Failed: ' + e.message, 'error'); }
+};
+
+function _startPrivateOverviewTimer() {
+  if (window.__privTimer) clearInterval(window.__privTimer);
+  window.__privTimer = setInterval(function() {
+    if (window.__privPaused) return;
+    if (window._adminState && window._adminState.activeTab === 'private-overview') window.loadPrivateOverview();
+  }, 30000);
+}
+
+(function() {
+  var _origSwitch = window.switchAdminTab;
+  if (typeof _origSwitch === 'function' && !window.__switchAdminTabPrivPatched) {
+    window.__switchAdminTabPrivPatched = true;
+    window.switchAdminTab = function(tabId) {
+      _origSwitch.apply(this, arguments);
+      if (tabId === 'private-overview' && window._adminIsMain) {
+        setTimeout(function() { window.loadPrivateOverview(true); _startPrivateOverviewTimer(); }, 200);
+      } else if (window.__privTimer) { clearInterval(window.__privTimer); window.__privTimer = null; }
     };
   }
 })();

@@ -1125,7 +1125,7 @@ router.get('/analytics/activity', async (req, res) => {
     const limit = Math.min(parseInt(req.query.limit) || 20, 200); // __activityPagination — max 200 per page
 
     const [recentUsers, recentPayments, recentEnrollments, recentLibrary, recentGeneral] = await Promise.all([
-      User.find({ role: 'student' }).sort({ createdAt: -1 }).limit(40).select('name createdAt').lean(),
+      User.find({ role: 'student' }).sort({ createdAt: -1 }).limit(40).select('name email createdAt').lean(),
       Payment.find({ status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(40).select('amount courseId userId completedAt type').lean(),
       Enrollment.find().sort({ createdAt: -1 }).limit(40).select('userId courseId courseName createdAt').lean(),
       require('../models/LibraryPurchase').find({ status: 'paid' }).sort({ createdAt: -1 }).limit(40).select('amountPaid createdAt fileId').populate('fileId', 'title').lean(), // __libBookTitle
@@ -1133,7 +1133,7 @@ router.get('/analytics/activity', async (req, res) => {
     ]);
 
     const events = [];
-    recentUsers.forEach(u => events.push({ type: 'signup', at: u.createdAt, label: `${u.name} joined` }));
+    recentUsers.forEach(u => events.push({ _id: u._id.toString(), _source: 'User', type: 'signup', at: u.createdAt, label: (u.name || u.email || 'Someone') + ' joined', userId: u._id.toString() }));
     recentPayments.forEach(p => {
       const cId = (p.courseId || '').toUpperCase();
       const amt = Number(p.amount || 0).toFixed(2);
@@ -1150,11 +1150,11 @@ router.get('/analytics/activity', async (req, res) => {
       } else {
         label = `${cId || 'Course'} payment of $${amt}`;
       }
-      events.push({ type: 'payment', at: p.completedAt, label });
+      events.push({ _id: p._id.toString(), _source: 'Payment', type: 'payment', at: p.completedAt, label, userId: p.userId ? p.userId.toString() : null, amount: p.amount, courseId: p.courseId });
     }); // __clearLabels
-    recentEnrollments.forEach(e => events.push({ type: 'enroll', at: e.createdAt, label: `Enrolled in ${e.courseName}` }));
-    (recentLibrary || []).forEach(function(l) { var t = (l.fileId && l.fileId.title) || 'Library book'; var amt = Number(l.amountPaid || 0); var p = amt === 0 ? 'Free' : String.fromCharCode(36) + amt.toFixed(2); events.push({ type: 'library', at: l.createdAt, label: 'Bought: ' + t + ' (Price: ' + p + ')' }); }); // __freeLabel
-    (recentGeneral || []).forEach(g => events.push({ type: 'general', at: g.completedAt || g.paidAt, label: `General payment: ${g.category || 'other'} ($${Number(g.amount || 0).toFixed(2)})` })); // __allPaymentsFix_v3 __priceFormat
+    recentEnrollments.forEach(e => events.push({ _id: e._id.toString(), _source: 'Enrollment', type: 'enroll', at: e.createdAt, label: 'Enrolled in ' + (e.courseName || e.courseId), userId: e.userId ? e.userId.toString() : null, courseId: e.courseId }));
+    (recentLibrary || []).forEach(function(l) { var t = (l.fileId && l.fileId.title) || 'Library book'; var amt = Number(l.amountPaid || 0); var p = amt === 0 ? 'Free' : String.fromCharCode(36) + amt.toFixed(2); events.push({ _id: l._id.toString(), _source: 'LibraryPurchase', type: 'library', at: l.createdAt, label: 'Bought: ' + t + ' (Price: ' + p + ')', userId: l.userId ? l.userId.toString() : null, amount: l.amountPaid }); }); // __freeLabel
+    (recentGeneral || []).forEach(g => events.push({ _id: g._id.toString(), _source: 'GeneralPayment', type: 'general', at: g.completedAt || g.paidAt, label: `General payment: ${g.category || 'other'} ($${Number(g.amount || 0).toFixed(2)})`, userId: null, amount: g.amount, category: g.category })); // __generalEventFixed
 
     events.sort((a, b) => new Date(b.at) - new Date(a.at));
 
@@ -1233,6 +1233,115 @@ router.post('/settings/recent-activity', authenticate, isAdmin, isMainAdmin, asy
     );
     console.log('[ADMIN] Recent Activity toggle:', enabled ? 'ON' : 'OFF', 'by', req.user.email, enabled ? '' : '(disabledAt: ' + setting.disabledAt + ')');
     res.json({ success: true, recentActivityLive: enabled, disabledAt: setting.disabledAt });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ==================== PRIVATE OVERVIEW (__privateOverviewBackend) ====================
+
+// GET /admin/private-overview — KPI stats
+router.get('/private-overview', authenticate, isAdmin, isMainAdmin, async (req, res) => {
+  try {
+    const Payment = require('../models/Payment');
+    const Enrollment = require('../models/Enrollment');
+    const LibraryPurchase = require('../models/LibraryPurchase');
+    const GeneralPayment = require('../models/GeneralPayment');
+    const User = require('../models/User');
+    const [payStats, enrollCount, libStats, genStats, userCount] = await Promise.all([
+      Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, count: { $sum: 1 }, sum: { $sum: '$amount' } } }]),
+      Enrollment.countDocuments(),
+      LibraryPurchase.aggregate([{ $match: { status: 'paid' } }, { $group: { _id: null, count: { $sum: 1 }, sum: { $sum: '$amountPaid' } } }]),
+      GeneralPayment.aggregate([{ $match: { status: 'completed' } }, { $group: { _id: null, count: { $sum: 1 }, sum: { $sum: '$amount' } } }]),
+      User.countDocuments({ role: 'student' })
+    ]);
+    res.json({
+      totalEvents: (payStats[0]?.count || 0) + enrollCount + (libStats[0]?.count || 0) + (genStats[0]?.count || 0) + userCount,
+      payments: { count: payStats[0]?.count || 0, sum: Math.round((payStats[0]?.sum || 0) * 100) / 100 },
+      enrollments: { count: enrollCount },
+      library: { count: libStats[0]?.count || 0, sum: Math.round((libStats[0]?.sum || 0) * 100) / 100 },
+      general: { count: genStats[0]?.count || 0, sum: Math.round((genStats[0]?.sum || 0) * 100) / 100 },
+      users: { count: userCount }
+    });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// GET /admin/activity/user/:userId — all events for a specific user
+router.get('/activity/user/:userId', authenticate, isAdmin, isMainAdmin, async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const Payment = require('../models/Payment');
+    const Enrollment = require('../models/Enrollment');
+    const LibraryPurchase = require('../models/LibraryPurchase');
+    const User = require('../models/User');
+    const [user, payments, enrollments, library] = await Promise.all([
+      User.findById(userId).select('name email firstName lastName createdAt role country').lean(),
+      Payment.find({ userId, status: { $in: ['completed', 'paid'] } }).sort({ completedAt: -1 }).limit(50).lean(),
+      Enrollment.find({ userId }).sort({ createdAt: -1 }).limit(50).lean(),
+      LibraryPurchase.find({ userId, status: 'paid' }).sort({ createdAt: -1 }).limit(50).populate('fileId', 'title').lean()
+    ]);
+    res.json({
+      user,
+      stats: {
+        payments: payments.length,
+        totalSpent: Math.round(payments.reduce((s, p) => s + (p.amount || 0), 0) * 100) / 100,
+        enrollments: enrollments.length,
+        library: library.length
+      },
+      payments: payments.map(p => ({ _id: p._id, amount: p.amount, type: p.type, courseId: p.courseId, at: p.completedAt })),
+      enrollments: enrollments.map(e => ({ _id: e._id, courseId: e.courseId, courseName: e.courseName, at: e.createdAt })),
+      library: library.map(l => ({ _id: l._id, title: (l.fileId && l.fileId.title) || 'Library book', amount: l.amountPaid, at: l.createdAt }))
+    });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// DELETE /admin/activity/:source/:id — delete single source
+router.delete('/activity/:source/:id', authenticate, isAdmin, isMainAdmin, async (req, res) => {
+  try {
+    const { source, id } = req.params;
+    const models = {
+      Payment: require('../models/Payment'),
+      Enrollment: require('../models/Enrollment'),
+      LibraryPurchase: require('../models/LibraryPurchase'),
+      GeneralPayment: require('../models/GeneralPayment')
+    };
+    const Model = models[source];
+    if (!Model) return res.status(400).json({ error: 'Cannot delete ' + source });
+    const deleted = await Model.findByIdAndDelete(id);
+    if (!deleted) return res.status(404).json({ error: 'Not found' });
+    console.log('[PRIVATE] Deleted ' + source + ' ' + id + ' by ' + req.user.email);
+    try {
+      const { AdminAction } = require('../models/Company');
+      await AdminAction.create({ actorId: req.user._id, actorEmail: req.user.email, action: 'activity.delete', category: 'general', target: id, details: { source } });
+    } catch (e) {}
+    res.json({ success: true, deleted: source });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// POST /admin/activity/bulk-delete — bulk delete
+router.post('/activity/bulk-delete', authenticate, isAdmin, isMainAdmin, async (req, res) => {
+  try {
+    const { items } = req.body;
+    if (!Array.isArray(items) || !items.length) return res.status(400).json({ error: 'items array required' });
+    const models = {
+      Payment: require('../models/Payment'),
+      Enrollment: require('../models/Enrollment'),
+      LibraryPurchase: require('../models/LibraryPurchase'),
+      GeneralPayment: require('../models/GeneralPayment')
+    };
+    const results = { deleted: 0, failed: 0, errors: [] };
+    for (const item of items) {
+      try {
+        const Model = models[item.source];
+        if (!Model) { results.failed++; results.errors.push('Invalid source: ' + item.source); continue; }
+        await Model.findByIdAndDelete(item.id);
+        results.deleted++;
+      } catch (e) { results.failed++; results.errors.push(e.message); }
+    }
+    console.log('[PRIVATE] Bulk deleted ' + results.deleted + ' (' + results.failed + ' failed) by ' + req.user.email);
+    try {
+      const { AdminAction } = require('../models/Company');
+      await AdminAction.create({ actorId: req.user._id, actorEmail: req.user.email, action: 'activity.bulk_delete', category: 'general', target: results.deleted + ' items', details: { itemCount: items.length, deleted: results.deleted, failed: results.failed } });
+    } catch (e) {}
+    res.json({ success: true, ...results });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
