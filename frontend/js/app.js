@@ -5818,12 +5818,12 @@ ${(() => {
     bap:"Professor Sterling", fmp:"Professor Sterling", acp:"Professor Sterling", pmp:"Professor Sterling",
     hrp:"Professor Regina", csp:"Professor Regina", lcp:"Professor Regina", esp:"Professor Regina",
     gdp:"Professor Leo", mep:"Professor Leo", dmp:"Professor Chloe", ttp:"Professor Chloe",
-    sqm:"Professor Sarah Chen", bis:"Professor Sarah Chen", ccp:"Professor Sarah Chen"
+    sqm:"Professor Sarah Chen", bis:"Professor Sarah Chen", ccp:"Professor Sarah Chen", pyt:"Professor Sarah", py:"Professor Sarah", python:"Professor Sarah"
   };
   var cid = (typeof courseId !== "undefined" && courseId) ? String(courseId).toLowerCase() : (window.location.pathname.split("/")[2] || "ncp");
   return t[cid] || "Professor Carlos"; 
 })()}</span>
-                <span class="subtitle">Ask him anything about this module &#8212; he will teach you live</span>
+                <span class="subtitle">Ask ${(function(){ var t = { ncp: "him", oca: "him", ehp: "him", wdp: "him", aip: "her", ccp: "her", clp: "him", pyt: "her", py: "her", python: "her", sqm: "her", bis: "her" }; var cid = (typeof courseId !== "undefined" && courseId) ? String(courseId).toLowerCase() : "ncp"; return t[cid] || "them"; })()} anything about this module &#8212; they will teach you live</span>
               </div>
             </div>
 
