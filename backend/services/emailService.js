@@ -64,7 +64,7 @@ async function sendLibraryBook(opts) {
 
   // Header with logo
   html += "<tr><td style=\"padding:40px 40px 24px;text-align:center;border-bottom:1px solid #f0f0f0;\">";
-  html += "<div style=\"display:inline-block;width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#8B5CF6,#06B6D4);color:#ffffff;font-weight:900;font-size:26px;line-height:56px;text-align:center;letter-spacing:-1px;\">O</div>";
+  html += "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\" style=\"margin:0 auto;\"><tr><td align=\"center\" valign=\"middle\" width=\"56\" height=\"56\" style=\"width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#8B5CF6,#06B6D4);color:#ffffff;font-weight:900;font-size:26px;line-height:56px;text-align:center;letter-spacing:-1px;font-family:Arial,sans-serif;\">O</td></tr></table>"; // __logoCentered
   html += "<div style=\"font-size:20px;font-weight:900;color:#111111;margin-top:14px;letter-spacing:-0.3px;\">Oblixel Academy</div>";
   html += "<div style=\"font-size:12px;color:#9ca3af;margin-top:2px;\">oblixelacademy.com</div>";
   html += "</td></tr>";
