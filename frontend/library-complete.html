@@ -207,7 +207,16 @@ async function triggerDownload(auto) {
   try {
     var book = purchaseData.book || {};
     var purchase = purchaseData.purchase || {};
-    var downloadUrl = API_BASE + '/library/download/' + (book._id || purchaseId) + '?token=' + (purchase.downloadToken || '');
+    // __downloadFallback — try token, fallback to bearer auth
+    var downloadToken = purchase.downloadToken || '';
+    var downloadUrl;
+    if (downloadToken) {
+      downloadUrl = API_BASE + '/library/download/' + (book._id || purchaseId) + '?token=' + downloadToken;
+    } else {
+      // Use fetch with Bearer header as fallback
+      downloadUrl = API_BASE + '/library/download/' + (book._id || purchaseId) + '?auth=' + encodeURIComponent(localStorage.getItem('auth_token') || '');
+    }
+    console.log('[download] using URL:', downloadUrl.substring(0, 100) + '...');
 
     // Create hidden iframe/anchor to trigger download without navigating
     var a = document.createElement('a');
