@@ -1,9 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Library Purchase | obliXel Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%238B5CF6%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22white%22 text-anchor=%22middle%22>O</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:system-ui,-apple-system,sans-serif;background:#F3F4F6;color:#111}
@@ -17,6 +18,7 @@ html,body{height:100%;font-family:system-ui,-apple-system,sans-serif;background:
 .icon.failed{color:#EF4444}
 .icon.loading{color:#2563eb;animation:spin 1.2s linear infinite;display:inline-block}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,0.7)}50%{transform:scale(1.02);box-shadow:0 0 0 12px rgba(34,197,94,0)}}
 h1{font-size:24px;font-weight:800;color:#111;margin-bottom:8px;line-height:1.2}
 .sub{font-size:14px;color:#666;margin-bottom:24px;line-height:1.5}
 .meta{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;padding:16px;margin-bottom:24px;text-align:left}
@@ -27,15 +29,31 @@ h1{font-size:24px;font-weight:800;color:#111;margin-bottom:8px;line-height:1.2}
 .meta-value.green{color:#22C55E}
 .meta-value.amber{color:#F59E0B}
 .meta-value.red{color:#EF4444}
+.meta-value.dim{color:#888;font-weight:400;font-style:italic}
 .btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;text-decoration:none;text-align:center;transition:opacity 0.15s}
 .btn:hover{opacity:0.88}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
 .btn-primary{background:#111;color:#fff}
 .btn-success{background:#22C55E;color:#fff}
+.btn-success.big{font-size:16px;padding:18px;animation:pulse 2s infinite}
 .btn-secondary{background:#E5E7EB;color:#111}
 .btn-whatsapp{background:#25D366;color:#fff}
 .btn-row{display:flex;gap:10px;margin-top:8px}
 .btn-row .btn{flex:1;margin-bottom:0}
 .fine{color:#888;font-size:12px;margin-top:12px;line-height:1.5}
+.email-box{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;padding:16px;margin-bottom:16px;text-align:left}
+.email-box label{font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:6px}
+.email-box input{width:100%;padding:10px 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:14px;font-family:inherit}
+.email-box input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+.email-box .hint{font-size:11px;color:#6B7280;margin-top:6px}
+.email-box .status{font-size:12px;margin-top:8px;padding:8px;border-radius:6px;display:none}
+.email-box .status.ok{display:block;background:#D1FAE5;color:#065F46}
+.email-box .status.err{display:block;background:#FEE2E2;color:#991B1B}
+.downloaded-badge{display:none;background:#D1FAE5;color:#065F46;padding:12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:16px;text-align:center}
+.downloaded-badge.show{display:block}
+.downloaded-badge::before{content:"✅ ";}
+.not-downloaded-warn{background:#FEF3C7;color:#92400E;padding:12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:16px;text-align:center}
+.not-downloaded-warn::before{content:"⚠️ ";}
 </style>
 </head>
 <body>
@@ -53,6 +71,18 @@ var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001
 var checkCount = 0;
 var MAX_CHECKS = 30;
 var pollTimer = null;
+var hasDownloaded = false;
+var userEmail = '';
+var purchaseData = null;
+var beforeUnloadAttached = false;
+
+window.addEventListener('beforeunload', function(e) {
+  if (beforeUnloadAttached && !hasDownloaded && purchaseData) {
+    e.preventDefault();
+    e.returnValue = 'You have not downloaded your book yet. Leave anyway?';
+    return e.returnValue;
+  }
+});
 
 if (reason === 'cancelled' || reason === 'failed') {
   renderFailedPayment();
@@ -61,6 +91,16 @@ if (reason === 'cancelled' || reason === 'failed') {
 } else {
   renderLoading();
   startPolling();
+}
+
+function getToken() {
+  return localStorage.getItem('auth_token') || '';
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, function(c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
 }
 
 function renderLoading() {
@@ -90,6 +130,7 @@ async function checkOnce() {
     var data = await res.json();
     if (data.paid) {
       clearInterval(pollTimer);
+      purchaseData = data;
       renderSuccess(data);
     } else if (checkCount > 0) {
       renderPending(data);
@@ -100,15 +141,14 @@ async function checkOnce() {
 }
 
 function renderPending(data) {
-  var book = data.book || {};
   card.innerHTML =
     '<span class="icon pending">⏳</span>' +
     '<h1>Payment Pending</h1>' +
     '<p class="sub">Thank you for your purchase.<br>Linkwa is still confirming your payment. Checking again automatically.<br><strong>Check ' + (checkCount + 1) + ' of ' + MAX_CHECKS + '.</strong></p>' +
     renderMeta(data) +
-    '<button class="btn btn-primary" onclick="manualCheck()">🔄 Check Again</button>' +
+    '<button class="btn btn-primary" onclick="manualCheck()">Check Again</button>' +
     '<div class="btn-row">' +
-      '<a href="/library" class="btn btn-secondary">← Back to Library</a>' +
+      '<a href="/library" class="btn btn-secondary">Back to Library</a>' +
       '<a href="/library" class="btn btn-secondary">Browse More</a>' +
     '</div>';
 }
@@ -117,29 +157,143 @@ function renderSuccess(data) {
   var book = data.book || {};
   var purchase = data.purchase || {};
   var downloadUrl = API_BASE + '/library/download/' + (book._id || purchaseId) + '?token=' + (purchase.downloadToken || '');
-  card.innerHTML =
-    '<span class="icon success">✅</span>' +
-    '<h1>Payment Successful!</h1>' +
-    '<p class="sub">Thank you for your purchase.<br>Your book is ready to download.</p>' +
-    renderMeta(data) +
-    '<a href="' + downloadUrl + '" class="btn btn-success" target="_blank">⬇ Download Book</a>' +
-    '<a href="/receipt.html?type=library&id=' + purchaseId + '" class="btn btn-primary">📄 Download Receipt</a>' +
-    '<div class="btn-row">' +
-      '<a href="/library" class="btn btn-secondary">← Back to Library</a>' +
-      '<a href="/" class="btn btn-secondary">Dashboard →</a>' +
-    '</div>' +
-    '<div class="fine">🛡️ Secure download · 256-bit SSL<br>📌 Saved to Dashboard → My Files</div>';
+  userEmail = purchase.email || (data.user && data.user.email) || '';
+  beforeUnloadAttached = true;
+  var meta = renderMeta(data);
+
+  // Build the whole success card with email input + download tracking
+  var html = '';
+  html += '<span class="icon success">✅</span>';
+  html += '<h1>Payment Successful!</h1>';
+  html += '<p class="sub">Thank you for your purchase.<br>Download your book below.</p>';
+  html += meta;
+
+  // Downloaded badge (hidden initially)
+  html += '<div class="downloaded-badge" id="downloadedBadge">Downloaded to your device</div>';
+  html += '<div class="not-downloaded-warn" id="notDownloadedWarn">Please download your book before leaving</div>';
+
+  // Download button
+  html += '<button class="btn btn-success big" id="downloadBtn" onclick="triggerDownload()">📥 Download Your Book</button>';
+
+  // Email input box
+  html += '<div class="email-box">';
+  html += '<label for="emailInput">📧 Send a backup copy to:</label>';
+  html += '<input type="email" id="emailInput" placeholder="your@email.com" value="' + escHtml(userEmail) + '">';
+  html += '<div class="hint">We will email you the PDF book as an attachment.</div>';
+  html += '<div class="status" id="emailStatus"></div>';
+  html += '<button class="btn btn-primary" style="margin-top:10px;font-size:13px;padding:10px;" onclick="sendBackupEmail()">Send Backup Copy</button>';
+  html += '</div>';
+
+  // Receipt
+  html += '<a href="/receipt.html?type=library&id=' + purchaseId + '" class="btn btn-secondary" style="font-size:13px;padding:10px;">📄 Download Receipt</a>';
+
+  // Back to library (disabled until download)
+  html += '<div class="btn-row" style="margin-top:16px;">';
+  html += '<a href="/library" class="btn btn-secondary" id="backBtn" onclick="return checkDownloadBeforeLeave(event)" style="opacity:0.4;pointer-events:none;">Back to Library</a>';
+  html += '<a href="/" class="btn btn-secondary">Dashboard</a>';
+  html += '</div>';
+
+  html += '<div class="fine" style="margin-top:16px;">Secure download · 256-bit SSL<br>The book is also saved to Dashboard → My Files</div>';
+
+  card.innerHTML = html;
+
+  // Auto-trigger download after 1.5s (gives browser time to render)
+  setTimeout(function() { triggerDownload(true); }, 1500);
+}
+
+async function triggerDownload(auto) {
+  try {
+    var book = purchaseData.book || {};
+    var purchase = purchaseData.purchase || {};
+    var downloadUrl = API_BASE + '/library/download/' + (book._id || purchaseId) + '?token=' + (purchase.downloadToken || '');
+
+    // Create hidden iframe/anchor to trigger download without navigating
+    var a = document.createElement('a');
+    a.href = downloadUrl;
+    a.download = (book.title || 'book').replace(/[^a-z0-9.\-_]/gi, '_') + '.pdf';
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Mark as downloaded
+    hasDownloaded = true;
+    var badge = document.getElementById('downloadedBadge');
+    if (badge) badge.classList.add('show');
+    var warn = document.getElementById('notDownloadedWarn');
+    if (warn) warn.style.display = 'none';
+    var btn = document.getElementById('downloadBtn');
+    if (btn) { btn.textContent = '📥 Download Again'; btn.classList.remove('big'); }
+    var backBtn = document.getElementById('backBtn');
+    if (backBtn) { backBtn.style.opacity = '1'; backBtn.style.pointerEvents = 'auto'; }
+
+    // Track on backend
+    var token = getToken();
+    if (token) {
+      fetch(API_BASE + '/library/track-download/' + purchaseId, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token }
+      }).catch(function() {});
+    }
+  } catch (e) {
+    console.error('[download]', e.message);
+    if (!auto && typeof alert === 'function') alert('Download failed: ' + e.message);
+  }
+}
+
+async function sendBackupEmail() {
+  var input = document.getElementById('emailInput');
+  var status = document.getElementById('emailStatus');
+  var email = (input.value || '').trim();
+  if (!email || email.indexOf('@') === -1) {
+    status.className = 'status err';
+    status.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  status.className = 'status';
+  status.textContent = 'Sending...';
+  status.style.display = 'block';
+  status.style.background = '#FEF3C7';
+  status.style.color = '#92400E';
+
+  try {
+    var token = getToken();
+    var res = await fetch(API_BASE + '/library/send-book-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ purchaseId: purchaseId, email: email })
+    });
+    var data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to send');
+    status.className = 'status ok';
+    status.textContent = '✅ Book sent to ' + email;
+  } catch (e) {
+    status.className = 'status err';
+    status.textContent = '❌ ' + e.message;
+  }
+}
+
+function checkDownloadBeforeLeave(e) {
+  if (!hasDownloaded) {
+    e.preventDefault();
+    if (confirm('You have not downloaded your book yet. Leave anyway?')) {
+      hasDownloaded = true; // allow navigation
+      window.location.href = '/library';
+    }
+    return false;
+  }
+  return true;
 }
 
 function renderFailed() {
   card.innerHTML =
     '<span class="icon failed">❌</span>' +
     '<h1>Payment Not Confirmed</h1>' +
-    '<p class="sub">We could not confirm your payment after 60 seconds.<br>If you already paid, please contact our support team with the reference below and they will verify manually.</p>' +
+    '<p class="sub">We could not confirm your payment after 60 seconds.<br>If you already paid, please contact support with the reference below.</p>' +
     '<div class="meta"><div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + purchaseId + '</span></div></div>' +
-    '<a href="https://wa.me/263714587259?text=' + encodeURIComponent('Hi, my library purchase ' + purchaseId + ' is not confirming. Please help.') + '" target="_blank" class="btn btn-whatsapp">💬 Contact Support on WhatsApp</a>' +
+    '<a href="https://wa.me/263714587259?text=' + encodeURIComponent('Hi, my library purchase ' + purchaseId + ' is not confirming.') + '" target="_blank" class="btn btn-whatsapp">💬 Contact Support</a>' +
     '<div class="btn-row">' +
-      '<a href="/library" class="btn btn-secondary">← Back to Library</a>' +
+      '<a href="/library" class="btn btn-secondary">Back to Library</a>' +
       '<button class="btn btn-primary" onclick="retryFromScratch()">Check Again</button>' +
     '</div>';
 }
@@ -150,7 +304,7 @@ function renderFailedPayment() {
     '<h1>Payment Failed</h1>' +
     '<p class="sub">Your payment was not completed.</p>' +
     '<a href="/library" class="btn btn-primary">Try Again</a>' +
-    '<a href="/" class="btn btn-secondary">Go Back to Main Home</a>';
+    '<a href="/" class="btn btn-secondary">Go to Main Home</a>';
 }
 
 function renderError(title, sub) {
@@ -158,35 +312,28 @@ function renderError(title, sub) {
     '<span class="icon failed">❌</span>' +
     '<h1>' + title + '</h1>' +
     '<p class="sub">' + sub + '</p>' +
-    '<a href="/library" class="btn btn-primary">← Back to Library</a>';
+    '<a href="/library" class="btn btn-primary">Back to Library</a>';
 }
 
 function renderMeta(data) {
   var book = data.book || {};
   var purchase = data.purchase || {};
-  var statusLabel = purchase.status === 'paid' ? '✅ PAID' : 'Pending';
+  var statusLabel = purchase.status === 'paid' ? 'PAID' : 'Pending';
   var statusClass = purchase.status === 'paid' ? 'green' : 'amber';
   var purchasedDate = purchase.createdAt ? new Date(purchase.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Pending';
   return '<div class="meta">' +
-    '<div class="meta-row"><span class="meta-label">Item</span><span class="meta-value">' + (book.title || 'Unknown') + '</span></div>' +
-    '<div class="meta-row"><span class="meta-label">Type</span><span class="meta-value">' + (book.fileType || 'Book') + ' · ' + (book.fileSize || '') + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Item</span><span class="meta-value">' + escHtml(book.title || 'Book') + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Type</span><span class="meta-value">' + escHtml(book.fileType || 'Book') + ' · ' + escHtml(book.fileSize || '') + '</span></div>' +
     '<div class="meta-row"><span class="meta-label">Amount Paid</span><span class="meta-value">$' + Number(purchase.amountPaid || 0).toFixed(2) + '</span></div>' +
-    '<div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + (data.purchase && data.purchase._id ? data.purchase._id.toString().slice(-16) : purchaseId) + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + escHtml(purchase._id ? purchase._id.toString().slice(-16) : purchaseId) + '</span></div>' +
     '<div class="meta-row"><span class="meta-label">Date</span><span class="meta-value">' + purchasedDate + '</span></div>' +
     '<div class="meta-row"><span class="meta-label">Method</span><span class="meta-value">Linkwa</span></div>' +
     '<div class="meta-row"><span class="meta-label">Status</span><span class="meta-value ' + statusClass + '">' + statusLabel + '</span></div>' +
     '</div>';
 }
 
-function manualCheck() {
-  checkOnce();
-}
-
-function retryFromScratch() {
-  checkCount = 0;
-  renderLoading();
-  startPolling();
-}
+function manualCheck() { checkOnce(); }
+function retryFromScratch() { checkCount = 0; renderLoading(); startPolling(); }
 </script>
 </body>
 </html>
