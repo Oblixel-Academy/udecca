@@ -275,7 +275,8 @@ router.get('/admin/list', authenticate, async (req, res) => {
 });
 
 // ==================== SEND BOOK BY EMAIL ====================
-router.post('/send-book-email', authenticate, async function(req, res) {
+// ==================== SEND BOOK BY EMAIL (PUBLIC, RATE LIMITED) ====================
+router.post('/send-book-email', async function(req, res) {
   try {
     var purchaseId = req.body.purchaseId;
     var email = req.body.email;
@@ -283,10 +284,12 @@ router.post('/send-book-email', authenticate, async function(req, res) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Invalid email' });
     var purchase = await LibraryPurchase.findById(purchaseId);
     if (!purchase) return res.status(404).json({ error: 'Purchase not found' });
-    if (String(purchase.userId) !== String(req.user._id) && !req.user.isMainAdmin && req.user.role !== 'admin') {
-      return res.status(403).json({ error: 'Not your purchase' });
-    }
     if (purchase.status !== 'paid') return res.status(400).json({ error: 'Purchase not confirmed' });
+    // Rate limit — max 1 email per purchase per 60s
+    var now = new Date();
+    if (purchase.emailSentAt && (now - new Date(purchase.emailSentAt)) < 60 * 1000 && purchase.emailSentTo === email.toLowerCase().trim()) {
+      return res.status(429).json({ error: 'Please wait a moment before sending again' });
+    }
     var result = await sendBookEmailForPurchase(purchase, email.toLowerCase().trim());
     if (!result.success) return res.status(500).json({ error: result.message || 'Email failed' });
     res.json({ success: true, message: 'Book sent to ' + email });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Receipt | obliXel Academy</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%238B5CF6%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22white%22 text-anchor=%22middle%22>O</text></svg>">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script> <!-- __html2pdf -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{font-family:system-ui,-apple-system,sans-serif;background:#F3F4F6;color:#111;min-height:100%}
@@ -177,105 +177,19 @@ async function downloadReceiptPDF() {
     var banner = document.getElementById('autoDownloadBanner');
     if (banner) banner.style.display = 'block';
 
+    var card = document.getElementById('receipt');
     var d = receiptData;
-    var pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
-    var pageW = pdf.internal.pageSize.getWidth();
-    var pageH = pdf.internal.pageSize.getHeight();
-    var margin = 40;
-    var y = margin;
 
-    // Header
-    pdf.setFontSize(20);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('obliXel Academy', margin, y);
-    y += 20;
-    pdf.setFontSize(9);
-    pdf.setFont('helvetica', 'normal');
-    pdf.setTextColor(100);
-    pdf.text('oblixelacademy.com  ·  support@oblixelacademy.com', margin, y);
-    y += 30;
+    var opt = {
+      margin: [10, 10, 10, 10],
+      filename: 'obliXel-Receipt-' + (d.receiptNumber || 'receipt') + '.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
 
-    // Receipt title
-    pdf.setFontSize(11);
-    pdf.setTextColor(139, 92, 246);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('RECEIPT', margin, y);
-    pdf.setTextColor(0);
-    pdf.setFontSize(20);
-    pdf.text('$' + Number(d.amount || 0).toFixed(2) + ' ' + (d.currency || 'USD'), pageW - margin, y, { align: 'right' });
-    y += 16;
-    pdf.setFontSize(9);
-    pdf.setFont('helvetica', 'normal');
-    pdf.setTextColor(100);
-    pdf.text(escHtml(d.receiptNumber || ''), pageW - margin, y, { align: 'right' });
-    y += 12;
-    pdf.text(escHtml(d.date || ''), pageW - margin, y, { align: 'right' });
-    y += 25;
+    await window.html2pdf().set(opt).from(card).save();
 
-    // Divider
-    pdf.setDrawColor(230);
-    pdf.line(margin, y, pageW - margin, y);
-    y += 20;
-
-    // Purchased items
-    pdf.setFontSize(11);
-    pdf.setTextColor(55);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('PURCHASED ITEMS', margin, y);
-    y += 16;
-    pdf.setFontSize(10);
-    pdf.setFont('helvetica', 'normal');
-    pdf.setTextColor(0);
-    if (d.items && d.items.length > 0) {
-      d.items.forEach(function(it) {
-        pdf.text(String(it.label || ''), margin, y);
-        pdf.text(String(it.value || ''), pageW - margin, y, { align: 'right' });
-        y += 16;
-      });
-    }
-    y += 8;
-    pdf.setDrawColor(200);
-    pdf.line(margin, y, pageW - margin, y);
-    y += 16;
-    pdf.setFontSize(12);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('TOTAL PAID', margin, y);
-    pdf.text('$' + Number(d.amount || 0).toFixed(2) + ' ' + (d.currency || 'USD'), pageW - margin, y, { align: 'right' });
-    y += 30;
-
-    // Customer
-    pdf.setFontSize(11);
-    pdf.setTextColor(55);
-    pdf.text('CUSTOMER', margin, y);
-    pdf.text('PAYMENT CONFIRMATION', pageW / 2 + 20, y);
-    y += 16;
-    pdf.setFontSize(10);
-    pdf.setFont('helvetica', 'normal');
-    pdf.setTextColor(0);
-    pdf.text(escHtml(d.customerName || 'Guest'), margin, y);
-    pdf.text(escHtml(d.paymentMethod || 'Linkwa') + ' — ' + escHtml(d.status || 'PAID'), pageW / 2 + 20, y);
-    y += 14;
-    if (d.customerEmail) {
-      pdf.setFontSize(9);
-      pdf.setTextColor(100);
-      pdf.text(escHtml(d.customerEmail), margin, y);
-      pdf.text('TX: ' + escHtml(d.transactionId || ''), pageW / 2 + 20, y);
-      y += 14;
-    }
-    y += 30;
-
-    // Footer
-    pdf.setDrawColor(230);
-    pdf.line(margin, y, pageW - margin, y);
-    y += 16;
-    pdf.setFontSize(9);
-    pdf.setTextColor(150);
-    pdf.text('Thank you for your purchase!', pageW / 2, y, { align: 'center' });
-    y += 12;
-    pdf.text('support@oblixelacademy.com  ·  oblixelacademy.com', pageW / 2, y, { align: 'center' });
-
-    // Save
-    pdf.save('obliXel-Receipt-' + (d.receiptNumber || 'receipt') + '.pdf');
     hasDownloaded = true;
     if (banner) {
       banner.style.background = '#D1FAE5';
