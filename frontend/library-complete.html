@@ -156,6 +156,8 @@ function renderPending(data) {
 function renderSuccess(data) {
   var book = data.book || {};
   var purchase = data.purchase || {};
+  console.log('[DEBUG] verify response:', JSON.stringify(data));
+  console.log('[DEBUG] purchase.downloadToken:', purchase.downloadToken); // __debugDownloadToken
   var downloadUrl = API_BASE + '/library/download/' + (book._id || purchaseId) + '?token=' + (purchase.downloadToken || '');
   userEmail = purchase.email || (data.user && data.user.email) || '';
   beforeUnloadAttached = true;
