@@ -593,20 +593,20 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
     '<div style="background:#FFFFFF;border-radius:16px;max-width:420px;width:100%;padding:28px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);">' +
       '<div style="text-align:center;margin-bottom:20px;">' +
       '<div style="font-size:48px;margin-bottom:12px;">🔁</div>' +
-      '<h2 style="font-size:24px;font-weight:800;color:#FFFFFF;margin:0 0 8px 0;">Retake Fee Required</h2>' +
-      '<p style="font-size:14px;color:#6B7280;margin:0;">' + courseName + '</p>' +
+      '<h2 style="font-size:24px;font-weight:800;color:#111827;margin:0 0 8px 0;">Retake Fee Required</h2>' + // __retakeModalThemeFix
+      '<p style="font-size:14px;color:#374151;margin:0;">' + courseName + '</p>' +
       '</div>' +
-      '<p style="font-size:14px;color:#6B7280;text-align:center;margin-bottom:20px;">You failed your previous attempt. Pay the retake fee to unlock another attempt.</p>' +
+      '<p style="font-size:14px;color:#374151;text-align:center;margin-bottom:20px;">You failed your previous attempt. Pay the retake fee to unlock another attempt.</p>' +
       '<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:20px;text-align:center;">' +
-        '<div style="font-size:13px;color:#6B7280;margin-bottom:4px;">Retake Fee</div>' +
+        '<div style="font-size:13px;color:#374151;margin-bottom:4px;">Retake Fee</div>' +
         '<div style="font-size:28px;font-weight:800;color:#007AFF;">$' + feeAmount + ' USD</div>' +
-        '<div style="font-size:12px;color:#9CA3AF;margin-top:4px;">30% of course fee . minimum </div>' +
+        '<div style="font-size:12px;color:#6B7280;margin-top:4px;">30% of course fee . minimum </div>' +
       '</div>' +
       '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
       '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi obliXel support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
-      '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
-      '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm">Cancel</button>' +
-      '<p class="text-xs text-gray-500 mt-4">Secured by Linkwa . EcoCash . InnBucks . Visa/MC</p>' +
+      '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="color:#111827;"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
+      '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm" style="color:#111827;">Cancel</button>' +
+      '<p class="text-xs text-gray-600 mt-4">Secured by Linkwa . EcoCash . InnBucks . Visa/MC</p>' +
     '</div>';
   document.body.appendChild(modal);
   document.getElementById("retakeCancelBtn").onclick = function() { modal.remove(); };
