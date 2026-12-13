@@ -52,7 +52,7 @@ async function _streamToBuffer(stream) {
 // Helper — read book PDF + send email + save sent-at
 async function sendBookEmailForPurchase(purchase, toEmail) {
   var sendLibraryBook = require('../services/emailService').sendLibraryBook;
-  var getBucket = require('../utils/gridfs').getBucket;
+  // Use local getBucket (defined at top of file)
   var mongoose = require('mongoose');
   var book = await LibraryBook.findById(purchase.fileId).lean();
   if (!book) throw new Error('Book not found');
