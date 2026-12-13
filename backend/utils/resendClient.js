@@ -4,14 +4,15 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 const FROM_NAME = process.env.RESEND_FROM_NAME || 'obliXel Academy';
 
-async function sendEmail({ to, subject, html, text }) {
+async function sendEmail({ to, subject, html, text, attachments }) { // __attachmentSupport
   try {
     const result = await resend.emails.send({
       from: `${FROM_NAME} <${FROM}>`,
       to,
       subject,
       html: html || undefined,
-      text: text || undefined
+      text: text || undefined,
+      attachments: attachments || undefined
     });
 
     // New Resend SDK returns errors inside result.error instead of throwing

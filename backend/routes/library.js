@@ -38,6 +38,47 @@ function formatBytes(bytes) {
   return bytes + ' B';
 }
 
+
+// __sendBookEmailEndpoint — read GridFS stream into buffer
+async function _streamToBuffer(stream) {
+  return new Promise(function(resolve, reject) {
+    var chunks = [];
+    stream.on('data', function(c) { chunks.push(c); });
+    stream.on('end', function() { resolve(Buffer.concat(chunks)); });
+    stream.on('error', reject);
+  });
+}
+
+// Helper — read book PDF + send email + save sent-at
+async function sendBookEmailForPurchase(purchase, toEmail) {
+  var sendLibraryBook = require('../services/emailService').sendLibraryBook;
+  var getBucket = require('../utils/gridfs').getBucket;
+  var mongoose = require('mongoose');
+  var book = await LibraryBook.findById(purchase.fileId).lean();
+  if (!book) throw new Error('Book not found');
+  var fileId = null, fileName = (book.title || 'book').replace(/[^a-z0-9.\-_]/gi, '_') + '.pdf';
+  if (book.resourceFiles && book.resourceFiles.length > 0) { fileId = book.resourceFiles[0].fileId; fileName = book.resourceFiles[0].filename || fileName; }
+  else if (book.resourceFileId) { fileId = book.resourceFileId; }
+  if (!fileId) throw new Error('No file attached');
+  var bucket = await getBucket();
+  var _id = new mongoose.Types.ObjectId(String(fileId));
+  var stream = bucket.openDownloadStream(_id);
+  var pdfBuffer = await _streamToBuffer(stream);
+  var User = require('../models/User');
+  var user = await User.findById(purchase.userId).lean();
+  var name = (user && (user.firstName || user.name)) || 'there';
+  var result = await sendLibraryBook({
+    to: toEmail, name: name, bookTitle: book.title, bookAuthor: book.author,
+    pdfBuffer: pdfBuffer, fileName: fileName, amount: purchase.amountPaid,
+    purchaseRef: purchase._id.toString(), date: purchase.createdAt
+  });
+  if (result.success) {
+    await LibraryPurchase.findByIdAndUpdate(purchase._id, { emailSentTo: toEmail, emailSentAt: new Date() });
+    console.log('[Library] Book email sent to', toEmail);
+  }
+  return result;
+}
+
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 16 * 1024 * 1024 } });
 
 // ==================== PUBLIC: LIST ALL ====================
@@ -232,6 +273,42 @@ router.get('/admin/list', authenticate, async (req, res) => {
     res.json({ books });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
+
+// ==================== SEND BOOK BY EMAIL ====================
+router.post('/send-book-email', authenticate, async function(req, res) {
+  try {
+    var purchaseId = req.body.purchaseId;
+    var email = req.body.email;
+    if (!purchaseId || !email) return res.status(400).json({ error: 'purchaseId and email required' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Invalid email' });
+    var purchase = await LibraryPurchase.findById(purchaseId);
+    if (!purchase) return res.status(404).json({ error: 'Purchase not found' });
+    if (String(purchase.userId) !== String(req.user._id) && !req.user.isMainAdmin && req.user.role !== 'admin') {
+      return res.status(403).json({ error: 'Not your purchase' });
+    }
+    if (purchase.status !== 'paid') return res.status(400).json({ error: 'Purchase not confirmed' });
+    var result = await sendBookEmailForPurchase(purchase, email.toLowerCase().trim());
+    if (!result.success) return res.status(500).json({ error: result.message || 'Email failed' });
+    res.json({ success: true, message: 'Book sent to ' + email });
+  } catch (e) {
+    console.error('[send-book-email]', e.message);
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// ==================== TRACK DOWNLOAD ====================
+router.post('/track-download/:purchaseId', authenticate, async function(req, res) {
+  try {
+    var purchase = await LibraryPurchase.findById(req.params.purchaseId);
+    if (!purchase) return res.status(404).json({ error: 'Not found' });
+    if (String(purchase.userId) !== String(req.user._id)) return res.status(403).json({ error: 'Not yours' });
+    purchase.downloadedAt = purchase.downloadedAt || new Date();
+    purchase.downloadCount = (purchase.downloadCount || 0) + 1;
+    await purchase.save();
+    res.json({ success: true, downloadedAt: purchase.downloadedAt });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 
 // ==================== ADMIN: UPLOAD NEW ====================
 router.post('/admin', authenticate, upload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'resourceFile', maxCount: 1 }, { name: 'resourceFiles', maxCount: 20 }]), async (req, res) => {

@@ -10,6 +10,10 @@ const libraryPurchaseSchema = new mongoose.Schema({
   linkwaPaymentReference: { type: String, default: null },
   status: { type: String, enum: ['pending', 'paid', 'failed'], default: 'pending' },
   downloadToken: { type: String }, // For guest email links
+  emailSentTo: { type: String, default: null },
+  emailSentAt: { type: Date, default: null },
+  downloadedAt: { type: Date, default: null },
+  downloadCount: { type: Number, default: 0 },
   createdAt: { type: Date, default: Date.now }
 });
 
