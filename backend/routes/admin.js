@@ -114,18 +114,29 @@ const certificateUpload = multer({
 // ==================== STATS ====================
 router.get('/stats', async (req, res) => {
   try {
-    // __statsFreeze — check if main admin self-froze
+    // __subAdminStatsFreeze — freeze for main admin (self) OR sub-admin (global toggle)
     let _frozenAt = null;
-    if (req.user && req.user.isMainAdmin) {
+    if (req.user) {
       try {
         const SystemSetting = require('../models/SystemSetting');
-        const _fs = await SystemSetting.findOne({ key: 'mainAdminDashboardFrozen' });
-        if (_fs && _fs.value === true && _fs.disabledAt) {
-          _frozenAt = new Date(_fs.disabledAt);
-          console.log('[STATS FROZEN] Main admin frozen at', _frozenAt.toISOString());
+        if (req.user.isMainAdmin) {
+          // Main admin self-freeze
+          const _fs = await SystemSetting.findOne({ key: 'mainAdminDashboardFrozen' });
+          if (_fs && _fs.value === true && _fs.disabledAt) {
+            _frozenAt = new Date(_fs.disabledAt);
+            console.log('[STATS FROZEN] Main admin self-frozen at', _frozenAt.toISOString());
+          }
+        } else if (req.user.role === 'admin') {
+          // Sub-admin — check global recentActivityLive toggle
+          const _toggle = await SystemSetting.findOne({ key: 'recentActivityLive' });
+          if (_toggle && _toggle.value === false && _toggle.disabledAt) {
+            _frozenAt = new Date(_toggle.disabledAt);
+            console.log('[STATS FROZEN] Sub-admin frozen at', _frozenAt.toISOString());
+          }
         }
       } catch (e) { console.warn('[STATS FROZEN]', e.message); }
     }
+    // __statsDuplicateRemoved
     // __statsFreeze — apply date filters when frozen
     var _userFilter = { role: 'student' };
     var _courseFilter = { isActive: true };
@@ -912,23 +923,35 @@ router.put('/certificate-template/settings', async (req, res) => {
 // ==================== FINANCE ====================
 router.get('/finance', async (req, res) => {
   try {
+    // __financeFreeze — apply freeze cutoff for main admin self-freeze OR sub-admin toggle
+    const _cutoff = await _getAnalyticsFreezeCutoff(req);
+    var _payMatch = { status: { $in: ['completed', 'paid'] } };
+    var _libMatch = { status: 'paid' };
+    var _genMatch = { status: 'completed' };
+    if (_cutoff) {
+      _payMatch.completedAt = { $lte: _cutoff };
+      _libMatch.createdAt = { $lte: _cutoff };
+      _genMatch.completedAt = { $lte: _cutoff };
+      console.log('[FINANCE FROZEN] Cutoff:', _cutoff.toISOString());
+    }
     const now = new Date();
     const thisMonth = now.getMonth(); const thisYear = now.getFullYear();
     const lastMonth = thisMonth === 0 ? 11 : thisMonth - 1;
     const lastMonthYear = thisMonth === 0 ? thisYear - 1 : thisYear;
     const [thisMonthResult, lastMonthResult, totalResult, libTotalResult, genTotalResult] = await Promise.all([
-      Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] }, completedAt: { $exists: true } } }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: thisMonth + 1, year: thisYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
-      Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] }, completedAt: { $exists: true } } }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: lastMonth + 1, year: lastMonthYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
-      Payment.aggregate([{ $match: { status: { $in: ['completed', 'paid'] } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
-      require('../models/LibraryPurchase').aggregate([{ $match: { status: 'paid', createdAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
-      require('../models/GeneralPayment').aggregate([{ $match: { status: 'completed', completedAt: { $gte: new Date('2026-12-06T00:00:00Z') } } }, { $group: { _id: null, total: { $sum: '$amount' } } }]) // __allPaymentsFix_v3 __revenueCutoff
+      Payment.aggregate([{ $match: Object.assign({ completedAt: { $exists: true } }, _payMatch) }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: thisMonth + 1, year: thisYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
+      Payment.aggregate([{ $match: Object.assign({ completedAt: { $exists: true } }, _payMatch) }, { $addFields: { month: { $month: '$completedAt' }, year: { $year: '$completedAt' } } }, { $match: { month: lastMonth + 1, year: lastMonthYear } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
+      Payment.aggregate([{ $match: _payMatch }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
+      require('../models/LibraryPurchase').aggregate([{ $match: Object.assign({ createdAt: { $gte: new Date('2026-12-06T00:00:00Z') } }, _libMatch) }, { $group: { _id: null, total: { $sum: '$amountPaid' } } }]),
+      require('../models/GeneralPayment').aggregate([{ $match: Object.assign({ completedAt: { $gte: new Date('2026-12-06T00:00:00Z') } }, _genMatch) }, { $group: { _id: null, total: { $sum: '$amount' } } }])
     ]);
     res.json({
       thisMonth: thisMonthResult.length > 0 ? Math.round(thisMonthResult[0].total * 100) / 100 : 0,
       lastMonth: lastMonthResult.length > 0 ? Math.round(lastMonthResult[0].total * 100) / 100 : 0,
       total: Math.round(((totalResult[0]?.total || 0) + (libTotalResult[0]?.total || 0) + (genTotalResult[0]?.total || 0)) * 100) / 100, // __allPaymentsFix_v3
-      paymentsCount: await Payment.countDocuments({ status: { $in: ['completed', 'paid'] } }),
-      enrollmentsCount: await Enrollment.countDocuments()
+      paymentsCount: await Payment.countDocuments(_payMatch),
+      enrollmentsCount: await Enrollment.countDocuments(),
+      frozenAt: _cutoff ? _cutoff.toISOString() : null // __financeFreeze
     });
   } catch (error) { res.status(500).json({ error: error.message }); }
 });
