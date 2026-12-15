@@ -11482,6 +11482,7 @@ function renderLibraryBooks(books) {
     
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
+    h += '<button onclick="event.stopPropagation(); window.shareBook(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" title="Share this book" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(15,23,42,0.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all 0.2s;"><i class="fa-solid fa-link"></i></button>'; // __bookShareBtnActive
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div></div>';
     h += '<div style="padding:18px;">';
     h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '' : '') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
