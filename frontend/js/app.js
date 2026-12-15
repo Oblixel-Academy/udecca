@@ -6498,6 +6498,7 @@ function renderExamPage(courseId, examData) {
 // ==================== CHECKOUT WITH LEGAL NAME CAPTURE ====================
 window.openCheckout = async (courseId) => {
   hideAIWidget();
+  if (!coursesData || coursesData.length === 0) { if (typeof loadCourses === 'function') await loadCourses(); }
   if (!currentUser) { renderPage('login'); return; }
   if (isAlreadyEnrolled(courseId)) { showToast('Already enrolled! Redirecting...', 'info'); setTimeout(() => renderCourseDashboard(courseId), 500); return; }
   const course = coursesData.find(c => c.id === courseId);
@@ -15387,3 +15388,4 @@ window.showBookShareModal = showBookShareModal;
 
 
 console.log('[APP.JS END] Reached bottom successfully. __pendingCourseSlug:', window.__pendingCourseSlug, '| __handleDeeplink:', typeof window.__handleDeeplink, '| readyState:', document.readyState);
+
