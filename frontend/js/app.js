@@ -1128,6 +1128,8 @@ function renderPage(page) {
   if (!window.location.search) {
     if (page === 'library') {
       window.history.pushState({ page: 'library' }, '', '/library');
+    } else if (page === 'courses') {
+      window.history.pushState({ page: 'courses' }, '', '/courses'); // __coursesRouteFix
     } else if (page === 'landing' || page === 'dashboard') {
       window.history.pushState({ page: page }, '', '/');
     }
@@ -10405,6 +10407,8 @@ document.addEventListener('DOMContentLoaded', async function() {
     // 2. Show landing INSTANTLY - don't wait for API
     if (window.location.pathname === '/library') {
       renderPage('library');
+    } else if (window.location.pathname === '/courses') {
+      renderPage('courses'); // __coursesRouteFix
     } else {
       renderPage('landing');
     }
@@ -10701,7 +10705,7 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
       var course = findCourseBySlug(slug);
       if (!course) { console.warn('[CourseDeeplink] No course found for slug:', slug); return; }
       console.log('[CourseDeeplink] Found course:', course.name);
-      if (typeof window.renderCourses === 'function') { window.renderCourses(); }
+      if (typeof window.renderPage === 'function') { window.renderPage('courses'); /* __courseDeeplinkHandlerFix */ } else if (typeof window.renderCourses === 'function') { window.renderCourses(); }
       setTimeout(function() {
         var card = document.querySelector('[data-course-id="' + (course.courseId || course.id) + '"]');
         if (!card) { card = document.querySelector('[onclick*="renderCourseDashboard(\'' + (course.courseId || course.id) + '\')"]'); }
@@ -10720,6 +10724,8 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
   }
 
   window.addEventListener('load', handleDeeplink);
+  window.addEventListener('DOMContentLoaded', handleDeeplink); // __courseDeeplinkHandlerFix
+  if (document.readyState === 'complete' || document.readyState === 'interactive') { setTimeout(handleDeeplink, 100); } // __courseDeeplinkHandlerFix
   window.__handleDeeplink = handleDeeplink;
   window.__handleCourseDeeplink = handleDeeplink;
 })();
