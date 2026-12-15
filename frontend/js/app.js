@@ -10679,21 +10679,23 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
     card.style.zIndex = '50';
     card.style.position = 'relative';
     setTimeout(function() {
-      card.style.animation = '';
+      card.style.animation = 'none'; // __deeplinkOneShotFix — 'none' beats 'forwards' fill mode
       card.style.zIndex = '';
       card.style.position = '';
     }, 5000);
   }
 
   function handleDeeplink() {
+    // __deeplinkOneShotFix — clear slug after reading so re-triggers don't re-scroll
     var slug = window.__pendingCourseSlug || '';
     if (!slug) {
       var m = window.location.pathname.match(/^\/course\/([a-z0-9\-]+)/i);
       if (!m) return;
       slug = m[1].toLowerCase();
     }
-    window.__pendingCourseSlug = slug;
-    console.log('[CourseDeeplink] Handler fired, slug:', slug);
+    // Clear immediately — prevents double-scroll from load/DOMContentLoaded/retrigger
+    window.__pendingCourseSlug = null;
+    console.log('[CourseDeeplink] Handler fired (one-shot), slug:', slug);
 
     var attempts = 0;
     var iv = setInterval(function() {
@@ -10725,7 +10727,7 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
 
   window.addEventListener('load', handleDeeplink);
   window.addEventListener('DOMContentLoaded', handleDeeplink); // __courseDeeplinkHandlerFix
-  if (document.readyState === 'complete' || document.readyState === 'interactive') { setTimeout(handleDeeplink, 100); } // __courseDeeplinkHandlerFix
+  // Removed immediate trigger — load + DOMContentLoaded are enough. __deeplinkOneShotFix
   window.__handleDeeplink = handleDeeplink;
   window.__handleCourseDeeplink = handleDeeplink;
 })();
