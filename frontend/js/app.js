@@ -10677,13 +10677,15 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
       style.textContent = '@keyframes courseHighlightPulse{0%{transform:scale(1) translateX(0);box-shadow:0 0 0 0 rgba(139,92,246,0.8)}15%{transform:scale(1.05) translateX(-6px);box-shadow:0 0 30px 4px rgba(139,92,246,0.8),0 0 60px 8px rgba(139,92,246,0.5)}30%{transform:scale(1.05) translateX(6px)}45%{transform:scale(1.05) translateX(-4px)}60%{transform:scale(1.05) translateX(4px)}75%{transform:scale(1.05) translateX(-2px)}90%{transform:scale(1.03) translateX(2px)}100%{transform:scale(1) translateX(0);box-shadow:0 0 0 0 rgba(139,92,246,0)}}';
       document.head.appendChild(style);
     }
-    card.style.animation = 'courseHighlightPulse 3s ease-in-out forwards';
-    card.style.zIndex = '50';
-    card.style.position = 'relative';
+    // __courseAnimDelay — use !important to override any .rc-card CSS
+    card.style.setProperty('animation', 'courseHighlightPulse 3s ease-in-out forwards', 'important');
+    card.style.setProperty('z-index', '50', 'important');
+    card.style.setProperty('position', 'relative', 'important');
+    console.log('[CourseDeeplink] Animation applied to card:', card.className, '| style.animation:', card.style.animation);
     setTimeout(function() {
-      card.style.animation = 'none'; // __deeplinkOneShotFix — 'none' beats 'forwards' fill mode
-      card.style.zIndex = '';
-      card.style.position = '';
+      card.style.setProperty('animation', 'none', 'important');
+      card.style.removeProperty('z-index');
+      card.style.removeProperty('position');
     }, 5000);
   }
 
@@ -10745,8 +10747,21 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
             }
           }
           if (freshCard) {
-            console.log('[CourseDeeplink] Applying highlight to fresh card');
-            applyHighlight(freshCard);
+            console.log('[CourseDeeplink] Card settled, applying highlight after delay');
+            // __courseAnimDelay — wait for any remaining re-renders to settle, then apply
+            setTimeout(function() {
+              var settledCard = document.querySelector('[data-course-id="' + (course.courseId || course.id) + '"]');
+              if (!settledCard) {
+                var allCards = document.querySelectorAll('.rc-card, [class*="course-card"]');
+                for (var i = 0; i < allCards.length; i++) {
+                  if (allCards[i].textContent.indexOf(course.name) !== -1) { settledCard = allCards[i]; break; }
+                }
+              }
+              if (settledCard) {
+                console.log('[CourseDeeplink] Applying highlight to settled card');
+                applyHighlight(settledCard);
+              }
+            }, 1500); // wait for re-renders to finish
           } else {
             console.warn('[CourseDeeplink] Card disappeared before highlight');
           }
