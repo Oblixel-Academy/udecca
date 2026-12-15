@@ -10732,7 +10732,23 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
         if (!card) { console.warn('[CourseDeeplink] Card not found in DOM'); return; }
         console.log('[CourseDeeplink] Card found after', cardAttempts, 'attempts, scrolling...');
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(function() { applyHighlight(card); }, 500);
+        // __cardRequeryFix — re-query card after scroll (card may be stale from re-render)
+        setTimeout(function() {
+          var freshCard = document.querySelector('[data-course-id="' + (course.courseId || course.id) + '"]');
+          if (!freshCard) { freshCard = document.querySelector('[onclick*="renderCourseDashboard(\'' + (course.courseId || course.id) + '\')"]'); }
+          if (!freshCard) {
+            var allCards = document.querySelectorAll('.rc-card, [class*="course-card"]');
+            for (var i = 0; i < allCards.length; i++) {
+              if (allCards[i].textContent.indexOf(course.name) !== -1) { freshCard = allCards[i]; break; }
+            }
+          }
+          if (freshCard) {
+            console.log('[CourseDeeplink] Applying highlight to fresh card');
+            applyHighlight(freshCard);
+          } else {
+            console.warn('[CourseDeeplink] Card disappeared before highlight');
+          }
+        }, 500);
       }, 500);
     }, 250);
   }
