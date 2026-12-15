@@ -10677,16 +10677,22 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
       style.textContent = '@keyframes courseHighlightPulse{0%{transform:scale(1) translateX(0);box-shadow:0 0 0 0 rgba(139,92,246,0.8)}15%{transform:scale(1.05) translateX(-6px);box-shadow:0 0 30px 4px rgba(139,92,246,0.8),0 0 60px 8px rgba(139,92,246,0.5)}30%{transform:scale(1.05) translateX(6px)}45%{transform:scale(1.05) translateX(-4px)}60%{transform:scale(1.05) translateX(4px)}75%{transform:scale(1.05) translateX(-2px)}90%{transform:scale(1.03) translateX(2px)}100%{transform:scale(1) translateX(0);box-shadow:0 0 0 0 rgba(139,92,246,0)}}';
       document.head.appendChild(style);
     }
-    // __courseAnimDelay — use !important to override any .rc-card CSS
+    // __landingModeOverride — use inline !important to beat body.landing-mode .rc-card !important rules
     card.style.setProperty('animation', 'courseHighlightPulse 3s ease-in-out forwards', 'important');
     card.style.setProperty('z-index', '50', 'important');
     card.style.setProperty('position', 'relative', 'important');
-    console.log('[CourseDeeplink] Animation applied to card:', card.className, '| style.animation:', card.style.animation);
+    card.style.setProperty('border', '2px solid #8b5cf6', 'important');
+    card.style.setProperty('background-color', 'rgba(139,92,246,0.12)', 'important');
+    card.style.setProperty('box-shadow', '0 0 0 3px rgba(139,92,246,0.5), 0 0 30px 4px rgba(139,92,246,0.7), 0 0 60px 8px rgba(139,92,246,0.4)', 'important');
+    console.log('[CourseDeeplink] Color effect applied (border + bg + glow)');
     setTimeout(function() {
       card.style.setProperty('animation', 'none', 'important');
       card.style.removeProperty('z-index');
       card.style.removeProperty('position');
-    }, 5000);
+      card.style.removeProperty('border');
+      card.style.removeProperty('background-color');
+      card.style.removeProperty('box-shadow');
+    }, 5000); // __landingModeOverride
   }
 
   function handleDeeplink() {
