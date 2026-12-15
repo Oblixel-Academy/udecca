@@ -1,5 +1,7 @@
 ﻿
 
+console.log('[APP.JS STARTUP] URL:', window.location.pathname, '| hash:', window.location.hash, '| readyState:', document.readyState);
+
 // __earlyHashCapture — capture book deeplink before routing strips it
 (function() {
   try {
@@ -15362,3 +15364,5 @@ window.showBookShareModal = showBookShareModal;
   window.__handleBookDeeplink = handleBookDeeplink;
 })();
 
+
+console.log('[APP.JS END] Reached bottom successfully. __pendingCourseSlug:', window.__pendingCourseSlug, '| __handleDeeplink:', typeof window.__handleDeeplink, '| readyState:', document.readyState);
