@@ -1,4 +1,14 @@
 ﻿
+
+// __earlyHashCapture — capture book deeplink before routing strips it
+(function() {
+  try {
+    if (window.location.hash && window.location.hash.indexOf('#book-') === 0) {
+      window.__pendingBookSlug = window.location.hash.substring(6);
+      console.log('[BookDeeplink] EARLY capture:', window.__pendingBookSlug);
+    }
+  } catch (e) {}
+})();
 // ==========================================// ==================== GLOBAL CLICK LOGGER ====================
 function fmtPrice(n){ n = Number(n||0); return '$' + (Number.isInteger(n) ? n.toString() : n.toFixed(2)); }
 if (window.location.pathname.includes('personal-plan')) {
@@ -1042,6 +1052,25 @@ window.filterLibraryBooks = function() {
 };
 
 window.renderLibraryPage = renderLibraryPage;
+
+// __earlyHashCapture — re-trigger deeplink after library renders
+(function() {
+  var orig = window.renderLibraryPage;
+  if (typeof orig === 'function' && !window.__bookDeeplinkRehook) {
+    window.__bookDeeplinkRehook = true;
+    window.renderLibraryPage = function() {
+      orig.apply(this, arguments);
+      if (window.__pendingBookSlug) {
+        setTimeout(function() {
+          if (typeof window.__handleBookDeeplink === 'function') {
+            console.log('[BookDeeplink] Re-trigger after renderLibraryPage');
+            window.__handleBookDeeplink();
+          }
+        }, 500);
+      }
+    };
+  }
+})();
 function renderPage(page) {
   if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
   if (page === 'library') { window.__allowLeaveLibrary = false; }
@@ -15311,10 +15340,15 @@ window.showBookShareModal = showBookShareModal;
   }
   
   function handleBookDeeplink() {
-    var hash = window.location.hash;
-    if (!hash || hash.indexOf('#book-') !== 0) return;
-    var slug = hash.substring(6);
-    console.log('[BookDeeplink] Detected hash, slug:', slug);
+    // __earlyHashCapture — prefer captured slug (hash may have been stripped)
+    var slug = window.__pendingBookSlug || '';
+    if (!slug) {
+      var hash = window.location.hash;
+      if (!hash || hash.indexOf('#book-') !== 0) return;
+      slug = hash.substring(6);
+    }
+    window.__pendingBookSlug = slug;
+    console.log('[BookDeeplink] Handler fired, slug:', slug, 'hashNow:', window.location.hash);
     
     var attempts = 0;
     var iv = setInterval(function() {
