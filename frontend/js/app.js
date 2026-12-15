@@ -10697,18 +10697,28 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
     window.__pendingCourseSlug = null;
     console.log('[CourseDeeplink] Handler fired (one-shot), slug:', slug);
 
+    // __courseDeeplinkOrderFix — render courses page FIRST, then poll for data + card
+    if (typeof window.renderPage === 'function') {
+      window.renderPage('courses');
+    } else if (typeof window.renderCourses === 'function') {
+      window.renderCourses();
+    }
+
     var attempts = 0;
     var iv = setInterval(function() {
       attempts++;
       var courses = window.coursesData || (typeof coursesData !== 'undefined' ? coursesData : []) || [];
-      if (!courses.length && attempts < 40) return;
+      if (!courses.length && attempts < 60) return; // wait up to 15s for data
       clearInterval(iv);
       if (!courses.length) { console.warn('[CourseDeeplink] coursesData never loaded'); return; }
       var course = findCourseBySlug(slug);
       if (!course) { console.warn('[CourseDeeplink] No course found for slug:', slug); return; }
       console.log('[CourseDeeplink] Found course:', course.name);
-      if (typeof window.renderPage === 'function') { window.renderPage('courses'); /* __courseDeeplinkHandlerFix */ } else if (typeof window.renderCourses === 'function') { window.renderCourses(); }
-      setTimeout(function() {
+
+      // Wait for card to appear in DOM (retry up to 10s — 52 cards take time to render)
+      var cardAttempts = 0;
+      var cardIv = setInterval(function() {
+        cardAttempts++;
         var card = document.querySelector('[data-course-id="' + (course.courseId || course.id) + '"]');
         if (!card) { card = document.querySelector('[onclick*="renderCourseDashboard(\'' + (course.courseId || course.id) + '\')"]'); }
         if (!card) {
@@ -10717,11 +10727,13 @@ window.showChangePasswordModal = window.openChangePasswordFlow;
             if (allCards[i].textContent.indexOf(course.name) !== -1) { card = allCards[i]; break; }
           }
         }
+        if (!card && cardAttempts < 20) return; // wait up to 10s for card
+        clearInterval(cardIv);
         if (!card) { console.warn('[CourseDeeplink] Card not found in DOM'); return; }
-        console.log('[CourseDeeplink] Card found, scrolling...');
+        console.log('[CourseDeeplink] Card found after', cardAttempts, 'attempts, scrolling...');
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(function() { applyHighlight(card); }, 500);
-      }, 800);
+      }, 500);
     }, 250);
   }
 
