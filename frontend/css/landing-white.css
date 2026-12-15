@@ -40,6 +40,32 @@ body.landing-mode #navbarLogo * {
   fill: #ffffff !important;
 }
 
+/* __navbarWhiteOnDarkPages — force white text when navbar is dark (library, courses, dashboard, etc.) */
+body:not(.landing-mode) #mainNavbar,
+body:not(.landing-mode) nav,
+body:not(.landing-mode) header {
+  background: rgba(5, 8, 22, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+body:not(.landing-mode) #mainNavbar a,
+body:not(.landing-mode) #mainNavbar span,
+body:not(.landing-mode) #mainNavbar div,
+body:not(.landing-mode) #mainNavbar button,
+body:not(.landing-mode) #mainNavbar h1,
+body:not(.landing-mode) #navbarLogo,
+body:not(.landing-mode) #navbarLogo * {
+  color: #ffffff !important;
+}
+body:not(.landing-mode) .auth-buttons .login-btn {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+body:not(.landing-mode) .auth-buttons .register-btn {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4) !important;
+}
+
 /* 3. AI SECTION (Whyus Panel) */
 body.landing-mode .whyus-panel {
   background: #F7F9FA !important;
