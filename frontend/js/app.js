@@ -1001,6 +1001,7 @@ function renderLibraryBooks(books) {
     
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
     h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
+    h += '<button onclick="event.stopPropagation(); window.shareBook(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" title="Share this book" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(15,23,42,0.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all 0.2s;"><i class="fa-solid fa-link"></i></button>'; // __bookShareIconAdded
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:18px;">';
@@ -15139,3 +15140,225 @@ function _startPrivateOverviewTimer() {
     };
   }
 })();
+
+
+// ==================== BOOK SHARE + DEEPLINK (__bookShareFunctions) ====================
+
+// Slugify book title for URL hash
+function slugifyBook(title) {
+  return String(title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-+/g, '-');
+}
+
+// Share book — opens modal with copy link + social buttons
+window.shareBook = function(bookId) {
+  try {
+    var book = (window.libraryBooksData || []).find(function(b) { return b._id === bookId; });
+    if (!book) {
+      if (typeof showToast === 'function') showToast('Book not found', 'error');
+      return;
+    }
+    var slug = slugifyBook(book.title);
+    var url = window.location.origin + '/library#book-' + slug;
+    showBookShareModal(book, url);
+  } catch (e) {
+    console.error('[shareBook]', e);
+    if (typeof showToast === 'function') showToast('Could not share this book', 'error');
+  }
+};
+
+// Share modal for books — mirrors the course share modal
+function showBookShareModal(book, url) {
+  if (document.getElementById('bookShareModal')) document.getElementById('bookShareModal').remove();
+  
+  var modal = document.createElement('div');
+  modal.id = 'bookShareModal';
+  modal.className = 'fixed inset-0 bg-black/85 z-[1400] flex items-center justify-center p-4';
+  modal.style.backdropFilter = 'blur(6px)';
+  modal.onclick = function(e) { if (e.target === modal) modal.remove(); };
+  
+  var shareText = encodeURIComponent('📚 Check out "' + (book.title || 'this book') + '" by ' + (book.author || 'obliXel Faculty') + ' on obliXel Academy');
+  var urlEnc = encodeURIComponent(url);
+  var shareTextPlain = '📚 Check out "' + (book.title || 'this book') + '" by ' + (book.author || 'obliXel Faculty') + ' on obliXel Academy';
+  
+  modal.innerHTML = `
+    <div class="glass rounded-3xl w-full max-w-md overflow-hidden" style="background: #131320; border: 1px solid #35354d;">
+      <div class="flex justify-between items-center px-6 py-4" style="border-bottom: 1px solid #26263a;">
+        <div>
+          <div style="font-size:11px;color:#71717a;text-transform:uppercase;letter-spacing:.6px;font-weight:700;">Share this book</div>
+          <div style="font-size:15px;font-weight:600;margin-top:2px;color:#fff;">${escapeHtml ? escapeHtml(book.title) : book.title}</div>
+        </div>
+        <button onclick="document.getElementById('bookShareModal').remove()" class="text-gray-400 hover:text-white text-2xl" style="line-height:1;">×</button>
+      </div>
+      <div class="p-6">
+        <div style="padding:12px 14px;background:#1c1c2e;border:1px solid #26263a;border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <i class="fa-solid fa-link" style="color:#a78bfa;font-size:13px;"></i>
+          <div style="flex:1;min-width:0;font-family:monospace;font-size:12px;color:#a1a1aa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${url}</div>
+          <button id="bookShareCopyBtn" style="background:#8b5cf6;border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">
+            <i class="fa-solid fa-copy" style="margin-right:4px;"></i>Copy
+          </button>
+        </div>
+        <div style="font-size:11px;color:#71717a;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:10px;">Share to</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+          <button onclick="window.open('https://wa.me/?text=${shareText}%20${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-brands fa-whatsapp" style="font-size:20px;color:#25D366;"></i>WhatsApp
+          </button>
+          <button onclick="window.open('mailto:?subject=${shareText}&body=${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-solid fa-envelope" style="font-size:20px;color:#a78bfa;"></i>Email
+          </button>
+          <button onclick="window.open('https://twitter.com/intent/tweet?url=${urlEnc}&text=${shareText}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-brands fa-x-twitter" style="font-size:20px;color:#fff;"></i>Twitter
+          </button>
+          <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-brands fa-facebook" style="font-size:20px;color:#1877F2;"></i>Facebook
+          </button>
+          <button onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-brands fa-linkedin" style="font-size:20px;color:#0A66C2;"></i>LinkedIn
+          </button>
+          <button onclick="window.open('sms:?body=${shareText}%20${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-solid fa-comment-sms" style="font-size:20px;color:#a78bfa;"></i>SMS
+          </button>
+          <button id="bookShareNativeBtn" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-solid fa-share" style="font-size:20px;color:#a78bfa;"></i>More
+          </button>
+          <button onclick="window.open('https://api.whatsapp.com/send?text=${shareText}%20${urlEnc}','_blank')" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
+            <i class="fa-solid fa-qrcode" style="font-size:20px;color:#a78bfa;"></i>QR
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(modal);
+  
+  // Copy button handler
+  setTimeout(function() {
+    var copyBtn = document.getElementById('bookShareCopyBtn');
+    if (copyBtn) {
+      copyBtn.onclick = async function() {
+        try {
+          await navigator.clipboard.writeText(url);
+          copyBtn.innerHTML = '<i class="fa-solid fa-check" style="margin-right:4px;"></i>Copied';
+          copyBtn.style.background = '#10b981';
+          setTimeout(function() {
+            copyBtn.innerHTML = '<i class="fa-solid fa-copy" style="margin-right:4px;"></i>Copy';
+            copyBtn.style.background = '#8b5cf6';
+          }, 2000);
+          if (typeof showToast === 'function') showToast('Link copied!', 'success');
+        } catch (e) {
+          if (typeof showToast === 'function') showToast('Could not copy', 'error');
+        }
+      };
+    }
+    
+    // Native share button
+    var nativeBtn = document.getElementById('bookShareNativeBtn');
+    if (nativeBtn) {
+      if (navigator.share) {
+        nativeBtn.onclick = function() {
+          navigator.share({ title: book.title, text: shareTextPlain, url: url }).catch(function() {});
+        };
+      } else {
+        nativeBtn.onclick = function() {
+          if (typeof showToast === 'function') showToast('Native share not supported on this browser', 'info');
+        };
+      }
+    }
+  }, 100);
+}
+
+window.showBookShareModal = showBookShareModal;
+
+// ==================== DEEPLINK HANDLER (__bookShareFunctions) ====================
+(function() {
+  var _highlightTimer = null;
+  
+  function findBookBySlug(slug) {
+    var books = window.libraryBooksData || [];
+    if (!books.length) return null;
+    return books.find(function(b) {
+      return slugifyBook(b.title) === slug;
+    });
+  }
+  
+  function applyHighlight(card) {
+    if (!card) return;
+    
+    // Inject keyframes if not present
+    if (!document.getElementById('bookHighlightKeyframes')) {
+      var style = document.createElement('style');
+      style.id = 'bookHighlightKeyframes';
+      style.textContent = '@keyframes bookHighlightPulse{0%{transform:scale(1) translateX(0);box-shadow:0 0 0 0 rgba(139,92,246,0.8)}15%{transform:scale(1.05) translateX(-6px);box-shadow:0 0 30px 4px rgba(139,92,246,0.8),0 0 60px 8px rgba(139,92,246,0.5)}30%{transform:scale(1.05) translateX(6px)}45%{transform:scale(1.05) translateX(-4px)}60%{transform:scale(1.05) translateX(4px)}75%{transform:scale(1.05) translateX(-2px)}90%{transform:scale(1.03) translateX(2px)}100%{transform:scale(1) translateX(0);box-shadow:0 0 0 0 rgba(139,92,246,0)}}';
+      document.head.appendChild(style);
+    }
+    
+    // Apply animation
+    card.style.animation = 'bookHighlightPulse 3s ease-in-out forwards';
+    card.style.zIndex = '50';
+    card.style.position = 'relative';
+    
+    // Cleanup after 5s
+    if (_highlightTimer) clearTimeout(_highlightTimer);
+    _highlightTimer = setTimeout(function() {
+      card.style.animation = '';
+      card.style.zIndex = '';
+      card.style.position = '';
+    }, 5000);
+  }
+  
+  function handleBookDeeplink() {
+    var hash = window.location.hash;
+    if (!hash || hash.indexOf('#book-') !== 0) return;
+    var slug = hash.substring(6);
+    console.log('[BookDeeplink] Detected hash, slug:', slug);
+    
+    var attempts = 0;
+    var iv = setInterval(function() {
+      attempts++;
+      var books = window.libraryBooksData || [];
+      if (!books.length && attempts < 40) return;
+      clearInterval(iv);
+      
+      if (!books.length) {
+        console.warn('[BookDeeplink] libraryBooksData never loaded');
+        return;
+      }
+      
+      var book = findBookBySlug(slug);
+      if (!book) {
+        console.warn('[BookDeeplink] No book found for slug:', slug);
+        return;
+      }
+      console.log('[BookDeeplink] Found book:', book.title);
+      
+      setTimeout(function() {
+        var btn = document.querySelector('[data-lib-id="' + book._id + '"]');
+        if (!btn) {
+          console.warn('[BookDeeplink] Card not rendered yet');
+          return;
+        }
+        var card = btn.closest('div[style*="border-radius:16px"]');
+        if (!card) card = btn.closest('div');
+        if (!card) return;
+        
+        // Smooth scroll to center
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Apply highlight after scroll starts
+        setTimeout(function() {
+          applyHighlight(card);
+        }, 500);
+      }, 800);
+    }, 250);
+  }
+  
+  window.addEventListener('hashchange', handleBookDeeplink);
+  window.addEventListener('load', handleBookDeeplink);
+  
+  // Expose for manual triggering
+  window.__handleBookDeeplink = handleBookDeeplink;
+})();
+
