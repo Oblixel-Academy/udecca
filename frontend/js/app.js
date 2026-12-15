@@ -9,6 +9,17 @@
     }
   } catch (e) {}
 })();
+// __courseDeeplinkEarlyCapture — capture course slug BEFORE routing strips URL
+(function() {
+  try {
+    var m = window.location.pathname.match(/^\/course\/([a-z0-9\-]+)/i);
+    if (m) {
+      window.__pendingCourseSlug = m[1].toLowerCase();
+      console.log('[CourseDeeplink] EARLY capture:', window.__pendingCourseSlug);
+    }
+  } catch (e) {}
+})();
+
 // ==========================================// ==================== GLOBAL CLICK LOGGER ====================
 function fmtPrice(n){ n = Number(n||0); return '$' + (Number.isInteger(n) ? n.toString() : n.toFixed(2)); }
 if (window.location.pathname.includes('personal-plan')) {
@@ -3559,6 +3570,27 @@ async function renderCourses() {
 
     // Keep this for the filter logic
     window.renderCoursesGrid = renderCoursesGrid;
+
+// __courseDeeplinkRehook — re-trigger deeplink after courses render
+(function() {
+  if (window.__courseDeeplinkRehook) return;
+  window.__courseDeeplinkRehook = true;
+  // Hook into any renderCourses call
+  var origRC = window.renderCourses;
+  if (typeof origRC === 'function') {
+    window.renderCourses = function() {
+      origRC.apply(this, arguments);
+      if (window.__pendingCourseSlug) {
+        setTimeout(function() {
+          if (typeof window.__handleCourseDeeplink === 'function') {
+            console.log('[CourseDeeplink] Re-trigger after renderCourses');
+            window.__handleCourseDeeplink();
+          }
+        }, 500);
+      }
+    };
+  }
+})();
     window.__adminUserCourseState = {
       filter: 'all',
       search: '',
