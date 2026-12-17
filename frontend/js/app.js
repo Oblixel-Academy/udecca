@@ -7821,7 +7821,10 @@ if (tabId === 'overview' || tabId === 'analytics') {
 
 
 function renderAdminInvestorsTab(){
- setTimeout(function(){if(window.loadInvestorsAdmin = async function(){
+ setTimeout(function(){if(window.loadInvestorsAdmin)loadInvestorsAdmin();},50);
+ return '<div id="invAdmin"><p style="padding:20px">Loading Investor Relations...</p></div>';
+}
+window.loadInvestorsAdmin = async function(){
  const box=document.getElementById('invAdmin'); if(!box) return;
  const card='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:22px;margin-bottom:18px;color:#000';
  const inp='width:100%;padding:12px 14px;border:1px solid #000;border-radius:12px;font-size:15px;background:#fff;color:#000';
