@@ -7855,7 +7855,7 @@ window.loadInvestorsAdmin = async function(){
   h+='<div><label style="'+lbl+'">Profit Preview</label><div id="invPreview" style="padding:12px 14px;border:1px dashed #7C3AED;border-radius:12px;font-weight:900;color:#7C3AED">'+money(live.revenue-(d.expenses||0))+'</div></div></div>';
   h+='<label style="display:flex;align-items:center;gap:12px;margin:20px 0;font-weight:800;cursor:pointer"><input id="invExpPub" type="checkbox" '+(pub?'checked':'')+' onchange="invPreview()" style="width:22px;height:22px;accent-color:#7C3AED"> Publish expenses + profit on investors page</label>';
   h+='<label style="display:flex;align-items:center;gap:12px;margin:0 0 20px;font-weight:800;cursor:pointer"><input id="invFreeze" type="checkbox" '+(d.frozenNumbers?'checked':'')+' style="width:22px;height:22px;accent-color:#000"> Freeze numbers '+(d.frozenNumbers&&d.frozenSnapshot?'(frozen '+new Date(d.frozenSnapshot.at).toLocaleDateString()+')':'')+' - revenue/students stop rising on page until unfreeze</label>';
-  h+='<button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#7C3AED;color:#fff;font-weight:900;font-size:15px;cursor:pointer">Publish To Investors Page</button></div>';
+  h+='<button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#7C3AED;color:#fff;font-weight:900;font-size:15px;cursor:pointer">Publish To Investors Page</button> <button id="invFreezeBtn" onclick="invFreezeToggle()" style="padding:13px 28px;border:2px solid #000;border-radius:999px;background:'+(d.frozenNumbers?'#000':'#fff')+';color:'+(d.frozenNumbers?'#fff':'#000')+';font-weight:900;font-size:15px;cursor:pointer;margin-left:10px">'+(d.frozenNumbers?'Unfreeze Numbers':'Freeze Numbers')+'</button></div>';
   h+='<div style="'+card+'"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">';
   h+='<div><h3 style="margin:0;font-size:19px">Documents</h3><p style="margin:4px 0 0">Public = anyone views. Private = Request Access.</p></div>';
   h+='<button onclick="invAddDoc()" style="padding:11px 20px;border:2px solid #000;border-radius:999px;background:#fff;font-weight:800;cursor:pointer">+ Add Document</button></div><div id="invDocs">';
@@ -7877,6 +7877,7 @@ window.loadInvestorsAdmin = async function(){
   h+='</div></div>'; box.innerHTML=h;
  }catch(e){box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+' <button onclick="loadInvestorsAdmin()" style="padding:8px 18px;border-radius:999px;border:none;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">Retry</button></p>';}
 };
+window.invFreezeToggle=function(){const c=document.getElementById('invFreeze');c.checked=!c.checked;invSave();};
 window.invPreview=function(){const exp=Number(document.getElementById('invExpenses').value)||0;
  const rev=(window._invLive&&window._invLive.revenue)||0;
  const money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
