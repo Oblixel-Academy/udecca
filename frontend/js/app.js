@@ -3282,11 +3282,9 @@ async function renderDashboard() {
     h += '<div style="margin-bottom:30px;">';
     h += '<div style="font-size:28px;font-weight:800;color:#000000 !important;opacity:1;margin-bottom:8px;">' + __greet + ', ' + firstName + ' 👋</div>';
     h += '<div style="display:flex;gap:12px;font-size:13px;color:#7C3AED;font-weight:600;">';
-    h += '<span>⭐ ' + (user.xp || 0) + ' XP</span>';
     h += '<span>.</span>';
     h += '<span>🏅 Level ' + (user.level || 1) + '</span>';
-    h += '<span>·</span><span>📚 ' + enrollmentsData.length + ' courses</span>';
-    h += '<span>·</span><span>✅ ' + enrollmentsData.reduce(function(s,e){return s+((e.moduleProgress&&e.moduleProgress.completedCount)||0);},0) + ' lessons done</span>';
+    h += '<span>📚 ' + enrollmentsData.length + ' courses</span>';
     h += '<span>·</span><span>🎓 ' + (stats.earnedCertificates || 0) + ' certificates</span>';
     h += '</div>';
     h += '</div>';

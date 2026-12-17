@@ -346,3 +346,11 @@ html body #aiChatModal .bg-gradient-to-r button{background:transparent!important
 #coursePageWrap>div[style*="240px"]{width:100%!important;margin-left:0!important;margin-right:0!important;}
 }
 /* END-COURSE-MOBILE-GAP */
+
+/* MOBILE-OVERSCROLL */
+@media(max-width:900px){
+body:has(.user-shell){padding-bottom:0!important;}
+.user-shell{margin-bottom:0!important;}
+.user-content{padding-bottom:78px!important;}
+}
+/* END-MOBILE-OVERSCROLL */
