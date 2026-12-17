@@ -7821,12 +7821,13 @@ if (tabId === 'overview' || tabId === 'analytics') {
 
 
 function renderAdminInvestorsTab(){
+ setTimeout(function(){if(window.loadInvestorsAdmin)loadInvestorsAdmin();},50);
  return '<div id="invAdmin"><p style="padding:20px">Loading Investor Relations...</p></div>';
 }
 window.loadInvestorsAdmin = async function(){
  const box=document.getElementById('invAdmin'); if(!box) return;
  try{
-  const d=await apiRequest('/admin/investors');
+  const d=await Promise.race([apiRequest('/admin/investors'),new Promise((_,rej)=>setTimeout(()=>rej(new Error('Timed out - backend not updated or DB slow')),8000))]);
   window._invData=d;
   const esc=x=>String(x||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   let h='<div style="padding:20px;max-width:900px">';
@@ -7853,7 +7854,7 @@ window.loadInvestorsAdmin = async function(){
    h+='</div>';
   });
   h+='</div>'; box.innerHTML=h;
- }catch(e){ box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+'</p>'; }
+ }catch(e){ box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+' <button onclick="loadInvestorsAdmin()" style="padding:8px 18px;border-radius:999px;border:none;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">Retry</button></p>'; }
 };
 window.invDocRow = function(doc,i){
  const esc=x=>String(x||'').replace(/"/g,'&quot;');
