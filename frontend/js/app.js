@@ -131,6 +131,7 @@ window._filterAdminTabs = function(tabs) {
     certificates: 'approveCertificates',
     library:      'manageCourses',
     analytics:    'viewFinance',
+  investors:    '__mainOnly',
     settings:     'systemSettings'
   };
   return tabs.filter(function(t) {
@@ -7668,6 +7669,7 @@ function renderAdminShell() {
     { id: 'certificates',icon: 'fa-certificate',      label: 'Certificates' },
     { id: 'library',     icon: 'fa-book',             label: 'Library Vault' },
     { id: 'analytics',   icon: 'fa-chart-line',       label: 'Analytics' },
+{ id: 'investors',   icon: 'fa-hand-holding-dollar', label: 'Investors' },
     { id: 'private-overview', icon: 'fa-shield-halved', label: 'Private' },
     { id: 'settings',    icon: 'fa-gear',             label: 'Settings' },
   ]);
@@ -7741,7 +7743,12 @@ function renderAdminShell() {
   html += renderAdminAnalyticsTab();
   html += '</div>';
 
-  // Private Overview tab (__privateOverviewTabRender)
+  // Investors tab
+html += '<div class="admin-tab' + (_adminState.activeTab === 'investors' ? ' active' : '') + '" data-admin-tab="investors">';
+html += renderAdminInvestorsTab();
+html += '</div>';
+
+// Private Overview tab (__privateOverviewTabRender)
   html += '<div class="admin-tab' + (_adminState.activeTab === 'private-overview' ? ' active' : '') + '" data-admin-tab="private-overview">';
   html += renderAdminPrivateOverviewTab();
   html += '</div>';
@@ -7806,10 +7813,81 @@ function switchAdminTab(tabId) {
     crumb.textContent = label;
   }
   // Redraw charts for analytics/overview on tab switch (charts need visible canvas)
-  if (tabId === 'overview' || tabId === 'analytics') {
+  if (tabId === 'investors') setTimeout(loadInvestorsAdmin, 30);
+if (tabId === 'overview' || tabId === 'analytics') {
     setTimeout(() => { if (typeof window.__drawAdminCharts === 'function') window.__drawAdminCharts(tabId); }, 60);
   }
 }
+
+
+function renderAdminInvestorsTab(){
+ return '<div id="invAdmin"><p style="padding:20px">Loading Investor Relations...</p></div>';
+}
+window.loadInvestorsAdmin = async function(){
+ const box=document.getElementById('invAdmin'); if(!box) return;
+ try{
+  const d=await apiRequest('/admin/investors');
+  window._invData=d;
+  const esc=x=>String(x||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  let h='<div style="padding:20px;max-width:900px">';
+  h+='<h2 style="margin-bottom:6px">Investor Relations</h2>';
+  h+='<p style="margin-bottom:18px">Controls <a href="/investors" target="_blank" style="color:#7C3AED;font-weight:700">oblixelacademy.com/investors</a> live. Revenue + students pull automatically.</p>';
+  h+='<h3>Publish Finances</h3>';
+  h+='<label style="font-weight:700">Total Expenses (USD)</label>';
+  h+='<input id="invExpenses" type="number" step="0.01" value="'+(d.expenses||0)+'" style="display:block;width:240px;padding:11px;border:1px solid #000;border-radius:10px;margin:8px 0 22px">';
+  h+='<h3>Documents</h3><div id="invDocs">';
+  (d.documents||[]).forEach((doc,i)=>{ h+=invDocRow(doc,i); });
+  h+='</div>';
+  h+='<button onclick="invAddDoc()" style="padding:10px 18px;border:2px solid #000;border-radius:999px;background:#fff;font-weight:800;cursor:pointer;margin:6px 8px 6px 0">+ Add Document</button>';
+  h+='<button onclick="invSave()" style="padding:10px 22px;border:2px solid #7C3AED;border-radius:999px;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">Publish To Investors Page</button>';
+  h+='<p style="font-size:13px;margin:10px 0 26px">Public = anyone views link. Private = shareholders Request Access, request lands below.</p>';
+  h+='<h3>Requests ('+((d.requests||[]).filter(r=>r.status==='new').length)+' new)</h3>';
+  if(!(d.requests||[]).length) h+='<p>No requests yet.</p>';
+  (d.requests||[]).forEach(r=>{
+   h+='<div style="border:1px solid #E5E7EB;border-radius:14px;padding:16px;margin-bottom:12px;background:#fff;color:#000">';
+   h+='<b>'+esc(r.name)+'</b> · '+esc(r.email)+' · <span style="color:#7C3AED;font-weight:800">'+esc(r.status)+'</span><br>';
+   h+='<b>'+esc(r.docTitle)+'</b>'+(r.amount?' · Amount: '+esc(r.amount):'')+'<br>'+esc(r.message);
+   h+='<br><small>'+new Date(r.createdAt).toLocaleString()+'</small> ';
+   h+='<button onclick="invReqStatus(\''+r.id+'\',\'seen\')" style="margin-left:10px;padding:6px 14px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Mark Seen</button>';
+   h+='<button onclick="invReqStatus(\''+r.id+'\',\'contacted\')" style="margin-left:6px;padding:6px 14px;border-radius:999px;border:none;background:#000;color:#fff;font-weight:700;cursor:pointer">Contacted</button>';
+   h+='</div>';
+  });
+  h+='</div>'; box.innerHTML=h;
+ }catch(e){ box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+'</p>'; }
+};
+window.invDocRow = function(doc,i){
+ const esc=x=>String(x||'').replace(/"/g,'&quot;');
+ return '<div class="inv-doc" style="border:1px solid #E5E7EB;border-radius:14px;padding:14px;margin-bottom:12px;background:#fff">'
+ +'<input class="d-title" placeholder="Title e.g. Pitch Deck" value="'+esc(doc.title)+'" style="width:100%;padding:10px;border:1px solid #000;border-radius:8px;margin-bottom:8px">'
+ +'<input class="d-desc" placeholder="Description" value="'+esc(doc.desc)+'" style="width:100%;padding:10px;border:1px solid #000;border-radius:8px;margin-bottom:8px">'
+ +'<input class="d-url" placeholder="Document link (Google Drive / PDF URL)" value="'+esc(doc.url)+'" style="width:100%;padding:10px;border:1px solid #000;border-radius:8px;margin-bottom:8px">'
+ +'<select class="d-vis" style="padding:9px;border:1px solid #000;border-radius:8px;margin-right:14px">'
+ +'<option value="private"'+(doc.visibility!=='public'?' selected':'')+'>Private - Request Access</option>'
+ +'<option value="public"'+(doc.visibility==='public'?' selected':'')+'>Public - Anyone Views</option></select>'
+ +'<label style="font-weight:700"><input type="checkbox" class="d-pub"'+(doc.published!==false?' checked':'')+'> Published</label>'
+ +'<button onclick="this.parentElement.remove()" style="margin-left:14px;padding:7px 14px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Remove</button></div>';
+};
+window.invAddDoc = function(){
+ document.getElementById('invDocs').insertAdjacentHTML('beforeend',
+  invDocRow({title:'',desc:'',url:'',visibility:'private',published:true},Date.now()));
+};
+window.invSave = async function(){
+ const docs=[...document.querySelectorAll('.inv-doc')].map((el,i)=>({
+  id:'doc'+i+'-'+Date.now(),
+  title:el.querySelector('.d-title').value, desc:el.querySelector('.d-desc').value,
+  url:el.querySelector('.d-url').value, visibility:el.querySelector('.d-vis').value,
+  published:el.querySelector('.d-pub').checked })).filter(d=>d.title);
+ try{
+  await apiRequest('/admin/investors',{method:'PUT',body:JSON.stringify({
+   expenses:Number(document.getElementById('invExpenses').value)||0, documents:docs })});
+  alert('Published broe. Refresh /investors to see it live.');
+  loadInvestorsAdmin();
+ }catch(e){ alert('Save failed: '+e.message); }
+};
+window.invReqStatus = async function(id,status){
+ try{ await apiRequest('/admin/investors/requests/'+id,{method:'PATCH',body:JSON.stringify({status})});
+  loadInvestorsAdmin(); }catch(e){ alert('Failed: '+e.message); }
+};
 
 // ==================== TAB RENDERERS ====================
 

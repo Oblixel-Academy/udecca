@@ -1933,9 +1933,27 @@ router.post('/certificates/:certificateId/status', isMainAdmin, async (req, res)
   }
 });
 
+
+// ===== INVESTOR RELATIONS (main admin publishes, sees requests) =====
+async function _invData(){const SS=require('../models/SystemSetting');
+ const d=await SS.findOne({key:'investorRelations'});
+ return d&&d.value?d.value:{expenses:0,documents:[],requests:[]};}
+router.get('/investors',isMainAdmin,async(req,res)=>{try{res.json(await _invData());}
+ catch(e){res.status(500).json({error:e.message});}});
+router.put('/investors',isMainAdmin,async(req,res)=>{try{
+ const SS=require('../models/SystemSetting');const data=await _invData();
+ if(req.body.expenses!==undefined){data.expenses=Number(req.body.expenses)||0;data.expensesPublished=true;}
+ if(Array.isArray(req.body.documents))data.documents=req.body.documents.slice(0,50).map(d=>({
+  id:String(d.id||Date.now()),title:String(d.title||'').slice(0,160),desc:String(d.desc||'').slice(0,300),
+  url:String(d.url||'').slice(0,500),visibility:d.visibility==='public'?'public':'private',
+  published:d.published!==false}));
+ await SS.set('investorRelations',data);res.json({success:true,data});
+}catch(e){res.status(500).json({error:e.message});}});
+router.patch('/investors/requests/:id',isMainAdmin,async(req,res)=>{try{
+ const SS=require('../models/SystemSetting');const data=await _invData();
+ const r=(data.requests||[]).find(x=>x.id===req.params.id);
+ if(r)r.status=String(req.body.status||'seen').slice(0,30);
+ await SS.set('investorRelations',data);res.json({success:true});
+}catch(e){res.status(500).json({error:e.message});}});
+
 module.exports = router;
-
-
-
-
-

@@ -76,6 +76,7 @@ app.use('/api/tutor', require('./routes/tutor'));
 app.use('/api/user', require('./routes/user'));
 app.use('/api/python-course', require('./routes/python-course'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/investors', require('./routes/investors'));
 app.use('/api/community', require('./routes/community'));
 app.use('/api', require('./routes/verify'));
 
@@ -136,7 +137,7 @@ app.get('/:shortId([a-z0-9\-]{2,20})', async (req, res, next) => {
   const shortId = req.params.shortId;
 
   // Hard-block everything that has a subpath or is a known static file
-  const reserved = ['api', 'verify', 'payment-complete', 'payments', 'general-complete', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'manifest.json', 'library'];
+  const reserved = ['api', 'verify', 'payment-complete', 'payments', 'general-complete', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'manifest.json', 'library', 'investors'];
   if (reserved.includes(shortId)) return next();
 
   // If the URL has any dot (file extension) OR additional slashes, skip
@@ -185,6 +186,10 @@ app.get('/course/:slug/og', async (req, res) => {
 </body></html>`);
   } catch (e) { res.status(500).send('Error'); }
 });
+app.get('/investors', (req, res) => {
+res.sendFile(path.join(frontendPath, 'investors.html'));
+});
+
 app.get('/library', (req, res) => {
   res.sendFile(path.join(frontendPath, 'index.html'));
 });
