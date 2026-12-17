@@ -14,7 +14,7 @@ router.get('/',async(req,res)=>{try{
   getData()]);
  const revenue=Math.round(((pay[0]?.total||0)+(lib[0]?.total||0)+(gen[0]?.total||0))*100)/100;
  const expenses=Number(data.expenses)||0;const expensesPublished=data.expensesPublished===true;
- res.json({students,courses,revenue,expenses,expensesPublished,profit:Math.round((revenue-expenses)*100)/100,
+ res.json({students,courses,revenue,expenses,expensesPublished,expensesLabel:data.expensesLabel||'',profit:Math.round((revenue-expenses)*100)/100,
   updatedAt:new Date().toISOString(),
   documents:(data.documents||[]).filter(d=>d.published).map(d=>({id:d.id,title:d.title,desc:d.desc,
    visibility:d.visibility,url:d.visibility==='public'?d.url:''}))});

@@ -7821,52 +7821,76 @@ if (tabId === 'overview' || tabId === 'analytics') {
 
 
 function renderAdminInvestorsTab(){
- setTimeout(function(){if(window.loadInvestorsAdmin)loadInvestorsAdmin();},50);
- return '<div id="invAdmin"><p style="padding:20px">Loading Investor Relations...</p></div>';
-}
-window.loadInvestorsAdmin = async function(){
+ setTimeout(function(){if(window.loadInvestorsAdmin = async function(){
  const box=document.getElementById('invAdmin'); if(!box) return;
+ const card='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:22px;margin-bottom:18px;color:#000';
+ const inp='width:100%;padding:12px 14px;border:1px solid #000;border-radius:12px;font-size:15px;background:#fff;color:#000';
+ const lbl='display:block;font-weight:800;font-size:13px;margin-bottom:7px';
  try{
-  const d=await Promise.race([apiRequest('/admin/investors'),new Promise((_,rej)=>setTimeout(()=>rej(new Error('Timed out - backend not updated or DB slow')),8000))]);
-  window._invData=d;
+  const d=await Promise.race([apiRequest('/admin/investors'),new Promise((_,rej)=>setTimeout(()=>rej(new Error('Timed out')),8000))]);
+  let live={revenue:0,students:0}; try{live=await (await fetch('/api/investors')).json();}catch(e){}
+  window._invData=d; window._invLive=live;
   const esc=x=>String(x||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-  let h='<div style="padding:20px;max-width:900px">';
-  h+='<h2 style="margin-bottom:6px">Investor Relations</h2>';
-  h+='<p style="margin-bottom:18px">Controls <a href="/investors" target="_blank" style="color:#7C3AED;font-weight:700">oblixelacademy.com/investors</a> live. Revenue + students pull automatically.</p>';
-  h+='<h3>Publish Finances</h3>';
-  h+='<label style="font-weight:700">Total Expenses (USD)</label>';
-  h+='<input id="invExpenses" type="number" step="0.01" value="'+(d.expenses||0)+'" style="display:block;width:240px;padding:11px;border:1px solid #000;border-radius:10px;margin:8px 0 22px">';
-  h+='<h3>Documents</h3><div id="invDocs">';
-  (d.documents||[]).forEach((doc,i)=>{ h+=invDocRow(doc,i); });
-  h+='</div>';
-  h+='<button onclick="invAddDoc()" style="padding:10px 18px;border:2px solid #000;border-radius:999px;background:#fff;font-weight:800;cursor:pointer;margin:6px 8px 6px 0">+ Add Document</button>';
-  h+='<button onclick="invSave()" style="padding:10px 22px;border:2px solid #7C3AED;border-radius:999px;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">Publish To Investors Page</button>';
-  h+='<p style="font-size:13px;margin:10px 0 26px">Public = anyone views link. Private = shareholders Request Access, request lands below.</p>';
-  h+='<h3>Requests ('+((d.requests||[]).filter(r=>r.status==='new').length)+' new)</h3>';
-  if(!(d.requests||[]).length) h+='<p>No requests yet.</p>';
-  (d.requests||[]).forEach(r=>{
-   h+='<div style="border:1px solid #E5E7EB;border-radius:14px;padding:16px;margin-bottom:12px;background:#fff;color:#000">';
-   h+='<b>'+esc(r.name)+'</b> · '+esc(r.email)+' · <span style="color:#7C3AED;font-weight:800">'+esc(r.status)+'</span><br>';
-   h+='<b>'+esc(r.docTitle)+'</b>'+(r.amount?' · Amount: '+esc(r.amount):'')+'<br>'+esc(r.message);
-   h+='<br><small>'+new Date(r.createdAt).toLocaleString()+'</small> ';
-   h+='<button onclick="invReqStatus(\''+r.id+'\',\'seen\')" style="margin-left:10px;padding:6px 14px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Mark Seen</button>';
-   h+='<button onclick="invReqStatus(\''+r.id+'\',\'contacted\')" style="margin-left:6px;padding:6px 14px;border-radius:999px;border:none;background:#000;color:#fff;font-weight:700;cursor:pointer">Contacted</button>';
-   h+='</div>';
-  });
-  h+='</div>'; box.innerHTML=h;
- }catch(e){ box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+' <button onclick="loadInvestorsAdmin()" style="padding:8px 18px;border-radius:999px;border:none;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">Retry</button></p>'; }
+  const money=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const pub=d.expensesPublished===true;
+  const pill=pub?'<span style="background:#7C3AED;color:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px">PUBLISHED</span>'
+               :'<span style="background:#000;color:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px">PENDING ON PAGE</span>';
+  let h='<div style="padding:22px;max-width:980px;margin:0 auto">';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">';
+  h+='<div><h2 style="font-size:28px;margin:0">Investor Relations</h2><p style="margin:5px 0 0">Controls the public investors page live.</p></div>';
+  h+='<div style="display:flex;gap:10px;align-items:center">'+pill+'<a href="/investors" target="_blank" style="padding:11px 20px;border:2px solid #000;border-radius:999px;background:#000;color:#fff;font-weight:800;text-decoration:none">View Live Page</a></div></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px">';
+  h+='<div style="'+card+';margin:0"><div style="font-size:26px;font-weight:900">'+money(live.revenue)+'</div><div style="color:#7C3AED;font-weight:800;font-size:12px;margin-top:4px">REVENUE - LIVE AUTO</div></div>';
+  h+='<div style="'+card+';margin:0"><div style="font-size:26px;font-weight:900">'+(live.students||0)+'</div><div style="color:#7C3AED;font-weight:800;font-size:12px;margin-top:4px">STUDENTS - LIVE AUTO</div></div>';
+  h+='<div style="'+card+';margin:0"><div id="invExpCard" style="font-size:26px;font-weight:900">'+(pub?money(d.expenses):'Pending')+'</div><div style="color:#7C3AED;font-weight:800;font-size:12px;margin-top:4px">EXPENSES ON PAGE</div></div>';
+  h+='<div style="'+card+';margin:0"><div id="invProfitCard" style="font-size:26px;font-weight:900">'+(pub?money(live.revenue-(d.expenses||0)):'Pending')+'</div><div style="color:#7C3AED;font-weight:800;font-size:12px;margin-top:4px">PROFIT ON PAGE</div></div></div>';
+  h+='<div style="'+card+'"><h3 style="margin:0 0 4px;font-size:19px">Publish Finances</h3>';
+  h+='<p style="margin:0 0 18px">Type expenses, check profit preview, switch Publish ON, then Publish. Switch OFF = page shows Pending again.</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">';
+  h+='<div><label style="'+lbl+'">Total Expenses (USD)</label><input id="invExpenses" type="number" step="0.01" min="0" value="'+(d.expenses||0)+'" oninput="invPreview()" style="'+inp+'"></div>';
+  h+='<div><label style="'+lbl+'">Period Label</label><input id="invExpLabel" placeholder="e.g. Dec 2026 / Q4 2026" value="'+esc(d.expensesLabel)+'" style="'+inp+'"></div>';
+  h+='<div><label style="'+lbl+'">Profit Preview</label><div id="invPreview" style="padding:12px 14px;border:1px dashed #7C3AED;border-radius:12px;font-weight:900;color:#7C3AED">'+money(live.revenue-(d.expenses||0))+'</div></div></div>';
+  h+='<label style="display:flex;align-items:center;gap:12px;margin:20px 0;font-weight:800;cursor:pointer"><input id="invExpPub" type="checkbox" '+(pub?'checked':'')+' onchange="invPreview()" style="width:22px;height:22px;accent-color:#7C3AED"> Publish expenses + profit on investors page</label>';
+  h+='<button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#7C3AED;color:#fff;font-weight:900;font-size:15px;cursor:pointer">Publish To Investors Page</button></div>';
+  h+='<div style="'+card+'"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">';
+  h+='<div><h3 style="margin:0;font-size:19px">Documents</h3><p style="margin:4px 0 0">Public = anyone views. Private = Request Access.</p></div>';
+  h+='<button onclick="invAddDoc()" style="padding:11px 20px;border:2px solid #000;border-radius:999px;background:#fff;font-weight:800;cursor:pointer">+ Add Document</button></div><div id="invDocs">';
+  (d.documents||[]).forEach((doc,i)=>{h+=invDocRow(doc,i);});
+  if(!(d.documents||[]).length)h+='<p>No documents yet. Add Pitch Deck, Quarterly Report, Financial Summary.</p>';
+  h+='</div><button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#000;color:#fff;font-weight:900;cursor:pointer;margin-top:6px">Save Documents</button></div>';
+  const newCount=(d.requests||[]).filter(x=>x.status==='new').length;
+  h+='<div style="'+card+'"><h3 style="margin:0 0 14px;font-size:19px">Investor Requests '+(newCount?'<span style="background:#7C3AED;color:#fff;padding:3px 12px;border-radius:999px;font-size:12px">'+newCount+' NEW</span>':'')+'</h3>';
+  if(!(d.requests||[]).length)h+='<p>No requests yet. When a shareholder requests a document or submits Invest form, they land here.</p>';
+  (d.requests||[]).forEach(x=>{
+   h+='<div style="border:1px solid #E5E7EB;border-left:5px solid '+(x.status==='new'?'#7C3AED':'#000')+';border-radius:14px;padding:16px;margin-bottom:12px">';
+   h+='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b style="font-size:16px">'+esc(x.name)+'</b><span style="font-weight:900;color:#7C3AED;text-transform:uppercase;font-size:12px">'+esc(x.status)+'</span></div>';
+   h+='<p style="margin:6px 0"><b>'+esc(x.docTitle)+'</b>'+(x.amount?' - Amount: <b>'+esc(x.amount)+'</b>':'')+'</p>';
+   if(x.message)h+='<p style="margin:6px 0">'+esc(x.message)+'</p>';
+   h+='<small>'+esc(x.email)+' - '+new Date(x.createdAt).toLocaleString()+'</small><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">';
+   h+='<a href="mailto:'+esc(x.email)+'" style="padding:8px 16px;border-radius:999px;background:#7C3AED;color:#fff;font-weight:800;text-decoration:none">Email Them</a>';
+   h+='<button onclick="invReqStatus(\''+x.id+'\',\'seen\')" style="padding:8px 16px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Mark Seen</button>';
+   h+='<button onclick="invReqStatus(\''+x.id+'\',\'contacted\')" style="padding:8px 16px;border-radius:999px;border:none;background:#000;color:#fff;font-weight:700;cursor:pointer">Contacted</button></div></div>';});
+  h+='</div></div>'; box.innerHTML=h;
+ }catch(e){box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+' <button onclick="loadInvestorsAdmin()" style="padding:8px 18px;border-radius:999px;border:none;background:#7C3AED;color:#fff;font-weight:800;cursor:pointer">Retry</button></p>';}
 };
+window.invPreview=function(){const exp=Number(document.getElementById('invExpenses').value)||0;
+ const rev=(window._invLive&&window._invLive.revenue)||0;
+ const money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('invPreview').textContent=money(rev-exp)+'  (5% share = '+money((rev-exp)*0.05)+')';};
 window.invDocRow = function(doc,i){
  const esc=x=>String(x||'').replace(/"/g,'&quot;');
- return '<div class="inv-doc" style="border:1px solid #E5E7EB;border-radius:14px;padding:14px;margin-bottom:12px;background:#fff">'
- +'<input class="d-title" placeholder="Title e.g. Pitch Deck" value="'+esc(doc.title)+'" style="width:100%;padding:10px;border:1px solid #000;border-radius:8px;margin-bottom:8px">'
- +'<input class="d-desc" placeholder="Description" value="'+esc(doc.desc)+'" style="width:100%;padding:10px;border:1px solid #000;border-radius:8px;margin-bottom:8px">'
- +'<input class="d-url" placeholder="Document link (Google Drive / PDF URL)" value="'+esc(doc.url)+'" style="width:100%;padding:10px;border:1px solid #000;border-radius:8px;margin-bottom:8px">'
- +'<select class="d-vis" style="padding:9px;border:1px solid #000;border-radius:8px;margin-right:14px">'
+ const inp='width:100%;padding:11px 13px;border:1px solid #000;border-radius:10px;background:#fff;color:#000';
+ return '<div class="inv-doc" style="border:1px solid #E5E7EB;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff">'
+ +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">'
+ +'<input class="d-title" placeholder="Title e.g. Pitch Deck" value="'+esc(doc.title)+'" style="'+inp+'">'
+ +'<input class="d-desc" placeholder="Description" value="'+esc(doc.desc)+'" style="'+inp+'">'
+ +'<input class="d-url" placeholder="Document link (Drive / PDF URL)" value="'+esc(doc.url)+'" style="'+inp+'"></div>'
+ +'<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px">'
+ +'<select class="d-vis" style="padding:10px;border:1px solid #000;border-radius:10px;background:#fff;color:#000;font-weight:700">'
  +'<option value="private"'+(doc.visibility!=='public'?' selected':'')+'>Private - Request Access</option>'
  +'<option value="public"'+(doc.visibility==='public'?' selected':'')+'>Public - Anyone Views</option></select>'
- +'<label style="font-weight:700"><input type="checkbox" class="d-pub"'+(doc.published!==false?' checked':'')+'> Published</label>'
- +'<button onclick="this.parentElement.remove()" style="margin-left:14px;padding:7px 14px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Remove</button></div>';
+ +'<label style="font-weight:800;cursor:pointer"><input type="checkbox" class="d-pub"'+(doc.published!==false?' checked':'')+' style="width:18px;height:18px;accent-color:#7C3AED"> Published</label>'
+ +'<button onclick="this.parentElement.parentElement.remove()" style="margin-left:auto;padding:8px 16px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Remove</button></div></div>';
 };
 window.invAddDoc = function(){
  document.getElementById('invDocs').insertAdjacentHTML('beforeend',
@@ -7880,7 +7904,7 @@ window.invSave = async function(){
   published:el.querySelector('.d-pub').checked })).filter(d=>d.title);
  try{
   await apiRequest('/admin/investors',{method:'PUT',body:JSON.stringify({
-   expenses:Number(document.getElementById('invExpenses').value)||0, documents:docs })});
+   expenses:Number(document.getElementById('invExpenses').value)||0, expensesLabel:document.getElementById('invExpLabel').value, expensesPublished:document.getElementById('invExpPub').checked, documents:docs })});
   alert('Published broe. Refresh /investors to see it live.');
   loadInvestorsAdmin();
  }catch(e){ alert('Save failed: '+e.message); }

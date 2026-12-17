@@ -1942,7 +1942,8 @@ router.get('/investors',isMainAdmin,async(req,res)=>{try{res.json(await _invData
  catch(e){res.status(500).json({error:e.message});}});
 router.put('/investors',isMainAdmin,async(req,res)=>{try{
  const SS=require('../models/SystemSetting');const data=await _invData();
- if(req.body.expenses!==undefined){data.expenses=Number(req.body.expenses)||0;data.expensesPublished=true;}
+ if(req.body.expenses!==undefined){data.expenses=Number(req.body.expenses)||0;data.expensesPublished=req.body.expensesPublished===true;}
+ if(req.body.expensesLabel!==undefined)data.expensesLabel=String(req.body.expensesLabel).slice(0,80);
  if(Array.isArray(req.body.documents))data.documents=req.body.documents.slice(0,50).map(d=>({
   id:String(d.id||Date.now()),title:String(d.title||'').slice(0,160),desc:String(d.desc||'').slice(0,300),
   url:String(d.url||'').slice(0,500),visibility:d.visibility==='public'?'public':'private',
