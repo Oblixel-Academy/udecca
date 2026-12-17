@@ -36,7 +36,7 @@
     if (!pane) return;
     if (pane.querySelector('.enroll-support-link')) return;
     var link = document.createElement('a');
-    link.href = 'https://wa.me/' + SUPPORT_WHATSAPP + '?text=Hi%20obliXel%20support%2C%20I%20need%20help%20with%20enrollment.';
+    link.href = 'https://wa.me/' + SUPPORT_WHATSAPP + '?text=Hi%20Oblixel%20support%2C%20I%20need%20help%20with%20enrollment.';
     link.target = '_blank';
     link.rel = 'noopener';
     link.className = 'enroll-support-link';
@@ -300,7 +300,7 @@
       }
     } catch (e) {}
 
-    var msg = "Hi obliXel support, I'd like to get a voucher.\n\n"
+    var msg = "Hi Oblixel support, I'd like to get a voucher.\n\n"
       + "Course: " + courseName + "\n"
       + "Price: $" + price;
 
@@ -564,7 +564,7 @@
       }
     } catch (e) {}
 
-    var msg = "Hi obliXel support, I'd like to get a voucher.\n\n"
+    var msg = "Hi Oblixel support, I'd like to get a voucher.\n\n"
       + "Course: " + courseName + "\n"
       + "Price: $" + price;
 

@@ -1,8 +1,8 @@
-﻿// ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 1 ====================
+﻿// ==================== Oblixel Academy v13.0 - COMPLETE APP.JS PART 1 ====================
 // v13.0: Two-column Certificate Settings, Position Sliders, Expiry Date, Verify URL,
 //        Custom Text Fields, Live Canvas, Drag-to-Position, Signature Pad, Color Presets,
 //        FULL Font Controls for ALL Elements (Name, Course, Date, Expiry, Cert ID, Verify)
-console.log('🚀 obliXel Academy v13.0 - Loading Complete App Part 1');
+console.log('🚀 Oblixel Academy v13.0 - Loading Complete App Part 1');
 
 // ==================== GLOBAL VARIABLES ====================
 let currentUser = null;
@@ -677,7 +677,7 @@ function renderLandingPage() {
       <section class="py-6 sm:py-10"><div class="glass rounded-3xl py-3 sm:py-6 marquee"><div class="marquee-content">${marqueePartners.map(p => `<span class="text-sm sm:text-xl font-bold mx-3 sm:mx-6" style="color: ${p.color}"><i class="${p.icon} mr-1 sm:mr-2"></i>${p.name}</span>`).join('')}${marqueePartners.map(p => `<span class="text-sm sm:text-xl font-bold mx-3 sm:mx-6" style="color: ${p.color}"><i class="${p.icon} mr-1 sm:mr-2"></i>${p.name}</span>`).join('')}</div></div></section>
       <section class="py-10 sm:py-16" id="certifications"><div class="text-center mb-6 sm:mb-12" data-aos="fade-up"><h2 class="text-3xl sm:text-5xl font-black">Featured <span class="gradient-text">Certifications</span></h2><p class="text-gray-400 text-sm sm:text-base mt-2">Industry-recognized credentials — NCP & CCP now available!</p></div><div class="courses-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">${featuredCourses.length > 0 ? featuredCourses.map(cert => { const enrolled = currentUser && isAlreadyEnrolled(cert.id); const coursePrice = cert.price || cert.examPrice || 0; return `<div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 card-hover" data-aos="fade-up"><div class="flex justify-between items-start"><i class="fa-solid ${cert.icon || 'fa-certificate'} text-3xl sm:text-4xl text-purple-400"></i><span class="text-xs glass px-2 sm:px-3 py-1 rounded-full">${cert.category || 'Certification'}</span></div><h3 class="text-lg sm:text-2xl font-bold mt-3 sm:mt-4">${escapeHtml(cert.name)}</h3><p class="text-gray-400 text-xs sm:text-sm mt-2">${escapeHtml(cert.description?.substring(0, 80) || 'Professional certification')}</p><div class="flex items-center gap-2 mt-2 text-gray-400 text-xs"><i class="fa-solid fa-users"></i><span>${(cert.enrolledCount || 0).toLocaleString()}+ students</span></div><p class="text-xs mt-2 text-cyan-400 font-medium">💰 Enrollment Fee: $${coursePrice}</p><div class="mt-4"><button onclick="window.handleEnrollClick('${cert.id}')" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 hover:bg-purple-500 py-2 rounded-xl text-sm font-medium transition">${enrolled ? '📖 Continue Learning' : '🎯 Enroll Now'}</button></div></div>`; }).join('') : '<div class="col-span-3 text-center py-10"><p class="text-yellow-400">Loading courses...</p></div>'}</div><div class="text-center mt-8 sm:mt-12"><button id="seeAllCoursesBtn" class="glass px-5 sm:px-8 py-2 sm:py-3 rounded-2xl font-semibold text-sm sm:text-base">🔍 See All ${coursesData.length} Certifications →</button></div></section>
       <section class="py-10 sm:py-16"><div class="text-center mb-6 sm:mb-12" data-aos="fade-up"><h2 class="text-3xl sm:text-4xl font-black">🌍 Global Partners</h2></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">${globalPartners.map(p => `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="glass rounded-2xl p-3 sm:p-5 text-center transition hover:scale-105"><i class="${p.icon} text-3xl sm:text-4xl" style="color: ${p.color}"></i><h3 class="font-bold text-xs sm:text-sm mt-2">${p.name}</h3></a>`).join('')}</div></section>
-      <footer class="border-t border-white/10 py-6 sm:py-12 mt-6 sm:mt-10"><div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-3 sm:mb-6 text-xl sm:text-2xl"><a href="https://www.facebook.com/obliXel" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="https://wa.me/263714587259" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a></div><p class="text-center text-gray-500 text-xs sm:text-sm">© 2026 obliXel Academy — The future of professional certification</p></footer>
+      <footer class="border-t border-white/10 py-6 sm:py-12 mt-6 sm:mt-10"><div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-3 sm:mb-6 text-xl sm:text-2xl"><a href="https://www.facebook.com/obliXel" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="https://wa.me/263714587259" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a></div><p class="text-center text-gray-500 text-xs sm:text-sm">© 2026 Oblixel Academy — The future of professional certification</p></footer>
     </div>
   `;
   document.getElementById('landingStartBtn')?.addEventListener('click', () => currentUser ? renderPage('dashboard') : renderPage('login'));
@@ -697,7 +697,7 @@ function renderRegister() {
         <button onclick="window.renderPage('landing')" class="text-gray-400 hover:text-white mb-4 text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
         <div class="text-center">
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 flex items-center justify-center text-2xl font-black mx-auto">O</div>
-          <h2 class="text-2xl font-black gradient-text mt-4">Join obliXel</h2>
+          <h2 class="text-2xl font-black gradient-text mt-4">Join Oblixel</h2>
           <p class="text-gray-400 text-sm mt-1">Start your certification journey</p>
         </div>
         <input id="regName" placeholder="Full name" class="w-full bg-transparent border border-white/20 rounded-xl p-3 my-3 text-sm focus:outline-none focus:border-cyan-400 transition" autocomplete="off">
@@ -1218,7 +1218,7 @@ async function renderProfile() {
 
 console.log('✅ Part 1 (Core & Auth + All Pages + v13.0 Prepped) loaded');
 
-// ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 2 ====================
+// ==================== Oblixel Academy v13.0 - COMPLETE APP.JS PART 2 ====================
 // v13.0: Two-column Certificate Settings, Position Sliders, AUTO-CALCULATE Expiry Date (Clean),
 //        Verify URL with Render default, Custom Text Fields, Live Canvas, Drag-to-Position,
 //        Signature Pad, Color Presets, FULL Font Controls for ALL Elements
@@ -3201,7 +3201,7 @@ async function renderAdmin() {
 
 console.log('✅ Part 2 (Course Dashboard + Admin Console v13.0 with SAVE BUG FIXED) loaded');
 
-// ==================== obliXel Academy v13.0 - COMPLETE APP.JS PART 3 ====================
+// ==================== Oblixel Academy v13.0 - COMPLETE APP.JS PART 3 ====================
 // v13.0 FINAL: All Admin Modals, Reset Modals, Edit Privileges, Make/Remove Admin,
 //              AI Teacher Chat, AI Widget Chat, Global Exports, Initialization,
 //              FULL Font Controls for ALL Certificate Elements
@@ -3829,7 +3829,7 @@ window.verifyCertificate = function(id) { window.open('/verify/' + id, '_blank')
 
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', async function() {
-  console.log('🚀 obliXel Academy v13.0 - DOM loaded');
+  console.log('🚀 Oblixel Academy v13.0 - DOM loaded');
   
   initNavbarAutoHide();
   
@@ -3899,12 +3899,12 @@ document.addEventListener('DOMContentLoaded', async function() {
     updateNavbarStyle();
     if (loader) { loader.style.transition = 'opacity 0.5s ease-out'; loader.style.opacity = '0'; setTimeout(function() { loader.style.display = 'none'; }, 500); }
     renderPage(currentUser ? 'dashboard' : 'landing');
-    console.log('✅ obliXel Academy v13.0 fully initialized');
+    console.log('✅ Oblixel Academy v13.0 fully initialized');
     console.log('🎉 ALL FEATURES READY');
   }, 6000);
 });
 
-console.log('🎉 obliXel Academy v13.0 - COMPLETE - All 3 Parts Loaded');
+console.log('🎉 Oblixel Academy v13.0 - COMPLETE - All 3 Parts Loaded');
 console.log('✅ Main Admin: mutaurijoe@gmail.com');
 console.log('✅ Two-Column Certificate Settings with Sliders');
 console.log('✅ FULL Font Controls for ALL Elements (Name, Course, Date, Cert ID, Expiry, Verify)');

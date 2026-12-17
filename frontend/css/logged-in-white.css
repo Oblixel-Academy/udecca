@@ -1,0 +1,348 @@
+﻿/* Oblixel logged-in rewrite: white bg, white tiles, black text, solid purple only */
+:root{--u-bg:#F7F7F8;--u-panel:#fff;--u-elevated:#fff;--u-hover:#F3F4F6;--u-border:#E5E7EB;--u-border-hi:#D1D5DB;--u-text:#111;--u-meta:#111;--u-muted:#7C3AED;--u-accent:#7C3AED;--u-accent-hi:#7C3AED;--u-success:#7C3AED;--u-warning:#111;--u-danger:#111;--a-bg:#F7F7F8;--a-panel:#fff;--a-elevated:#fff;--a-hover:#F3F4F6;--a-border:#E5E7EB;--a-border-hi:#D1D5DB;--a-text:#111;--a-meta:#111;--a-muted:#7C3AED;--a-accent:#7C3AED;--a-accent-hi:#7C3AED;--a-success:#7C3AED;--a-warning:#111;--a-danger:#111}
+html,body,#app-root{background:#F7F7F8!important;color:#111!important}
+body[data-theme-dark='1'],body[data-theme-dark='1'] #app-root{background:#F7F7F8!important;color:#111!important}
+body.landing-mode,body.landing-mode #app-root{background:#fff!important}
+.bg-blur-1,.bg-blur-2{display:none!important}
+/* Topbar */
+#mainNavbar,.glass-nav{background:#fff!important;color:#111!important;border-bottom:1px solid #E5E7EB!important;backdrop-filter:none!important;box-shadow:none!important}
+#mainNavbar a,#mainNavbar button,#mainNavbar i,#mainNavbar h1{color:#111!important}
+#mainNavbar p{color:#7C3AED!important}
+#mainNavbar a:hover,#mainNavbar button:hover{color:#7C3AED!important}
+#mainNavbar .bg-gradient-to-r,#oblixel-splash .o-logo{background:#7C3AED!important;color:#fff!important}
+#mobileMenu{background:#fff!important;border-bottom:1px solid #E5E7EB!important}
+#mobileMenu a,#mobileMenu button{color:#111!important;background:transparent!important}
+#mobileMenu a:hover{background:#F3EFFF!important;color:#7C3AED!important}
+.user-controls .avatar{background:#7C3AED!important;color:#fff!important}
+#logout-btn,.logout-btn{background:#fff!important;color:#111!important;border:1px solid #E5E7EB!important}
+/* Shell */
+.user-shell,.admin-shell,.user-content,.admin-content,#app-root main{background:#F7F7F8!important;color:#111!important}
+.user-sidebar,.admin-sidebar{background:#fff!important;border-right:1px solid #E5E7EB!important;color:#111!important}
+.user-sidebar-brand-title,.admin-sidebar *{color:#111}
+.user-sidebar-brand-sub,.user-nav-section{color:#7C3AED!important}
+.user-nav-item{color:#111!important;background:transparent!important}
+.user-nav-item:hover{background:#F3F4F6!important;color:#111!important}
+.user-nav-item.active{background:#F3EFFF!important;color:#7C3AED!important}
+.user-nav-item i{color:inherit!important}
+#mobileBottomNav,#adminMobileNav,.user-mobile-tabs{background:#fff!important;border-top:1px solid #E5E7EB!important}
+#mobileBottomNav a,#adminMobileNav a,.user-mobile-tab{color:#111!important;background:transparent!important}
+#mobileBottomNav a[style*="a855f7"],#adminMobileNav a[style*="a855f7"],.user-mobile-tab.active{color:#7C3AED!important}
+/* Text inside app */
+#app-root h1,#app-root h2,#app-root h3,#app-root h4,#app-root h5{color:#111!important}
+#app-root p,#app-root label{color:#111}
+#app-root .text-white,#app-root .text-gray-100,#app-root .text-gray-200,#app-root .text-slate-100,#app-root .text-slate-200{color:#111!important}
+#app-root .text-gray-300,#app-root .text-gray-400,#app-root .text-slate-300,#app-root .text-slate-400,#app-root .text-\[color\:\#94a3b8\]{color:#111!important}
+#app-root .text-cyan-300,#app-root .text-cyan-400,#app-root .text-teal-300,#app-root .text-teal-400,#app-root .text-purple-300,#app-root .text-purple-400,#app-root .text-green-300,#app-root .text-green-400,#app-root .text-yellow-300,#app-root .text-yellow-400,#app-root .text-red-300,#app-root .text-red-400{color:#7C3AED!important}
+#app-root button.text-white,#app-root a.text-white{color:#fff!important}
+/* Panels, tiles, glass */
+body:not(.landing-mode) .glass,.u-panel,.u-course-card,.u-course-active,.u-quick-item,.u-achievement,.admin-panel,[class*="-panel"]{background-color:#fff!important;border:1px solid #E5E7EB!important;color:#111!important;backdrop-filter:none!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important}
+body:not(.landing-mode) .course-card{background:#fff!important;border:1px solid #E5E7EB!important;color:#111!important}
+body:not(.landing-mode) .course-card h1,body:not(.landing-mode) .course-card h2,body:not(.landing-mode) .course-card h3,body:not(.landing-mode) .course-card h4{color:#111!important}
+body:not(.landing-mode) .course-card p,body:not(.landing-mode) .course-card span{color:#111!important}
+#app-root .bg-black:not(.fixed),#app-root .bg-slate-800,#app-root .bg-slate-900,#app-root .bg-gray-800,#app-root .bg-gray-900{background:#fff!important;color:#111!important}
+#app-root .border-white\/10,#app-root .border-white\/20{border-color:#E5E7EB!important}
+/* Course card rc */
+.rc-card{background:#fff!important;border:1px solid #E5E7EB!important;color:#111!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important}
+.rc-card:hover{border-color:#D1D5DB!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important}
+.rc-thumb{background-color:#F3F4F6!important}
+.rc-thumb::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)!important}
+.rc-badge-best{background:#fff!important;color:#111!important;border:1px solid #E5E7EB!important}
+.rc-badge-prem{background:#7C3AED!important;color:#fff!important}
+.rc-icon-overlay{background:#fff!important;color:#7C3AED!important;backdrop-filter:none!important}
+.rc-chip,.rc-chip-alt{background:#F3EFFF!important;color:#7C3AED!important;border:1px solid #E9E2FF!important}
+.rc-title,.rc-price{color:#111!important}
+.rc-instructor,.rc-meta,.rc-rating-count,.rc-price-old{color:#111!important}
+.rc-rating{color:#111!important}
+.rc-rating-stars{color:#111!important}
+.rc-discount,.rc-btn-enroll.rc-enrolled{background:#F3EFFF!important;color:#7C3AED!important;border:1px solid #E9E2FF!important}
+.rc-btn-enroll{background:#111!important;color:#fff!important}
+.rc-btn-share{background:#fff!important;border:1px solid #E5E7EB!important;color:#111!important}
+.rc-btn-share:hover{background:#F3F4F6!important}
+/* Inline dark styles in app.js */
+#app-root div[style*="color:#fff"],#app-root div[style*="color: #fff"],#app-root div[style*="color:#ffffff"],#app-root div[style*="color: #ffffff"],#app-root span[style*="color:#fff"],#app-root span[style*="color: #fff"]{color:#111!important}
+#app-root div[style*="color:#94a3b8"],#app-root div[style*="color: #94a3b8"],#app-root div[style*="color:#cbd5e1"],#app-root div[style*="color: #cbd5e1"],#app-root span[style*="color:#94a3b8"],#app-root span[style*="color: #94a3b8"]{color:#111!important}
+#app-root [style*="color:#a855f7"],#app-root [style*="color: #a855f7"],#app-root [style*="color:#06b6d4"],#app-root [style*="color: #06b6d4"]{color:#7C3AED!important}
+#app-root div[style*="background:#0f172a"],#app-root div[style*="background: #0f172a"],#app-root div[style*="background:#0a0a0f"],#app-root div[style*="background:#131320"],#app-root div[style*="background:#1a1a2e"],#app-root div[style*="background:rgba(255,255,255"],#app-root div[style*="background: rgba(255,255,255"]{background:#fff!important;border-color:#E5E7EB!important;color:#111!important}
+#app-root button[style*="linear-gradient"],#app-root a[style*="linear-gradient"],.u-btn{background:#111!important;color:#fff!important;border:none!important}
+#app-root div[style*="linear-gradient(90deg,#7c3aed"],#app-root div[style*="linear-gradient(90deg, #7c3aed"]{background:#7C3AED!important}
+.u-progress-bar{background:#E5E7EB!important}.u-progress-fill{background:#7C3AED!important}
+#app-root [class*="course-card-"]::before{display:none!important}
+/* Forms, modals, tables */
+#app-root input,#app-root select,#app-root textarea{background:#fff!important;color:#111!important;border:1px solid #D1D5DB!important}
+#app-root input::placeholder,#app-root textarea::placeholder{color:#7C3AED!important}
+#aiChatModal .ai-chat-container,body:not(.landing-mode) #aiChatModal .ai-chat-container{background:#fff!important;color:#111!important;border:1px solid #E5E7EB!important}
+#app-root table{background:#fff!important;color:#111!important}
+#app-root th{background:#F7F7F8!important;color:#111!important}
+#app-root td{color:#111!important;border-color:#E5E7EB!important}
+
+body .rc-card{background:#fff!important;color:#111!important}
+body .rc-card .rc-title,body .rc-card .rc-price,body .rc-card .rc-rating,body .rc-card .rc-rating-stars{color:#111!important}
+body .rc-card .rc-instructor,body .rc-card .rc-meta,body .rc-card .rc-meta span,body .rc-card .rc-rating-count{color:#7C3AED!important}
+body .rc-card .rc-chip,body .rc-card .rc-chip-alt{background:#F3EFFF!important;color:#7C3AED!important}
+body #mainNavbar{background:#fff!important}
+body .back-to-home-btn{color:#111!important}
+body .back-to-home-btn i{color:#7C3AED!important}
+#app-root h2[style*="color:#fff"],#app-root h2[style*="color: #fff"]{color:#111!important}
+
+.thinking-dots span{background-color:#7C3AED!important}
+#app-root .text-center.py-20{background:#F7F7F8!important;color:#7C3AED!important}
+#app-root .text-center.py-20 p{color:#7C3AED!important}
+
+.user-content h2,.user-content h1{color:#000000!important;opacity:1!important}
+
+#mobileMenuBtn,#mobileMenuBtn i{color:#FFFFFF!important}
+#mobileMenuBtn:hover,#mobileMenuBtn:hover i{color:#FFFFFF!important}
+
+#mobileMenuBtn{display:none!important}
+
+body.landing-mode .rc-card button.rc-btn-enroll{color:#FFFFFF!important;background:#111111!important}
+body.landing-mode .rc-card button.rc-btn-enroll.rc-enrolled{color:#7C3AED!important;background:#F3EFFF!important}
+
+.hero-slideshow h1{color:#FFFFFF!important}
+.hero-slideshow h1 .gradient-text{color:#A855F7!important;-webkit-text-fill-color:#A855F7!important;background:none!important}
+.hero-slideshow #landingStartBtn{background:#7C3AED!important;color:#FFFFFF!important}
+.hero-slideshow .grid h2.gradient-text{color:#A855F7!important;-webkit-text-fill-color:#A855F7!important;background:none!important}
+.hero-slideshow .grid p{color:#FFFFFF!important}
+.hero-slideshow p.text-cyan-400{color:#A855F7!important}
+
+.hero-slideshow h1{color:#FFFFFF!important}
+.hero-slideshow .max-w-2xl>p{color:#FFFFFF!important}
+.hero-slideshow #landingStartBtn{color:#FFFFFF!important}
+.hero-slideshow #landingExploreBtn{background:transparent!important;color:#FFFFFF!important;border:2px solid #FFFFFF!important}
+
+body.landing-mode .hero-slideshow h1,body.landing-mode .hero-slideshow .max-w-2xl>p.mt-4{color:#FFFFFF!important}
+
+body .auth-card button.auth-cta,body #doLogin,body #doRegister{background:#000000!important;color:#FFFFFF!important;border:none!important}
+body .auth-card button.auth-cta:hover{background:#7C3AED!important;color:#FFFFFF!important}
+#forgotPasswordLink{color:#7C3AED!important}
+body .fp-modal{background:#FFFFFF!important;color:#000000!important;border:1px solid #E5E7EB!important}
+body .fp-modal h2,body .fp-modal h3{color:#000000!important}
+body .fp-modal p,body .fp-modal .hint{color:#000000!important}
+body .fp-modal .text-purple-400{color:#7C3AED!important}
+body .fp-close{background:#FFFFFF!important;color:#000000!important;border:1px solid #E5E7EB!important}
+body .fp-input{background:#FFFFFF!important;color:#000000!important;border:1px solid #D1D5DB!important}
+body .fp-input::placeholder{color:#7C3AED!important}
+body .fp-cta{background:#000000!important;color:#FFFFFF!important;border:none!important}
+body .fp-cta:hover{background:#7C3AED!important;color:#FFFFFF!important}
+body .fp-secondary{background:#FFFFFF!important;color:#000000!important;border:1px solid #E5E7EB!important}
+body .fp-step-dot{background:#E9E2FF!important}
+body .fp-step-dot.active{background:#7C3AED!important}
+
+/* COURSE A: foundation specificity */
+body:not(.landing-mode),body:not(.landing-mode) #app-root,body:not(.landing-mode) main{background:#F7F7F8!important;background-color:#F7F7F8!important;color:#111!important}
+body:not(.landing-mode):not(.auth-mode) #app-root h1,body:not(.landing-mode):not(.auth-mode) #app-root h2,body:not(.landing-mode):not(.auth-mode) #app-root h3,body:not(.landing-mode):not(.auth-mode) #app-root h4{color:#111!important}
+body:not(.landing-mode):not(.auth-mode) #app-root p{color:#111!important}
+#app-root .text-emerald-300,#app-root .text-emerald-400,#app-root .text-amber-300,#app-root .text-amber-400{color:#7C3AED!important}
+#app-root .border-cyan-500\/60{border-color:#7C3AED!important}
+#app-root .bg-cyan-400{background:#7C3AED!important}
+#app-root button.bg-gradient-to-r,#app-root a.bg-gradient-to-r{background:#111!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+#app-root button.bg-gradient-to-r:hover{background:#7C3AED!important}
+#app-root button.bg-purple-600{background:#111!important;color:#fff!important}
+#app-root .filter-btn{color:#111!important;background:#fff!important}
+#app-root .filter-btn.bg-purple-600{background:#111!important;color:#fff!important}
+#app-root [data-module]{background:#fff!important;border:1px solid #E5E7EB!important;color:#111!important}
+#app-root [data-module]:hover{border-color:#7C3AED!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important}
+#app-root [data-module] h4{color:#111!important}
+/* COURSE A: black gradient hero */
+#app-root div[style*="240px"]{background-color:transparent!important;border:none!important;color:#fff!important}
+
+#app-root div[style*="240px"] h1{color:#fff!important}
+#app-root div[style*="240px"] p,#app-root div[style*="240px"] span{color:#fff!important}
+#app-root div[style*="240px"] i{color:#C4B5FD!important}
+#app-root div[style*="240px"] button.bg-gradient-to-r{background:#fff!important;color:#111!important}
+#app-root div[style*="240px"] button.bg-gradient-to-r:hover{background:#7C3AED!important;color:#fff!important}
+#app-root div[style*="240px"] .glass{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;box-shadow:none!important}
+
+/* MODULE A: navbar + logout */
+body #mainNavbar,body .glass-nav,body header{background:#fff!important;color:#111!important;border-bottom:1px solid #E5E7EB!important;backdrop-filter:none!important}
+body #mainNavbar a,body #mainNavbar button,body #mainNavbar i{color:#111!important}
+body #logout-btn,body .logout-btn{background:#fff!important;color:#111!important;border:1px solid #E5E7EB!important}
+body:not(.landing-mode):not(.auth-mode) #app-root .text-gray-300,body:not(.landing-mode):not(.auth-mode) #app-root .text-gray-400,body:not(.landing-mode):not(.auth-mode) #app-root .text-gray-500{color:#111!important}
+#app-root .glow{box-shadow:none!important}
+/* MODULE A: hero visible white on black gradient */
+#app-root .lesson-hero{background-color:#000!important;color:#fff!important}
+#app-root .lesson-hero::before{background:linear-gradient(135deg,rgba(0,0,0,.88),rgba(30,16,51,.82))!important}
+body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero h1,body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero p{color:#fff!important}
+#app-root .lesson-badge{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+#app-root .lesson-badge.time,#app-root .lesson-badge.xp{color:#C4B5FD!important;border-color:rgba(196,181,253,.6)!important}
+#app-root .lesson-progress-bar{background:#E9E2FF!important}
+#app-root .lesson-progress-fill{background:#7C3AED!important;background-image:none!important}
+/* MODULE A: notes black, live white */
+#app-root button.open-lesson-btn{background:#111!important;background-image:none!important;color:#fff!important;border:none!important;box-shadow:none!important}
+#app-root button.open-lesson-btn .title,#app-root button.open-lesson-btn .subtitle,#app-root button.open-lesson-btn .icon,#app-root button.open-lesson-btn .arrow{color:#fff!important}
+#app-root button.open-lesson-btn:hover{background:#7C3AED!important}
+#app-root button.open-lesson-btn[style*="linear-gradient"]{background:#fff!important;color:#111!important;border:1px solid #111!important}
+#app-root button.open-lesson-btn[style*="linear-gradient"] .title,#app-root button.open-lesson-btn[style*="linear-gradient"] .subtitle,#app-root button.open-lesson-btn[style*="linear-gradient"] .icon{color:#111!important}
+#app-root button.open-lesson-btn[style*="linear-gradient"]:hover{background:#F3EFFF!important}
+
+/* NAVBAR+LOGOUT specificity win */
+body:not(.landing-mode):not(.auth-mode) #mainNavbar,body:not(.landing-mode) #mainNavbar{background:#fff!important;color:#111!important;border-bottom:1px solid #E5E7EB!important;backdrop-filter:none!important}
+body:not(.landing-mode) #mainNavbar a,body:not(.landing-mode) #mainNavbar span,body:not(.landing-mode) #mainNavbar div,body:not(.landing-mode) #mainNavbar button,body:not(.landing-mode) #mainNavbar h1,body:not(.landing-mode) #mainNavbar i{color:#111!important}
+body:not(.landing-mode):not(.auth-mode) #logout-btn,body:not(.landing-mode):not(.auth-mode) #mobileLogoutBtn{background:#fff!important;color:#111!important;border:1px solid #E5E7EB!important}
+body:not(.landing-mode):not(.auth-mode) #logout-btn:hover{background:#F3EFFF!important;color:#7C3AED!important}
+/* COURSE HERO image + visible text */
+#app-root div[style*="240px"]>div.bg-cover{background-size:cover!important;background-position:center!important;opacity:.55!important}
+#app-root div[style*="240px"]>div.bg-gradient-to-t{background-color:transparent!important;background-image:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(30,16,51,.78) 60%,rgba(42,22,80,.45) 100%)!important}
+body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] h1,body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] p,body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] span{color:#fff!important}
+body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] .text-gray-300,body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] .text-gray-400{color:#fff!important}
+
+/* HERO THUMBNAIL + TEXT FORCE */
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero{background-size:cover!important;background-position:center!important;color:#fff!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero::before{background:linear-gradient(90deg,rgba(0,0,0,.90) 0%,rgba(30,16,51,.72) 60%,rgba(42,22,80,.38) 100%)!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero h1,html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero p,html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero span{color:#fff!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] h1,html body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] p,html body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] span{color:#fff!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] button{background:#fff!important;color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] button:hover{background:#7C3AED!important;color:#fff!important}
+
+/* THUMBNAILS VISIBLE */
+#app-root div[style*="240px"]{background-color:transparent!important}
+#app-root div[style*="240px"]>div.bg-cover{opacity:.75!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero::before{background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(30,16,51,.60) 55%,rgba(42,22,80,.22) 100%)!important}
+#app-root div[style*="240px"]>div.bg-gradient-to-t{background-color:transparent!important;background-image:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(30,16,51,.60) 55%,rgba(42,22,80,.22) 100%)!important}
+
+/* THUMBNAIL MORE VISIBLE */
+#app-root div[style*="240px"]>div.bg-cover{opacity:1!important}
+#app-root div[style*="240px"]>div.bg-gradient-to-t{background-color:transparent!important;background-image:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.08) 100%)!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero::before{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.08) 100%)!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero h1,html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-hero p{text-shadow:0 2px 12px rgba(0,0,0,.85)!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] h1,html body:not(.landing-mode):not(.auth-mode) #app-root div[style*="240px"] p{text-shadow:0 2px 12px rgba(0,0,0,.85)!important}
+
+/* COURSE HERO PIC FULLY VISIBLE v21 */
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative{
+  background-color:#000!important;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.08) 100%),url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=75&fit=crop')!important;
+  background-size:cover!important;background-position:center!important;
+  border:none!important;color:#fff!important;box-shadow:none!important;
+}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative h1,
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative p,
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative span{
+  color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.85)!important;
+}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative button{
+  background:#fff!important;color:#111!important;text-shadow:none!important;
+}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-6.mb-6.overflow-hidden.relative button:hover{
+  background:#7C3AED!important;color:#fff!important;
+}
+
+/* COURSE HERO p-0 PIC FULLY VISIBLE v22 */
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative{background-color:transparent!important;border:none!important;color:#fff!important;box-shadow:none!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative>div.bg-cover{opacity:1!important;filter:none!important;background-size:cover!important;background-position:center!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative>div.bg-gradient-to-t{background-color:transparent!important;background-image:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,0) 78%)!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative h1,
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative p,
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative span{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.9)!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative button{background:#fff!important;color:#111!important;text-shadow:none!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative button:hover{background:#7C3AED!important;color:#fff!important}
+
+/* COURSE HERO BG FULLY VISIBLE v23 */
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative{background-color:transparent!important;border:none!important;box-shadow:none!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative>div.bg-cover{opacity:1!important;filter:none!important;background-size:cover!important;background-position:center!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative>div.bg-gradient-to-t{display:none!important;background:none!important;background-image:none!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative h1,
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative p,
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative span{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.8)!important}
+
+/* COURSE CARD BG FILL v24 */
+html body:not(.landing-mode):not(.auth-mode) #app-root .glass.rounded-3xl.p-0.mb-6.overflow-hidden.relative{background-color:transparent!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;border:none!important;box-shadow:none!important}
+
+/* NOTES DRAWER BLACK + PURPLE v28 */
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-drawer{background-color:#fff!important;color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-drawer-header{background-color:#fff!important;border-bottom:1px solid #E5E7EB!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-drawer-header h2{color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body{color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body p,
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body li,
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body td{color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body h2,
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body h3,
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body h4{color:#111!important;border-bottom-color:#7C3AED!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body strong{color:#7C3AED!important;font-weight:800!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body em{color:#7C3AED!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body a{color:#7C3AED!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-body th{background-color:#7C3AED!important;color:#fff!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-callout .title{color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-diagram-card .desc{color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-diagram-card .label{color:#7C3AED!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-toc a{color:#111!important}
+html body:not(.landing-mode):not(.auth-mode) #app-root .lesson-toc a:hover{color:#7C3AED!important}
+
+/* START LEARNING PURPLE v29 */
+html body.landing-mode #app-root .hero-slideshow button#landingStartBtn{background:#7C3AED!important;background-image:none!important;color:#fff!important;border:none!important}
+html body.landing-mode #app-root .hero-slideshow button#landingStartBtn:hover{background:#6D28D9!important}
+
+/* FINAL CTA + LIBRARY BUTTONS v30 */
+#app-root .final-cta{background:#111!important;border-radius:24px;padding:48px 24px;text-align:center;margin:0 auto;max-width:900px}
+#app-root .final-cta-title{color:#fff!important;font-size:32px;font-weight:900;margin:0 0 12px}
+#app-root .final-cta-sub{color:#fff!important;margin:0 0 24px}
+#app-root .final-cta-btn{background:#7C3AED!important;background-image:none!important;color:#fff!important;border:none!important;padding:14px 32px;border-radius:14px;font-weight:800;cursor:pointer}
+#app-root .final-cta-btn:hover{background:#6D28D9!important}
+#app-root button.lib-book-btn{background:#111!important;background-image:none!important;color:#fff!important}
+#app-root button.lib-book-btn:hover{background:#7C3AED!important}
+#app-root #librarySearch{color:#111!important}
+#app-root #librarySearch::placeholder{color:#111!important}
+
+/* BUY BUTTON BLACK FORCE v31 */
+html body #app-root #libraryGrid button.lib-book-btn,
+html body #app-root button[data-lib-id].lib-book-btn{background-color:#111!important;background-image:none!important;color:#fff!important;border:none!important}
+html body #app-root #libraryGrid button.lib-book-btn:hover{background-color:#7C3AED!important}
+
+/* AI POPUP WHITE BLACK PURPLE v32 */
+html body #aiChatModal .ai-chat-container{background:#fff!important;background-color:#fff!important;color:#111!important;border:1px solid #E5E7EB!important}
+html body #aiChatModal .ai-chat-container *{color:#111!important}
+html body #aiChatModal .bg-gradient-to-r{background:#7C3AED!important;background-image:none!important}
+html body #aiChatModal .bg-gradient-to-r *{color:#fff!important}
+html body #aiChatModal [class*="message"],html body #aiChatModal [class*="bubble"]{background:#F3EFFF!important;background-color:#F3EFFF!important;color:#111!important}
+html body #aiChatModal [class*="message"] *,html body #aiChatModal [class*="bubble"] *{color:#111!important}
+html body #aiChatModal .chat-bubble-user,html body #aiChatModal [class*="user-message"]{background:#7C3AED!important;background-color:#7C3AED!important;color:#fff!important}
+html body #aiChatModal .chat-bubble-user *,html body #aiChatModal [class*="user-message"] *{color:#fff!important}
+html body #aiChatModal input,html body #aiChatModal textarea{background:#fff!important;color:#111!important;border:1px solid #111!important}
+html body #aiChatModal input::placeholder{color:#7C3AED!important}
+html body #aiChatModal button{background:#7C3AED!important;background-image:none!important;color:#fff!important}
+html body #aiChatModal button *{color:#fff!important}
+html body #aiChatModal .bg-gradient-to-r button{background:transparent!important}
+
+/* AI POPUP DARK INSIDE v33 */
+html body #aiChatModal .ai-chat-container{background:#111!important;background-color:#111!important;color:#fff!important;border:1px solid #111!important}
+html body #aiChatModal .ai-chat-container *{color:#fff!important}
+html body #aiChatModal .bg-gradient-to-r{background:#7C3AED!important;background-image:none!important}
+html body #aiChatModal .bg-gradient-to-r *{color:#fff!important}
+html body #aiChatModal [class*="message"],html body #aiChatModal [class*="bubble"]{background:#1F1F23!important;background-color:#1F1F23!important;color:#fff!important;border:1px solid #7C3AED!important}
+html body #aiChatModal [class*="message"] *,html body #aiChatModal [class*="bubble"] *{color:#fff!important}
+html body #aiChatModal .chat-bubble-user,html body #aiChatModal [class*="user-message"]{background:#7C3AED!important;background-color:#7C3AED!important;color:#fff!important}
+html body #aiChatModal input,html body #aiChatModal textarea{background:#1F1F23!important;color:#fff!important;border:1px solid #7C3AED!important}
+html body #aiChatModal input::placeholder{color:#C4B5FD!important}
+html body #aiChatModal button{background:#7C3AED!important;background-image:none!important;color:#fff!important}
+html body #aiChatModal .bg-gradient-to-r button{background:transparent!important}
+
+/* QUIZ-EXAM-COLORS */
+#quizOverlay{background:rgba(0,0,0,.55)!important;}
+#quizOverlay .glass,#examPage .glass{background:#fff!important;color:#000!important;border:1px solid #000!important;box-shadow:none!important;}
+#quizOverlay *,#examPage *{color:#000!important;}
+#quizOverlay .text-gray-400,#quizOverlay .text-gray-500,#examPage .text-gray-400,#examPage .text-gray-500{color:#000!important;}
+#quizOverlay .bg-blue-500\/20,#quizOverlay .bg-purple-500\/20{background:#EDE9FE!important;color:#6D28D9!important;font-weight:800!important;border:1px solid #7C3AED!important;}
+#quizOverlay .bg-blue-500\/20 *,#quizOverlay .bg-purple-500\/20 *{color:#6D28D9!important;}
+#moduleExamTimer,.exam-timer{color:#6D28D9!important;font-weight:900!important;}
+#quizOverlay .bg-white\/10{background:#E5E7EB!important;}
+#quizOverlay .bg-gradient-to-r,#examPage .bg-gradient-to-r{background:#7C3AED!important;background-image:none!important;}
+#quizOverlay .quiz-opt,#quizOverlay .quiz-option,#examPage label.glass{background:#fff!important;color:#000!important;border:2px solid #000!important;opacity:1!important;}
+#quizOverlay .quiz-opt:hover,#quizOverlay .quiz-option:hover,#examPage label.glass:hover{background:#F5F3FF!important;border-color:#7C3AED!important;}
+#quizOverlay .quiz-opt.border-purple-500,#quizOverlay .quiz-option.border-purple-500,#examPage label.border-cyan-400{background:#EDE9FE!important;border:2px solid #7C3AED!important;color:#000!important;}
+#quizOverlay .quiz-opt span:first-child,#quizOverlay .quiz-option span:first-child{background:#000!important;color:#fff!important;font-weight:800!important;}
+#quizOverlay .quiz-opt.border-purple-500 span:first-child,#quizOverlay .quiz-option.border-purple-500 span:first-child{background:#7C3AED!important;color:#fff!important;}
+#quizOverlay button.glass,#examPage button.glass{background:#fff!important;color:#000!important;border:2px solid #000!important;font-weight:800!important;}
+#quizOverlay button.bg-gradient-to-r,#examPage button.bg-gradient-to-r{background:#000!important;background-image:none!important;color:#fff!important;border:2px solid #000!important;font-weight:800!important;}
+#quizOverlay button[title="Close quiz"]{background:#000!important;color:#fff!important;}
+#quizOverlay button[title="Close quiz"] *{color:#fff!important;}
+#quizOverlay .text-emerald-400,#examPage .text-emerald-400{color:#047857!important;}
+#quizOverlay .text-amber-400{color:#B45309!important;}
+/* END-QUIZ-EXAM-COLORS */
+
+/* COURSE-MOBILE-GAP */
+#coursePageWrap{box-sizing:border-box!important;width:100%!important;}
+@media(max-width:768px){
+#coursePageWrap{padding-left:16px!important;padding-right:16px!important;}
+#coursePageWrap>div[style*="240px"]{width:100%!important;margin-left:0!important;margin-right:0!important;}
+}
+/* END-COURSE-MOBILE-GAP */

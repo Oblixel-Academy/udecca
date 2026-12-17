@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Class | obliXel Academy</title>
+<title>Live Class | Oblixel Academy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
@@ -139,7 +139,7 @@ window.addEventListener('DOMContentLoaded', function() {
   if(nameEl) nameEl.textContent = currentTeacherName;
   if(inputEl) inputEl.placeholder = 'Ask ' + currentTeacherName + ' anything...';
   
-  document.title = currentTeacherName + ' | obliXel Academy';
+  document.title = currentTeacherName + ' | Oblixel Academy';
 });
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
 var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';

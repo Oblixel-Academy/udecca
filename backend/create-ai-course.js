@@ -15,7 +15,7 @@ require('dotenv').config();
     console.log('Creating new AI Tutor course...');
     const newCourse = {
       courseId: courseId,
-      name: 'Learn with Professor obliXel (AI Demo)',
+      name: 'Learn with Professor Oblixel (AI Demo)',
       abbreviation: 'AI-TUTOR',
       slug: 'ai-interactive-tutor',
       level: 'Foundation',

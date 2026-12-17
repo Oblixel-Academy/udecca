@@ -532,3 +532,14 @@
 .enroll-modal::-webkit-scrollbar-thumb:hover {
   background: #9CA3AF;
 }
+/* ENROLL BLACK BUTTONS v2 */
+.enroll-modal .enroll-cta{background:#111!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+.enroll-modal .enroll-cta:hover:not(:disabled){background:#7C3AED!important}
+.enroll-modal .enroll-tab{color:#111!important;background:#fff!important}
+.enroll-modal .enroll-tab.active{background:#111!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+.enroll-modal .enroll-voucher-input{background:#fff!important;color:#111!important;border:1px solid #111!important}
+.enroll-modal .enroll-voucher-input::placeholder{color:#7C3AED!important}
+.enroll-modal #pane-voucher p{color:#111!important}
+.enroll-modal .enroll-trust{color:#111!important}
+.enroll-modal .enroll-voucher-hint{color:#111!important}
+.enroll-modal .enroll-voucher-hint a{color:#7C3AED!important}

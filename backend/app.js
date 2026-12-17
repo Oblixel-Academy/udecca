@@ -168,15 +168,15 @@ app.get('/course/:slug/og', async (req, res) => {
     res.send(`<!DOCTYPE html>
 <html><head>
 <meta charset="UTF-8">
-<title>${c.name} â€” obliXel Academy</title>
+<title>${c.name} â€” Oblixel Academy</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:title" content="${c.name} â€” obliXel Academy">
+<meta property="og:title" content="${c.name} â€” Oblixel Academy">
 <meta property="og:description" content="${desc} Â· Get certified for $${price}.">
 <meta property="og:image" content="https://www.oblixelacademy.com/favicon-512x512.png">
-<meta property="og:site_name" content="obliXel Academy">
+<meta property="og:site_name" content="Oblixel Academy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${c.name} â€” obliXel Academy">
+<meta name="twitter:title" content="${c.name} â€” Oblixel Academy">
 <meta name="twitter:description" content="${desc} Â· Get certified for $${price}.">
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
@@ -453,7 +453,7 @@ app.get('/api/courses', async (req, res) => {
 // Clean URL for Personal Plan
 
 app.listen(PORT, () => {
-    console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ obliXel Academy v13.0 running on http://localhost:${PORT}`);
+    console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ Oblixel Academy v13.0 running on http://localhost:${PORT}`);
     console.log(`ðŸ“š API: http://localhost:${PORT}/api`);
     console.log(`ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â Frontend: http://localhost:${PORT}`);
     console.log(`ÃƒÂ°Ã…Â¸"ÂÃ‚Â Verify: http://localhost:${PORT}/verify/:id`);

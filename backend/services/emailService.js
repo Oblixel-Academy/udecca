@@ -7,7 +7,7 @@ async function sendPasswordResetCode({ to, name, code, expiresMinutes = 15 }) {
   const html = `
     <div style="font-family: system-ui, -apple-system, sans-serif; background: #0a0a1a; padding: 40px 20px;">
       <div style="max-width: 520px; margin: 0 auto; background: linear-gradient(160deg, #1a1035, #0f0f23); border: 1px solid rgba(168,85,247,0.25); border-radius: 24px; padding: 40px 32px; color: #fff;">
-        <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 900; background: linear-gradient(90deg,#a855f7,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent;">obliXel Academy</h1>
+        <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 900; background: linear-gradient(90deg,#a855f7,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent;">Oblixel Academy</h1>
         <p style="color: #9ca3af; font-size: 13px; margin: 0 0 24px;">Password Reset Code</p>
 
         <p style="font-size: 15px; margin: 0 0 16px;">Hi ${name || 'there'},</p>
@@ -31,11 +31,11 @@ async function sendPasswordResetCode({ to, name, code, expiresMinutes = 15 }) {
     </div>
   `;
 
-  const text = `obliXel Academy — Password Reset\n\nHi ${name || 'there'},\n\nYour reset code is: ${code}\n\nExpires in ${expiresMinutes} minutes.\n\nIf you didn't request this, ignore this email.`;
+  const text = `Oblixel Academy — Password Reset\n\nHi ${name || 'there'},\n\nYour reset code is: ${code}\n\nExpires in ${expiresMinutes} minutes.\n\nIf you didn't request this, ignore this email.`;
 
   return sendEmail({
     to,
-    subject: `${code} is your obliXel password reset code`,
+    subject: `${code} is your Oblixel password reset code`,
     html,
     text
   });

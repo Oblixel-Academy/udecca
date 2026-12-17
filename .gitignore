@@ -7,3 +7,5 @@ inject-grid.js
 rewrite-landing.js
 debug-*.*
 auto-fix-*.ps1
+.env
+backend/.env
