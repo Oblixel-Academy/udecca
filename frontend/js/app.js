@@ -7854,6 +7854,7 @@ window.loadInvestorsAdmin = async function(){
   h+='<div><label style="'+lbl+'">Period Label</label><input id="invExpLabel" placeholder="e.g. Dec 2026 / Q4 2026" value="'+esc(d.expensesLabel)+'" style="'+inp+'"></div>';
   h+='<div><label style="'+lbl+'">Profit Preview</label><div id="invPreview" style="padding:12px 14px;border:1px dashed #7C3AED;border-radius:12px;font-weight:900;color:#7C3AED">'+money(live.revenue-(d.expenses||0))+'</div></div></div>';
   h+='<label style="display:flex;align-items:center;gap:12px;margin:20px 0;font-weight:800;cursor:pointer"><input id="invExpPub" type="checkbox" '+(pub?'checked':'')+' onchange="invPreview()" style="width:22px;height:22px;accent-color:#7C3AED"> Publish expenses + profit on investors page</label>';
+  h+='<label style="display:flex;align-items:center;gap:12px;margin:0 0 20px;font-weight:800;cursor:pointer"><input id="invFreeze" type="checkbox" '+(d.frozenNumbers?'checked':'')+' style="width:22px;height:22px;accent-color:#000"> Freeze numbers '+(d.frozenNumbers&&d.frozenSnapshot?'(frozen '+new Date(d.frozenSnapshot.at).toLocaleDateString()+')':'')+' - revenue/students stop rising on page until unfreeze</label>';
   h+='<button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#7C3AED;color:#fff;font-weight:900;font-size:15px;cursor:pointer">Publish To Investors Page</button></div>';
   h+='<div style="'+card+'"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">';
   h+='<div><h3 style="margin:0;font-size:19px">Documents</h3><p style="margin:4px 0 0">Public = anyone views. Private = Request Access.</p></div>';
@@ -7907,7 +7908,7 @@ window.invSave = async function(){
   published:el.querySelector('.d-pub').checked })).filter(d=>d.title);
  try{
   await apiRequest('/admin/investors',{method:'PUT',body:JSON.stringify({
-   expenses:Number(document.getElementById('invExpenses').value)||0, expensesLabel:document.getElementById('invExpLabel').value, expensesPublished:document.getElementById('invExpPub').checked, documents:docs })});
+   expenses:Number(document.getElementById('invExpenses').value)||0, expensesLabel:document.getElementById('invExpLabel').value, expensesPublished:document.getElementById('invExpPub').checked, frozenNumbers:document.getElementById('invFreeze').checked, frozenSnapshot:{revenue:(window._invLive&&window._invLive.revenue)||0,students:(window._invLive&&window._invLive.students)||0,courses:(window._invLive&&window._invLive.courses)||0}, documents:docs })});
   alert('Published broe. Refresh /investors to see it live.');
   loadInvestorsAdmin();
  }catch(e){ alert('Save failed: '+e.message); }

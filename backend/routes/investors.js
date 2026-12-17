@@ -12,10 +12,13 @@ router.get('/',async(req,res)=>{try{
   require('../models/LibraryPurchase').aggregate([{$match:{status:'paid',createdAt:{$gte:new Date('2026-12-06T00:00:00Z')}}},{$group:{_id:null,total:{$sum:'$amountPaid'}}}]),
   require('../models/GeneralPayment').aggregate([{$match:{status:'completed',completedAt:{$gte:new Date('2026-12-06T00:00:00Z')}}},{$group:{_id:null,total:{$sum:'$amount'}}}]),
   getData()]);
- const revenue=Math.round(((pay[0]?.total||0)+(lib[0]?.total||0)+(gen[0]?.total||0))*100)/100;
+ let revenue=Math.round(((pay[0]?.total||0)+(lib[0]?.total||0)+(gen[0]?.total||0))*100)/100;
+ let studentsOut=students,coursesOut=courses,updatedAt=new Date().toISOString();
+ const frozen=data.frozenNumbers===true&&data.frozenSnapshot;
+ if(frozen){revenue=data.frozenSnapshot.revenue;studentsOut=data.frozenSnapshot.students;coursesOut=data.frozenSnapshot.courses;updatedAt=data.frozenSnapshot.at;}
  const expenses=Number(data.expenses)||0;const expensesPublished=data.expensesPublished===true;
- res.json({students,courses,revenue,expenses,expensesPublished,expensesLabel:data.expensesLabel||'',profit:Math.round((revenue-expenses)*100)/100,
-  updatedAt:new Date().toISOString(),
+ res.json({students:studentsOut,courses:coursesOut,revenue,frozen:!!frozen,expenses,expensesPublished,expensesLabel:data.expensesLabel||'',profit:Math.round((revenue-expenses)*100)/100,
+  updatedAt,
   documents:(data.documents||[]).filter(d=>d.published).map(d=>({id:d.id,title:d.title,desc:d.desc,
    visibility:d.visibility,url:d.visibility==='public'?d.url:''}))});
 }catch(e){res.status(500).json({error:e.message});}});
