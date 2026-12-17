@@ -66,15 +66,15 @@ footer{padding:36px 0 90px;border-top:1px solid #E5E7EB;font-size:13px;line-heig
 <section id="ownership"><h2>Who Owns What</h2>
 <div class="bar"><div class="founder">Founder 90%</div><div class="investor">5%</div><div class="investor" style="background:#A855F7">5%</div></div>
 <p style="font-weight:700;margin-bottom:18px">Founder 90% &nbsp;·&nbsp; <span style="color:#7C3AED">Leeroy Nemadziva 5%</span> &nbsp;·&nbsp; <span style="color:#A855F7">Donald Masvosva 5%</span></p>
-<table><tr><th>Shareholder</th><th>Role</th><th>Ownership</th><th>Invested</th></tr><tbody id="owners"></tbody></table></section>
+<table><tr><th>Shareholder</th><th>Role</th><th>Ownership</th><th>Invested</th></tr><tbody id="owners"><tr><td>Founder</td><td>Founder</td><td>90%</td><td>-</td></tr><tr><td>Leeroy Nemadziva</td><td>First Investor</td><td>5%</td><td>$1,500.60</td></tr><tr><td>Donald Masvosva</td><td>Second Investor</td><td>5%</td><td>$1,217</td></tr></tbody></table></section>
 
 <section><h2>How Investors Make Money</h2><br><div class="grid3">
 <div class="card"><div class="num">1</div><p><b>Quarterly profit share.</b> Profit is shared every 3 months by ownership percentage.</p></div>
-<div class="card"><div class="num">2</div><p><b>Example.</b> <span id="example"></span></p></div>
+<div class="card"><div class="num">2</div><p><b>Example.</b> <span id="example">If quarterly profit is $224.94, a 5% shareholder receives $11.25.</span></p></div>
 <div class="card"><div class="num">3</div><p><b>Growth.</b> As the company grows, each share grows in value.</p></div>
 </div></section>
 
-<section id="reports"><h2>Financial Reports</h2><div id="docs"><p>Loading reports...</p></div></section>
+<section id="reports"><h2>Financial Reports</h2><div id="docs"><div class="row"><div><b>Pitch Deck</b><p>Company, market, model and the ask.</p></div><button class="btn" onclick="requestDoc(this.dataset.t)" data-t="Pitch Deck">Request Access</button></div><div class="row"><div><b>Quarterly Report</b><p>Revenue, expenses, profit and student growth.</p></div><button class="btn" onclick="requestDoc(this.dataset.t)" data-t="Quarterly Report">Request Access</button></div><div class="row"><div><b>Financial Summary</b><p>Shared with verified shareholders.</p></div><button class="btn" onclick="requestDoc(this.dataset.t)" data-t="Financial Summary">Request Access</button></div></div></section>
 
 <section id="contact"><h2>Want To Invest?</h2><p>Tell us who you are and how much you are interested in. We reply personally.</p><br>
 <form id="investForm"><input id="name" placeholder="Your name" required>
