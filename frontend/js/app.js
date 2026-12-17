@@ -294,7 +294,7 @@ async function apiRequest(endpoint, options = {}) {
   debugLog(`API ${options.method || 'GET'} ${endpoint}`);
   try {
     const response = await fetch(url, { ...options, headers });
-    const data = await response.json();
+    const _txt = await response.text(); let data; try { data = _txt ? JSON.parse(_txt) : {}; } catch(e) { throw new Error('Server returned non-JSON ('+response.status+') for '+endpoint); }
     if (!response.ok) {
       // __apiRequestBodyPreserved - attach response body to error
       var err = new Error(data.error || data.message || 'Request failed');
@@ -527,7 +527,7 @@ window.__showExamStartScreen = function(courseId, response) {
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Starting payment...';
       try {
         var token = localStorage.getItem('auth_token');
-        var res = await fetch('/api/payments/initiate', {
+        var res = await fetch(API_BASE_URL+'/payments/initiate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
           body: JSON.stringify({ courseId: courseId, type: 'exam_fee' })
@@ -640,7 +640,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
     try {
       var token = localStorage.getItem("auth_token");
       // __retakeFixApplied - single call to /initiate
-      var res = await fetch("/api/payments/initiate", {
+      var res = await fetch(API_BASE_URL+"/payments/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
         body: JSON.stringify({ courseId: courseId, type: "retake" })
@@ -4376,7 +4376,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
     try {
       var token = localStorage.getItem('auth_token');
-      var statusRes = await fetch('/api/tutor/ask', {
+      var statusRes = await fetch(API_BASE_URL+'/tutor/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ question: "Start the lesson. Introduce the syllabus and begin teaching Chapter 1 in detail.", history: [] })
@@ -4456,7 +4456,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
     var token = localStorage.getItem('auth_token');
     
-    fetch('/api/tutor/ask', {
+    fetch(API_BASE_URL+'/tutor/ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       body: JSON.stringify({ question: text, history: conversationHistory })
@@ -4629,7 +4629,7 @@ async function renderCourseDashboard(courseId) {
   try {
     // Fetch fresh course + progress
     const [courseRes, progressRes] = await Promise.all([
-      fetch('/api/courses/' + courseId).then(r => r.json()),
+      fetch(API_BASE_URL+'/courses/' + courseId).then(r => r.json()),
       apiRequest('/courses/' + courseId + '/progress')
     ]);
 
@@ -5038,7 +5038,7 @@ const overlay = document.createElement('div');
   if (typeof window.stopAntiCheat === "function") window.stopAntiCheat();
     const token = localStorage.getItem('auth_token');
     try {
-      const res = await fetch(`/api/courses/${courseId}/modules/${moduleId}/quiz/submit`, {
+      const res = await fetch(`${API_BASE_URL}/courses/${courseId}/modules/${moduleId}/quiz/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -5107,7 +5107,7 @@ async function runInlineModuleQuiz(courseId, moduleId, isPractice) {
   try {
     // Fetch questions for this lesson
     const token = localStorage.getItem('auth_token');
-    const res = await fetch(`/api/exams/questions/${courseId}/${moduleId}`, {
+    const res = await fetch(`${API_BASE_URL}/exams/questions/${courseId}/${moduleId}`, {
       headers: token ? { Authorization: 'Bearer ' + token } : {}
     });
 
@@ -5116,7 +5116,7 @@ async function runInlineModuleQuiz(courseId, moduleId, isPractice) {
       data = await res.json();
     } else {
       // Try alternate endpoint
-      const res2 = await fetch(`/api/exams/${courseId}/module/${moduleId}`, {
+      const res2 = await fetch(`${API_BASE_URL}/exams/${courseId}/module/${moduleId}`, {
         headers: token ? { Authorization: 'Bearer ' + token } : {}
       });
       if (!res2.ok) throw new Error('Could not load quiz questions');
@@ -5195,7 +5195,7 @@ function renderQuizUI(overlay, questions, courseId, moduleId, isPractice) {
     // Save result
     try {
       const token = localStorage.getItem('auth_token');
-      await fetch(`/api/courses/${courseId}/modules/${moduleId}/complete`, {
+      await fetch(`${API_BASE_URL}/courses/${courseId}/modules/${moduleId}/complete`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -5488,7 +5488,7 @@ window.kelvinSend = async function () {
 
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/ai/module-tutor', {
+    const res = await fetch(API_BASE_URL+'/ai/module-tutor', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -5650,7 +5650,7 @@ async function renderModulePage(courseId, moduleId) {
         currentStudySeconds = 0;
         const token = localStorage.getItem('auth_token');
         try {
-          fetch(`/api/courses/${courseId}/modules/${moduleId}/time`, {
+          fetch(`${API_BASE_URL}/courses/${courseId}/modules/${moduleId}/time`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
             body: JSON.stringify({ seconds: toSave }),
@@ -6162,7 +6162,7 @@ function _voidSessionForCheating(reason) {
   try {
     const token = localStorage.getItem('auth_token');
     if (token && window._currentExamSessionId) {
-      fetch('/api/exams/void-session', {
+      fetch(API_BASE_URL+'/exams/void-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ sessionId: window._currentExamSessionId, reason: reason })
@@ -6288,7 +6288,7 @@ function _logCheat(event, detail) {
   try {
     const token = localStorage.getItem('auth_token');
     if (!token) return;
-    fetch('/api/exams/cheat-log', {
+    fetch(API_BASE_URL+'/exams/cheat-log', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       body: JSON.stringify({
@@ -6645,7 +6645,7 @@ window.downloadCertificatePDF = async function(certificateId) {
     if (typeof showToast === "function") showToast("Preparing your certificate...", "info");
 
     const token = localStorage.getItem("auth_token");
-    const res = await fetch("/api/certificates/" + certificateId + "/download", {
+    const res = await fetch(API_BASE_URL+"/certificates/" + certificateId + "/download", {
       headers: token ? { Authorization: "Bearer " + token } : {}
     });
     if (!res.ok) throw new Error("Failed to load certificate");
@@ -7944,7 +7944,7 @@ function renderAdminLibraryTab() {
 async function loadAdminLibraryTable() {
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/library/admin/list', { headers: { Authorization: 'Bearer ' + token } });
+    const res = await fetch(API_BASE_URL+'/library/admin/list', { headers: { Authorization: 'Bearer ' + token } });
     const data = await res.json();
     const books = data.books || [];
     const wrap = document.getElementById('adminLibTableWrap');
@@ -8005,7 +8005,7 @@ async function loadAdminLibraryTable() {
             order: idx
           }));
           try {
-            const res = await fetch('/api/library/admin/reorder', {
+            const res = await fetch(API_BASE_URL+'/library/admin/reorder', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
               body: JSON.stringify({ orders })
@@ -8031,7 +8031,7 @@ async function loadAdminLibraryTable() {
 window.toggleLibFlag = async function(id, field) {
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/library/admin/' + id + '/toggle', {
+    const res = await fetch(API_BASE_URL+'/library/admin/' + id + '/toggle', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       body: JSON.stringify({ field: field })
@@ -8058,7 +8058,7 @@ window.confirmDeleteLibraryItem = async function(id) {
   if (input !== 'DELETE') { showToast('Type DELETE to confirm', 'error'); return; }
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/library/admin/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
+    const res = await fetch(API_BASE_URL+'/library/admin/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed');
     document.getElementById('deleteLibModal').remove();
@@ -8078,7 +8078,7 @@ window.showAdminLibraryUploadModal = function(editId) {
     if (isEdit) {
       try {
         const token = localStorage.getItem('auth_token');
-        const res = await fetch('/api/library/' + editId);
+        const res = await fetch(API_BASE_URL+'/library/' + editId);
         const data = await res.json();
         existing = data.book;
       } catch (e) {}
@@ -9145,7 +9145,7 @@ window.showForcePassModal = async function(user) {
 
   try {
     var token = localStorage.getItem('auth_token');
-    var res = await fetch('/api/admin/users/' + uid + '/enrollments', {
+    var res = await fetch(API_BASE_URL+'/admin/users/' + uid + '/enrollments', {
       headers: { 'Authorization': 'Bearer ' + token }
     });
     var data = await res.json();
@@ -9188,7 +9188,7 @@ window.showForcePassModal = async function(user) {
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 
       try {
-        var r = await fetch('/api/admin/users/' + uid + '/force-pass', {
+        var r = await fetch(API_BASE_URL+'/admin/users/' + uid + '/force-pass', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
           body: JSON.stringify({ courseId: courseId, reason: reason })
@@ -9768,7 +9768,7 @@ window.saveEditCourse = async function(courseId) {
 
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/admin/courses/' + courseId, {
+    const res = await fetch(API_BASE_URL+'/admin/courses/' + courseId, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       body: JSON.stringify(body)
@@ -10792,7 +10792,7 @@ window.shareCourse = async function(courseId) {
     let slug = course.slug;
     if (!slug) {
       try {
-        const r = await fetch('/api/courses/by-slug/' + courseId);
+        const r = await fetch(API_BASE_URL+'/courses/by-slug/' + courseId);
         if (r.ok) { const full = await r.json(); slug = full.slug; }
       } catch (e) {}
     }
@@ -10948,7 +10948,7 @@ window.showGrantExamAccessModal = async function(user) {
   try {
     var token = localStorage.getItem('auth_token');
     var uid = user.id || (user._id ? String(user._id) : '');
-    var res = await fetch('/api/admin/users/' + uid + '/enrollments', {
+    var res = await fetch(API_BASE_URL+'/admin/users/' + uid + '/enrollments', {
       headers: { 'Authorization': 'Bearer ' + token }
     });
     var data = await res.json();
@@ -11011,7 +11011,7 @@ async function showClearRetakeModal(user) {
   try {
     var uid = user.id || user._id;
     var token = localStorage.getItem('auth_token');
-    var res = await fetch('/api/admin/users/' + uid + '/enrollments', {
+    var res = await fetch(API_BASE_URL+'/admin/users/' + uid + '/enrollments', {
       headers: { 'Authorization': 'Bearer ' + token }
     });
     var data = await res.json();
@@ -11067,7 +11067,7 @@ async function showClearRetakeModal(user) {
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 
         try {
-          var r = await fetch('/api/admin/users/' + uid + '/clear-retake-fee', {
+          var r = await fetch(API_BASE_URL+'/admin/users/' + uid + '/clear-retake-fee', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
             body: JSON.stringify({ courseId: courseId, reason: reason })
@@ -11105,7 +11105,7 @@ async function grantOrRevokeExamAccess(user, action) {
     var token = localStorage.getItem('auth_token');
     var endpoint = action === 'grant' ? 'grant-exam-access' : 'revoke-exam-access';
     var uid = user.id || (user._id ? String(user._id) : '');
-    var res = await fetch('/api/admin/users/' + uid + '/' + endpoint, {
+    var res = await fetch(API_BASE_URL+'/admin/users/' + uid + '/' + endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       body: JSON.stringify({ courseId: courseId, reason: reason })
@@ -11141,7 +11141,7 @@ window.showExamHistoryModal = async function(user) {
   try {
     var token = localStorage.getItem('auth_token');
     var uid = user.id || (user._id ? String(user._id) : '');
-    var res = await fetch('/api/admin/users/' + uid + '/exam-history', {
+    var res = await fetch(API_BASE_URL+'/admin/users/' + uid + '/exam-history', {
       headers: { 'Authorization': 'Bearer ' + token }
     });
     var data = await res.json();
@@ -11261,7 +11261,7 @@ async function __obliXelBoot__() {
     
     // Load library books
     try {
-      const libRes = await fetch('/api/library');
+      const libRes = await fetch(API_BASE_URL+'/library');
       const libData = await libRes.json();
       libraryBooksData = libData.books || [];
       console.log('✅ Loaded ' + libraryBooksData.length + ' library books');
@@ -11399,7 +11399,7 @@ if (typeof hideAIWidget === 'function') hideAIWidget(); var _aiM=document.getEle
 if (currentUser && !window._userLibraryPurchases) {
   try {
     const token = localStorage.getItem('auth_token');
-    const pRes = await fetch('/api/library/my-purchases', { headers: { Authorization: 'Bearer ' + token } });
+    const pRes = await fetch(API_BASE_URL+'/library/my-purchases', { headers: { Authorization: 'Bearer ' + token } });
     const pData = await pRes.json();
     window._userLibraryPurchases = pData.fileIds || [];
   } catch (e) { window._userLibraryPurchases = []; }
@@ -11411,7 +11411,7 @@ if (currentUser && !window._userLibraryPurchases) {
   
   try {
     console.log('[Library] Fetching /api/library...');
-    const res = await fetch('/api/library?t=' + Date.now());
+    const res = await fetch(API_BASE_URL+'/library?t=' + Date.now());
     console.log('[Library] Response status:', res.status);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
@@ -11545,7 +11545,7 @@ window.openGuestCheckout = async function(fileId) {
   if (!book) {
     console.log('Book not in cache, fetching from /api/library/' + fileId);
     try {
-      var res = await fetch('/api/library/' + fileId);
+      var res = await fetch(API_BASE_URL+'/library/' + fileId);
       var data = await res.json();
       if (data.book) {
         book = data.book;
@@ -11629,7 +11629,7 @@ window.processGuestCheckout = async function(fileId, isFree) {
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
   
   try {
-    var res = await fetch('/api/library/guest-checkout', {
+    var res = await fetch(API_BASE_URL+'/library/guest-checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fileId, email, phone, name: email.split('@')[0] })
@@ -11892,7 +11892,7 @@ window.manageCertStatus = async function(certificateId, currentStatus) {
     this.textContent = 'Saving...';
 
     try {
-      const res = await fetch('/api/admin/certificates/' + certificateId + '/status', {
+      const res = await fetch(API_BASE_URL+'/admin/certificates/' + certificateId + '/status', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ status: newStatus, reason: reason })
@@ -12543,7 +12543,7 @@ if (!window.__courseFilterDelegated) {
     if (window.__HERO_FINAL_TIMER) clearInterval(window.__HERO_FINAL_TIMER);
     window.__HERO_FINAL_TIMER = setInterval(function(){ idx++; apply(); }, 5000);
   }
-  fetch('/api/courses').then(function(r){ return r.json(); }).then(function(data){
+  fetch(API_BASE_URL+'/courses').then(function(r){ return r.json(); }).then(function(data){
     var list = Array.isArray(data) ? data : (data.courses || []);
     var mongo = list.map(function(c){ return c.bannerImage || c.imageUrl; }).filter(function(u){ return u && u.startsWith('http'); });
     mongo = [...new Set(mongo)];
@@ -14261,7 +14261,7 @@ function build(mock){
   async function teach(next){
     var q = next ? "Continue teaching the next part of the lesson. Do not ask me if I understand. Do not stop. Just teach the next step in detail." : "Teach me this lesson from 0, step by step.";
     mock.querySelector('#adaStatus').textContent='Prof. Nova is thinking...';
-    try{ var res=await fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,moduleId:curModule})}); var d=await res.json(); typeWrite(mock.querySelector('#adaBoardText'), d.response||'Try again.'); speak(d.response||''); mock.querySelector('#adaStatus').textContent='Teaching from 0 - M'+curModule; }catch(e){ mock.querySelector('#adaStatus').textContent='Could not reach backend - check Render deploy.'; }
+    try{ var res=await fetch(API_BASE_URL+'/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,moduleId:curModule})}); var d=await res.json(); typeWrite(mock.querySelector('#adaBoardText'), d.response||'Try again.'); speak(d.response||''); mock.querySelector('#adaStatus').textContent='Teaching from 0 - M'+curModule; }catch(e){ mock.querySelector('#adaStatus').textContent='Could not reach backend - check Render deploy.'; }
   }
   mock.querySelector('#adaTeachBtn').onclick=function(){ teach(false); };
   mock.querySelector('#adaNextBtn').onclick=function(){ teach(true); };
@@ -14272,7 +14272,7 @@ function build(mock){
   async function ask(){
     var q=mock.querySelector('#adaAsk').value; if(!q.trim()) return;
     mock.querySelector('#adaStatus').textContent='Prof. Nova is thinking...';
-    try{ var res=await fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,moduleId:curModule})}); var d=await res.json(); typeWrite(mock.querySelector('#adaBoardText'), d.response||'Try again.'); speak(d.response||''); mock.querySelector('#adaStatus').textContent='Answered - Ask another.'; }catch(e){ mock.querySelector('#adaStatus').textContent='Could not reach backend.'; }
+    try{ var res=await fetch(API_BASE_URL+'/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,moduleId:curModule})}); var d=await res.json(); typeWrite(mock.querySelector('#adaBoardText'), d.response||'Try again.'); speak(d.response||''); mock.querySelector('#adaStatus').textContent='Answered - Ask another.'; }catch(e){ mock.querySelector('#adaStatus').textContent='Could not reach backend.'; }
   }
   mock.querySelector('#adaAskBtn').onclick=ask;
   mock.querySelector('#adaAsk').onkeydown=function(e){ if(e.key==='Enter') ask(); };
@@ -14535,7 +14535,7 @@ setInterval(function(){
       var hist=getHist(); hist.push({role:'user', content:v}); saveHist(hist);
       var board=document.querySelector('#adaBoardText'); if(board) board.textContent='Prof. Nova is thinking...';
       var st=document.getElementById('adaStatus'); if(st) st.textContent='Nova is thinking - she remembers what you said...';
-      fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v, moduleId:1, history:hist})}).then(function(r){return r.json();}).then(function(d){
+      fetch(API_BASE_URL+'/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v, moduleId:1, history:hist})}).then(function(r){return r.json();}).then(function(d){
         var ans=d.response||'Tell me more.';
         hist.push({role:'assistant', content:ans}); saveHist(hist);
         if(board){
@@ -14606,7 +14606,7 @@ function openMetaUI(moduleId){
     var inp=document.getElementById('metaAsk'); if(!inp) return; var v=inp.value.trim(); if(!v) return; inp.value='';
     addMsg('you', v); var h=getHist(); h.push({role:'user', content:v}); saveHist(h);
     var board=document.getElementById('metaTranscript'); if(board) { var tmp=document.createElement('div'); tmp.id='metaThinking'; tmp.style.cssText='color:#888;font-size:13px;padding:8px;'; tmp.textContent='Prof. Nova is thinking...'; board.appendChild(tmp); }
-    fetch('/api/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v, moduleId:moduleId||1, history:h})}).then(function(r){return r.json();}).then(function(d){
+    fetch(API_BASE_URL+'/ada/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v, moduleId:moduleId||1, history:h})}).then(function(r){return r.json();}).then(function(d){
       var tmp2=document.getElementById('metaThinking'); if(tmp2) tmp2.remove();
       var ans=d.response||'Tell me more.';
       h.push({role:'assistant', content:ans}); saveHist(h);
@@ -14788,7 +14788,7 @@ window.loadMoreActivity = async function(reset) {
 
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/admin/analytics/activity?limit=50&offset=' + window.__activityOffset + '&live=true', { // __systemActivitiesLive
+    const res = await fetch(API_BASE_URL+'/admin/analytics/activity?limit=50&offset=' + window.__activityOffset + '&live=true', { // __systemActivitiesLive
       headers: { 'Authorization': 'Bearer ' + token }
     });
     const data = await res.json();
@@ -14987,7 +14987,7 @@ window.loadPrivateOverview = async function(reset) {
   } catch (e) { console.warn('[priv-kpi]', e.message); }
   try {
     const token = localStorage.getItem('auth_token');
-    const res = await fetch('/api/admin/analytics/activity?limit=200&live=true', { headers: { 'Authorization': 'Bearer ' + token } });
+    const res = await fetch(API_BASE_URL+'/admin/analytics/activity?limit=200&live=true', { headers: { 'Authorization': 'Bearer ' + token } });
     const data = await res.json();
     window.__privActivity = data.events || [];
     window.renderPrivateActivityList();
