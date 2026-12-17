@@ -17,7 +17,8 @@ router.get('/',async(req,res)=>{try{
  const frozen=data.frozenNumbers===true&&data.frozenSnapshot;
  if(frozen){revenue=data.frozenSnapshot.revenue;studentsOut=data.frozenSnapshot.students;coursesOut=data.frozenSnapshot.courses;updatedAt=data.frozenSnapshot.at;}
  const expenses=Number(data.expenses)||0;const expensesPublished=data.expensesPublished===true;
- res.json({students:studentsOut,courses:coursesOut,revenue,frozen:!!frozen,expenses,expensesPublished,expensesLabel:data.expensesLabel||'',profit:Math.round((revenue-expenses)*100)/100,
+ const revenuePending=data.revenuePending===true;
+ res.json({students:studentsOut,courses:coursesOut,revenue:revenuePending?null:revenue,revenuePending,frozen:!!frozen,expenses,expensesPublished,expensesLabel:data.expensesLabel||'',profit:Math.round((revenue-expenses)*100)/100,
   updatedAt,
   documents:(data.documents||[]).filter(d=>d.published).map(d=>({id:d.id,title:d.title,desc:d.desc,
    visibility:d.visibility,url:d.visibility==='public'?d.url:''}))});

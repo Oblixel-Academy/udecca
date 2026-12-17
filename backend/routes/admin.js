@@ -1944,6 +1944,7 @@ router.put('/investors',isMainAdmin,async(req,res)=>{try{
  const SS=require('../models/SystemSetting');const data=await _invData();
  if(req.body.expenses!==undefined){data.expenses=Number(req.body.expenses)||0;data.expensesPublished=req.body.expensesPublished===true;}
  if(req.body.expensesLabel!==undefined)data.expensesLabel=String(req.body.expensesLabel).slice(0,80);
+ if(req.body.revenuePending!==undefined)data.revenuePending=req.body.revenuePending===true;
  if(req.body.frozenNumbers!==undefined){data.frozenNumbers=req.body.frozenNumbers===true;if(data.frozenNumbers&&req.body.frozenSnapshot)data.frozenSnapshot={revenue:Number(req.body.frozenSnapshot.revenue)||0,students:Number(req.body.frozenSnapshot.students)||0,courses:Number(req.body.frozenSnapshot.courses)||0,at:new Date().toISOString()};}
  if(Array.isArray(req.body.documents))data.documents=req.body.documents.slice(0,50).map(d=>({
   id:String(d.id||Date.now()),title:String(d.title||'').slice(0,160),desc:String(d.desc||'').slice(0,300),

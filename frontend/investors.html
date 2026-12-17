@@ -127,9 +127,9 @@ var d=await (await fetch('/api/investors')).json();
 if(d.error)throw new Error(d.error);
 var money=function(n){return '$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});};
 document.getElementById('updated').textContent=(d.frozen?'Figures as of ':'Live from Oblixel Academy - ')+new Date(d.updatedAt).toLocaleDateString();
-document.getElementById('stats').innerHTML=[[money(d.revenue),'Revenue'],[d.expensesPublished?money(d.expenses):'Pending','Expenses'],[d.expensesPublished?money(d.profit):'Pending','Profit'],[d.students,'Students']]
+document.getElementById('stats').innerHTML=[[d.revenuePending?'Pending':money(d.revenue),'Revenue'],[d.expensesPublished?money(d.expenses):'Pending','Expenses'],[(d.expensesPublished&&!d.revenuePending)?money(d.profit):'Pending','Profit'],[d.students,'Students']]
 .map(function(x){return '<div class="card"><div class="num">'+x[0]+'</div><div class="label">'+x[1]+'</div></div>';}).join('');
-document.getElementById('example').textContent=d.expensesPublished?('If quarterly profit is '+money(d.profit)+', a 5% shareholder receives '+money(d.profit*0.05)+'.'):'Profit share is calculated after expenses are published by admin.';
+document.getElementById('example').textContent=(d.expensesPublished&&!d.revenuePending)?('If quarterly profit is '+money(d.profit)+', a 5% shareholder receives '+money(d.profit*0.05)+'.'):'Profit share is calculated after expenses are published by admin.';
 var docs=d.documents&&d.documents.length?d.documents:[
 {title:'Pitch Deck',desc:'Company, market, model and the ask.',visibility:'private'},
 {title:'Quarterly Report',desc:'Revenue, expenses, profit and student growth.',visibility:'private'},
