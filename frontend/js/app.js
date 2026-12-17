@@ -2711,7 +2711,7 @@ function renderLandingPage() {
         <div class="hero-overlay" style="background: transparent !important;"></div>
         <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6">
           <div class="max-w-2xl" data-aos="fade-right">
-            <p class="uppercase tracking-[6px] text-cyan-400 text-sm mb-5">Future Of Professional Certification</p>
+            <p class="uppercase tracking- text-sm mb-5" style="color:#FFFFFF !important;">Future Of Professional Certification</p>
             <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight" style="text-shadow: 0 2px 20px rgba(0,0,0,0.5); color:#FFFFFF !important;">Build Your <span class="gradient-text">Global Skills</span></h1>
             <p class="mt-4 sm:mt-6 text-gray-200 text-sm sm:text-base lg:text-lg" style="text-shadow: 0 1px 8px rgba(0,0,0,0.4); color:#FFFFFF !important;">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>
             <div class="flex flex-wrap gap-3 sm:gap-5 mt-6 sm:mt-10"><button id="landingStartBtn" class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 sm:px-8 py-2 sm:py-4 rounded-2xl font-bold text-sm sm:text-base glow">Start Learning</button><button id="landingExploreBtn" style="background:#FFFFFF;color:#000000;border:2px solid #FFFFFF;padding:12px 24px;border-radius:16px;font-weight:800;font-size:14px;cursor:pointer;" onmouseover="this.style.background='#F3F4F6';this.style.transform='translateY(-2px)';" onmouseout="this.style.background='#FFFFFF';this.style.transform='translateY(0)';">Explore</button></div>
