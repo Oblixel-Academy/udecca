@@ -159,5 +159,5 @@ body.landing-mode .trusted-business-cta * {
   color: #ffffff !important;
 }
 /* __heroFullScreen */
-.hero-slideshow{min-height:calc(100dvh - 64px)!important;background-size:cover!important;background-position:center!important}
-@media(max-width:768px){.hero-slideshow{min-height:calc(100dvh - 60px)!important}}
+.hero-slideshow{min-height:calc(100dvh - 40px)!important;background-size:cover!important;background-position:center!important}
+@media(max-width:768px){.hero-slideshow{min-height:calc(100dvh - 36px)!important}}
