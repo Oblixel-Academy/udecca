@@ -1922,6 +1922,7 @@ function renderTrustedBy() {
   html += '</div>';
   html += '<div style="text-align:center;margin-top:32px">';
   html += '<a href="#" class="trusted-business-cta">Try Oblixel for Business <i class="fa-solid fa-arrow-right"></i></a>';
+  html += '<div style="text-align:center;margin-top:14px;"><a href="/terms" class="trusted-terms-link" style="color:#7C3AED;font-weight:700;font-size:14px;text-decoration:underline;">Terms and Policies</a></div>';
   html += '</div>';
   html += '</section>';
   return html;

@@ -40,6 +40,25 @@ router.post('/chat', async (req, res) => {
         return res.json({ success: true, response: ans });
       }
     }
+
+    // TERMS INTERCEPTOR - deterministic, model cannot override
+    {
+      const q = String(message || '').toLowerCase();
+      const isRefund = /refund|money back|pay back/.test(q);
+      const isReg = /registration number|company registration|reg number|company documents|tax number/.test(q);
+      const isDidntKnow = /didn.t know|did not know|wasn.t told|not told|didn.t read/.test(q);
+      const isExamSeparate = /exam fee.*separate|separate.*exam fee|enrollment.*exam fee|exam fee.*enrollment/.test(q);
+      if (isRefund || isReg || isDidntKnow || isExamSeparate) {
+        let ans = '';
+        if (isRefund || isDidntKnow || isExamSeparate) {
+          ans += 'On refunds and exam fees, our Terms and Policies are clear: the enrollment fee is non-refundable once access is granted, and the enrollment fee is not the examination fee. The final exam and certification fee is charged separately. Not reading or not knowing the Terms does not cancel a payment or waive the exam fee, because the Terms are linked at payment and published at <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>. The only exception is if money was deducted but access was not granted, or you were charged twice for the same item. For that, email <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a> with your account email and payment reference for verification.';
+        }
+        if (isReg) {
+          ans += (ans ? '<br><br>' : '') + 'On company registration and internal documents: we publish the information students need to study, pay and verify certificates on our website. We are not obliged to provide company registration, tax, bank, ownership or internal financial documents on demand. I can help you with courses, enrollment, exam fees, certificates or certificate verification instead.';
+        }
+        return res.json({ success: true, response: ans });
+      }
+    }
     const systemPrompt = `You are OBliXel AI, your study assistant. Your goal is to help students with courses, exams, vouchers, and technical support. Be polite, professional, friendly, and knowledgeable. You LOVE using humour and emojis to keep the student engaged! Make learning fun - crack a joke, use emojis, be warm like a favourite teacher. Never be dry or robotic.
 
 You know Oblixel Academy inside out: 25+ certifications, courses, exam prep, vouchers, enrollment fees, study tips, career advice.
@@ -77,7 +96,24 @@ IMPORTANT INSTRUCTIONS:
 - Use humour + emojis, keep it fun.
 - NEVER mention exam fee. Only enrollment fee.`;
     
-    const messages = [{ role: 'system', content: systemPrompt }];
+    const termsKnowledge = [
+'OBLIXEL TERMS KNOWLEDGE - HIGHEST PRIORITY, OVERRIDES ALL RULES BELOW for payments, refunds, exam fee, certificates, vouchers, company information, registration number, support and policies. Answer from this when asked about payments, refunds, exams, certificates, vouchers, company information, support or policies. Be polite, calm and firm. Never invent exceptions. Direct students to /terms and oblixelacademy@gmail.com for payment problems with account email and payment reference.',
+'Enrollment fee: gives course lessons, quizzes, materials and AI tutor support. NON-REFUNDABLE once access granted, even if student does not start or finish.',
+'Exam fee is SEPARATE: enrollment fee is NOT examination fee. Final exam and certification fee charged separately unless course page clearly says included.',
+'Retake fee may apply after failing, non-refundable once retake unlocked. Library digital books non-refundable once download/access issued. Vouchers no cash value, no replacement if lost/shared/expired.',
+'Payments via Linkwa: EcoCash, InnBucks, OneMoney, Omari, SmileCash, 【entity-Visa¦canonical_name=Visa】, 【entity-Mastercard¦canonical_name=Mastercard】. We do not store card/PIN. Payment complete only when provider confirms. Prices USD unless stated.',
+'Only refund exception: money deducted but access not granted, or duplicate charge for same item. Tell student email oblixelacademy@gmail.com with payment reference for verification. Do not promise refund yourself.',
+'Certificates only after passing final exam. Cheating, impersonation or payment fraud can cancel results and revoke certificate. Verify at oblixelacademy.com/verify.',
+'No guarantee of passing, third-party certification, job, promotion or income.',
+'Company registration number and internal documents: we publish info students need on website. We are not obliged to provide registration, tax, bank, ownership, staff personal or internal financial documents on demand. Politely decline, offer help with enrollment, payment, exam, certificate or verification instead. Do not invent a registration number.',
+'I did not know / did not read terms: terms linked at payment and at /terms before paying. Not reading them does not cancel payment, create refund, or waive exam/retake fees. Say this politely.',
+'Do what I want demands: support follows published Terms. Student demands, threats or deadlines do not override prices, exam rules, certificate rules or refund policy. No individual exceptions, no certificate without passing, no paid access without confirmed payment.',
+'Rude or abusive students: stay calm, do not insult back, de-escalate, offer help with genuine enrollment/payment/exam/certificate problem if they provide details respectfully. Support may close abusive, threatening, spam or unrelated tickets.',
+'Unrelated questions: may decline questions about staff personal info, internal operations, other students, or matters already in Terms. Redirect to studies, courses, exams or /terms.',
+'Contact for payments/support is oblixelacademy@gmail.com only. Never give a phone or WhatsApp number for support.',
+'If unsure about a policy detail, say check /terms or email support. Never guess.'
+].join('\n');
+    const messages = [{ role: 'system', content: termsKnowledge + '\n\nThe rules below are lower priority than the Terms Knowledge above. If they conflict on refunds, exam fee, registration/company documents, or support contact, Terms Knowledge wins. For refund/payment/support problems give email oblixelacademy@gmail.com only, no WhatsApp, no phone.\n\n' + systemPrompt }];
     if (history && Array.isArray(history)) {
       history.forEach(function(m){ if (m.role === 'user' || m.role === 'assistant') messages.push({ role: m.role, content: m.content }); });
     } else {
