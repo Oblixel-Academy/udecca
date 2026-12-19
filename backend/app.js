@@ -7,17 +7,6 @@ const connectDB = require('./config/database');
 
 const app = express();
 
-// LINKWA_DEBUG START
-console.log('   --- LINKWA DEBUG ---');
-console.log('   LINKWA_API_KEY length: ' + (process.env.LINKWA_API_KEY ? process.env.LINKWA_API_KEY.length : 'MISSING'));
-console.log('   LINKWA_API_KEY starts: ' + (process.env.LINKWA_API_KEY ? process.env.LINKWA_API_KEY.substring(0, 20) : 'MISSING'));
-console.log('   LINKWA_API_KEY ends:   ' + (process.env.LINKWA_API_KEY ? process.env.LINKWA_API_KEY.slice(-8) : 'MISSING'));
-console.log('   LINKWA_BASE_URL:       ' + (process.env.LINKWA_BASE_URL || 'MISSING'));
-console.log('   APP_URL:               ' + (process.env.APP_URL || 'MISSING'));
-console.log('   LINKWA_RETURN_URL:     ' + (process.env.LINKWA_RETURN_URL || 'MISSING'));
-console.log('   LINKWA_WEBHOOK_SECRET length: ' + (process.env.LINKWA_WEBHOOK_SECRET ? process.env.LINKWA_WEBHOOK_SECRET.length : 'MISSING'));
-console.log('   --- END LINKWA DEBUG ---');
-// LINKWA_DEBUG END
 
 // ==================== LINKWA WEBHOOK (raw body, must be BEFORE express.json) ====================
 app.post('/api/payments/linkwa/webhook',
@@ -27,13 +16,7 @@ app.post('/api/payments/linkwa/webhook',
     const rawStr = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : JSON.stringify(req.body);
     console.log('[WEBHOOK] === INCOMING ===');
     console.log('[WEBHOOK] Has signature:', !!signature);
-      try { require('fs').writeFileSync('/tmp/last-webhook.json', rawStr); require('fs').writeFileSync('/tmp/last-signature.txt', signature || ''); console.log('[WEBHOOK] raw-body-dump saved'); } catch(e) {}
     console.log('[WEBHOOK] Body length:', rawStr.length);
-    console.log('[WEBHOOK] Body preview:', rawStr.substring(0, 500));
-      console.log('[WEBHOOK] Body b64:', Buffer.from(rawStr,'utf8').toString('base64'));
-      console.log('[WEBHOOK] Sig recv:', signature || 'NONE');
-      console.log('[WEBHOOK] Sig hdr keys:', Object.keys(req.headers).filter(k=>k.includes('sig')||k.includes('linkwa')).join(','));
-      console.log('[WEBHOOK] ALL HDRS:', JSON.stringify(req.headers));
     try {
       const paymentsRouter = require('./routes/payments');
       const result = await paymentsRouter.handleLinkwaWebhook(req.body, signature);
@@ -50,10 +33,10 @@ app.post('/api/payments/linkwa/webhook',
 const PORT = process.env.PORT || 5001;
 
 console.log(`\nÃƒÂ°Ã…Â¸"ÂÃ‚Â§ ENVIRONMENT CHECK:`);
-console.log(`   DEEPSEEK_API_KEY: ${process.env.DEEPSEEK_API_KEY ? 'âœ… Present (' + process.env.DEEPSEEK_API_KEY.substring(0, 12) + '...)' : 'ÂÃ…â€™ MISSING'}`);
+console.log('   DEEPSEEK_API_KEY: ' + (process.env.DEEPSEEK_API_KEY ? 'Present' : 'MISSING'));
 console.log(`   JWT_SECRET: ${process.env.JWT_SECRET ? 'âœ… Present' : 'ÂÃ…â€™ MISSING'}`);
 console.log(`   MONGODB_URI: ${process.env.MONGODB_URI ? 'âœ… Present (Atlas)' : 'ÂÃ…â€™ MISSING'}`);
-console.log(`   ADMIN_EMAIL: ${process.env.ADMIN_EMAIL || 'ÂÃ…â€™ MISSING'}\n`);
+console.log('   ADMIN_EMAIL: ' + (process.env.ADMIN_EMAIL ? 'Present' : 'MISSING'));
 
 app.use(cors({
   origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'http://localhost:5001', process.env.FRONTEND_URL],

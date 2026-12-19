@@ -26,7 +26,6 @@ const certificateSchema = new mongoose.Schema({
 
 certificateSchema.index({ userId: 1 });
 certificateSchema.index({ status: 1 });
-certificateSchema.index({ certificateId: 1 });
 
 const Certificate = mongoose.model('Certificate', certificateSchema);
 module.exports = Certificate;
