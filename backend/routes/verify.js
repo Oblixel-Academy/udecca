@@ -52,7 +52,7 @@ router.get('/verify/:certificateId', async (req, res) => {
     // Certificate found - return all details (matching what verify.html expects)
     return res.status(200).json({
       found: true,
-      valid: finalStatus === 'active',
+      valid: finalStatus === 'issued' || finalStatus === 'active',
       status: finalStatus,
       reason: certificate.statusReason || null,
       certificate: {

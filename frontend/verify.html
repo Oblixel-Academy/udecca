@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certificate Verification — Oblixel Academy</title>
+  <title>Certificate Verification â€” Oblixel Academy</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root { 
@@ -163,20 +163,20 @@
 
     <div class="result" id="verifyResult">
       <div class="status-banner" id="statusBanner">
-        <div class="status-icon" id="statusIcon">✓</div>
+        <div class="status-icon" id="statusIcon">âœ“</div>
         <div class="status-title" id="statusTitle">Certificate Valid</div>
         <div class="status-desc" id="statusDesc">This certificate is authentic and currently valid.</div>
         <div class="status-reason" id="statusReason" style="display:none;"></div>
       </div>
 
       <div class="details">
-        <div class="detail-row"><span class="detail-label">Student</span><span class="detail-value" id="certStudent">—</span></div>
-        <div class="detail-row"><span class="detail-label">Course</span><span class="detail-value" id="certCourse">—</span></div>
-        <div class="detail-row"><span class="detail-label">Issued</span><span class="detail-value" id="certIssued">—</span></div>
-        <div class="detail-row"><span class="detail-label">Expires</span><span class="detail-value" id="certExpires">—</span></div>
-        <div class="detail-row"><span class="detail-label">Score</span><span class="detail-value" id="certScore">—</span></div>
-        <div class="detail-row"><span class="detail-label">Certificate ID</span><span class="detail-value mono" id="certId">—</span></div>
-        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value" id="certStatus">—</span></div>
+        <div class="detail-row"><span class="detail-label">Student</span><span class="detail-value" id="certStudent">â€”</span></div>
+        <div class="detail-row"><span class="detail-label">Course</span><span class="detail-value" id="certCourse">â€”</span></div>
+        <div class="detail-row"><span class="detail-label">Issued</span><span class="detail-value" id="certIssued">â€”</span></div>
+        <div class="detail-row"><span class="detail-label">Expires</span><span class="detail-value" id="certExpires">â€”</span></div>
+        <div class="detail-row"><span class="detail-label">Score</span><span class="detail-value" id="certScore">â€”</span></div>
+        <div class="detail-row"><span class="detail-label">Certificate ID</span><span class="detail-value mono" id="certId">â€”</span></div>
+        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value" id="certStatus">â€”</span></div>
       </div>
 
       <div class="support" id="supportBox">
@@ -189,8 +189,8 @@
     </div>
 
     <div class="footer">
-      Oblixel Academy — Verify certificates issued by our platform.<br><br>
-      <a href="/">← Back to Oblixel Academy</a>
+      Oblixel Academy â€” Verify certificates issued by our platform.<br><br>
+      <a href="/">â† Back to Oblixel Academy</a>
     </div>
   </div>
 
@@ -231,26 +231,26 @@
 
         if (status === 'suspended') {
           statusBanner.classList.add('theme-suspended');
-          statusIcon.textContent = '⚠️';
+          statusIcon.textContent = 'âš ï¸';
           statusTitle.textContent = 'Certificate Suspended';
           statusDesc.textContent = 'This certificate has been temporarily suspended and is not currently valid.';
           if (data.reason) { statusReason.style.display = 'block'; statusReason.textContent = 'Reason: ' + data.reason; }
           supportBox.classList.add('show');
         } else if (status === 'revoked') {
           statusBanner.classList.add('theme-revoked');
-          statusIcon.textContent = '🚫';
+          statusIcon.textContent = 'ðŸš«';
           statusTitle.textContent = 'Certificate Revoked';
           statusDesc.textContent = 'This certificate has been permanently revoked and is no longer valid.';
           if (data.reason) { statusReason.style.display = 'block'; statusReason.textContent = 'Reason: ' + data.reason; }
           supportBox.classList.add('show');
         } else if (status === 'expired') {
           statusBanner.classList.add('theme-expired');
-          statusIcon.textContent = '⌛';
+          statusIcon.textContent = 'âŒ›';
           statusTitle.textContent = 'Certificate Expired';
           statusDesc.textContent = 'This certificate has passed its expiry date. It is no longer valid.';
         } else {
           statusBanner.classList.add('theme-valid');
-          statusIcon.textContent = '✓';
+          statusIcon.textContent = 'âœ“';
           statusTitle.textContent = 'Certificate Valid';
           statusDesc.textContent = 'This certificate is authentic and currently valid.';
         }
@@ -271,14 +271,26 @@
       if (id) verifyCert(id);
     });
 
-    // AUTO-VERIFY ON LOAD
+    // AUTO-VERIFY ON LOAD (supports both /verify/ID and /verify.html?id=ID)
     window.addEventListener('DOMContentLoaded', () => {
-      const pathParts = window.location.pathname.split('/');
-      const certId = pathParts[pathParts.length - 1];
-      
-      if (certId && (certId.toUpperCase().startsWith('OBLX-') || certId.toUpperCase().startsWith('OBX-'))) {
-        document.getElementById('certIdInput').value = certId.toUpperCase();
-        verifyCert(certId.toUpperCase());
+      var certId = '';
+      // 1. Check query param ?id=
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('id')) {
+        certId = params.get('id').trim();
+      }
+      // 2. Fallback: path /verify/ID
+      if (!certId) {
+        const pathParts = window.location.pathname.split('/');
+        const lastPart = pathParts[pathParts.length - 1];
+        if (lastPart && (lastPart.toUpperCase().startsWith('OBLX-') || lastPart.toUpperCase().startsWith('OBX-'))) {
+          certId = lastPart;
+        }
+      }
+      if (certId) {
+        certId = certId.toUpperCase();
+        document.getElementById('certIdInput').value = certId;
+        verifyCert(certId);
       }
     });
   </script>
