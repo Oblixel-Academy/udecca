@@ -19,10 +19,19 @@ router.post('/chat', async (req, res) => {
   try {
     const { message, history } = req.body;
     const msgLower = (message || '').toLowerCase().trim();
+
+    // TERMS INTERCEPTOR FIRST - before fee/social interceptors
+    {
+      const q = msgLower;
+      const rude = /scammer|scam|do what i want|boss number|give me.*number|certificate without|without exam|exam must be free|exam.*free|free certificate|just give me.*certificate/.test(q);
+      if (rude) {
+        return res.json({ success: true, response: 'I understand you are frustrated, and I will help with a genuine enrollment, payment, exam or certificate problem. Our Terms and Policies still apply: enrollment gives course access, the enrollment fee is not the examination fee, and certificates are issued only after passing the final exam. We cannot give a certificate without the exam, make the exam free because enrollment was paid, or provide personal phone numbers for staff or management. Support is by email at <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a> with your account email and payment reference. Full rules: <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>.' });
+      }
+    }
     const dbCourses = await Course.find({ isActive: { $ne: false } }).lean();
     const enrollmentList = dbCourses.map(function(c){ return '- ' + c.name + ' (' + (c.abbreviation || '') + '): Enrollment $' + Number(c.enrollPrice || 0).toFixed(2); }).join('\n');
     const wantsReddit = /reddit|social|follow|community|where.*find|contact/.test(msgLower);
-    const isFeeQ = /how much|price|cost|fee|enroll|pay/.test(msgLower) || msgLower.split(' ').length <= 2;
+    const isFeeQ = /how much|price|cost|fee|enroll|pay/.test(msgLower) && !/refund|scammer|scam|certificate|registration|boss|without exam|didn.t know/.test(msgLower) || msgLower.split(' ').length <= 2;
     if (isFeeQ) {
       let found = null;
       for (let i = 0; i < dbCourses.length; i++) {
