@@ -629,10 +629,10 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
       '</div>' +
       '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
 '<p style="text-align:center;font-size:12px;color:#6B7280;margin:0 0 14px 0;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#7C3AED;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>' +
-      '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi Oblixel support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
-      '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="color:#111827;"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
-      '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm" style="color:#111827;">Cancel</button>' +
-      '<p class="text-xs text-gray-600 mt-4">Secured by Linkwa . EcoCash . InnBucks . Visa/MC</p>' +
+      '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi Oblixel support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
+      '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
+      '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;">Cancel</button>' +
+      '<p class="text-xs text-gray-600 mt-4" style="text-align:center;">Secured by Linkwa . EcoCash . InnBucks . Visa/MC</p>' +
     '</div>';
   document.body.appendChild(modal);
   document.getElementById("retakeCancelBtn").onclick = function() { modal.remove(); };
