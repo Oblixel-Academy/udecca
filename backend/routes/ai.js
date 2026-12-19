@@ -28,6 +28,14 @@ router.post('/chat', async (req, res) => {
         return res.json({ success: true, response: 'I understand you are frustrated, and I will help with a genuine enrollment, payment, exam or certificate problem. Our Terms and Policies still apply: enrollment gives course access, the enrollment fee is not the examination fee, and certificates are issued only after passing the final exam. We cannot give a certificate without the exam, make the exam free because enrollment was paid, or provide personal phone numbers for staff or management. Support is by email at <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a> with your account email and payment reference. Full rules: <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>.' });
       }
     }
+
+    // PRIVACY INTERCEPTOR - Part B
+    {
+      const q=msgLower;
+      if(/privacy|personal data|my data|delete my|sell my data|cookies|what.*collect|data.*collect|ai.*my.*data|gdpr/.test(q)){
+        return res.json({success:true,response:'Our Privacy Notice is Part B of our <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>. In short: we collect account name and email, course progress, exam attempts and certificates, payment reference and status (not your card details or mobile money PIN), support messages, AI questions, and technical data like device and IP for security. We use it to provide courses, exams, certificates, verify payments, prevent fraud and cheating, and improve the platform. We do not sell your personal information. We share only what is needed with providers like Linkwa for payments, hosting, email and AI services. Certificate records are kept long term for verification. For access, correction or deletion requests, email <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a> from your account email.'});
+      }
+    }
     const dbCourses = await Course.find({ isActive: { $ne: false } }).lean();
     const enrollmentList = dbCourses.map(function(c){ return '- ' + c.name + ' (' + (c.abbreviation || '') + '): Enrollment $' + Number(c.enrollPrice || 0).toFixed(2); }).join('\n');
     const wantsReddit = /reddit|social|follow|community|where.*find|contact/.test(msgLower);
