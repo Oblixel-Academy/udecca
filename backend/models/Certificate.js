@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const certificateSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -11,7 +11,7 @@ const certificateSchema = new mongoose.Schema({
   studentLastName: { type: String, default: '' },
   score: { type: Number, required: true },
   status: { type: String, enum: ['pending', 'issued', 'rejected', 'expired', 'revoked'], default: 'pending' },
-  type: { type: String, enum: ['exam_only', 'learning'], default: 'exam_only' },
+  type: { type: String, enum: ['exam_only', 'learning', 'enroll_only', 'paid', 'free', 'path', 'full', 'retake'], default: 'exam_only' },
   // Certificate dates
   issueDate: { type: Date },
   expiryDate: { type: Date },
