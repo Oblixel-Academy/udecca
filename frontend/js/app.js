@@ -2807,6 +2807,8 @@ function renderRegister() {
 
         <button id="doRegister" class="auth-cta" style="margin-top:14px;" type="button">Create Account</button>
 
+        <p style="text-align:center;font-size:12px;color:#6B7280;margin:12px 0 0 0;line-height:1.5;">By signing up, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#7C3AED;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>
+
         <div class="auth-switch">
           Already have an account?
           <a id="switchToLogin">Sign in →</a>
