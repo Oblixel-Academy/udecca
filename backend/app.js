@@ -172,6 +172,9 @@ app.get('/course/:slug/og', async (req, res) => {
 app.get('/terms', (req, res) => {
 res.sendFile(path.join(frontendPath, 'terms.html'));
 });
+app.get('/investor-terms', (req, res) => {
+res.sendFile(path.join(frontendPath, 'investor-terms.html'));
+});
 app.get('/investors', (req, res) => {
 res.sendFile(path.join(frontendPath, 'investors.html'));
 });
