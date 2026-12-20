@@ -11563,7 +11563,7 @@ if (currentUser && !window._userLibraryPurchases) {
   ];
   tabs.forEach(t => {
     var isActive = window._activeLibraryTab === t.id;
-    h += '<button onclick="window.switchLibraryTab(\'' + t.id + '\')" style="padding:10px 20px;border-radius:12px;background:' + (isActive ? '#7C3AED' : '#111111') + ';border:1px solid ' + (isActive ? 'transparent' : '#111111') + ';color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">' + t.label + '</button>';
+    h += '<button class="lib-tab' + (isActive ? ' lib-tab-active' : '') + '" onclick="window.switchLibraryTab(\'' + t.id + '\')"><span>' + t.label + '</span></button>';
   });
   h += '</div>';
   
@@ -12088,8 +12088,9 @@ window.switchLibraryTab = function(tabId) {
   // Update active pill styling
   document.querySelectorAll('[onclick*="switchLibraryTab"]').forEach(function(btn) {
     var isActive = btn.getAttribute('onclick').includes("'" + tabId + "'");
-    btn.style.background = isActive ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : 'rgba(255,255,255,0.05)';
-    btn.style.borderColor = isActive ? 'transparent' : 'rgba(255,255,255,0.1)';
+    btn.classList.toggle('lib-tab-active', isActive);
+    btn.style.background = '';
+    btn.style.borderColor = '';
   });
   
   var grid = document.getElementById('libraryGrid');
