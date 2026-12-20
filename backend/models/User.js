@@ -6,7 +6,7 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true, minlength: 5, select: false },
   isGuest: { type: Boolean, default: false },
-  role: { type: String, enum: ['student', 'admin', 'instructor'], default: 'student' },
+  role: { type: String, enum: ['student', 'admin', 'instructor', 'investor'], default: 'student' },
   avatar: { type: String, default: '' },
   xp: { type: Number, default: 0 },
   level: { type: Number, default: 1 },
@@ -33,6 +33,12 @@ const userSchema = new mongoose.Schema({
     resetRevenue: { type: Boolean, default: false },
     systemSettings: { type: Boolean, default: false },
     viewFinance: { type: Boolean, default: true }
+  },
+  investorProfile: {
+    title: { type: String, default: '' },
+    ownershipPercent: { type: Number, default: 0 },
+    amountInvested: { type: Number, default: 0 },
+    active: { type: Boolean, default: true }
   },
   // Password reset (code-based)
   resetCode: { type: String, default: null, select: false },

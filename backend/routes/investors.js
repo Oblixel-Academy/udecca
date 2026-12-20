@@ -33,4 +33,31 @@ router.post('/request',async(req,res)=>{try{
  data.requests=data.requests.slice(0,200);await saveData(data);
  res.json({success:true});
 }catch(e){res.status(500).json({error:e.message});}});
+
+const bcrypt=require('bcryptjs'), jwt=require('jsonwebtoken');
+const JWT_SECRET=process.env.JWT_SECRET||'oblixel_super_secret_key_2026';
+router.post('/login',async(req,res)=>{try{
+ const email=String(req.body.email||'').toLowerCase().trim();
+ const password=String(req.body.password||'');
+ if(!email||!password)return res.status(400).json({error:'Email and password required'});
+ const user=await User.findOne({email,role:'investor'}).select('+password');
+ if(!user||user.investorProfile.active===false)return res.status(401).json({error:'Invalid investor login'});
+ if(!(await bcrypt.compare(password,user.password)))return res.status(401).json({error:'Invalid investor login'});
+ user.lastLogin=new Date(); await user.save();
+ const token=jwt.sign({id:user._id,email:user.email,role:'investor'},JWT_SECRET,{expiresIn:'7d'});
+ res.json({token,investor:{name:user.name,email:user.email,title:user.investorProfile.title,
+  ownershipPercent:user.investorProfile.ownershipPercent,amountInvested:user.investorProfile.amountInvested}});
+}catch(e){res.status(500).json({error:e.message});}});
+router.get('/me',async(req,res)=>{try{
+ const h=req.headers.authorization||'';
+ if(!h.startsWith('Bearer '))return res.status(401).json({error:'Login required'});
+ const d=jwt.verify(h.split(' ')[1],JWT_SECRET);
+ const user=await User.findOne({_id:d.id,role:'investor'});
+ if(!user||user.investorProfile.active===false)return res.status(401).json({error:'Login required'});
+ const data=await getData();
+ const quarters=(data.quarters||[]).map(q=>q.published?q:{id:q.id,label:q.label,publishDate:q.publishDate,published:false});
+ res.json({investor:{name:user.name,email:user.email,title:user.investorProfile.title,
+  ownershipPercent:user.investorProfile.ownershipPercent,amountInvested:user.investorProfile.amountInvested},
+  quarters,documents:(data.documents||[]).filter(x=>x.published)});
+}catch(e){res.status(401).json({error:'Login required'});}});
 module.exports=router;

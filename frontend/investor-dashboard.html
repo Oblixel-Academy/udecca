@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investor Dashboard - Oblixel Academy</title>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#000}
+a{color:#000;text-decoration:none}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #E5E7EB;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:900;display:flex;align-items:center;gap:10px}.links{display:flex;gap:26px;font-weight:600;font-size:14px;align-items:center}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:800;border:2px solid #000;background:#fff;cursor:pointer;font-family:inherit;font-size:14px}
+.btn.purple{background:#7C3AED;border-color:#7C3AED;color:#fff}
+.avatar{width:38px;height:38px;border-radius:50%;background:#7C3AED;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;padding:22px 0 6px}
+.tab{padding:10px 18px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.tab.active{background:#000;color:#fff;border-color:#000}
+h1{font-size:34px;letter-spacing:-1px;margin:18px 0 6px}h2{font-size:20px;letter-spacing:-.5px}
+.sub{color:#374151;margin-bottom:22px}.sub b{color:#7C3AED}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.grid2b{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:40px}
+.card{border:1px solid #E5E7EB;border-radius:20px;padding:22px;background:#fff;box-shadow:0 8px 24px rgba(17,24,39,.05)}
+.t{color:#7C3AED;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.v{font-size:30px;font-weight:900;margin-top:8px;letter-spacing:-1px}
+.note{font-size:13px;color:#374151;margin-top:6px;line-height:1.5}
+.donut{width:190px;height:190px;border-radius:50%;margin:18px auto;background:conic-gradient(#7C3AED 0 90%,#000 90% 95%,#C4B5FD 95% 100%);display:flex;align-items:center;justify-content:center}
+.donut-in{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #E5E7EB}
+.row:last-child{border-bottom:none}
+.pill{font-size:12px;font-weight:900;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.pill.pub{background:#7C3AED;color:#fff}.pill.pen{background:#fff;color:#000;border:1px solid #000}
+@media(max-width:900px){.links{display:none}.grid5{grid-template-columns:1fr 1fr}.grid2,.grid2b{grid-template-columns:1fr}h1{font-size:27px}}
+
+/* dash-anim */
+.card{transition:transform .35s ease,box-shadow .35s ease}.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(124,58,237,.13)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+#growthPath{stroke-dasharray:900;stroke-dashoffset:900}
+#growth.in #growthPath{animation:drawLine 1.8s ease forwards}
+#growthFill{opacity:0}#growth.in #growthFill{animation:fadeIn 1.2s .7s ease forwards}
+#growth circle{opacity:0}#growth.in circle{animation:popIn .45s ease forwards}
+#growth.in circle:nth-of-type(1){animation-delay:.15s}#growth.in circle:nth-of-type(2){animation-delay:.65s}
+#growth.in circle:nth-of-type(3){animation-delay:1.15s}#growth.in circle:nth-of-type(4){animation-delay:1.6s}
+.donut{transform:scale(.75) rotate(-90deg);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
+.in .donut{transform:scale(1) rotate(0deg);opacity:1}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes popIn{from{opacity:0}to{opacity:1}}
+</style></head><body>
+<nav><div class="wrap nav">
+<a class="logo" href="/investors"><img src="/favicon.svg" alt="Oblixel Academy logo" style="width:38px;height:38px;border-radius:10px">Oblixel Academy</a>
+<div class="links" id="publicLinks"><a href="/investors#overview">Overview</a><a href="/investors#numbers">Numbers</a><a href="/investors#ownership">Ownership</a><a href="/investors#reports">Reports</a><a href="/investors#contact">Contact</a><a id="navLogin" href="/investor-dashboard" style="color:#7C3AED;font-weight:900">Login</a></div>
+<div style="display:flex;gap:12px;align-items:center"><a class="btn purple" id="investNowBtn" href="/investors#contact">Invest Now</a><button class="btn" id="logoutBtn" style="display:none" onclick="doInvestorLogout()">Logout</button><div class="avatar" id="avatar" style="display:none">L</div></div>
+</div></nav>
+
+<div class="wrap">
+<div id="investorLogin" style="display:block;max-width:440px;margin:56px auto;border:1px solid #E5E7EB;border-radius:24px;padding:32px;background:#fff;box-shadow:0 12px 32px rgba(17,24,39,.07)">
+<div class="t">Investor Login</div><h1 style="font-size:28px;margin:10px 0 8px">Welcome back</h1>
+<p class="sub" style="margin-bottom:20px">Login with your Oblixel Academy investor email.</p>
+<input id="invEmail" type="email" placeholder="leeroy@oblixelacademy.com" style="width:100%;padding:14px;border:1px solid #000;border-radius:12px;margin-bottom:12px;font-family:inherit">
+<input id="invPass" type="password" placeholder="Your password" style="width:100%;padding:14px;border:1px solid #000;border-radius:12px;margin-bottom:12px;font-family:inherit">
+<p id="invErr" style="color:#DC2626;font-weight:700;font-size:14px;margin-bottom:12px"></p>
+<button class="btn purple" style="width:100%" onclick="doInvestorLogin()">Login to My Share</button>
+<p class="note" style="text-align:center;margin-top:14px">Investor access only. Figures remain Pending until published.</p></div>
+<div id="investorApp" style="display:none">
+<div class="tabs">
+<button class="tab active">My Share</button><button class="tab" onclick="document.getElementById('reports').scrollIntoView({behavior:'smooth'})">Published Reports</button>
+<button class="tab" onclick="document.getElementById('growth').scrollIntoView({behavior:'smooth'})">Growth</button>
+<button class="tab" onclick="document.getElementById('docs').scrollIntoView({behavior:'smooth'})">Documents</button>
+<button class="tab" onclick="document.getElementById('announce').scrollIntoView({behavior:'smooth'})">Announcements</button>
+</div>
+
+<h1>Welcome, <span id="invName">Leeroy Nemadziva</span></h1>
+<p class="sub"><b id="invTitle">First Investor</b> &middot; Figures update only when a quarterly report is published. Between reports, finances remain Pending.</p>
+
+<div class="grid5">
+<div class="card"><div class="t">My Ownership</div><div class="v" id="own">5%</div><div class="note">Share of Oblixel Academy</div></div>
+<div class="card"><div class="t">Amount Invested</div><div class="v" id="invested">$1,500.60</div><div class="note">Confirmed investment</div></div>
+<div class="card"><div class="t">Estimated Share Value</div><div class="v" id="shareValue">Pending</div><div class="note">Published quarterly. Estimated, not withdrawable.</div></div>
+<div class="card"><div class="t">Profit Share</div><div class="v">Pending</div><div class="note">Q4 2026, awaiting publication</div></div>
+<div class="card"><div class="t">Next Report</div><div class="v" style="font-size:24px;padding-top:5px">Jan 2027</div><div class="note">Opening / Q4 2026 Report</div></div>
+</div>
+
+<div class="grid2">
+<div class="card reveal" id="growth"><h2>Share Value Growth</h2><p class="note">Published quarters only. No live finances.</p>
+<svg viewBox="0 0 640 240" style="width:100%;height:auto;margin-top:14px">
+<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".22"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient></defs>
+<path id="growthFill" d="M40,190 C120,190 150,110 230,118 C310,126 340,58 420,72 C500,86 530,34 600,42 L600,220 L40,220 Z" fill="url(#fill)"/>
+<path id="growthPath" d="M40,190 C120,190 150,110 230,118 C310,126 340,58 420,72 C500,86 530,34 600,42" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round"/>
+<g fill="#fff" stroke="#7C3AED" stroke-width="4"><circle cx="40" cy="190" r="7"/><circle cx="230" cy="118" r="7"/><circle cx="420" cy="72" r="7"/><circle cx="600" cy="42" r="7"/></g>
+<g font-family="Inter" font-size="13" font-weight="700" fill="#000"><text x="28" y="238">Jan</text><text x="216" y="238">Apr</text><text x="406" y="238">Jul</text><text x="584" y="238">Oct</text></g>
+</svg></div>
+
+<div class="card reveal" id="ownershipCard"><h2>Ownership</h2>
+<div class="donut"><div class="donut-in"><div style="font-size:26px;font-weight:900">5%</div><div class="note" style="margin:0">Your share</div></div></div>
+<div class="legend">
+<div><span class="dot" style="background:#7C3AED"></span>Founder 90%</div>
+<div><span class="dot" style="background:#000"></span>Leeroy Nemadziva 5%</div>
+<div><span class="dot" style="background:#C4B5FD"></span>Donald Masvosva 5%</div>
+</div></div>
+</div>
+
+<div class="grid2b">
+<div class="card reveal" id="reports"><h2>Published Reports</h2>
+<div class="row"><div><b>Opening / Q4 2026 Report</b><div class="note">Revenue, expenses, profit and student growth.</div></div><span class="pill pen">Pending</span></div>
+<div class="row"><div><b>Q1 2027 Report</b><div class="note">Publishes 15 April 2027.</div></div><span class="pill pen">Upcoming</span></div>
+<div class="row"><div><b>Pitch Deck</b><div class="note">Company, market, model and the ask.</div></div><span class="pill pub">Published</span></div>
+</div>
+
+<div>
+<div class="card" id="docs" style="margin-bottom:16px"><h2>Quarterly Profit Share</h2>
+<div class="row"><b>Q4 2026</b><span class="pill pen">Pending</span></div>
+<div class="row"><b>Investor Terms</b><a class="btn" style="padding:8px 16px" href="/investor-terms">View</a></div>
+</div>
+<div class="card" id="announce"><h2>Announcements</h2><p class="note" style="font-size:14px;color:#000;margin-top:10px">Quarterly reporting starts fresh in January 2027. Your first published report is the Opening / Q4 2026 Report.</p></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+function showLogin(){document.getElementById('investorLogin').style.display='block';document.getElementById('investorApp').style.display='none';}
+function money(n){return String.fromCharCode(36)+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function applyInvestor(inv){
+ document.getElementById('investorLogin').style.display='none';
+ document.getElementById('investorApp').style.display='block';
+ document.getElementById('invName').textContent=inv.name;
+ document.getElementById('invTitle').textContent=inv.title;
+ document.getElementById('own').textContent=inv.ownershipPercent+'%';
+ document.getElementById('invested').textContent=money(inv.amountInvested);
+ document.getElementById('avatar').style.display='flex';document.getElementById('avatar').textContent=(inv.name||'I').trim()[0].toUpperCase();
+}
+async function loadMe(){
+ try{
+  const t=localStorage.getItem('oblixel_investor_token');
+  if(!t)return showLogin();
+  const r=await fetch('/api/investors/me',{headers:{Authorization:'Bearer '+t}});
+  if(!r.ok){localStorage.removeItem('oblixel_investor_token');return showLogin();}
+  const d=await r.json(); applyInvestor(d.investor);
+ }catch(e){ showLogin(); }
+}
+async function doInvestorLogin(){
+ const email=document.getElementById('invEmail').value.trim();
+ const password=document.getElementById('invPass').value;
+ const err=document.getElementById('invErr'); err.textContent='';
+ const r=await fetch('/api/investors/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok){err.textContent=d.error||'Login failed';return;}
+ localStorage.setItem('oblixel_investor_token',d.token); applyInvestor(d.investor);
+}
+document.getElementById('invPass').addEventListener('keydown',e=>{if(e.key==='Enter')doInvestorLogin();});
+
+function doInvestorLogout(){localStorage.removeItem('oblixel_investor_token');location.reload();}
+function countUp(el,end,fmt){let s=null;function step(t){if(!s)s=t;let p=Math.min((t-s)/1100,1);el.textContent=fmt(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+const _applyOrig=applyInvestor;
+applyInvestor=function(inv){_applyOrig(inv);
+ document.getElementById('investNowBtn').style.display='none';
+ document.getElementById('logoutBtn').style.display='inline-block';
+ var nl=document.getElementById('navLogin'); if(nl)nl.textContent='My Share';
+ document.getElementById('publicLinks').style.display='none';
+ countUp(document.getElementById('own'),inv.ownershipPercent,function(v){return v.toFixed(v%1?1:0)+'%';});
+ countUp(document.getElementById('invested'),inv.amountInvested,function(v){return money(v);});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+ setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');});},600);
+};
+loadMe();
+</script>
+</body></html>
