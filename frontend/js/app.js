@@ -3919,6 +3919,10 @@ async function renderProfile() {
     }
     h += '</div>';
 
+    h += '<div class="u-panel" style="margin-bottom:16px;">';
+    h += '<div class="u-panel-title"><div class="u-panel-title-left"><i class="fa-solid fa-graduation-cap"></i> AI Tutors</div></div>';
+    h += '<button class="u-quick-item" style="width:100%;text-align:left;border:1px solid #E5E7EB;background:#fff;cursor:pointer;font-family:inherit;border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;" onclick="window.openAITutorsList()"><span style="width:48px;height:48px;border-radius:14px;background:#7C3AED;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="fa-solid fa-graduation-cap"></i></span><span style="flex:1"><span style="display:block;font-weight:900;color:#111827;font-size:16px;">AI Tutors</span><span style="display:block;font-size:13px;color:#374151;margin-top:3px;">Discover AI tutors</span></span><i class="fa-solid fa-chevron-right" style="color:#7C3AED;"></i></button>';
+    h += '</div>';
     // Quick links
     h += '<div class="u-panel">';
     h += '<div class="u-panel-title"><div class="u-panel-title-left"><i class="fa-solid fa-gear"></i> Account</div></div>';
@@ -5865,48 +5869,24 @@ ${(() => {
 })()}
 <!-- Live Class -->
         <div class="mb-6">
-          <button class="open-lesson-btn" onclick="window.startLiveClass('${courseId}', ${moduleId})" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.15));border:1px solid rgba(124,58,237,0.3);">
+          <button class="open-lesson-btn" onclick="window.openLiveLesson('${courseId}', ${moduleId})" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.15));border:1px solid rgba(124,58,237,0.3);">
             <div class="left">
               <span class="icon">&#127891;</span>
               <div class="label">
-                <span class="title">Start Live Class with ${(function(){ 
-  var t = {
-    ncp:"Professor Carlos", cnp:"Professor Carlos", one:"Professor Carlos", sdn:"Professor Carlos", tcp:"Professor Carlos",
-    oca:"Professor David", ocp:"Professor David", oce:"Professor David", nse:"Professor David", csa:"Professor David",
-    cet:"Professor Marcus", ehc:"Professor Marcus",
-    clp:"Professor Mike Ross", aws:"Professor Mike Ross", azr:"Professor Mike Ross", k8s:"Professor Grace", dev:"Professor Grace",
-    wdp:"Professor Alex", fsw:"Professor Alex", pyw:"Professor Alex", jsd:"Professor Rachel", rjp:"Professor Rachel", adp:"Professor Sam",
-    llm:"Professor Victor", aip:"Professor Nova Turing", mlf:"Professor Nova Turing", dlp:"Professor Nova Turing", cvp:"Professor Nova Turing",
-    pyd:"Professor Ada", dap:"Professor Ada", nlp:"Professor Noam", mld:"Professor Noam",
-    hsp:"Professor Tesla", ecp:"Professor Tesla", mcp:"Professor Tesla", "acp-auto":"Professor Tesla",
-    bap:"Professor Sterling", fmp:"Professor Sterling", acp:"Professor Sterling", pmp:"Professor Sterling",
-    hrp:"Professor Regina", csp:"Professor Regina", lcp:"Professor Regina", esp:"Professor Regina",
-    gdp:"Professor Leo", mep:"Professor Leo", dmp:"Professor Chloe", ttp:"Professor Chloe",
-    sqm:"Professor Sarah Chen", bis:"Professor Sarah Chen", ccp:"Professor Sarah Chen", pyt:"Professor Sarah", py:"Professor Sarah", python:"Professor Sarah"
-  };
-  var cid = (typeof courseId !== "undefined" && courseId) ? String(courseId).toLowerCase() : (window.location.pathname.split("/")[2] || "ncp");
-  return t[cid] || "Professor Carlos"; 
-})()}</span>
-                <span class="subtitle">Ask ${(function(){ var t = { ncp: "him", oca: "him", ehp: "him", wdp: "him", aip: "her", ccp: "her", clp: "him", pyt: "her", py: "her", python: "her", sqm: "her", bis: "her" }; var cid = (typeof courseId !== "undefined" && courseId) ? String(courseId).toLowerCase() : "ncp"; return t[cid] || "them"; })()} anything about this lesson &#8212; they will teach you live</span>
+                <span class="title">Open Live Lesson</span>
+                <span class="subtitle">Join live when class is on, or watch the recorded lesson</span>
               </div>
             </div>
 
             <div style="display:flex;align-items:center;">
-              <span style="color:#a855f7;font-weight:700;font-size:13px;">&#9654; LIVE</span>
+              <span style="color:#a855f7;font-weight:700;font-size:13px;">&#9654; OPEN</span>
             </div>
           </button>
         </div>
 
         ${videoEmbed ? `
-        <div class="glass rounded-3xl p-6 mb-6" id="videoSection">
-          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-            <h2 class="text-lg font-black"><i class="fa-solid fa-play text-cyan-400 mr-2"></i>Watch the Lesson</h2>
-            ${videoList.length > 1 ? '<span class="text-xs text-gray-400">' + videoList.length + ' videos</span>' : ''}
-          </div>
-          <div id="primaryVideoPlayer">
-            ${videoEmbed}
-          </div>
-          ${videoGridEmbed}
+        <div id="videoSection" style="display:none;">
+          ${videoEmbed}
         </div>` : ''}
 
 
@@ -10161,7 +10141,11 @@ function getTeacherConfig(courseId) {
     ccp: { name: 'Professor Sarah Chen', title: 'Computer Science Professor  15 Years', avatar: '', theme: 'ccp', greeting: 'Welcome! I\'m Professor Sarah Chen. Ready to dive into computer science fundamentals? Let\'s learn together! \n\nI can help you with:\n Computer hardware and architecture\n Operating systems\n Programming basics\n Database concepts' },
     clp: { name: 'Professor Mike Ross', title: 'Cloud Architect  AWS Certified', avatar: '☁️', theme: 'clp', greeting: 'Hey there! I\'m Professor Mike Ross. The cloud is infinite - let me show you how to master it! ☁️' },
     aip: { name: 'Professor Nova Turing', title: 'AI Research Scientist', avatar: '🧠', theme: 'aip', greeting: 'Greetings! I\'m Professor Nova Turing. Neural networks, deep learning - let\'s explore AI together! 🧠' },
-    default: { name: 'Professor Sarah Chen', title: 'Senior Instructor', avatar: '', theme: 'default', greeting: 'Hello! I\'m here to help you learn.' }
+    pyd: { name: 'Professor Ada', title: 'Python and Data Instructor', avatar: '', theme: 'pyd', greeting: 'Hello, I am Professor Ada. Ask me about Python, data and problem solving.' },
+wdp: { name: 'Professor Alex', title: 'Web Development Instructor', avatar: '', theme: 'wdp', greeting: 'Hello, I am Professor Alex. Ask me about HTML, CSS, JavaScript and building websites.' },
+ehp: { name: 'Professor Marcus', title: 'Ethical Hacking Instructor', avatar: '', theme: 'ehp', greeting: 'Hello, I am Professor Marcus. Ask me about ethical hacking and cybersecurity.' },
+oca: { name: 'Professor David', title: 'Oracle Instructor', avatar: '', theme: 'oca', greeting: 'Hello, I am Professor David. Ask me about Oracle and databases.' },
+default: { name: 'Professor Sarah Chen', title: 'Senior Instructor', avatar: '', theme: 'default', greeting: 'Hello! I\'m here to help you learn.' }
   };
   return t[courseId] || t.default;
 }
@@ -10184,6 +10168,8 @@ window.openAITeacherChat = function(courseId) {
   restoreTeacherChatHistory(courseId, teacher);
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  modal.style.display='flex';
+  modal.style.zIndex='100000';
 };
 
 function restoreTeacherChatHistory(courseId, teacher) {
@@ -10256,7 +10242,7 @@ async function sendTeacherChatMessage() {
   chatDiv.scrollTop = chatDiv.scrollHeight;
 }
 
-function closeTeacherChatModal() { var modal = document.getElementById('aiTeacherModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } currentTeacherCourseId = null; }
+function closeTeacherChatModal() { var modal = document.getElementById('aiTeacherModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display='none'; } currentTeacherCourseId = null; }
 function clearTeacherChat() { if (currentTeacherCourseId) { var teacher = getTeacherConfig(currentTeacherCourseId); teacherChatHistory[currentTeacherCourseId] = [{ role: 'assistant', content: teacher.greeting }]; restoreTeacherChatHistory(currentTeacherCourseId, teacher); showToast('Chat cleared', 'info'); } }
 function expandTeacherChat() { var modal = document.getElementById('aiTeacherModal'); if (modal) { modal.classList.toggle('expanded'); var icon = document.querySelector('#expandTeacherChat i'); if (icon) icon.className = modal.classList.contains('expanded') ? 'fa-solid fa-compress' : 'fa-solid fa-expand'; } }
 
@@ -15497,3 +15483,48 @@ window.showBookShareModal = showBookShareModal;
 
 console.log('[APP.JS END] Reached bottom successfully. __pendingCourseSlug:', window.__pendingCourseSlug, '| __handleDeeplink:', typeof window.__handleDeeplink, '| readyState:', document.readyState);
 
+
+// ===== Open Live Lesson fullscreen =====
+window.openLiveLesson = function(courseId, moduleId){
+  var live = window.__liveLessonNow;
+  if(live && String(live.courseId).toLowerCase()===String(courseId).toLowerCase()){ return window.startLiveClass(courseId, moduleId); }
+  var old=document.getElementById('noLiveLessonBox'); if(old)old.remove();
+  var src='';
+  var vids=window.__recordedLessonVideos||[];
+  if(vids.length && vids[0].youtubeId)src='https://www.youtube.com/embed/'+vids[0].youtubeId+'?autoplay=1&rel=0';
+  if(!src){ var sec=document.getElementById('videoSection'); if(sec){ var f=sec.querySelector('iframe'); if(f)src=f.getAttribute('src')||f.src||''; } }
+  if(src && src.indexOf('autoplay=1')<0)src=src+(src.indexOf('?')>=0?'&':'?')+'autoplay=1&rel=0';
+  var box=document.createElement('div'); box.id='noLiveLessonBox';
+  box.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif';
+  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;background:#fff;color:#111827"><div><div style="font-weight:900;font-size:19px">No live lesson in progress</div><div style="color:#374151;margin-top:3px;font-size:14px">Watch the recorded lesson for this topic.</div></div><button id="closeNoLive" style="background:#F5F3FF;color:#7C3AED;border:none;width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer;flex-shrink:0">&times;</button></div>'+
+    (src?'<iframe src="'+src+'" style="flex:1;width:100%;border:none;background:#000" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>'
+        :'<div style="flex:1;display:flex;align-items:center;justify-content:center;background:#fff;color:#374151;font-weight:700;padding:24px;text-align:center">No recorded video for this lesson yet.</div>');
+  document.body.appendChild(box);
+  document.getElementById('closeNoLive').onclick=function(){box.remove();};
+};
+
+window.openAITutorsList = function(){
+ var old=document.getElementById('aiTutorsModal'); if(old)old.remove();
+ var box=document.createElement('div'); box.id='aiTutorsModal';
+ box.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(17,24,39,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif';
+ var rows='';
+ rows+='<button type="button" class="tutor-row" data-course="ncp" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Carlos</b><div style="color:#374151;font-size:13px;margin-top:3px">Networking</div></button>';
+ rows+='<button type="button" class="tutor-row" data-course="pyd" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Ada</b><div style="color:#374151;font-size:13px;margin-top:3px">Python and Data</div></button>';
+ rows+='<button type="button" class="tutor-row" data-course="aip" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Nova Turing</b><div style="color:#374151;font-size:13px;margin-top:3px">AI and Machine Learning</div></button>';
+ rows+='<button type="button" class="tutor-row" data-course="clp" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Mike Ross</b><div style="color:#374151;font-size:13px;margin-top:3px">Cloud</div></button>';
+ rows+='<button type="button" class="tutor-row" data-course="ccp" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Sarah Chen</b><div style="color:#374151;font-size:13px;margin-top:3px">Computer Science</div></button>';
+ rows+='<button type="button" class="tutor-row" data-course="wdp" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Alex</b><div style="color:#374151;font-size:13px;margin-top:3px">Web Development</div></button>';
+ rows+='<button type="button" class="tutor-row" data-course="ehp" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Marcus</b><div style="color:#374151;font-size:13px;margin-top:3px">Ethical Hacking</div></button>';
+ rows+='<button type="button" class="tutor-row" data-course="oca" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor David</b><div style="color:#374151;font-size:13px;margin-top:3px">Oracle</div></button>';
+ box.innerHTML='<div style="background:#fff;border-radius:22px;padding:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font-weight:900;font-size:20px;color:#111827">AI Tutors</div><div style="color:#374151;margin-top:4px">Discover AI tutors</div></div><button id="closeTutors" style="background:#F5F3FF;color:#7C3AED;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer">&times;</button></div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+rows+'</div></div>';
+ document.body.appendChild(box);
+ box.querySelectorAll('.tutor-row').forEach(function(btn){
+   btn.addEventListener('click',function(){
+     var cid=btn.getAttribute('data-course');
+     box.remove();
+     if(typeof window.startLiveClass==='function')window.startLiveClass(cid,1);
+   });
+ });
+ document.getElementById('closeTutors').onclick=function(){box.remove();};
+ box.onclick=function(e){if(e.target===box)box.remove();};
+};
