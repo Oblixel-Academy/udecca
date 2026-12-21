@@ -1088,7 +1088,19 @@ window.renderLibraryPage = renderLibraryPage;
     };
   }
 })();
+function savePlace(p){try{localStorage.setItem('oblixel_place',JSON.stringify(p));}catch(e){}}
 function renderPage(page) {
+  if(page==='dashboard'&&currentUser&&!window.__placeRestored){
+    window.__placeRestored=true;
+    try{
+      var pl=JSON.parse(localStorage.getItem('oblixel_place')||'null');
+      if(pl&&pl.courseId&&(pl.type==='course'||pl.type==='lesson'||pl.type==='live')){
+        page='__restore';
+        if(pl.type==='course')renderCourseDashboard(pl.courseId);
+        else{renderModulePage(pl.courseId,pl.moduleId||1); if(pl.type==='live')window.startLiveClass(pl.courseId,pl.moduleId||1);}
+      }
+    }catch(e){}
+  } else if(page==='dashboard'){savePlace({type:'dashboard'});}
   if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
   if (page === 'library') { window.__allowLeaveLibrary = false; }
   if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
@@ -1098,7 +1110,7 @@ function renderPage(page) {
     if (typeof currentUser !== 'undefined' && currentUser) { page = 'dashboard'; }
     else {
       var rr = document.getElementById('app-root');
-      if (rr) rr.innerHTML = '<div style="position:fixed;inset:0;z-index:100000;background:#F7F7F8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;margin:0;padding:0;padding-bottom:80px;box-sizing:border-box;text-align:center;"><div style="width:40px;height:40px;border:3px solid #E9E2FF;border-top-color:#7C3AED;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#7C3AED;font-size:14px;text-align:center;width:100%;">Loading your dashboard...</div></div>';
+      if (rr) rr.innerHTML = '<div style="position:fixed;inset:0;z-index:100000;background:#F7F7F8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;margin:0;padding:0;padding-bottom:80px;box-sizing:border-box;text-align:center;"><div style="width:40px;height:40px;border:3px solid #E9E2FF;border-top-color:#7C3AED;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#7C3AED;font-size:14px;text-align:center;width:100%;">'+(function(){try{var p=JSON.parse(localStorage.getItem('oblixel_place')||'null');return p&&p.type==='course'?'Loading your course...':p&&p.type==='lesson'?'Loading your lesson...':p&&p.type==='live'?'Loading Professor Carlos...':'Loading your dashboard...';}catch(e){return 'Loading...';}})()+'</div></div>';
       return;
     }
   }
@@ -4620,7 +4632,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 })();
 // ==================== END CHALKBOARD ====================
 
-async function renderCourseDashboard(courseId) {
+async function renderCourseDashboard(courseId) { savePlace({type:'course',courseId:courseId});
   // INTERCEPT FOR AI TUTOR DEMO
   if (courseId === 'ai-tutor') {
     if (typeof window.openChalkboard === 'function') {
@@ -5614,7 +5626,7 @@ let currentStudyTimer = null;
 let currentStudySeconds = 0;
 let currentModuleInfo = null;
 
-async function renderModulePage(courseId, moduleId) {
+async function renderModulePage(courseId, moduleId) { savePlace({type:'lesson',courseId:courseId,moduleId:moduleId});
   hideAIWidget();
   const root = document.getElementById('app-root');
   root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#7C3AED;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading lesson...</p></div>';
@@ -10519,6 +10531,15 @@ document.addEventListener('DOMContentLoaded', async function() {
       if (msg) msg.textContent = 'Showing ' + (coursesData ? coursesData.length : 0) + ' courses';
     }).catch(function(e){ console.warn('bg loadCourses failed', e); });
     checkAuth().then(function() {
+      if(currentUser&&!window.__authRestored){
+        window.__authRestored=true; window.__placeRestored=true;
+        try{
+          var pl=JSON.parse(localStorage.getItem('oblixel_place')||'null');
+          if(pl&&pl.courseId&&pl.type==='course')renderCourseDashboard(pl.courseId);
+          else if(pl&&pl.courseId&&(pl.type==='lesson'||pl.type==='live')){renderModulePage(pl.courseId,pl.moduleId||1); if(pl.type==='live')window.startLiveClass(pl.courseId,pl.moduleId||1);}
+          else if(localStorage.getItem('auth_token'))renderPage('dashboard');
+        }catch(e){}
+      }
       updateAuthUI();
       updateNavbarStyle();
       // Do NOT re-render to dashboard here - that causes 3rd flash.
@@ -11370,7 +11391,10 @@ async function __obliXelBoot__() {
     }
     
     // 2. Render landing page
-    if (typeof renderLandingPage === 'function') {
+    var __pl=null; try{__pl=JSON.parse(localStorage.getItem('oblixel_place')||'null');}catch(e){}
+    if(currentUser&&__pl&&__pl.courseId&&(__pl.type==='course'||__pl.type==='lesson'||__pl.type==='live')){
+      console.log('Place restore owns boot, skipping landing');
+    } else if (typeof renderLandingPage === 'function') {
       renderLandingPage();
       console.log('✅ Landing page rendered');
       
@@ -14819,7 +14843,7 @@ setInterval(function(){
 
 
 // ==================== LIVE CLASS LAUNCHER ====================
-window.startLiveClass = function(courseId, moduleId) {
+window.startLiveClass = function(courseId, moduleId) { window.__liveIds={courseId:courseId,moduleId:moduleId}; savePlace({type:'live',courseId:courseId,moduleId:moduleId});
   var overlay = document.createElement('div');
   overlay.id = 'liveClassOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;';
@@ -14831,7 +14855,7 @@ window.startLiveClass = function(courseId, moduleId) {
   document.body.appendChild(overlay);
 };
 
-window.closeLiveClass = function() {
+window.closeLiveClass = function() { if(window.__liveIds)savePlace({type:'lesson',courseId:window.__liveIds.courseId,moduleId:window.__liveIds.moduleId});
   var overlay = document.getElementById('liveClassOverlay');
   if (overlay) overlay.remove();
 };

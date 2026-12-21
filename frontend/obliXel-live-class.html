@@ -175,8 +175,8 @@ header{height:92px!important}
 #centerFlash svg{width:42px;height:42px;fill:#fff}
 #centerFlash.go{animation:flashGo .55s ease-out}
 @keyframes flashGo{0%{opacity:1;transform:scale(.82)}100%{opacity:0;transform:scale(1.18)}}
-.board-wrap::after{content:"";position:absolute;top:0;left:0;height:3px;width:38%;z-index:27;border-radius:99px;background:linear-gradient(90deg,transparent,#8b5cf6,transparent);opacity:0;pointer-events:none}
-body.thinking .board-wrap::after{opacity:1;animation:shimmerMove 1.1s linear infinite}
+.board-wrap::after{content:"";position:absolute;top:0;left:0;height:15px;width:42%;z-index:27;pointer-events:none;opacity:0;background:repeating-linear-gradient(180deg,#8b5cf6 0 3px,transparent 3px 7px);-webkit-mask-image:linear-gradient(90deg,transparent,#000,transparent);mask-image:linear-gradient(90deg,transparent,#000,transparent);filter:drop-shadow(0 0 6px #8b5cf6)}
+body.thinking .board-wrap::after{opacity:1;animation:shimmerMove .7s linear infinite}
 @keyframes shimmerMove{from{left:-38%}to{left:100%}}
 .meta-composer button{transition:transform .12s,background .12s}
 .meta-composer button:active{transform:scale(.92)}
@@ -239,6 +239,9 @@ body.controls-on #subtitleBox{bottom:104px!important}
 .board::-webkit-scrollbar-thumb{background:#8b5cf6;border-radius:99px}
 .cc-btn:not(.off){box-shadow:inset 0 -3px 0 #8b5cf6}
 #ccToast{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(10,10,14,.92);color:#fff;font-weight:700;font-size:14px;padding:8px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .25s}
+#consentBar{display:none!important}
+.chapter-tick{position:absolute;top:50%;width:2px;height:9px;background:rgba(255,255,255,.75);transform:translate(-50%,-50%);pointer-events:none;z-index:3;border-radius:2px}
+/* SCRUBBER-OFF */ .video-track{display:none!important}
 </style>
 </head>
 <body>
@@ -429,117 +432,57 @@ watchOrbSize();
 // ============ SPEECH ============
 var currentUtterance = null;
 function speak(text){
-  var subBox = document.getElementById('subtitleBox');
-  var subText = document.getElementById('subtitleText');
-  
-  if (!subBox || !subText) return new Promise(r => r());
-
-  // 1. Split the paragraph into sentences
-  var sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
-  
-  // 2. Clean up sentences and remove empty ones
-  sentences = sentences.map(s => s.trim()).filter(s => s.length > 0);
-
-  return new Promise(function(resolve){
-    if (!('speechSynthesis' in window) || !text) { resolve(); return; }
-    
-    speechSynthesis.cancel();
-    currentUtterance = new SpeechSynthesisUtterance(text);
-    currentUtterance.rate = 0.95 * (window.__speed||1); currentUtterance.volume = (window.__volume==null?1:window.__volume);
-    currentUtterance.pitch = 1.05;
-    
-    currentUtterance.onstart = function(){ setOrbState('speaking'); };
-
-    // State for our karaoke sync
-    var currentSentenceIndex = 0;
-    var words = [];
-    var spans = [];
-
-    // Helper to render a sentence
-    function renderSentence(index) {
-        subBox.style.display = 'block';
-        subText.innerHTML = '';
-        // Move subtitle to the bottom of the board so it always sits below the SVGs
-        var board = document.getElementById('teachingBoard');
-        if (board && board.lastElementChild !== subBox) {
-            board.appendChild(subBox);
-        }
-        if (board) if(!window.__userUp)board.scrollTop=board.scrollHeight;
-        words = sentences[index].split(' ');
-        spans = [];
-        
-        for (var i = 0; i < words.length; i++) {
-            var span = document.createElement('span');
-            span.id = 'word-' + i;
-            span.textContent = words[i] + ' ';
-            span.style.transition = 'color 0.1s'; // Fast transition
-            span.style.color = '#f8fafc'; // White by default
-            span.style.display = 'inline'; 
-            subText.appendChild(span);
-            spans.push(span);
-        }
+  var subBox=document.getElementById('subtitleBox');
+  var subText=document.getElementById('subtitleText');
+  if(!subBox||!subText||!text)return Promise.resolve();
+  var sentences=(text.match(/[^.!?]+[.!?]+/g)||[text]).map(function(x){return x.trim();}).filter(Boolean);
+  function renderSentence(sentence){
+    subBox.style.display='block'; subText.innerHTML='';
+    var board=document.getElementById('teachingBoard');
+    if(board&&board.lastElementChild!==subBox)board.appendChild(subBox);
+    if(board&&!window.__userUp)board.scrollTop=board.scrollHeight;
+    return sentence.split(' ').map(function(w){
+      var span=document.createElement('span');
+      span.textContent=w+' '; span.style.color='#f8fafc'; span.style.display='inline';
+      subText.appendChild(span); return span;
+    });
+  }
+  return (async function(){
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    await new Promise(function(r){setTimeout(r,60);});
+    for(var i=0;i<sentences.length;i++){
+      var sentence=sentences[i];
+      var spans=renderSentence(sentence);
+      if(window.__voiceOn===false||!('speechSynthesis' in window)){
+        await new Promise(function(r){setTimeout(r,Math.min(7000,Math.max(1500,sentence.length*45)));});
+        continue;
+      }
+      await new Promise(function(resolve){
+        var done=false;
+        function finish(){if(done)return;done=true;clearInterval(keep);clearTimeout(watch);resolve();}
+        var u=new SpeechSynthesisUtterance(sentence);
+        currentUtterance=u;
+        u.rate=0.95*(window.__speed||1);
+        u.volume=(window.__volume==null?1:window.__volume);
+        u.pitch=1.05;
+        u.onstart=function(){setOrbState('speaking');};
+        u.onboundary=function(e){
+          if(e.name!=='word')return;
+          var count=0;
+          for(var w=0;w<spans.length;w++){
+            var len=spans[w].textContent.length;
+            if(e.charIndex>=count&&e.charIndex<count+len){spans[w].style.color='#64748b';break;}
+            count+=len;
+          }
+        };
+        u.onend=finish; u.onerror=finish;
+        var keep=setInterval(function(){try{speechSynthesis.resume();}catch(e){}},5000);
+        var watch=setTimeout(finish,Math.max(6000,sentence.length*110));
+        speechSynthesis.speak(u);
+      });
     }
-
-    // Render the very first sentence immediately
-    renderSentence(0);
-
-    // 3. The Karaoke Engine
-    currentUtterance.onboundary = function(event) {
-        if (event.name === 'word') {
-            // Find where this character index falls in the entire text
-            var charIndex = event.charIndex;
-            
-            // Calculate which sentence this word belongs to
-            var charCount = 0;
-            var activeSentenceIndex = 0;
-            var wordIndexInSentence = 0;
-
-            for (var s = 0; s < sentences.length; s++) {
-                var sentenceLength = sentences[s].length + 1; // +1 for space between sentences
-                if (charIndex >= charCount && charIndex < charCount + sentenceLength) {
-                    activeSentenceIndex = s;
-                    var relativeChar = charIndex - charCount;
-                    
-                    // Find exact word inside this sentence
-                    var sentenceWords = sentences[s].split(' ');
-                    var wordCharCount = 0;
-                    for (var w = 0; w < sentenceWords.length; w++) {
-                        var wLen = sentenceWords[w].length + 1;
-                        if (relativeChar >= wordCharCount && relativeChar < wordCharCount + wLen) {
-                            wordIndexInSentence = w;
-                            break;
-                        }
-                        wordCharCount += wLen;
-                    }
-                    break;
-                }
-                charCount += sentenceLength;
-            }
-
-            // If we moved to a new sentence, render it instantly
-            if (activeSentenceIndex !== currentSentenceIndex) {
-                currentSentenceIndex = activeSentenceIndex;
-                renderSentence(currentSentenceIndex);
-            }
-
-            // Grey out the spoken word
-            var span = document.getElementById('word-' + wordIndexInSentence);
-            if (span) {
-                span.style.color = '#64748b'; // Grey
-            }
-        }
-    };
-
-    currentUtterance.onend = function(){ 
-        setOrbState(awaitingAnswer ? 'listening' : 'idle'); 
-        // We don't hide the box. It stays there until the next segment's speech starts.
-        resolve(); 
-    };
-    
-    currentUtterance.onerror = function(){ setOrbState('idle'); resolve(); };
-    
-    if(window.__voiceOn===false){ setTimeout(function(){resolve();}, Math.min(7000, Math.max(1800, text.length*45))); } else { speechSynthesis.speak(currentUtterance); }
-  });
+    setOrbState(awaitingAnswer?'listening':'idle');
+  })();
 }
 function stopSpeaking(){ if ('speechSynthesis' in window) { speechSynthesis.cancel(); setOrbState('idle'); } }
 
@@ -822,6 +765,7 @@ function rebuildTimeline(){var all=window.__allSegs||[];var t=0;all.forEach(func
 function segAtTime(t){var all=window.__allSegs||[];for(var i=0;i<all.length;i++){if(t<all[i].__end)return i;}return Math.max(0,all.length-1);}
 function showBoardUpTo(idx,force){var board=document.getElementById('teachingBoard');if(!board)return;var first=null;for(var i=0;i<board.children.length;i++){var el=board.children[i];if(el.dataset&&el.dataset.seg!=null){var sg=+el.dataset.seg;el.style.display=sg<=idx?'':'none';if(sg===idx&&!first)first=el;}}if(force||!window.__userUp){if(first)first.scrollIntoView({behavior:'smooth',block:'start'});else board.scrollTop=0;}}
 function jumpToTime(t){var all=window.__allSegs||[];if(!all.length)return;rebuildTimeline();t=Math.max(0,Math.min(t,window.__totalSecs-0.1));var idx=segAtTime(t);var seg=all[idx];var frac=seg.__dur?(t-seg.__start)/seg.__dur:0;var sentences=(seg.speech||'').match(/[^.!?]+[.!?]+/g)||[seg.speech||''];var totalW=sentences.join(' ').split(/\s+/).length;var acc=0,k=0;for(var i=0;i<sentences.length;i++){var w=sentences[i].split(/\s+/).filter(Boolean).length;if((acc+w)/totalW>frac){k=i;break;}acc+=w;k=i;}window.__elapsed=t;window.__paused=false;document.body.classList.remove('is-paused');paintScrub((t/window.__totalSecs)*1000);playSegments(null,{from:idx,sentence:k});}
+function renderTicks(){var track=document.querySelector('.video-track');if(!track)return;track.querySelectorAll('.chapter-tick').forEach(function(t){t.remove();});var all=window.__allSegs||[];if(!window.__totalSecs)return;all.forEach(function(seg,i){if(i===0)return;var t=document.createElement('div');t.className='chapter-tick';t.style.left=((seg.__start/window.__totalSecs)*100)+'%';track.appendChild(t);});var vt=document.getElementById('videoTime');if(vt){var f=function(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');};vt.innerHTML=f(window.__elapsed||0)+' <span>/ '+f(window.__totalSecs)+'</span>';}}
 function scrubInput(v){window.__scrubbing=true;paintScrub(v,true);var all=window.__allSegs||[];if(!all.length)return;rebuildTimeline();var t=(v/1000)*window.__totalSecs;var idx=segAtTime(t);showBoardUpTo(idx,true);var tip=document.getElementById('scrubTip');var fmt=function(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');};tip.innerHTML=fmt(t)+'<small>'+(all[idx].chapter||('Part '+(idx+1)))+'</small>';tip.style.left=(v/10)+'%';tip.style.display='block';}
 function scrubChange(v){window.__scrubbing=false;window.__scrubbing=false;document.getElementById('scrubTip').style.display='none';rebuildTimeline();jumpToTime((v/1000)*(window.__totalSecs||60));}
 document.addEventListener('DOMContentLoaded',function(){window.__barMoved=true;var bar=document.querySelector('.video-bar');var wrap=document.querySelector('.board-wrap');if(bar&&wrap)wrap.appendChild(bar);setTimeout(showYt,600);});
@@ -830,9 +774,23 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.getElemen
 function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}
 function updateVideoBar(i,total,seg){rebuildTimeline();var c=document.getElementById('videoChapter');if(c)c.textContent=(seg&&seg.chapter)?seg.chapter:('Part '+(i+1)+' of '+total);}
 // ============ SEGMENT PLAYER ============
-async function playSegments(segments){ window.__allSegs=window.__allSegs||[];
+async function playSegments(segments,opts){ opts=opts||{}; var gen=window.__gen=(window.__gen||0)+1;
+  if(opts.aside){
+    for(var ai=0;ai<Math.min(2,segments.length);ai++){
+      if(gen!==window.__gen)return;
+      var aseg=segments[ai]; window.__renderSeg=(window.__curSeg||0);
+      (aseg.visuals||[]).forEach(function(v){renderVisual(v);});
+      await new Promise(function(r){setTimeout(r,350);});
+      if(gen!==window.__gen)return;
+      if(aseg.speech){var short=(aseg.speech.match(/[^.!?]+[.!?]+/g)||[aseg.speech]).slice(0,3).join(' ').trim(); chatHistory.push({role:'assistant',content:short}); await speak(short);}
+      if(gen!==window.__gen)return;
+    }
+    return;
+  }
+  if(opts.from!=null)segments=(window.__allSegs||[]).slice(opts.from);
+  window.__allSegs=window.__allSegs||[];
   for(var i=0;i<segments.length;i++){
-    var seg=segments[i]; seg.__boardIndex=document.getElementById('teachingBoard').children.length; if(window.__allSegs.indexOf(seg)<0)window.__allSegs.push(seg); window.__curSeg=window.__allSegs.indexOf(seg); updateVideoBar(window.__curSeg,Math.max(segments.length,window.__allSegs.length),seg);
+    var seg=segments[i]; seg.__boardIndex=document.getElementById('teachingBoard').children.length; if(window.__allSegs.indexOf(seg)<0)window.__allSegs.push(seg); window.__curSeg=window.__allSegs.indexOf(seg); try{localStorage.setItem('oblixel_script_pos_'+courseId+'_'+moduleId,String(window.__curSeg));}catch(e){} updateVideoBar(window.__curSeg,Math.max(segments.length,window.__allSegs.length),seg);
     if(!seg) continue;
     var visuals=Array.isArray(seg.visuals)?seg.visuals:[];
     // render visuals first for this segment
@@ -840,10 +798,10 @@ async function playSegments(segments){ window.__allSegs=window.__allSegs||[];
       renderVisual(visuals[j]);
     }
     // small beat so visuals land before speech
-    await new Promise(function(r){ setTimeout(r, 350); });
+    await new Promise(function(r){ setTimeout(r, 350); }); if(gen!==window.__gen)return;
     if(seg.speech){
       chatHistory.push({ role:'assistant', content: seg.speech });
-      await speak(seg.speech);
+      await speak(seg.speech); if(gen!==window.__gen)return;
     }
     if(seg.ask){
       awaitingAnswer = true;
@@ -851,13 +809,23 @@ async function playSegments(segments){ window.__allSegs=window.__allSegs||[];
       setOrbState('listening');
       return; // stop and wait for student
     }
-    await new Promise(function(r){ setTimeout(r, 300); });
+    await new Promise(function(r){ setTimeout(r, 300); }); if(gen!==window.__gen)return;
   }
 }
 
 // ============ TEACHING FLOW ============
+function waitForTap(label){
+  return new Promise(function(resolve){
+    if(navigator.userActivation&&navigator.userActivation.hasBeenActive){resolve();return;}
+    var o=document.createElement('div');
+    o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:grid;place-items:center;';
+    o.innerHTML='<button style="background:#7c3aed;color:#fff;border:none;border-radius:99px;padding:16px 30px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 16px 40px rgba(124,58,237,.5)">▶ '+label+'</button>';
+    o.onclick=function(){o.remove();resolve();};
+    document.body.appendChild(o);
+  });
+}
 async function callTeach(userMessage){
-  if((!userMessage || userMessage==='__START_CLASS__') && !window.__scriptLoaded){
+  if((!userMessage || userMessage==='__START_CLASS__' || userMessage==='Yes, I am ready to learn!') && !window.__scriptLoaded){
     try{
       var sr=await fetch(API_BASE+'/ai/script/'+courseId+'/'+moduleId);
       console.log('[script]',courseId,moduleId,sr.status);
@@ -865,11 +833,41 @@ async function callTeach(userMessage){
         var script=await sr.json();
         window.__scriptLoaded=true; window.__lessonScript=script;
         currentStage='teaching'; showLessonBoard();
-        await playSegments(script.segments);
+        var savedPos=0; try{savedPos=parseInt(localStorage.getItem('oblixel_script_pos_'+courseId+'_'+moduleId)||'0',10)||0;}catch(e){}
+          console.log('[script] savedPos',savedPos,'of',script.segments.length);
+          if(savedPos>0&&savedPos<script.segments.length){
+            window.__allSegs=script.segments.slice();
+            /* board starts at current chapter only */
+            await waitForTap('Continue lesson'); await speak('Welcome back. Continuing where we left off.');
+            await playSegments(null,{from:savedPos});
+          } else {
+            await waitForTap('Start lesson'); await playSegments(script.segments);
+          }
+          if(!window.__interrupted&&(window.__curSeg||0)>=script.segments.length-1){try{localStorage.removeItem('oblixel_script_pos_'+courseId+'_'+moduleId);}catch(e){}}
         setOrbState('idle');
         return;
       }
     }catch(e){console.log('[script] fail',e);}
+  }
+  if(window.__scriptLoaded && userMessage && userMessage!=='__START_CLASS__' && userMessage!=='Yes, I am ready to learn!'){
+    if(window.__interrupted && /^(understood|continue|yes|got it|ok|okay|sawa)/i.test(userMessage.trim())){
+      window.__interrupted=false; isBusy=false;
+      await speak('Good. Let us continue the lesson.');
+      playSegments(null,{from:(window.__resumeSeg!=null?window.__resumeSeg:(window.__curSeg||0))});
+      return;
+    }
+    var cur=(window.__allSegs||[])[window.__curSeg||0];
+    window.__resumeSeg=(cur&&cur.ask)?((window.__curSeg||0)+1):(window.__curSeg||0);
+    window.__interrupted=true;
+    window.__gen=(window.__gen||0)+1;
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    if(window.__lessonScript){
+      moduleContext={courseName:courseId.toUpperCase(),title:window.__lessonScript.title,
+        description:'Scripted lesson. Syllabus: '+(window.__lessonScript.syllabus||[]).join('; ')
+        +'. Student interrupted at chapter: '+((cur&&cur.chapter)||'')
+        +'. Current teaching: '+((cur&&cur.speech)||'')
+        +'. STOP RULE: answer ONLY the student question. Maximum 70 words total, ONE segment, maximum 3 sentences. No new topic, no examples list, no quiz, no lesson continuation, no recap. Explain, then stop. The script resumes after.'};
+    }
   }
   if(isBusy) return;
   isBusy = true;
@@ -905,7 +903,8 @@ async function callTeach(userMessage){
 
     // Support new multi-segment shape
     if(Array.isArray(data.segments) && data.segments.length){
-      await playSegments(data.segments);
+      if(window.__interrupted){ await playSegments(data.segments,{aside:true}); if(window.__interrupted)await speak('Say understood so we can continue the lesson.'); }
+      else await playSegments(data.segments);
     }
     // Fallback: old single speech + visuals
     else if(data.speech){
@@ -1008,12 +1007,15 @@ async function boot(){
     }
   }catch(e){}
 
-  // try resume session
+  // scripted lesson wins over old AI session
+var hasScript=false;
+try{ var scr=await fetch(API_BASE+'/ai/script/'+courseId+'/'+moduleId); hasScript=scr.ok; if(hasScript)fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){}); }catch(e){}
+// try resume session
   var resumed = false;
   try{
     var sres = await fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId);
     var sdata = await sres.json();
-    if(sdata && sdata.session && sdata.session.history && sdata.session.history.length){
+    if(!hasScript && sdata && sdata.session && sdata.session.history && sdata.session.history.length){
       chatHistory = sdata.session.history;
       currentStage = sdata.session.stage || 'teaching';
       awaitingAnswer = !!sdata.session.awaitingAnswer;
@@ -1031,7 +1033,7 @@ async function boot(){
 
   if(!resumed){
     callTeach("__START_CLASS__");
-    setTimeout(function(){ consentBar.style.display='flex'; },5000);
+    
   }
 }
 boot();
