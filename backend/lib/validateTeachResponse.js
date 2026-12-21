@@ -51,6 +51,12 @@ function cleanVisual(v) {
       if (v.label) out.label = String(v.label).slice(0,60);
       if (v.color && /^#[0-9a-f]{3,8}$/i.test(v.color)) out.color = v.color;
       return out;
+    case 'code':
+      out.filename = String(v.filename || 'main.py').slice(0, 80);
+      out.code = String(v.code || '').slice(0, 4000);
+      if (v.output) out.output = String(v.output).slice(0, 1000);
+      if (v.caption) out.caption = String(v.caption).slice(0, 300);
+      return out.code ? out : null;
     case 'text':
       out.heading = String(v.heading || '').slice(0,200);
       out.body = String(v.body || '').slice(0,2000);

@@ -2,6 +2,7 @@
 const router = fw.Router();
 const axios = require('axios');
 const Course = require('../models/Course');
+const fs=require('fs');const path=require('path');
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_API_URL = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/chat/completions';
 const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
@@ -144,6 +145,15 @@ IMPORTANT INSTRUCTIONS:
     res.status(500).json({ success: false, response: 'I am having trouble connecting. Please try again later.' });
   }
 });
+// ==================== LESSON SCRIPT (no AI) ====================
+router.get('/script/:courseId/:moduleId',function(req,res){
+  var course=String(req.params.courseId).toLowerCase().replace(/[^a-z0-9-]/g,'');
+  var mod=String(req.params.moduleId).replace(/[^0-9]/g,'');
+  var file=path.join(__dirname,'..','scripts',course,'module-'+mod+'.json');
+  if(!fs.existsSync(file))return res.status(404).json({error:'no script'});
+  try{res.json(JSON.parse(fs.readFileSync(file,'utf8')));}catch(e){res.status(500).json({error:'bad script'});}
+});
+
 // ==================== TEACHING ENDPOINT ====================
 
 // ==================== JSON REPAIR HELPER ====================

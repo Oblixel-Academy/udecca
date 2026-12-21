@@ -14824,7 +14824,7 @@ window.startLiveClass = function(courseId, moduleId) {
   overlay.id = 'liveClassOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;';
   var iframe = document.createElement('iframe');
-  iframe.src = '/obliXel-live-class.html?courseId=' + courseId + '&moduleId=' + moduleId;
+  iframe.src = '/obliXel-live-class.html?courseId=' + courseId + '&moduleId=' + moduleId + '&v=' + Date.now();
   iframe.style.cssText = 'width:100%;height:100%;border:none;';
   iframe.allow = 'microphone';
   overlay.appendChild(iframe);
@@ -15487,7 +15487,7 @@ console.log('[APP.JS END] Reached bottom successfully. __pendingCourseSlug:', wi
 // ===== Open Live Lesson fullscreen =====
 window.openLiveLesson = function(courseId, moduleId){
   var live = window.__liveLessonNow;
-  if(live && String(live.courseId).toLowerCase()===String(courseId).toLowerCase()){ return window.startLiveClass(courseId, moduleId); }
+  return window.startLiveClass(courseId, moduleId);
   var old=document.getElementById('noLiveLessonBox'); if(old)old.remove();
   var src='';
   var vids=window.__recordedLessonVideos||[];

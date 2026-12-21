@@ -35,7 +35,8 @@ VISUAL TYPES:
 3. {"type":"steps","items":["Step 1...", "Step 2..."]}
 4. {"type":"svg","markup":"<svg viewBox='0 0 800 400'>...</svg>","caption":"..."} // Use IDs like id='router-node'
 5. {"type":"animate_packet","from":"router-node","to":"server-node","label":"Data","color":"#38bdf8"}
-6. {"type":"highlight","target":"router-node"}
+6. {"type":"code","filename":"main.py","code":"print('Hello')","output":"Hello","caption":"..."} // ONLY when teaching actual code/commands: show VS Code editor + terminal output. You decide when.
+7. {"type":"highlight","target":"router-node"}
 
 RULES:
 - Use 5 to 8 segments.
