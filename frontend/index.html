@@ -169,9 +169,21 @@
 
 
 
-  <!-- hero-preload-fast: fetch hero images BEFORE page renders -->
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80" fetchpriority="high">
-    <link rel="dns-prefetch" href="https://images.unsplash.com">
+  <!-- hero-preload-fast -->
+<!-- hero-preload-all -->
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop" fetchpriority="high">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1920&q=80&auto=format&fit=crop">
+  <link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1920&q=80&auto=format&fit=crop">
+<link rel="preload" as="image" fetchpriority="low" href="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1920&q=80&auto=format&fit=crop">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <style>
     /* Blur placeholder - shows instantly, sharp image fades over it */
@@ -189,7 +201,7 @@
 <style>#oblixel-splash{position:fixed;inset:0;z-index:99999;background:#F8F9FA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;} #oblixel-splash .o-logo{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,#8B5CF6,#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:64px;font-weight:900;font-family:inherit;} #oblixel-splash p{position:absolute;bottom:28px;left:16px;right:16px;text-align:center;font-size:15px;color:#111;font-family:inherit;margin:0;}</style>
 <style id="splash-gate">html:not(.is-guest) #oblixel-splash{display:none !important;}</style><script>try{ if(!localStorage.getItem("auth_token")){ document.documentElement.classList.add("is-guest"); } }catch(e){ document.documentElement.classList.add("is-guest"); }</script>
 <link rel="stylesheet" href="css/logged-in-white.css?v=207">
-</head>
+<style id="hero-base-pic">.hero-slideshow{background-color:#0f172a !important;background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop') !important;background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important;}</style></head>
 <body style="margin:0;background:#FFFFFF;"><div id="oblixel-splash"><img src="/images/oblixel-logo.jpg?v=3" alt="Oblixel Academy" style="width:150px;height:150px;object-fit:cover;border-radius:32px"><p>Oblixel Academy | Professional Certification Platform | 25+ Certifications</p></div>
 
 
@@ -564,7 +576,7 @@
   </div>
 </div>
 <!-- ==================== END FORGOT PASSWORD MODAL ==================== -->
-<script>window.__hideSplash = function(){ var s2=document.getElementById("oblixel-splash"); if(s2) s2.style.display="none"; if(localStorage.getItem("auth_token")) return; var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; }; document.addEventListener("DOMContentLoaded", function(){ setTimeout(window.__hideSplash, 2500); });</script>
+<script>window.__hideSplash = function(){ var s2=document.getElementById("oblixel-splash"); if(s2) s2.style.display="none"; if(localStorage.getItem("auth_token")) return; var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; }; document.addEventListener("DOMContentLoaded", function(){ var done=false; var t0=Date.now(); function go(){ if(done)return; var wait=4000-(Date.now()-t0); if(wait>0){ setTimeout(go,wait); return; } done=true; window.__hideSplash(); } var img=new Image(); img.onload=function(){ if(img.decode){img.decode().then(go).catch(go);}else{go();} }; img.onerror=go; img.src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop"; setTimeout(go,10000); });</script>
 <script>try{ if(localStorage.getItem("auth_token")){ var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; document.body.removeAttribute("data-theme-dark"); document.body.style.setProperty("background","#F7F7F8","important"); document.documentElement.style.setProperty("background","#F7F7F8","important"); } }catch(e){}</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
