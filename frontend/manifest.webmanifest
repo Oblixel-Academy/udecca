@@ -1,0 +1,14 @@
+﻿{
+  "name": "Oblixel Academy",
+  "short_name": "Oblixel",
+  "description": "Professional Certification Platform",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#7C3AED",
+  "icons": [
+    { "src": "/images/oblixel-logo.jpg", "sizes": "any", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/images/oblixel-logo.jpg", "sizes": "any", "type": "image/jpeg", "purpose": "maskable" }
+  ]
+}

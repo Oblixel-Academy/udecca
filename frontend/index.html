@@ -181,7 +181,11 @@
     .hero-slide img.loaded { opacity: 1; }
   </style>
 <style>html,body,#app-root { background: #FFFFFF; } body[data-theme-dark='1'], body[data-theme-dark='1'] #app-root { background: #F7F7F8 !important; }</style>
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#7C3AED" />
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oblixel">
 <style>#oblixel-splash{position:fixed;inset:0;z-index:99999;background:#F8F9FA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;} #oblixel-splash .o-logo{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,#8B5CF6,#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:64px;font-weight:900;font-family:inherit;} #oblixel-splash p{position:absolute;bottom:28px;left:16px;right:16px;text-align:center;font-size:15px;color:#111;font-family:inherit;margin:0;}</style>
 <style id="splash-gate">html:not(.is-guest) #oblixel-splash{display:none !important;}</style><script>try{ if(!localStorage.getItem("auth_token")){ document.documentElement.classList.add("is-guest"); } }catch(e){ document.documentElement.classList.add("is-guest"); }</script>
 <link rel="stylesheet" href="css/logged-in-white.css?v=207">
@@ -562,6 +566,7 @@
 <!-- ==================== END FORGOT PASSWORD MODAL ==================== -->
 <script>window.__hideSplash = function(){ var s2=document.getElementById("oblixel-splash"); if(s2) s2.style.display="none"; if(localStorage.getItem("auth_token")) return; var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; }; document.addEventListener("DOMContentLoaded", function(){ setTimeout(window.__hideSplash, 2500); });</script>
 <script>try{ if(localStorage.getItem("auth_token")){ var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; document.body.removeAttribute("data-theme-dark"); document.body.style.setProperty("background","#F7F7F8","important"); document.documentElement.style.setProperty("background","#F7F7F8","important"); } }catch(e){}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
 </html>
 
