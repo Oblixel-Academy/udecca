@@ -2786,7 +2786,7 @@ function renderRegister() {
       <div class="auth-card">
         <a class="auth-back" onclick="window.renderPage('landing')"><i class="fa-solid fa-arrow-left"></i> Back</a>
 
-        <div class="auth-logo">O</div>
+        <img class="auth-logo" src="/images/oblixel-logo.jpg?v=3" alt="Oblixel Academy logo" style="object-fit:cover">
         <div class="auth-title">Create account</div>
         <div class="auth-sub">Join thousands of students getting certified</div>
 
@@ -2975,7 +2975,7 @@ function renderLogin() {
       <div class="auth-card">
         <a class="auth-back" onclick="window.renderPage('landing')"><i class="fa-solid fa-arrow-left"></i> Back</a>
 
-        <div class="auth-logo">O</div>
+        <img class="auth-logo" src="/images/oblixel-logo.jpg?v=3" alt="Oblixel Academy logo" style="object-fit:cover">
         <div class="auth-title">Welcome back</div>
         <div class="auth-sub">Sign in to continue learning</div>
 
