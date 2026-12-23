@@ -9,3 +9,5 @@ debug-*.*
 auto-fix-*.ps1
 .env
 backend/.env
+
+node_modules/

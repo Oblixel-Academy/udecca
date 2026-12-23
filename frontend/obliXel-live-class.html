@@ -251,7 +251,7 @@ body.controls-on #subtitleBox{bottom:104px!important}
 <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
 </button>
 <div class="prof-name" id="profName">Professor</div>
-<button class="icon" onclick="resetDemo()" aria-label="Reset">
+<button class="icon" onclick="resetDemo()" aria-label="Replay lesson" title="Replay lesson">
 <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
 </button>
 </header>
@@ -447,10 +447,10 @@ function speak(text){
       subText.appendChild(span); return span;
     });
   }
-  return (async function(){
+  var myGen=window.__gen; return (async function(){
     if(window.speechSynthesis)speechSynthesis.cancel();
     await new Promise(function(r){setTimeout(r,60);});
-    for(var i=0;i<sentences.length;i++){
+    for(var i=0;i<sentences.length;i++){ if(myGen!==window.__gen)return;
       var sentence=sentences[i];
       var spans=renderSentence(sentence);
       if(window.__voiceOn===false||!('speechSynthesis' in window)){
@@ -476,7 +476,7 @@ function speak(text){
           }
         };
         u.onend=finish; u.onerror=finish;
-        var keep=setInterval(function(){try{speechSynthesis.resume();}catch(e){}},5000);
+        var keep=setInterval(function(){try{if(!window.__paused)speechSynthesis.resume();}catch(e){}},5000);
         var watch=setTimeout(finish,Math.max(6000,sentence.length*110));
         speechSynthesis.speak(u);
       });
@@ -722,7 +722,8 @@ window.__voiceOn=true; window.__scrubBoot=true; window.__totalSecs=window.__tota
 setInterval(function(){ if(!window.__paused){window.__elapsed++; var t=document.getElementById('videoTime'); if(t&&window.__totalSecs){var f=function(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');}; t.innerHTML=f(Math.min(window.__elapsed,window.__totalSecs))+' <span>/ '+f(window.__totalSecs)+'</span>';paintScrub((window.__elapsed/window.__totalSecs)*1000);}} },1000);
 function toggleKeyboard(){var m=document.getElementById('metaComposer'),r=document.getElementById('textRow');var open=r.style.display==='flex';r.style.display=open?'none':'flex';m.style.display=open?'flex':'none';if(!open)document.getElementById('question').focus();}
 function toggleSpeaker(){window.__voiceOn=!window.__voiceOn;var b=document.getElementById('speakerBtn');b.classList.toggle('off',!window.__voiceOn);if(!window.__voiceOn&&window.speechSynthesis)speechSynthesis.cancel();}
-function togglePause(){window.__paused=!window.__paused;document.body.classList.toggle('is-paused',window.__paused);document.getElementById('pauseBtn').innerHTML=window.__paused?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';if(window.speechSynthesis){if(window.__paused)speechSynthesis.pause();else speechSynthesis.resume();}}
+function togglePause(){window.__paused=!window.__paused;document.body.classList.toggle('is-paused',window.__paused);document.getElementById('pauseBtn').innerHTML=window.__paused?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';if(window.speechSynthesis){if(window.__paused)speechSynthesis.pause();else speechSynthesis.resume();}
+document.querySelectorAll('svg').forEach(function(sv){try{window.__paused?sv.pauseAnimations():sv.unpauseAnimations();}catch(e){}});}
 document.addEventListener('DOMContentLoaded',function(){
   var b=document.getElementById('teachingBoard');if(!b)return;
   var downX=0,downY=0,lastTap=0,tapTimer=null;
@@ -773,6 +774,7 @@ window.__clockCap=setInterval(function(){var all=window.__allSegs||[];var seg=al
 document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('teachingBoard');if(b)b.addEventListener('scroll',function(){window.__userUp=(b.scrollTop+b.clientHeight<b.scrollHeight-90);},{passive:true});});
 function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}
 function updateVideoBar(i,total,seg){rebuildTimeline();var c=document.getElementById('videoChapter');if(c)c.textContent=(seg&&seg.chapter)?seg.chapter:('Part '+(i+1)+' of '+total);}
+async function waitWhilePaused(){while(window.__paused){await new Promise(function(r){setTimeout(r,200);});}}
 // ============ SEGMENT PLAYER ============
 async function playSegments(segments,opts){ opts=opts||{}; var gen=window.__gen=(window.__gen||0)+1;
   if(opts.aside){
@@ -789,7 +791,7 @@ async function playSegments(segments,opts){ opts=opts||{}; var gen=window.__gen=
   }
   if(opts.from!=null)segments=(window.__allSegs||[]).slice(opts.from);
   window.__allSegs=window.__allSegs||[];
-  for(var i=0;i<segments.length;i++){
+  for(var i=0;i<segments.length;i++){ await waitWhilePaused(); if(gen!==window.__gen)return;
     var seg=segments[i]; seg.__boardIndex=document.getElementById('teachingBoard').children.length; if(window.__allSegs.indexOf(seg)<0)window.__allSegs.push(seg); window.__curSeg=window.__allSegs.indexOf(seg); try{localStorage.setItem('oblixel_script_pos_'+courseId+'_'+moduleId,String(window.__curSeg));}catch(e){} updateVideoBar(window.__curSeg,Math.max(segments.length,window.__allSegs.length),seg);
     if(!seg) continue;
     var visuals=Array.isArray(seg.visuals)?seg.visuals:[];
@@ -952,17 +954,9 @@ function closeProfessor(){
   }
 }
 function resetDemo(){
-  try{ fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){}); }catch(e){}
-  stopSpeaking();
-  clearBoard();
-  chatHistory=[];
-  currentStage='greeting';
-  awaitingAnswer=false;
-  lesson.classList.remove('visible');
-  app.classList.remove('teaching');
-  consentBar.style.display='none';
-  setTimeout(function(){lesson.classList.remove('show')},450);
-  callTeach("__START_CLASS__");
+  try{localStorage.removeItem('oblixel_script_pos_'+courseId+'_'+moduleId);}catch(e){}
+  try{fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){});}catch(e){}
+  location.reload();
 }
 
 // ============ MIC ============

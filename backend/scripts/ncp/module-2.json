@@ -1,0 +1,162 @@
+{
+ "title": "IP Addressing and Subnetting",
+ "syllabus": [
+  "1 Welcome",
+  "2 What is an IP address",
+  "3 IPv4 structure",
+  "4 Network and host",
+  "5 Private and public",
+  "6 Classes A B C",
+  "7 Subnet mask",
+  "8 CIDR",
+  "9 Why subnet",
+  "10 Worked example /26",
+  "11 Network broadcast usable",
+  "12 Your calculation",
+  "13 IPv6 and DHCP",
+  "14 Check your understanding"
+ ],
+ "segments": [
+  {
+   "title": "Welcome to Lesson 2",
+   "speech": "Hello my friend, welcome back to Oblixel. Before we start, do you remember Lesson 1? We learnt a network connects devices. A switch connects devices in one place. A router connects different networks. DNS changes names into numbers. And data travels in small packets. Yes, you remember. Today we answer one big question. How does a packet know the exact house to go to? That is IP addressing. Easy, let us go slowly together.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Lesson 2: IP Addressing</text><g><rect x='95' y='155' width='110' height='72' rx='8' fill='#0f172a' stroke='#38bdf8' stroke-width='3'/><rect x='105' y='165' width='90' height='52' fill='#164e63'/><path d='M130 238 h40 l8 14 h-56 z' fill='#334155'/><text x='150' y='278' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Your PC</text><text x='150' y='300' text-anchor='middle' font-size='14' fill='#7dd3fc'>192.168.1.10</text></g><line x1='215' y1='200' x2='320' y2='200' stroke='#64748b' stroke-width='4'/><circle r='9' fill='#facc15'><animateMotion dur='2.4s' repeatCount='indefinite' path='M215 200 L320 200'/></circle><circle r='7' fill='#38bdf8'><animateMotion dur='2.4s' begin='1.2s' repeatCount='indefinite' path='M320 200 L215 200'/></circle><g><rect x='325' y='174' width='150' height='52' rx='10' fill='#111827' stroke='#38bdf8' stroke-width='3'/><g fill='#0ea5e9'><rect x='342' y='191' width='18' height='18'/><rect x='372' y='191' width='18' height='18'/><rect x='402' y='191' width='18' height='18'/><rect x='432' y='191' width='18' height='18'/></g><text x='400' y='256' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Switch</text></g><line x1='480' y1='200' x2='575' y2='200' stroke='#64748b' stroke-width='4'/><circle r='9' fill='#facc15'><animateMotion dur='2.4s' repeatCount='indefinite' path='M480 200 L575 200'/></circle><circle r='7' fill='#38bdf8'><animateMotion dur='2.4s' begin='1.2s' repeatCount='indefinite' path='M575 200 L480 200'/></circle><g><rect x='580' y='172' width='140' height='56' rx='14' fill='#111827' stroke='#f59e0b' stroke-width='3'/><path d='M605 172 l-18-42 M695 172 l18-42' stroke='#f59e0b' stroke-width='5' stroke-linecap='round'/><circle cx='615' cy='200' r='6' fill='#22c55e'/><circle cx='650' cy='200' r='6' fill='#38bdf8'/><circle cx='685' cy='200' r='6' fill='#f59e0b'/><text x='650' y='258' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Router</text><text x='650' y='280' text-anchor='middle' font-size='14' fill='#fcd34d'>gateway</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "What is an IP address",
+   "speech": "Imagine you want to send a letter to your friend. You cannot just write friend on the envelope. You must write the full address. A computer is the same. Every PC, phone and printer needs an address. We call it an IP address. Look at the PC. It is 192.168.1.10. That is its house number on the network. When a packet comes, it reads the address and says, yes, this one is for me.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>IP = House Number</text><g><rect x='105' y='155' width='110' height='72' rx='8' fill='#0f172a' stroke='#38bdf8' stroke-width='3'/><rect x='115' y='165' width='90' height='52' fill='#164e63'/><path d='M140 238 h40 l8 14 h-56 z' fill='#334155'/><text x='160' y='278' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Your PC</text><text x='160' y='300' text-anchor='middle' font-size='14' fill='#7dd3fc'>192.168.1.10</text></g><line x1='225' y1='200' x2='545' y2='200' stroke='#64748b' stroke-width='4'/><circle r='9' fill='#facc15'><animateMotion dur='2.4s' repeatCount='indefinite' path='M225 200 L545 200'/></circle><circle r='7' fill='#38bdf8'><animateMotion dur='2.4s' begin='1.2s' repeatCount='indefinite' path='M545 200 L225 200'/></circle><g><rect x='585' y='140' width='110' height='34' rx='6' fill='#111827' stroke='#22c55e' stroke-width='3'/><circle cx='602' cy='157' r='5' fill='#22c55e'/><rect x='620' y='152' width='58' height='8' fill='#14532d'/><rect x='585' y='182' width='110' height='34' rx='6' fill='#111827' stroke='#22c55e' stroke-width='3'/><circle cx='602' cy='199' r='5' fill='#22c55e'/><rect x='620' y='194' width='58' height='8' fill='#14532d'/><rect x='585' y='224' width='110' height='34' rx='6' fill='#111827' stroke='#22c55e' stroke-width='3'/><circle cx='602' cy='241' r='5' fill='#22c55e'/><rect x='620' y='236' width='58' height='8' fill='#14532d'/><text x='640' y='292' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Server</text><text x='640' y='314' text-anchor='middle' font-size='14' fill='#86efac'>172.217.0.1</text></g><g><rect x='250' y='55' width='300' height='110' rx='14' fill='#312e81' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='105' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>From .10  To server</text><text x='400' y='138' text-anchor='middle' font-size='15' fill='#e2e8f0'>packet envelope</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "IPv4: 4 boxes",
+   "speech": "Now look closely. An IP address has four numbers with dots between them. 192, dot, 168, dot, 1, dot, 10. Think of four small boxes. Each box can hold from 0 to 255. Not 300, not 500. Maximum 255. Why? Because each box is made of 8 tiny light switches. Switches on and off make the number. For now, just remember: four boxes, each one 0 to 255.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>4 Octets, 0-255 Each</text><g><rect x='75' y='135' width='150' height='110' rx='14' fill='#1e3a8a' stroke='#e2e8f0' stroke-width='2'/><text x='150' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>192</text><text x='150' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>octet 1</text></g><g><rect x='255' y='135' width='150' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='330' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>168</text><text x='330' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>octet 2</text></g><g><rect x='435' y='135' width='150' height='110' rx='14' fill='#713f12' stroke='#e2e8f0' stroke-width='2'/><text x='510' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>1</text><text x='510' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>octet 3</text></g><g><rect x='605' y='135' width='150' height='110' rx='14' fill='#7c2d12' stroke='#e2e8f0' stroke-width='2'/><text x='680' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>10</text><text x='680' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>octet 4</text></g><g><rect x='140' y='275' width='520' height='110' rx='14' fill='#111827' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='325' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>128 64 32 16 8 4 2 1</text><text x='400' y='358' text-anchor='middle' font-size='15' fill='#e2e8f0'>bits = 255 max</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Network and host",
+   "speech": "Here is a very easy example. Think of a school. The school name is the network. The classroom number is the host. So 192.168.1 is like the school name. Dot 10 is like Classroom 10. Dot 11 is Classroom 11. Same school, different rooms. If the first part changes, it is a different school. That is network and host. See, very simple.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Street + House</text><g><rect x='95' y='135' width='110' height='72' rx='8' fill='#0f172a' stroke='#38bdf8' stroke-width='3'/><rect x='105' y='145' width='90' height='52' fill='#164e63'/><path d='M130 218 h40 l8 14 h-56 z' fill='#334155'/><text x='150' y='258' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>PC</text><text x='150' y='280' text-anchor='middle' font-size='14' fill='#7dd3fc'>192.168.1.10</text></g><g><rect x='322' y='125' width='56' height='105' rx='12' fill='#0f172a' stroke='#a78bfa' stroke-width='3'/><rect x='330' y='140' width='40' height='72' fill='#312e81'/><circle cx='350' cy='220' r='5' fill='#a78bfa'/><text x='350' y='258' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Phone</text><text x='350' y='280' text-anchor='middle' font-size='14' fill='#c4b5fd'>192.168.1.11</text></g><g><rect x='565' y='135' width='110' height='72' rx='8' fill='#0f172a' stroke='#38bdf8' stroke-width='3'/><rect x='575' y='145' width='90' height='52' fill='#164e63'/><path d='M600 218 h40 l8 14 h-56 z' fill='#334155'/><text x='620' y='258' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Far PC</text><text x='620' y='280' text-anchor='middle' font-size='14' fill='#7dd3fc'>192.168.2.10</text></g><g><rect x='80' y='275' width='340' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='250' y='325' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>192.168.1 = street</text><text x='250' y='358' text-anchor='middle' font-size='15' fill='#e2e8f0'>same network</text></g><g><rect x='480' y='275' width='280' height='110' rx='14' fill='#7c2d12' stroke='#e2e8f0' stroke-width='2'/><text x='620' y='325' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>192.168.2</text><text x='620' y='358' text-anchor='middle' font-size='15' fill='#e2e8f0'>different street</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Private and public",
+   "speech": "At home, your family calls you by a nickname. Outside, people use your full name. Computers do the same. Inside your house, devices use private addresses, like 192.168.1.10. Many houses can use the same private address inside. But outside on the internet, your router uses one public address. The router is like the gate of the house. Inside names stay inside, outside name goes to the internet.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Private Inside, Public Outside</text><g><rect x='85' y='145' width='110' height='72' rx='8' fill='#0f172a' stroke='#38bdf8' stroke-width='3'/><rect x='95' y='155' width='90' height='52' fill='#164e63'/><path d='M120 228 h40 l8 14 h-56 z' fill='#334155'/><text x='140' y='268' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>PC</text><text x='140' y='290' text-anchor='middle' font-size='14' fill='#7dd3fc'>192.168.1.10</text></g><g><rect x='272' y='135' width='56' height='105' rx='12' fill='#0f172a' stroke='#a78bfa' stroke-width='3'/><rect x='280' y='150' width='40' height='72' fill='#312e81'/><circle cx='300' cy='230' r='5' fill='#a78bfa'/><text x='300' y='268' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Phone</text><text x='300' y='290' text-anchor='middle' font-size='14' fill='#c4b5fd'>192.168.1.11</text></g><line x1='360' y1='190' x2='500' y2='190' stroke='#64748b' stroke-width='4'/><circle r='9' fill='#facc15'><animateMotion dur='2.4s' repeatCount='indefinite' path='M360 190 L500 190'/></circle><circle r='7' fill='#38bdf8'><animateMotion dur='2.4s' begin='1.2s' repeatCount='indefinite' path='M500 190 L360 190'/></circle><g><rect x='510' y='162' width='140' height='56' rx='14' fill='#111827' stroke='#f59e0b' stroke-width='3'/><path d='M535 162 l-18-42 M625 162 l18-42' stroke='#f59e0b' stroke-width='5' stroke-linecap='round'/><circle cx='545' cy='190' r='6' fill='#22c55e'/><circle cx='580' cy='190' r='6' fill='#38bdf8'/><circle cx='615' cy='190' r='6' fill='#f59e0b'/><text x='580' y='248' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Router NAT</text><text x='580' y='270' text-anchor='middle' font-size='14' fill='#fcd34d'>public 41.1.2.3</text></g><g><rect x='60' y='275' width='320' height='110' rx='14' fill='#312e81' stroke='#e2e8f0' stroke-width='2'/><text x='220' y='325' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>private: home only</text><text x='220' y='358' text-anchor='middle' font-size='15' fill='#e2e8f0'>192.168 / 10 / 172.16</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Classes A B C",
+   "speech": "Now classes. Do not fear this word. Class A is like a whole city, very big. Class B is like a big school. Class C is like one small house or small office. Most homes use Class C, starting with 192. That is why your home address starts with 192.168. Big, medium, small. That is all classes are trying to tell us.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>House, Flats, City</text><g><rect x='50' y='145' width='240' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='170' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>Class C</text><text x='170' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>192-223 small</text></g><g><rect x='300' y='145' width='240' height='110' rx='14' fill='#713f12' stroke='#e2e8f0' stroke-width='2'/><text x='420' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>Class B</text><text x='420' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>128-191 medium</text></g><g><rect x='550' y='145' width='220' height='110' rx='14' fill='#7c2d12' stroke='#e2e8f0' stroke-width='2'/><text x='660' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>Class A</text><text x='660' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>1-126 huge</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Subnet mask",
+   "speech": "What is a subnet mask? Imagine a highlighter pen. You highlight the school name, and you leave the classroom number clean. The mask 255.255.255.0 does that job. The 255 parts say, this is the network. The 0 part says, this is the host, the device. So the computer looks at the mask and knows, this part is my street, this part is my house number.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Mask = Highlighter</text><g><rect x='120' y='115' width='560' height='110' rx='14' fill='#1e3a8a' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='165' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>192 . 168 . 1 . 10</text><text x='400' y='198' text-anchor='middle' font-size='15' fill='#e2e8f0'>IP address</text></g><g><rect x='120' y='245' width='560' height='110' rx='14' fill='#713f12' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='295' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>255 . 255 . 255 . 0</text><text x='400' y='328' text-anchor='middle' font-size='15' fill='#e2e8f0'>network network network host</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "CIDR slash notation",
+   "speech": "Now CIDR. It is just a short way to write the mask. Slash 24 means 24 switches are on. Think of a pizza. Slash 24 is one big pizza with 256 slices, I mean addresses. Slash 25 cuts it into 2 smaller pizzas. Slash 26 cuts it into 4. The bigger the slash number, the smaller each group. Slash 24 big group, slash 26 smaller group. Easy right?",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Pizza: /24 /25 /26</text><g><rect x='50' y='145' width='240' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='170' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>/24</text><text x='170' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>256 addresses</text></g><g><rect x='300' y='145' width='240' height='110' rx='14' fill='#713f12' stroke='#e2e8f0' stroke-width='2'/><text x='420' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>/25</text><text x='420' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>128 each x2</text></g><g><rect x='550' y='145' width='220' height='110' rx='14' fill='#7c2d12' stroke='#e2e8f0' stroke-width='2'/><text x='660' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>/26</text><text x='660' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>64 each x4</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Why subnet",
+   "speech": "Why do we cut the pizza? Imagine one classroom with 200 noisy children. When the teacher shouts, everyone hears. Now split them into small groups. Sales group, IT group, guests group. The teacher can talk to one group only. That is subnetting. Less noise, more safety, and it is easier to manage. We split one big network into small networks.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>One Class, Four Groups</text><g><rect x='50' y='135' width='220' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='160' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>Sales</text><text x='160' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>.0/26</text></g><g><rect x='270' y='135' width='220' height='110' rx='14' fill='#1e3a8a' stroke='#e2e8f0' stroke-width='2'/><text x='380' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>IT</text><text x='380' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>.64/26</text></g><g><rect x='490' y='135' width='220' height='110' rx='14' fill='#713f12' stroke='#e2e8f0' stroke-width='2'/><text x='600' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>Guests</text><text x='600' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>.128/26</text></g><g><rect x='230' y='275' width='340' height='110' rx='14' fill='#7c2d12' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='325' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>Servers .192/26</text><text x='400' y='358' text-anchor='middle' font-size='15' fill='#e2e8f0'>protected room</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Worked example slash 26",
+   "speech": "Let us do one example together, slowly. We have 192.168.1.0 slash 26. First question: what is the block size? 256 minus 192 equals 64. So we count in 64s. 0, 64, 128, 192. Those are our four small streets. Street one starts at 0. Street two starts at 64. Street three starts at 128. Street four starts at 192. Pause here and say them with me: 0, 64, 128, 192. Good.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Count by 64</text><g><rect x='40' y='145' width='200' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='140' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>.0</text><text x='140' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>0-63</text></g><g><rect x='230' y='145' width='200' height='110' rx='14' fill='#1e3a8a' stroke='#e2e8f0' stroke-width='2'/><text x='330' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>.64</text><text x='330' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>64-127</text></g><g><rect x='420' y='145' width='200' height='110' rx='14' fill='#713f12' stroke='#e2e8f0' stroke-width='2'/><text x='520' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>.128</text><text x='520' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>128-191</text></g><g><rect x='615' y='145' width='170' height='110' rx='14' fill='#7c2d12' stroke='#e2e8f0' stroke-width='2'/><text x='700' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>.192</text><text x='700' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>192-255</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Network broadcast usable",
+   "speech": "Take street 64. Dot 64 is the gate. We call it the network address. No PC sits on the gate. Dot 65 to dot 126 are chairs. Real PCs sit there. That is 62 chairs. Dot 127 is the class monitor shouting, everybody listen. That is broadcast. So remember: gate, chairs, monitor. And usable hosts is 64 minus 2, equals 62. We minus the gate and the monitor.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Gate, Chairs, Monitor</text><g><rect x='60' y='145' width='220' height='110' rx='14' fill='#7c2d12' stroke='#e2e8f0' stroke-width='2'/><text x='170' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>.64</text><text x='170' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>network gate</text></g><g><rect x='280' y='145' width='240' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>.65-.126</text><text x='400' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>62 usable hosts</text></g><g><rect x='540' y='145' width='200' height='110' rx='14' fill='#713f12' stroke='#e2e8f0' stroke-width='2'/><text x='640' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>.127</text><text x='640' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>broadcast shout</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Your calculation",
+   "speech": "Now your turn, but I will help you. A PC is 192.168.1.130 slash 26. Which street is it on? Count in 64s. 0, 64, 128, 192. House 130 is after 128, and before 192. So it is on street 128. That is the network address. See? You did it. Do not rush. Just count the streets and find where the house number falls.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>House 130 Lives Where?</text><g><rect x='105' y='145' width='110' height='72' rx='8' fill='#0f172a' stroke='#38bdf8' stroke-width='3'/><rect x='115' y='155' width='90' height='52' fill='#164e63'/><path d='M140 228 h40 l8 14 h-56 z' fill='#334155'/><text x='160' y='268' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>PC</text><text x='160' y='290' text-anchor='middle' font-size='14' fill='#7dd3fc'>192.168.1.130</text></g><line x1='230' y1='190' x2='500' y2='190' stroke='#64748b' stroke-width='4'/><circle r='9' fill='#facc15'><animateMotion dur='2.4s' repeatCount='indefinite' path='M230 190 L500 190'/></circle><circle r='7' fill='#38bdf8'><animateMotion dur='2.4s' begin='1.2s' repeatCount='indefinite' path='M500 190 L230 190'/></circle><g><rect x='470' y='135' width='300' height='110' rx='14' fill='#14532d' stroke='#e2e8f0' stroke-width='2'/><text x='620' y='185' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>subnet .128</text><text x='620' y='218' text-anchor='middle' font-size='15' fill='#e2e8f0'>broadcast .191</text></g><g><rect x='140' y='275' width='520' height='110' rx='14' fill='#312e81' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='325' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>0 ... 64 ... 128 ... 192</text><text x='400' y='358' text-anchor='middle' font-size='15' fill='#e2e8f0'>130 is in the 128 street</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "IPv6 and DHCP",
+   "speech": "Two last things. IPv6 is a longer address, because IPv4 addresses are finishing, like phone numbers finishing. And DHCP is like a teacher at the door. When your phone enters the class, the teacher says, you sit on chair 15. DHCP gives your phone an IP address automatically. You do not type it. The teacher gives it to you.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>DHCP Gives Your Seat</text><g><rect x='122' y='145' width='56' height='105' rx='12' fill='#0f172a' stroke='#a78bfa' stroke-width='3'/><rect x='130' y='160' width='40' height='72' fill='#312e81'/><circle cx='150' cy='240' r='5' fill='#a78bfa'/><text x='150' y='278' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>Phone</text><text x='150' y='300' text-anchor='middle' font-size='14' fill='#c4b5fd'>asking...</text></g><line x1='200' y1='200' x2='520' y2='200' stroke='#64748b' stroke-width='4'/><circle r='9' fill='#facc15'><animateMotion dur='2.4s' repeatCount='indefinite' path='M200 200 L520 200'/></circle><circle r='7' fill='#38bdf8'><animateMotion dur='2.4s' begin='1.2s' repeatCount='indefinite' path='M520 200 L200 200'/></circle><g><rect x='585' y='140' width='110' height='34' rx='6' fill='#111827' stroke='#22c55e' stroke-width='3'/><circle cx='602' cy='157' r='5' fill='#22c55e'/><rect x='620' y='152' width='58' height='8' fill='#14532d'/><rect x='585' y='182' width='110' height='34' rx='6' fill='#111827' stroke='#22c55e' stroke-width='3'/><circle cx='602' cy='199' r='5' fill='#22c55e'/><rect x='620' y='194' width='58' height='8' fill='#14532d'/><rect x='585' y='224' width='110' height='34' rx='6' fill='#111827' stroke='#22c55e' stroke-width='3'/><circle cx='602' cy='241' r='5' fill='#22c55e'/><rect x='620' y='236' width='58' height='8' fill='#14532d'/><text x='640' y='292' text-anchor='middle' font-size='16' font-weight='700' fill='#fff'>DHCP Server</text><text x='640' y='314' text-anchor='middle' font-size='14' fill='#86efac'>gives .25</text></g><g><rect x='190' y='55' width='420' height='110' rx='14' fill='#312e81' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='105' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>2001:db8::1</text><text x='400' y='138' text-anchor='middle' font-size='15' fill='#e2e8f0'>IPv6 long address</text></g></svg>"
+    }
+   ]
+  },
+  {
+   "title": "Check your understanding",
+   "speech": "Great job my friend. Quick check, answer in your mind or type it. One: give me one private IP address example. Two: slash 26, what is the block size? Three: street 64, what is the broadcast address, the monitor shouting? Take your time. I am here with you.",
+   "visuals": [
+    {
+     "type": "svg",
+     "markup": "<svg viewBox='0 0 800 400'><rect width='800' height='400' rx='18' fill='#141a33'/><text x='400' y='42' text-anchor='middle' font-size='25' font-weight='800' fill='#fff'>Your Turn</text><g><rect x='90' y='145' width='620' height='110' rx='14' fill='#312e81' stroke='#e2e8f0' stroke-width='2'/><text x='400' y='195' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>1 Private IP?  2 /26 block?</text><text x='400' y='228' text-anchor='middle' font-size='15' fill='#e2e8f0'>3 Broadcast of .64/26?</text></g></svg>"
+    }
+   ],
+   "ask": true
+  }
+ ]
+}
