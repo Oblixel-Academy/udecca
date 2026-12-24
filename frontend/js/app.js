@@ -1822,10 +1822,10 @@ function renderWhyUsPanel() {
 // C) TESTIMONIALS
 function renderTestimonials() {
   var testis = [
-    { text: 'The NCP course changed my career. Landed a network engineer role within 6 weeks of finishing.', name: 'Cris M.', role: 'Network Engineer . NCP Graduate', initials: 'CM' },
-    { text: 'Best $50 I ever spent. The hands-on labs made everything click. Got my first IT job after CCP.', name: 'John D.', role: 'IT Support . CCP Graduate', initials: 'JD' },
-    { text: 'The AI certification opened doors I didn\'t know existed. Now working on production ML models.', name: 'Amina K.', role: 'ML Engineer . AIP Graduate', initials: 'AK' },
-    { text: 'Went from zero coding experience to building my first full-stack app in 8 weeks. The WDP course structure is unmatched.', name: 'Tendai M.', role: 'Full-Stack Developer . WDP Graduate', initials: 'TM' }
+    { text: 'The NCP course changed my career. Landed a network engineer role within 6 weeks of finishing.', name: 'Christopher Miller', img: 'https://randomuser.me/api/portraits/men/32.jpg', role: 'Network Engineer . NCP Graduate', initials: 'CM' },
+    { text: 'Best $50 I ever spent. The hands-on labs made everything click. Got my first IT job after CCP.', name: 'James Carter', img: 'https://randomuser.me/api/portraits/men/75.jpg', role: 'IT Support . CCP Graduate', initials: 'JC' },
+    { text: 'The AI certification opened doors I didn\'t know existed. Now working on production ML models.', name: 'Amelia Hughes', img: 'https://randomuser.me/api/portraits/women/44.jpg', role: 'ML Engineer . AIP Graduate', initials: 'AH' },
+    { text: 'Went from zero coding experience to building my first full-stack app in 8 weeks. The WDP course structure is unmatched.', name: 'Charlotte Reed', img: 'https://randomuser.me/api/portraits/women/68.jpg', role: 'Full-Stack Developer . WDP Graduate', initials: 'CR' }
   ];
 
   var html = '<section class="ls-section ls-section-alt">';
@@ -1840,7 +1840,7 @@ function renderTestimonials() {
     html += '<div class="testi-quote">❝</div>';
     html += '<p class="testi-text">' + t.text + '</p>';
     html += '<div class="testi-user">';
-    html += '<div class="testi-avatar">' + t.initials + '</div>';
+    html += '<div class="testi-avatar" style="overflow:hidden;padding:0;"><img src="' + t.img + '" alt="' + t.name + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" onerror="this.remove()"></div>';
     html += '<div><div class="testi-name">' + t.name + '</div><div class="testi-role">' + t.role + '</div></div>';
     html += '</div>';
     html += '</div>';
