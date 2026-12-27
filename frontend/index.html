@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-  <title>Oblixel Academy | Professional Certification Platform | 25+ Certifications</title>
+  <title>Udecca | Professional Certification Platform</title>
 
   <!-- Favicons -->
-<link rel="apple-touch-icon" href="/images/oblixel-logo.jpg?v=3">
-<link rel="icon" href="/images/oblixel-logo.jpg?v=3" type="image/jpeg">
+<link rel="apple-touch-icon" href="/images/udecca-favicon.jpg?v=1">
+<link rel="icon" href="/images/udecca-favicon.jpg?v=1" type="image/jpeg">
   
   
 
@@ -55,8 +55,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/landing-white.css">
+  <link rel="stylesheet" href="css/style.css?v=1798304297011">
+  <link rel="stylesheet" href="css/landing-white.css"><link rel="stylesheet" href="css/udecca-landing.css?v=1798312447759">
 
   <!-- Structured Data for Google (EducationalOrganization Schema) -->
   <script type="application/ld+json">
@@ -191,18 +191,22 @@
     .hero-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); z-index: 0; }
     .hero-slide img { opacity: 1; transition: opacity 0.3s ease; }
     .hero-slide img.loaded { opacity: 1; }
-  </style>
+  
+#aiChatModal *{--tw-bg-opacity:1!important}
+#chatMessages,#chatMessages>div,#chatMessages .glass,#chatMessages .text-sm{background:#fff!important;background-color:#fff!important;color:#1c1d1f!important;box-shadow:none!important}
+#chatMessages .justify-end>div{background:#ede9fe!important}
+#chatMessages .justify-end p{background:transparent!important}
+#aiChatModal .ai-chat-container,#aiChatModal .ai-chat-container>div{background:#fff!important;background-color:#fff!important}
+</style>
 <style>html,body,#app-root { background: #FFFFFF; } body[data-theme-dark='1'], body[data-theme-dark='1'] #app-root { background: #F7F7F8 !important; }</style>
 <meta name="theme-color" content="#7C3AED" />
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oblixel">
-<style>#oblixel-splash{position:fixed;inset:0;z-index:99999;background:#F8F9FA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;} #oblixel-splash .o-logo{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,#8B5CF6,#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:64px;font-weight:900;font-family:inherit;} #oblixel-splash p{position:absolute;bottom:28px;left:16px;right:16px;text-align:center;font-size:15px;color:#111;font-family:inherit;margin:0;}</style>
-<style id="splash-gate">html:not(.is-guest) #oblixel-splash{display:none !important;}</style><script>try{ if(!localStorage.getItem("auth_token")){ document.documentElement.classList.add("is-guest"); } }catch(e){ document.documentElement.classList.add("is-guest"); }</script>
-<link rel="stylesheet" href="css/logged-in-white.css?v=207">
+<link rel="stylesheet" href="css/logged-in-white.css?v=1798304297011">
 <style id="hero-base-pic">.hero-slideshow{background-color:#0f172a !important;background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop') !important;background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important;}</style></head>
-<body style="margin:0;background:#FFFFFF;"><div id="oblixel-splash"><img src="/images/oblixel-logo.jpg?v=3" alt="Oblixel Academy" style="width:150px;height:150px;object-fit:cover;border-radius:32px"><p>Oblixel Academy | Professional Certification Platform | 25+ Certifications</p></div>
+<body style="margin:0;background:#FFFFFF;">
 
 
 <!-- ==================== BACKGROUND BLURS ==================== -->
@@ -220,7 +224,7 @@
 
       <!-- Logo - Visible on landing page only (not logged in) -->
       <div id="navbarLogo" class="navbar-logo cursor-pointer">
-        <img src="/images/oblixel-logo.jpg?v=3" alt="Oblixel Academy logo" class="w-9 h-9 rounded-xl object-cover">
+        <img src="/images/udecca-logo.jpg?v=1" alt="Udecca logo" class="w-9 h-9 rounded-xl object-cover">
         <div>
           <h1 class="font-black text-lg">Oblixel</h1>
           <p class="text-[8px] text-gray-400 -mt-1">ACADEMY</p>
@@ -294,7 +298,7 @@
 <div id="aiChatButton" class="fixed bottom-6 right-6 z-50 hidden">
   <div class="ai-chat-pill">
     <i class="fa-regular fa-message text-white"></i>
-    <span>Ask AI</span>
+    <span>Support</span>
   </div>
 </div>
 
@@ -305,7 +309,7 @@
     <div class="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-4 flex justify-between items-center shrink-0">
       <div class="flex items-center gap-2">
         <i class="fa-regular fa-message text-white"></i>
-        <h3 class="font-bold text-white text-sm sm:text-base">Oblixel AI Assistant</h3>
+        <h3 class="font-bold text-white text-sm sm:text-base">Ask anything</h3>
       </div>
       <div class="flex gap-3">
         <button id="clearAIChat" class="text-white/80 hover:text-white transition" title="Clear chat">
@@ -400,7 +404,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-  <script src="js/app.js?v=1064" defer></script>
+  <script src="js/app.js?v=1798312447759" defer></script>
 <script>
   if (window.AOS) { AOS.init({ duration: 800, once: true }); }
 </script>
@@ -576,9 +580,36 @@
   </div>
 </div>
 <!-- ==================== END FORGOT PASSWORD MODAL ==================== -->
-<script>window.__hideSplash = function(){ var s2=document.getElementById("oblixel-splash"); if(s2) s2.style.display="none"; if(localStorage.getItem("auth_token")) return; var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; }; document.addEventListener("DOMContentLoaded", function(){ var done=false; var t0=Date.now(); function go(){ if(done)return; var wait=4000-(Date.now()-t0); if(wait>0){ setTimeout(go,wait); return; } done=true; window.__hideSplash(); } var img=new Image(); img.onload=function(){ if(img.decode){img.decode().then(go).catch(go);}else{go();} }; img.onerror=go; img.src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop"; setTimeout(go,10000); });</script>
+<script>window.__hideSplash=function(){};</script>
 <script>try{ if(localStorage.getItem("auth_token")){ var s=document.getElementById("oblixel-splash"); if(s) s.style.display="none"; document.body.removeAttribute("data-theme-dark"); document.body.style.setProperty("background","#F7F7F8","important"); document.documentElement.style.setProperty("background","#F7F7F8","important"); } }catch(e){}</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
-</body>
+<style id="udecca-support">
+#aiChatButton .ai-chat-pill{background:linear-gradient(135deg,#a435f0,#5624d0)!important;color:#fff!important;border-radius:999px!important;padding:14px 24px!important;font-weight:800!important;box-shadow:0 10px 30px rgba(86,36,208,.45)!important;display:flex!important;gap:10px!important;align-items:center!important}
+#aiChatModal{background:rgba(0,0,0,.25)!important;backdrop-filter:none!important;align-items:flex-end!important;justify-content:flex-end!important;padding:20px!important}
+#aiChatModal .ai-chat-container{background:#fff!important;color:#1c1d1f!important;width:420px!important;max-width:96vw!important;height:600px!important;max-height:88vh!important;border-radius:24px!important;border:1px solid #e4e4e4!important;box-shadow:0 24px 70px rgba(0,0,0,.3)!important;overflow:hidden!important}
+#aiChatModal .ai-chat-container>div:first-child{background:#fff!important;border-bottom:1px solid #f0f0f0!important;padding:16px 20px!important}
+#aiChatModal h3{color:#1c1d1f!important;font-size:17px!important;font-weight:800!important}
+#aiChatModal .ai-chat-container>div:first-child i,#aiChatModal .ai-chat-container>div:first-child button{color:#1c1d1f!important}
+#chatMessages{background:#fff!important;padding:22px 20px!important}
+#chatMessages .glass{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0!important;max-width:88%!important}
+#chatMessages p{color:#1c1d1f!important;font-size:15px!important;line-height:1.6!important}
+#chatMessages .bg-purple-600{background:linear-gradient(135deg,#c084fc,#6d28d2,#2563eb)!important;color:#fff!important;width:34px!important;height:34px!important;font-weight:800!important}
+#chatMessages .ai-action-buttons{border:0!important}
+#chatMessages .ai-action-buttons button{color:#6a6f73!important}
+#aiChatModal .ai-chat-container>div:last-child{background:#fff!important;border:0!important;padding:12px 16px 18px!important;align-items:center!important}
+#chatInput{background:#f4f4f6!important;color:#1c1d1f!important;border:0!important;border-radius:999px!important;padding:15px 20px!important;font-size:15px!important}
+#chatInput::placeholder{color:#6a6f73!important}
+#sendChat{background:#6d28d2!important;border-radius:50%!important;width:46px!important;height:46px!important;flex-shrink:0!important}
+</style><style id="udecca-support2">
+#chatMessages{background:#fff!important;background-color:#fff!important}
+#chatMessages .glass{background:#fff!important;color:#1c1d1f!important;border:0!important;box-shadow:none!important}
+#chatMessages .glass div,#chatMessages .glass p{color:#1c1d1f!important;background:transparent!important}
+#chatMessages .ai-action-buttons{background:#fff!important;border:0!important}
+#chatMessages .ai-action-buttons button{background:transparent!important;color:#6a6f73!important}
+#chatInput{background:#f4f4f6!important;background-color:#f4f4f6!important;color:#1c1d1f!important}
+#chatInput::placeholder{color:#6a6f73!important}
+#aiChatModal .ai-chat-container>div{background:#fff!important}
+</style></body>
 </html>
+
 

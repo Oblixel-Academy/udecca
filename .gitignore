@@ -11,3 +11,8 @@ auto-fix-*.ps1
 backend/.env
 
 node_modules/
+.env.bak*
+**/.env.bak*
+*.bak
+*.bak.*
+**/*.bak-*

@@ -3,7 +3,7 @@
 
 // Auto-detect API URL - works on localhost AND Render!
 const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-  ? 'http://localhost:5001/api'
+  ? 'http://localhost:5002/api'
   : '/api';
 
 console.log('[API] Using API_BASE_URL:', API_BASE_URL);

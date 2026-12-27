@@ -317,7 +317,7 @@ window.addEventListener('DOMContentLoaded', function() {
   
   document.title = currentTeacherName + ' | Oblixel Academy';
 });
-var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
+var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5002/api' : '/api';
 var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
 var moduleId = new URLSearchParams(window.location.search).get('moduleId') || '1';
 

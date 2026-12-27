@@ -30,7 +30,7 @@ app.post('/api/payments/linkwa/webhook',
   }
 );
 // ==================== END LINKWA WEBHOOK ====================
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5002;
 
 console.log(`\nÃƒÂ°Ã…Â¸"ÂÃ‚Â§ ENVIRONMENT CHECK:`);
 console.log('   DEEPSEEK_API_KEY: ' + (process.env.DEEPSEEK_API_KEY ? 'Present' : 'MISSING'));
@@ -39,7 +39,7 @@ console.log(`   MONGODB_URI: ${process.env.MONGODB_URI ? 'âœ… Present (Atlas
 console.log('   ADMIN_EMAIL: ' + (process.env.ADMIN_EMAIL ? 'Present' : 'MISSING'));
 
 app.use(cors({
-  origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'http://localhost:5001', process.env.FRONTEND_URL],
+  origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'http://localhost:5002', process.env.FRONTEND_URL],
   credentials: true
 }));
 app.use(express.json());
@@ -460,6 +460,7 @@ app.listen(PORT, () => {
 
 startServer();
 module.exports = app;
+
 
 
 

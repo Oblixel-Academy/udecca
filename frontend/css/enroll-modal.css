@@ -106,7 +106,7 @@
 .enroll-plan-single .enroll-plan-price {
   font-weight: 900;
   font-size: 1.4rem;
-  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  background: linear-gradient(135deg, #a855f7, #0a7d42);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -197,7 +197,7 @@
   width: 100%;
   padding: 1rem;
   border-radius: 16px;
-  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  background: linear-gradient(135deg, #a855f7, #0a7d42);
   border: none;
   color: #fff;
   font-weight: 800;
@@ -534,12 +534,12 @@
 }
 /* ENROLL BLACK BUTTONS v2 */
 .enroll-modal .enroll-cta{background:#111!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
-.enroll-modal .enroll-cta:hover:not(:disabled){background:#7C3AED!important}
+.enroll-modal .enroll-cta:hover:not(:disabled){background:#0a7d42!important}
 .enroll-modal .enroll-tab{color:#111!important;background:#fff!important}
 .enroll-modal .enroll-tab.active{background:#111!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
 .enroll-modal .enroll-voucher-input{background:#fff!important;color:#111!important;border:1px solid #111!important}
-.enroll-modal .enroll-voucher-input::placeholder{color:#7C3AED!important}
+.enroll-modal .enroll-voucher-input::placeholder{color:#0a7d42!important}
 .enroll-modal #pane-voucher p{color:#111!important}
 .enroll-modal .enroll-trust{color:#111!important}
 .enroll-modal .enroll-voucher-hint{color:#111!important}
-.enroll-modal .enroll-voucher-hint a{color:#7C3AED!important}
+.enroll-modal .enroll-voucher-hint a{color:#0a7d42!important}

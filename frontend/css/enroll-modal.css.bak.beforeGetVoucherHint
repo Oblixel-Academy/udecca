@@ -106,7 +106,7 @@
 .enroll-plan-single .enroll-plan-price {
   font-weight: 900;
   font-size: 1.4rem;
-  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  background: linear-gradient(135deg, #a855f7, #0a7d42);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -197,7 +197,7 @@
   width: 100%;
   padding: 1rem;
   border-radius: 16px;
-  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  background: linear-gradient(135deg, #a855f7, #0a7d42);
   border: none;
   color: #fff;
   font-weight: 800;

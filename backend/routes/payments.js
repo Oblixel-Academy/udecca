@@ -28,7 +28,7 @@ async function __applyRetakePayment(payment) {
 // ==================== HELPERS ====================
 
 function buildGeneralCallbackUrls(sessionId) {
-  const appUrl = process.env.APP_URL || 'http://localhost:5001';
+  const appUrl = process.env.APP_URL || 'http://localhost:5002';
   return {
     returnUrl:  appUrl + '/general-complete?reference=' + sessionId,
     cancelUrl:  appUrl + '/general-complete?reason=cancelled&reference=' + sessionId,
@@ -36,7 +36,7 @@ function buildGeneralCallbackUrls(sessionId) {
   };
 }
 function buildEnrollCallbackUrls(sessionId) {
-  const appUrl = process.env.APP_URL || 'http://localhost:5001';
+  const appUrl = process.env.APP_URL || 'http://localhost:5002';
   return {
     returnUrl:  `${appUrl}/payment-complete?reference=${sessionId}`,
     cancelUrl:  `${appUrl}/payment-complete?reason=cancelled&reference=${sessionId}`,
@@ -44,7 +44,7 @@ function buildEnrollCallbackUrls(sessionId) {
   };
 }
 function buildCallbackUrls(sessionId) {
-  const appUrl = process.env.APP_URL || 'http://localhost:5001';
+  const appUrl = process.env.APP_URL || 'http://localhost:5002';
   return {
     returnUrl: `${appUrl}/exam-complete?reference=${sessionId}`,
     cancelUrl: `${appUrl}/exam-complete?reason=cancelled&reference=${sessionId}`,
@@ -172,7 +172,7 @@ router.post('/create-checkout', authenticate, async (req, res) => {
 
       const examFee = course.examPrice || 40;
       const examSessionId = `OMX-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-      const appUrl = process.env.APP_URL || 'http://localhost:5001';
+      const appUrl = process.env.APP_URL || 'http://localhost:5002';
       const urls = buildCallbackUrls(examSessionId);
 
       console.log('[INITIATE-EXAM-FEE] Amount:', examFee, 'Course:', course.courseId);
@@ -333,7 +333,7 @@ router.post('/general/initiate', async (req, res) => {
   if (!name || !name.trim()) return res.status(400).json({ error: 'Enter your name' });
   try {
     const sessionId = `GPAY-${Date.now()}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
-    const appUrl = process.env.APP_URL || 'http://localhost:5001';
+    const appUrl = process.env.APP_URL || 'http://localhost:5002';
     const urls = buildGeneralCallbackUrls(sessionId);
     const label = { services:'Services', student:'Student Fees', scholarship:'Scholarship', donations:'Donations', other:'Other' }[category];
     const link = await linkwa.createPaymentLink({
@@ -380,7 +380,7 @@ router.post('/initiate', authenticate, async (req, res) => {
       const base = course.pathPrice || course.examPrice || 0;
       const retakeFee = Math.max(15, Math.round(base * 0.30));
       const retakeSessionId = `OMX-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-      const appUrl = process.env.APP_URL || 'http://localhost:5001';
+      const appUrl = process.env.APP_URL || 'http://localhost:5002';
       const urls = buildCallbackUrls(retakeSessionId);
 
       console.log('[INITIATE-RETAKE] Amount:', retakeFee, 'Course:', course.courseId);
@@ -458,7 +458,7 @@ router.post('/initiate', authenticate, async (req, res) => {
     }
     console.log('[INITIATE] Type:', type, '| Amount:', amount, '| enrollPrice:', course.enrollPrice, '| examPrice:', course.examPrice, '| pathPrice:', course.pathPrice);
     const sessionId = `OMX-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-    const appUrl = process.env.APP_URL || 'http://localhost:5001';
+    const appUrl = process.env.APP_URL || 'http://localhost:5002';
     const urls = buildEnrollCallbackUrls(sessionId);
 
     console.log('[INITIATE] Calling Linkwa with amount:', amount, 'for course:', course.courseId);

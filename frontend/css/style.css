@@ -84,7 +84,7 @@ input[type="password"] {
 #voucherInput:focus,
 .voucher-input:focus {
   outline: none;
-  border-color: #06b6d4;
+  border-color: #0a7d42;
   box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
 }
 
@@ -114,7 +114,7 @@ input[type="password"] {
 
 .search-input:focus {
   outline: none;
-  border-color: #06b6d4;
+  border-color: #0a7d42;
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -171,7 +171,7 @@ input[type="password"] {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #8b5cf6 0%, #0a7d42 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -203,7 +203,7 @@ input[type="password"] {
 .animated-o {
   width: 120px;
   height: 120px;
-  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  background: linear-gradient(135deg, #8b5cf6, #0a7d42);
   border-radius: 35px;
   display: flex;
   align-items: center;
@@ -231,7 +231,7 @@ input[type="password"] {
 .loader-progress-bar {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+  background: linear-gradient(90deg, #8b5cf6, #0a7d42);
   border-radius: 10px;
   transition: width 0.1s linear;
 }
@@ -275,7 +275,7 @@ input[type="password"] {
 .bg-blur-2 {
   bottom: 0;
   right: 0;
-  background: #06b6d4;
+  background: #0a7d42;
   opacity: 0.15;
 }
 
@@ -316,7 +316,7 @@ input[type="password"] {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: #0a7d42;
 }
 
 /* ==================== ANIMATIONS ==================== */
@@ -365,7 +365,7 @@ input[type="password"] {
 .thinking-dots span {
   width: 6px;
   height: 6px;
-  background-color: #06b6d4;
+  background-color: #0a7d42;
   border-radius: 50%;
   animation: dotPulse 1.4s infinite ease-in-out;
 }
@@ -418,7 +418,7 @@ input[type="password"] {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  background: linear-gradient(135deg, #8b5cf6, #0a7d42);
   padding: 10px 18px;
   border-radius: 40px;
   cursor: pointer;
@@ -560,11 +560,11 @@ input[type="password"] {
 }
 
 .teacher-avatar-bg-aip {
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #0a7d42, #a855f7);
 }
 
 .teacher-send-btn-aip {
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #0a7d42, #a855f7);
 }
 
 /* Default teacher theme */
@@ -574,11 +574,11 @@ input[type="password"] {
 }
 
 .teacher-avatar-bg-default {
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #0a7d42, #a855f7);
 }
 
 .teacher-send-btn-default {
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #0a7d42, #a855f7);
 }
 
 /* ==================== AI TEACHER CARD ON COURSE DASHBOARD ==================== */
@@ -643,7 +643,7 @@ input[type="password"] {
 }
 
 .copy-voucher-btn:hover {
-  color: #06b6d4;
+  color: #0a7d42;
   transform: scale(1.1);
 }
 
@@ -678,7 +678,7 @@ input[type="password"] {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  background: linear-gradient(135deg, #8b5cf6, #0a7d42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -748,7 +748,7 @@ input[type="password"] {
 }
 
 .auth-buttons .register-btn {
-  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  background: linear-gradient(135deg, #8b5cf6, #0a7d42);
   padding: 8px 20px;
   border-radius: 30px;
   font-weight: 600;
@@ -768,7 +768,7 @@ input[type="password"] {
 }
 
 .nav-link:hover {
-  color: #06b6d4;
+  color: #0a7d42;
 }
 
 /* ==================== DRAG & DROP HANDLE FOR ADMIN COURSE REORDER ==================== */
@@ -781,7 +781,7 @@ input[type="password"] {
 }
 
 .drag-handle:hover {
-  color: #06b6d4;
+  color: #0a7d42;
 }
 
 .drag-handle:active {
@@ -794,7 +794,7 @@ input[type="password"] {
 }
 
 .course-row-drag-over {
-  border-top: 2px solid #06b6d4 !important;
+  border-top: 2px solid #0a7d42 !important;
 }
 
 /* ==================== FINAL EXAM ITEM IN MODULE LIST ==================== */
@@ -3178,7 +3178,7 @@ body.landing-mode #aiChatModal .ai-chat-container {
 /* User bubbles */
 #aiChatModal .chat-bubble-user,
 #aiChatModal [class*="user-message"] {
-  background: linear-gradient(135deg, #7c3aed, #06b6d4) !important;
+  background: linear-gradient(135deg, #0a7d42, #0a7d42) !important;
   color: #FFFFFF !important;
 }
 
@@ -3285,7 +3285,7 @@ body.landing-mode #aiChatModal .ai-chat-container * {
 /* AI header keeps gradient */
 #aiChatModal .bg-gradient-to-r,
 body.landing-mode #aiChatModal .bg-gradient-to-r {
-  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+  background: linear-gradient(90deg, #0a7d42, #0a7d42) !important;
 }
 
 #aiChatModal .bg-gradient-to-r *,
@@ -3478,7 +3478,7 @@ html[data-theme="dark"] #initialSkeleton {
   line-height: 1.5 !important;
 }
 .ai-chat-widget .user-message {
-  background: linear-gradient(135deg, #8b5cf6, #06b6d4) !important;
+  background: linear-gradient(135deg, #8b5cf6, #0a7d42) !important;
   color: #ffffff !important;
   text-shadow: none !important;
 }
@@ -3882,7 +3882,7 @@ body {
 .toast-msg .text-yellow-400,
 .toast-msg .text-yellow-500 { color: #fbbf24 !important; }
 .toast-msg .text-cyan-400,
-.toast-msg .text-cyan-500 { color: #06b6d4 !important; }
+.toast-msg .text-cyan-500 { color: #0a7d42 !important; }
 
 /* Animation */
 .toast-msg {
@@ -3933,7 +3933,7 @@ body.landing-mode .hero-slideshow {
 .cat-tile:hover {
   transform: translateY(-4px) !important;
   box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1) !important;
-  border-color: #7c3aed !important;
+  border-color: #0a7d42 !important;
 }
 
 .cat-tile .cat-icon {
@@ -3966,7 +3966,7 @@ body.landing-mode .hero-slideshow {
 
 .cat-tile .cat-explore {
   margin-top: 16px !important;
-  color: #7c3aed !important;
+  color: #0a7d42 !important;
   font-weight: 600 !important;
   font-size: 14px !important;
   z-index: 10 !important;
@@ -4027,7 +4027,7 @@ body:not(.landing-mode):not(.auth-mode) input[type="text"] {
   color: #cbd5e1 !important;
 }
 body:not(.landing-mode):not(.auth-mode) .filter-pill.active {
-  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+  background: linear-gradient(90deg, #0a7d42, #0a7d42) !important;
   color: #fff !important;
   border-color: transparent !important;
 }
@@ -4046,7 +4046,7 @@ body.landing-mode footer .flex-wrap a i {
   transition: color 0.2s !important;
 }
 body.landing-mode footer .flex-wrap a:hover i {
-  color: #7c3aed !important;
+  color: #0a7d42 !important;
 }
 
 /* ==================== FINAL CLEANUP ==================== */
@@ -4094,7 +4094,7 @@ body.landing-mode footer .flex-wrap a i {
   transition: color 0.2s !important;
 }
 body.landing-mode footer .flex-wrap a:hover i {
-  color: #7c3aed !important;
+  color: #0a7d42 !important;
 }
 
 /* 3. MOBILE CATEGORY GRID (2 Columns) */
@@ -4123,7 +4123,7 @@ body:not(.landing-mode):not(.auth-mode) input[type="text"] {
   color: #cbd5e1 !important;
 }
 body:not(.landing-mode):not(.auth-mode) .filter-pill.active {
-  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+  background: linear-gradient(90deg, #0a7d42, #0a7d42) !important;
   color: #fff !important;
   border-color: transparent !important;
 }
@@ -4207,14 +4207,14 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
   font-size: 15px !important;
 }
 .auth-input:focus {
-  border-color: #7c3aed !important;
+  border-color: #0a7d42 !important;
   background: #FFFFFF !important;
   outline: none !important;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1) !important;
 }
 .auth-cta {
   width: 100% !important;
-  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+  background: linear-gradient(90deg, #0a7d42, #0a7d42) !important;
   color: #FFFFFF !important;
   padding: 14px !important;
   border-radius: 12px !important;
@@ -4304,7 +4304,7 @@ body:not(.landing-mode):not(.auth-mode) .back-btn {
 }
 .auth-input:focus {
   background: #FFFFFF !important;
-  border-color: #7c3aed !important;
+  border-color: #0a7d42 !important;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1) !important;
 }
 
@@ -4487,7 +4487,7 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
 
 .lesson-drawer-progress-fill {
   height: 100% !important;
-  background: linear-gradient(90deg, #7c3aed, #06b6d4) !important;
+  background: linear-gradient(90deg, #0a7d42, #0a7d42) !important;
   width: 0%;
   transition: width 0.3s ease !important;
 }
@@ -5040,7 +5040,7 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
   justify-content: space-between !important;
   align-items: center !important;
   width: 100% !important;
-  background: linear-gradient(135deg, #7c3aed, #06b6d4) !important;
+  background: linear-gradient(135deg, #0a7d42, #0a7d42) !important;
   padding: 16px 20px !important;
   border-radius: 16px !important;
   color: white !important;
@@ -5254,3 +5254,13 @@ body[data-theme-dark="1"] #coursesGrid .rc-card span, body[data-theme-dark="1"] 
     margin-top: 24px !important;
   }
 }
+html body #aiChatModal .ai-chat-container,html body #aiChatModal #chatMessages{background:#fff!important;background-color:#fff!important;color:#1c1d1f!important}
+html body #aiChatModal #chatMessages>div,html body #aiChatModal #chatMessages>div>div,html body #aiChatModal #chatMessages .glass{background:#fff!important;background-color:#fff!important;color:#1c1d1f!important;border:0!important;box-shadow:none!important}
+html body #aiChatModal #chatMessages *{color:#1c1d1f!important}
+html body #aiChatModal #chatMessages .bg-purple-600{background:linear-gradient(135deg,#c084fc,#6d28d2,#2563eb)!important;color:#fff!important}
+html body #aiChatModal input{background:#f4f4f6!important;background-color:#f4f4f6!important;color:#1c1d1f!important;border:0!important}
+html body #aiChatModal input::placeholder{color:#6a6f73!important}
+html body #aiChatModal .ai-chat-container #chatMessages .glass,html body #aiChatModal .ai-chat-container #chatMessages .glass *,html body #aiChatModal .ai-chat-container #chatMessages p,html body #aiChatModal .ai-chat-container #chatMessages div{color:#1c1d1f!important;-webkit-text-fill-color:#1c1d1f!important;opacity:1!important}
+html body #aiChatModal .ai-chat-container #chatMessages .bg-purple-600{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #aiChatModal .ai-chat-container>div:first-child{background:#fff!important}
+html body #aiChatModal .ai-chat-container>div:first-child h3,html body #aiChatModal .ai-chat-container>div:first-child i,html body #aiChatModal .ai-chat-container>div:first-child button{color:#1c1d1f!important;-webkit-text-fill-color:#1c1d1f!important;background:transparent!important}

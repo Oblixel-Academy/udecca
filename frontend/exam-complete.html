@@ -48,7 +48,7 @@ var params = new URLSearchParams(window.location.search);
 var sessionId = params.get('reference');
 var reason = params.get('reason') || '';
 var card = document.getElementById('card');
-var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
+var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5002/api' : '/api';
 var checkCount = 0;
 var MAX_CHECKS = 60;
 var pollTimer = null;

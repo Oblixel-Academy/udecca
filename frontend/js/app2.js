@@ -54,7 +54,7 @@ let aiWidgetActive = false;
 
 // Auto-detect API URL - works on localhost AND Render!
 const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-  ? 'http://localhost:5001/api'
+  ? 'http://localhost:5002/api'
   : '/api';
 
 console.log('[APP] Using API_BASE_URL:', API_BASE_URL);
@@ -1400,7 +1400,7 @@ window.startExam = async (courseId) => {
   root.innerHTML = '<div class="text-center py-20"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4 text-lg">Preparing your final exam...</p></div>';
   try {
     const token = localStorage.getItem('auth_token');
-    const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://localhost:5001/api' : '/api';
+    const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://localhost:5002/api' : '/api';
     const response = await fetch(API_BASE + '/exams/start', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
@@ -1904,7 +1904,7 @@ async function handleCertFileSelect(event) {
   formData.append('template', file);
   try {
     const token = localStorage.getItem('auth_token');
-    const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://localhost:5001/api' : '/api';
+    const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://localhost:5002/api' : '/api';
     const response = await fetch(API_BASE + '/admin/certificate-template/upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: formData });
     const data = await response.json();
     if (!response.ok) { throw new Error(data.error || 'Upload failed'); }

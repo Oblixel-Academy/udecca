@@ -126,7 +126,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  background: linear-gradient(135deg, #a855f7, #0a7d42);
 }
 
 /* Tabs */
@@ -208,7 +208,7 @@
   width: 100%;
   padding: 1rem;
   border-radius: 16px;
-  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  background: linear-gradient(135deg, #a855f7, #0a7d42);
   border: none;
   color: #fff;
   font-weight: 800;

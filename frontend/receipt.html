@@ -68,7 +68,7 @@ var params = new URLSearchParams(window.location.search);
 var type = params.get('type');
 var id = params.get('id') || params.get('reference');
 var receipt = document.getElementById('receipt');
-var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : '/api';
+var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5002/api' : '/api';
 var receiptData = null;
 var hasDownloaded = false;
 
