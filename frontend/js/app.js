@@ -410,6 +410,7 @@ function logout() {
   localStorage.removeItem('auth_token');
   localStorage.removeItem('remember_me');
   currentUser = null;
+  if(window.__udShell)window.__udShell(); var _sh=document.getElementById('udShell'); if(_sh)_sh.remove(); document.body.style.paddingTop='';
   myAdminPrivileges = null;
   userEnrollmentsCache = [];
   customTextFields = [];
