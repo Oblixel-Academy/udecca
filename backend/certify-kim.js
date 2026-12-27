@@ -14,7 +14,7 @@ const { parseExpiryPeriod, calculateExpiryDate } = require('./utils/certExpiry')
   const expiryPeriodStr = template ? template.expiryPeriod : null;
   const period = parseExpiryPeriod(expiryPeriodStr);
   const expiryDate = calculateExpiryDate(now, period);
-  const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'oblixelacademy.com/verify/';
+  const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'udecca.com/verify/';
 
   console.log('Template expiry:', expiryPeriodStr, '→', expiryDate ? expiryDate.toISOString() : 'never');
 

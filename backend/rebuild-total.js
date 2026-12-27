@@ -3,7 +3,7 @@ require('dotenv').config();
 
 (async () => {
   try {
-    await m.connect(process.env.MONGODB_URI, { dbName: 'oblixel_academy' });
+    await m.connect(process.env.MONGODB_URI, { dbName: 'udecca' });
     console.log('✅ Connected\n');
 
     const Users = m.connection.collection('users');

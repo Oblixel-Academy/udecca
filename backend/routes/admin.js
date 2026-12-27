@@ -24,7 +24,7 @@ function authenticate(req, res, next) {
   }
   try {
     const jwt = require('jsonwebtoken');
-    const decoded = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET || 'oblixel_super_secret_key_2026');
+    const decoded = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET || 'udecca_super_secret_key_2026');
     req.user = decoded;
     next();
   } catch (error) {
@@ -1855,7 +1855,7 @@ router.post('/users/:userId/force-pass', isMainAdmin, async (req, res) => {
     const expiryPeriod = parseExpiryPeriod(expiryPeriodStr);
     const expiryDate = calculateExpiryDate(now, expiryPeriod);
     console.log('[ADMIN/FORCE-PASS] Expiry:', expiryDate ? expiryDate.toISOString() : 'never (period: ' + expiryPeriodStr + ')');
-    const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'oblixelacademy.com/verify/';
+    const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'udecca.com/verify/';
     const verifyUrl = verifyBase + certificateCode;
 
     const studentFullName = (user.fullName && user.fullName.trim()) || [user.firstName, user.lastName].filter(Boolean).join(' ').trim() || user.name || 'Student';

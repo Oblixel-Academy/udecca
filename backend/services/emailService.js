@@ -7,7 +7,7 @@ async function sendPasswordResetCode({ to, name, code, expiresMinutes = 15 }) {
   const html = `
     <div style="font-family: system-ui, -apple-system, sans-serif; background: #0a0a1a; padding: 40px 20px;">
       <div style="max-width: 520px; margin: 0 auto; background: linear-gradient(160deg, #1a1035, #0f0f23); border: 1px solid rgba(168,85,247,0.25); border-radius: 24px; padding: 40px 32px; color: #fff;">
-        <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 900; background: linear-gradient(90deg,#a855f7,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent;">Oblixel Academy</h1>
+        <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 900; background: linear-gradient(90deg,#a855f7,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent;">Udecca</h1>
         <p style="color: #9ca3af; font-size: 13px; margin: 0 0 24px;">Password Reset Code</p>
 
         <p style="font-size: 15px; margin: 0 0 16px;">Hi ${name || 'there'},</p>
@@ -31,11 +31,11 @@ async function sendPasswordResetCode({ to, name, code, expiresMinutes = 15 }) {
     </div>
   `;
 
-  const text = `Oblixel Academy — Password Reset\n\nHi ${name || 'there'},\n\nYour reset code is: ${code}\n\nExpires in ${expiresMinutes} minutes.\n\nIf you didn't request this, ignore this email.`;
+  const text = `Udecca — Password Reset\n\nHi ${name || 'there'},\n\nYour reset code is: ${code}\n\nExpires in ${expiresMinutes} minutes.\n\nIf you didn't request this, ignore this email.`;
 
   return sendEmail({
     to,
-    subject: `${code} is your Oblixel password reset code`,
+    subject: `${code} is your Udecca password reset code`,
     html,
     text
   });
@@ -52,7 +52,7 @@ async function sendLibraryBook(opts) {
   var formattedAmount = String.fromCharCode(36) + Number(amount || 0).toFixed(2);
   var formattedDate = date ? new Date(date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric" }) : new Date().toLocaleString();
   var safeTitle = bookTitle || "Your book";
-  var safeAuthor = bookAuthor || "Oblixel Faculty";
+  var safeAuthor = bookAuthor || "Udecca Faculty";
   var safeName = name || "there";
 
   var html = "";
@@ -65,8 +65,8 @@ async function sendLibraryBook(opts) {
   // Header with logo
   html += "<tr><td style=\"padding:40px 40px 24px;text-align:center;border-bottom:1px solid #f0f0f0;\">";
   html += "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\" style=\"margin:0 auto;\"><tr><td align=\"center\" valign=\"middle\" width=\"56\" height=\"56\" style=\"width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#8B5CF6,#06B6D4);color:#ffffff;font-weight:900;font-size:26px;line-height:56px;text-align:center;letter-spacing:-1px;font-family:Arial,sans-serif;\">O</td></tr></table>"; // __logoCentered
-  html += "<div style=\"font-size:20px;font-weight:900;color:#111111;margin-top:14px;letter-spacing:-0.3px;\">Oblixel Academy</div>";
-  html += "<div style=\"font-size:12px;color:#9ca3af;margin-top:2px;\">oblixelacademy.com</div>";
+  html += "<div style=\"font-size:20px;font-weight:900;color:#111111;margin-top:14px;letter-spacing:-0.3px;\">Udecca</div>";
+  html += "<div style=\"font-size:12px;color:#9ca3af;margin-top:2px;\">udecca.com</div>";
   html += "</td></tr>";
 
   // Confirmation banner
@@ -116,26 +116,26 @@ async function sendLibraryBook(opts) {
   // Help section
   html += "<tr><td style=\"padding:0 40px 32px;\">";
   html += "<p style=\"font-size:13px;color:#6b7280;margin:0 0 6px;\">Need help?</p>";
-  html += "<p style=\"font-size:13px;color:#374151;line-height:1.6;margin:0;\">Just reply to this email and our team will get back to you. Or visit <a href=\"https://www.oblixelacademy.com\" style=\"color:#8B5CF6;text-decoration:none;font-weight:600;\">oblixelacademy.com</a>.</p>";
+  html += "<p style=\"font-size:13px;color:#374151;line-height:1.6;margin:0;\">Just reply to this email and our team will get back to you. Or visit <a href=\"https://udecca.com\" style=\"color:#8B5CF6;text-decoration:none;font-weight:600;\">udecca.com</a>.</p>";
   html += "</td></tr>";
 
   // Footer
   html += "<tr><td style=\"padding:24px 40px;background:#f9fafb;border-top:1px solid #e5e7eb;\">";
-  html += "<p style=\"font-size:11.5px;color:#9ca3af;text-align:center;margin:0 0 6px;line-height:1.6;\">Oblixel Academy · The future of professional certification</p>";
-  html += "<p style=\"font-size:11px;color:#c0c0c0;text-align:center;margin:0;\">support@oblixelacademy.com</p>";
+  html += "<p style=\"font-size:11.5px;color:#9ca3af;text-align:center;margin:0 0 6px;line-height:1.6;\">Udecca · The future of professional certification</p>";
+  html += "<p style=\"font-size:11px;color:#c0c0c0;text-align:center;margin:0;\">support@udecca.com</p>";
   html += "</td></tr>";
 
   html += "</table>";
   html += "</td></tr></table>";
   html += "</body></html>";
 
-  var text = "Oblixel Academy — Your book is here\n\nHi " + safeName + ",\n\nThank you for purchasing \"" + safeTitle + "\" by " + safeAuthor + ".\nYour book is attached to this email as a PDF.\n\nAmount: " + formattedAmount + "\nReference: " + (purchaseRef || "-") + "\nDate: " + formattedDate + "\n\nEnjoy the read!\n— Oblixel Academy";
+  var text = "Udecca — Your book is here\n\nHi " + safeName + ",\n\nThank you for purchasing \"" + safeTitle + "\" by " + safeAuthor + ".\nYour book is attached to this email as a PDF.\n\nAmount: " + formattedAmount + "\nReference: " + (purchaseRef || "-") + "\nDate: " + formattedDate + "\n\nEnjoy the read!\n— Udecca";
 
   var attachments = pdfBuffer ? [{ filename: fileName || (safeTitle.replace(/[^a-z0-9.\-_]/gi, "_") + ".pdf"), content: pdfBuffer }] : undefined;
 
   return sendEmail({
     to: to,
-    subject: "Your book: " + safeTitle + " — Oblixel Academy",
+    subject: "Your book: " + safeTitle + " — Udecca",
     html: html,
     text: text,
     attachments: attachments

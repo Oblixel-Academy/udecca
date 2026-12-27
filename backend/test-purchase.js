@@ -24,7 +24,7 @@ require('dotenv').config();
     console.log('Download token:', existing.downloadToken);
     console.log('');
     console.log('Open this URL to download:');
-    console.log('https://oblixelacademy.com/api/library/download/' + book._id + '?token=' + existing.downloadToken);
+    console.log('https://udecca.com/api/library/download/' + book._id + '?token=' + existing.downloadToken);
   } else {
     // Create a fake purchase
     const purchase = {
@@ -43,10 +43,10 @@ require('dotenv').config();
     console.log('Purchase ID:', result.insertedId.toString());
     console.log('');
     console.log('Open this URL to download:');
-    console.log('https://oblixelacademy.com/api/library/download/' + book._id + '?token=' + purchase.downloadToken);
+    console.log('https://udecca.com/api/library/download/' + book._id + '?token=' + purchase.downloadToken);
     console.log('');
     console.log('Or visit success page:');
-    console.log('https://oblixelacademy.com/library?success=true&purchase=' + result.insertedId.toString());
+    console.log('https://udecca.com/library?success=true&purchase=' + result.insertedId.toString());
   }
 
   await mongoose.disconnect();

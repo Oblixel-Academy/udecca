@@ -357,7 +357,7 @@ router.post('/submit', authenticate, async (req, res) => {
         const expiryPeriodStr = template ? template.expiryPeriod : null;
         const expiryPeriod = parseExpiryPeriod(expiryPeriodStr);
         const expiryDate = calculateExpiryDate(now, expiryPeriod);
-        const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'oblixelacademy.com/verify/';
+        const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'udecca.com/verify/';
         const verifyUrl = verifyBase + certificateCode;
 
         await Certificate.create({

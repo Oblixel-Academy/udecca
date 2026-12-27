@@ -25,7 +25,7 @@ require('dotenv').config();
       $set: { 
         status: 'suspended', 
         statusReason: 'Testing suspension feature - please contact support.',
-        statusUpdatedBy: 'admin@oblixelacademy.com',
+        statusUpdatedBy: 'admin@udecca.com',
         statusUpdatedAt: new Date()
       } 
     }

@@ -10,7 +10,7 @@ require('dotenv').config();
   // Fetch user + template
   const user = await db.collection('users').findOne({ _id: userObjId });
   const template = await db.collection('certificatetemplates').findOne({});
-  const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'oblixelacademy.com/verify/';
+  const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'udecca.com/verify/';
 
   const studentFullName = user.fullName || [user.firstName, user.lastName].filter(Boolean).join(' ').trim() || user.name || 'Student';
 

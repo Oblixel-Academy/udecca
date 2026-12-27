@@ -1,4 +1,4 @@
-﻿/* Oblixel logged-in rewrite: white bg, white tiles, black text, solid purple only */
+﻿/* Udecca logged-in rewrite: white bg, white tiles, black text, solid purple only */
 :root{--u-bg:#F7F7F8;--u-panel:#fff;--u-elevated:#fff;--u-hover:#F3F4F6;--u-border:#E5E7EB;--u-border-hi:#D1D5DB;--u-text:#111;--u-meta:#111;--u-muted:#0a7d42;--u-accent:#0a7d42;--u-accent-hi:#0a7d42;--u-success:#0a7d42;--u-warning:#111;--u-danger:#111;--a-bg:#F7F7F8;--a-panel:#fff;--a-elevated:#fff;--a-hover:#F3F4F6;--a-border:#E5E7EB;--a-border-hi:#D1D5DB;--a-text:#111;--a-meta:#111;--a-muted:#0a7d42;--a-accent:#0a7d42;--a-accent-hi:#0a7d42;--a-success:#0a7d42;--a-warning:#111;--a-danger:#111}
 html,body,#app-root{background:#F7F7F8!important;color:#111!important}
 body[data-theme-dark='1'],body[data-theme-dark='1'] #app-root{background:#F7F7F8!important;color:#111!important}
@@ -9,7 +9,7 @@ body.landing-mode,body.landing-mode #app-root{background:#fff!important}
 #mainNavbar a,#mainNavbar button,#mainNavbar i,#mainNavbar h1{color:#111!important}
 #mainNavbar p{color:#0a7d42!important}
 #mainNavbar a:hover,#mainNavbar button:hover{color:#0a7d42!important}
-#mainNavbar .bg-gradient-to-r,#oblixel-splash .o-logo{background:#0a7d42!important;color:#fff!important}
+#mainNavbar .bg-gradient-to-r,#udecca-splash .o-logo{background:#0a7d42!important;color:#fff!important}
 #mobileMenu{background:#fff!important;border-bottom:1px solid #E5E7EB!important}
 #mobileMenu a,#mobileMenu button{color:#111!important;background:transparent!important}
 #mobileMenu a:hover{background:#F3EFFF!important;color:#0a7d42!important}
@@ -55,7 +55,7 @@ body:not(.landing-mode) .course-card p,body:not(.landing-mode) .course-card span
 .rc-rating{color:#111!important}
 .rc-rating-stars{color:#111!important}
 .rc-discount,.rc-btn-enroll.rc-enrolled{background:#F3EFFF!important;color:#0a7d42!important;border:1px solid #E9E2FF!important}
-.rc-btn-enroll{background:#111!important;color:#fff!important}
+.rc-btn-enroll{background:#a435f0!important;color:#fff!important}
 .rc-btn-share{background:#fff!important;border:1px solid #E5E7EB!important;color:#111!important}
 .rc-btn-share:hover{background:#F3F4F6!important}
 /* Inline dark styles in app.js */
@@ -95,7 +95,7 @@ body .back-to-home-btn i{color:#0a7d42!important}
 
 #mobileMenuBtn{display:none!important}
 
-body.landing-mode .rc-card button.rc-btn-enroll{color:#FFFFFF!important;background:#111111!important}
+body.landing-mode .rc-card button.rc-btn-enroll{color:#FFFFFF!important;background:#a435f0!important}
 body.landing-mode .rc-card button.rc-btn-enroll.rc-enrolled{color:#0a7d42!important;background:#F3EFFF!important}
 
 .hero-slideshow h1{color:#FFFFFF!important}
@@ -412,3 +412,4 @@ html body #aiChatModal .ai-chat-container #chatMessages .glass,html body #aiChat
 html body #aiChatModal .ai-chat-container #chatMessages .bg-purple-600{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body #aiChatModal .ai-chat-container>div:first-child{background:#fff!important}
 html body #aiChatModal .ai-chat-container>div:first-child h3,html body #aiChatModal .ai-chat-container>div:first-child i,html body #aiChatModal .ai-chat-container>div:first-child button{color:#1c1d1f!important;-webkit-text-fill-color:#1c1d1f!important;background:transparent!important}
+

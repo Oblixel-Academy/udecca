@@ -1,4 +1,4 @@
-{
+﻿{
  "title": "IP Addressing and Subnetting",
  "syllabus": [
   "1 Welcome",
@@ -19,7 +19,7 @@
  "segments": [
   {
    "title": "Welcome to Lesson 2",
-   "speech": "Hello my friend, welcome back to Oblixel. Before we start, do you remember Lesson 1? We learnt a network connects devices. A switch connects devices in one place. A router connects different networks. DNS changes names into numbers. And data travels in small packets. Yes, you remember. Today we answer one big question. How does a packet know the exact house to go to? That is IP addressing. Easy, let us go slowly together.",
+   "speech": "Hello my friend, welcome back to Udecca. Before we start, do you remember Lesson 1? We learnt a network connects devices. A switch connects devices in one place. A router connects different networks. DNS changes names into numbers. And data travels in small packets. Yes, you remember. Today we answer one big question. How does a packet know the exact house to go to? That is IP addressing. Easy, let us go slowly together.",
    "visuals": [
     {
      "type": "svg",

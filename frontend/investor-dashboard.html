@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Investor Dashboard - Oblixel Academy</title>
-<link rel="icon" href="/images/oblixel-logo.jpg?v=3" type="image/svg+xml">
+<title>Investor Dashboard - Udecca</title>
+<link rel="icon" href="/images/udecca-logo.jpg?v=3" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#000}
@@ -52,7 +52,7 @@ h1{font-size:34px;letter-spacing:-1px;margin:18px 0 6px}h2{font-size:20px;letter
 @keyframes popIn{from{opacity:0}to{opacity:1}}
 </style></head><body>
 <nav><div class="wrap nav">
-<a class="logo" href="/investors"><img src="/images/oblixel-logo.jpg?v=3" alt="Oblixel Academy logo" style="width:38px;height:38px;border-radius:10px">Oblixel Academy</a>
+<a class="logo" href="/investors"><img src="/images/udecca-logo.jpg?v=3" alt="Udecca logo" style="width:38px;height:38px;border-radius:10px">Udecca</a>
 <div class="links" id="publicLinks"><a href="/investors#overview">Overview</a><a href="/investors#numbers">Numbers</a><a href="/investors#ownership">Ownership</a><a href="/investors#reports">Reports</a><a href="/investors#contact">Contact</a><a id="navLogin" href="/investor-dashboard" style="color:#7C3AED;font-weight:900">Login</a></div>
 <div style="display:flex;gap:12px;align-items:center"><a class="btn purple" id="investNowBtn" href="/investors#contact">Invest Now</a><button class="btn" id="logoutBtn" style="display:none" onclick="doInvestorLogout()">Logout</button><div class="avatar" id="avatar" style="display:none">L</div></div>
 </div></nav>
@@ -61,8 +61,8 @@ h1{font-size:34px;letter-spacing:-1px;margin:18px 0 6px}h2{font-size:20px;letter
 <div id="investorLogin" style="display:block;max-width:440px;margin:56px auto;border:1px solid #E5E7EB;border-radius:24px;padding:32px;background:#fff;box-shadow:0 12px 32px rgba(17,24,39,.07)">
 <a href="/investors" style="display:inline-flex;align-items:center;gap:8px;font-weight:900;color:#7C3AED;margin-bottom:18px;font-size:15px">&larr; Back to Investors</a>
 <div class="t">Investor Login</div><h1 style="font-size:28px;margin:10px 0 8px">Welcome back</h1>
-<p class="sub" style="margin-bottom:20px">Login with your Oblixel Academy investor email.</p>
-<input id="invEmail" type="email" placeholder="leeroy@oblixelacademy.com" style="width:100%;padding:14px;border:1px solid #000;border-radius:12px;margin-bottom:12px;font-family:inherit">
+<p class="sub" style="margin-bottom:20px">Login with your Udecca investor email.</p>
+<input id="invEmail" type="email" placeholder="leeroy@udecca.com" style="width:100%;padding:14px;border:1px solid #000;border-radius:12px;margin-bottom:12px;font-family:inherit">
 <input id="invPass" type="password" placeholder="Your password" style="width:100%;padding:14px;border:1px solid #000;border-radius:12px;margin-bottom:12px;font-family:inherit">
 <p id="invErr" style="color:#DC2626;font-weight:700;font-size:14px;margin-bottom:12px"></p>
 <button class="btn purple" style="width:100%" onclick="doInvestorLogin()">Login to My Share</button>
@@ -79,7 +79,7 @@ h1{font-size:34px;letter-spacing:-1px;margin:18px 0 6px}h2{font-size:20px;letter
 <p class="sub"><b id="invTitle">First Investor</b> &middot; Figures update only when a quarterly report is published. Between reports, finances remain Pending.</p>
 
 <div class="grid5">
-<div class="card"><div class="t">My Ownership</div><div class="v" id="own">5%</div><div class="note">Share of Oblixel Academy</div></div>
+<div class="card"><div class="t">My Ownership</div><div class="v" id="own">5%</div><div class="note">Share of Udecca</div></div>
 <div class="card"><div class="t">Amount Invested</div><div class="v" id="invested">$1,500.60</div><div class="note">Confirmed investment</div></div>
 <div class="card"><div class="t">Estimated Share Value</div><div class="v" id="shareValue">Pending</div><div class="note">Published quarterly. Estimated, not withdrawable.</div></div>
 <div class="card"><div class="t">Profit Share</div><div class="v">Pending</div><div class="note">Q4 2026, awaiting publication</div></div>
@@ -136,10 +136,10 @@ function applyInvestor(inv){
 }
 async function loadMe(){
  try{
-  const t=localStorage.getItem('oblixel_investor_token');
+  const t=localStorage.getItem('udecca_investor_token');
   if(!t)return showLogin();
   const r=await fetch('/api/investors/me',{headers:{Authorization:'Bearer '+t}});
-  if(!r.ok){localStorage.removeItem('oblixel_investor_token');return showLogin();}
+  if(!r.ok){localStorage.removeItem('udecca_investor_token');return showLogin();}
   const d=await r.json(); applyInvestor(d.investor);
  }catch(e){ showLogin(); }
 }
@@ -150,11 +150,11 @@ async function doInvestorLogin(){
  const r=await fetch('/api/investors/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
  const d=await r.json().catch(()=>({}));
  if(!r.ok){err.textContent=d.error||'Login failed';return;}
- localStorage.setItem('oblixel_investor_token',d.token); applyInvestor(d.investor);
+ localStorage.setItem('udecca_investor_token',d.token); applyInvestor(d.investor);
 }
 document.getElementById('invPass').addEventListener('keydown',e=>{if(e.key==='Enter')doInvestorLogin();});
 
-function doInvestorLogout(){localStorage.removeItem('oblixel_investor_token');location.reload();}
+function doInvestorLogout(){localStorage.removeItem('udecca_investor_token');location.reload();}
 function countUp(el,end,fmt){let s=null;function step(t){if(!s)s=t;let p=Math.min((t-s)/1100,1);el.textContent=fmt(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
 const _applyOrig=applyInvestor;
 applyInvestor=function(inv){_applyOrig(inv);

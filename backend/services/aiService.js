@@ -1,14 +1,14 @@
-const axios = require('axios');
+﻿const axios = require('axios');
 
 const DEEPSEEK_API_URL = 'https://api.deepseek.com/v1/chat/completions';
 
 async function getAIResponse(message, userContext) {
   try {
-    const systemPrompt = `You are OBliXel AI, a helpful study assistant for OBliXel Academy.
+    const systemPrompt = `You are Udecca AI, a helpful study assistant for Udecca.
     
 User context: ${userContext}
 
-Reddit: https://www.reddit.com/user/oblixelacademy/ - we are now on Reddit.
+Reddit: https://www.reddit.com/user/udecca/ - we are now on Reddit.
 Enrollment fee ONLY - never mention exam fee, never guess fees.
 Guidelines:
 - Be helpful, concise, and encouraging

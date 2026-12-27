@@ -21,10 +21,10 @@ require('dotenv').config();
   console.log('Download token:', purchase.downloadToken);
   console.log('');
   console.log('🔗 Test download URL:');
-  console.log('https://oblixelacademy.com/api/library/download/' + fileId + '?token=' + purchase.downloadToken);
+  console.log('https://udecca.com/api/library/download/' + fileId + '?token=' + purchase.downloadToken);
   console.log('');
   console.log('🔗 Test success page:');
-  console.log('https://oblixelacademy.com/library?success=true&purchase=' + purchase._id);
+  console.log('https://udecca.com/library?success=true&purchase=' + purchase._id);
 
   await mongoose.disconnect();
 })().catch(e => console.error(e.message));

@@ -3671,7 +3671,7 @@ form:has(input[type="password"]) {
 }
 
 /* ==================== AI CHAT BUBBLE FIX (Final) ==================== */
-/* The greeting bubble "Hi! I'm ObliXel AI..." is white by default. Force it dark. */
+/* The greeting bubble "Hi! I'm Udecca AI..." is white by default. Force it dark. */
 
 /* Target the specific AI message bubble container */
 #aiChatModal #chatMessages > div,

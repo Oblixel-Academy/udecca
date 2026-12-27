@@ -338,7 +338,7 @@ router.post('/general/initiate', async (req, res) => {
     const label = { services:'Services', student:'Student Fees', scholarship:'Scholarship', donations:'Donations', other:'Other' }[category];
     const link = await linkwa.createPaymentLink({
       amount: amt,
-      name: `Oblixel Academy - ${label}`,
+      name: `Udecca - ${label}`,
       description: `General payment: ${label}${note ? ' - ' + note : ''}`,
       returnUrl: urls.returnUrl, cancelUrl: urls.cancelUrl, failureUrl: urls.failureUrl,
       phone: phone || '', email: email || '', imageUrl: appUrl + '/favicon.svg'

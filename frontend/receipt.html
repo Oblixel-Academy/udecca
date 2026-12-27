@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Receipt | Oblixel Academy</title>
-<link rel="icon" href="/images/oblixel-logo.jpg?v=3" type="image/jpeg">
+<title>Receipt | Udecca</title>
+<link rel="icon" href="/images/udecca-logo.jpg?v=3" type="image/jpeg">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script> <!-- __html2pdf -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,7 @@ td{padding:12px 8px;border-bottom:1px solid #F3F4F6;color:#111}
 <body>
 <div class="wrap">
   <div id="autoDownloadBanner" class="auto-download-banner" style="display:none;">
-    ⬇️ Downloading your receipt as PDF...
+    â¬‡ï¸ Downloading your receipt as PDF...
   </div>
   <div class="receipt-card" id="receipt">
     <div class="loading"><div class="spinner"></div>Loading receipt...</div>
@@ -96,7 +96,7 @@ async function fetchReceipt() {
     // Auto-download after short delay
     setTimeout(function() { downloadReceiptPDF(); }, 800);
   } catch (e) {
-    receipt.innerHTML = '<div class="loading">❌ Receipt not found: ' + e.message + '</div>';
+    receipt.innerHTML = '<div class="loading">âŒ Receipt not found: ' + e.message + '</div>';
   }
 }
 
@@ -122,8 +122,8 @@ function renderReceipt(d) {
   html += '<div class="logo-block">';
   html += '<div class="logo-mark">O</div>';
   html += '<div>';
-  html += '<div class="company-name">Oblixel Academy</div>';
-  html += '<div class="company-details">oblixelacademy.com<br>support@oblixelacademy.com</div>';
+  html += '<div class="company-name">Udecca</div>';
+  html += '<div class="company-details">udecca.com<br>support@udecca.com</div>';
   html += '</div></div>';
   html += '<div class="invoice-block">';
   html += '<div class="invoice-title">Total Amount Paid</div>';
@@ -165,7 +165,7 @@ function renderReceipt(d) {
   // Footer
   html += '<div class="footer">';
   html += 'Thank you for your purchase!<br>';
-  html += 'For support: <a href="mailto:support@oblixelacademy.com">support@oblixelacademy.com</a> · oblixelacademy.com';
+  html += 'For support: <a href="mailto:support@udecca.com">support@udecca.com</a> Â· udecca.com';
   html += '</div>';
 
   receipt.innerHTML = html;
@@ -182,7 +182,7 @@ async function downloadReceiptPDF() {
 
     var opt = {
       margin: [10, 10, 10, 10],
-      filename: 'obliXel-Receipt-' + (d.receiptNumber || 'receipt') + '.pdf',
+      filename: 'Udecca-Receipt-' + (d.receiptNumber || 'receipt') + '.pdf',
       image: { type: 'jpeg', quality: 0.98 },
       html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -194,7 +194,7 @@ async function downloadReceiptPDF() {
     if (banner) {
       banner.style.background = '#D1FAE5';
       banner.style.color = '#065F46';
-      banner.textContent = '✅ Receipt downloaded!';
+      banner.textContent = 'âœ… Receipt downloaded!';
       setTimeout(function() { banner.style.display = 'none'; }, 3000);
     }
   } catch (e) {
@@ -203,7 +203,7 @@ async function downloadReceiptPDF() {
     if (banner) {
       banner.style.background = '#FEE2E2';
       banner.style.color = '#991B1B';
-      banner.textContent = '❌ PDF failed: ' + e.message + '. Use Ctrl+P to print.';
+      banner.textContent = 'âŒ PDF failed: ' + e.message + '. Use Ctrl+P to print.';
     }
   }
 }

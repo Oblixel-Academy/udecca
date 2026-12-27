@@ -28,7 +28,7 @@ router.post('/admin/seed-python', authenticate, async (req, res) => {
         totalModules: 20,
         icon: '🐍',
         thumbnail: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800',
-        certificateName: 'Oblixel Certified Python Programmer',
+        certificateName: 'Udecca Certified Python Programmer',
         certificateAbbr: 'PCP'
       });
       console.log('[Python Course] Created course');

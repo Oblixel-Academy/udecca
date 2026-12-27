@@ -11,8 +11,8 @@ body.landing-mode #app-root{padding:0!important;margin:0!important;max-width:non
 .ud-nav{font-size:14px;cursor:pointer;white-space:nowrap}
 .ud-search{flex:1;display:flex;align-items:center;gap:10px;border:1px solid #9194ac;border-radius:999px;padding:12px 18px;background:#f7f9fa;color:#6a6f73}
 .ud-search input{border:0;outline:0;background:transparent;width:100%;font-size:14px}
-.ud-btn{border:1px solid #0a7d42;color:#0a7d42;background:#fff;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;white-space:nowrap}
-.ud-btn-fill{background:#0a7d42;color:#fff}
+.ud-btn{border:1px solid #1c1d1f;color:#1c1d1f;background:#fff;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ud-btn-fill{background:#a435f0;border-color:#a435f0;color:#fff}
 .ud-wrap{max-width:1340px;margin:0 auto;padding:0 24px}
 .ud-hero{background:linear-gradient(90deg,#ede5f9,#f3effc 55%,#e9e2f7);position:relative;overflow:hidden}
 .ud-hero-in{max-width:1340px;margin:0 auto;min-height:400px;display:flex;align-items:center;position:relative;padding:0 24px}
@@ -52,7 +52,7 @@ body.landing-mode #app-root{padding:0!important;margin:0!important;max-width:non
 .ud-rate{font-weight:800;margin:8px 0}.ud-rate span{color:#b4690e}
 .ud-meta{color:#6a6f73;font-size:13px}
 .ud-price{font-size:18px;font-weight:900;margin:12px 0}
-.ud-add{width:100%}
+.ud-add{width:100%;background:#a435f0!important;border-color:#a435f0!important;color:#fff!important}
 .ud-cert{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .ud-cert-card{background:#fff;color:#1c1d1f;border-radius:16px;padding:24px}
 .ud-cert-card img{width:100%;height:150px;object-fit:cover;border-radius:12px}
@@ -139,8 +139,8 @@ html body .ud .ud-footer .ud-foot-cols a,html body .ud .ud-footer .ud-foot-botto
 #aiChatModal .glass{background:#f7f9fa!important;color:#1c1d1f!important;border:1px solid #e4e4e4}
 #aiChatModal input{background:#fff!important;color:#1c1d1f!important;border:1px solid #0a7d42!important;border-radius:999px!important;padding:12px 18px!important}
 #sendChat{background:#0a7d42!important;border-radius:50%!important;width:44px!important;height:44px!important}
-#obliXelLibrary{background:#16161d!important}
-#obliXelLibrary h2,#obliXelLibrary>div>div>p{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#UdeccaLibrary{background:#16161d!important}
+#UdeccaLibrary h2,#UdeccaLibrary>div>div>p{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body #app-root .ud .ud-dark h2,html body #app-root .ud .ud-dark>div>p{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .ud-hero{background:#16161d!important}
 .ud-hero-in{background-color:#16161d!important;transition:none!important}
@@ -263,3 +263,4 @@ img{max-width:100%}
 @media(max-width:768px){
 .ud-dark .ud-btn{display:block!important;width:100%!important;margin:0 0 12px!important;text-align:center}
 }
+

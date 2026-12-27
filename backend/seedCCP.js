@@ -9,7 +9,7 @@ const Course = require('./models/Course');
 const ExamQuestion = require('./models/ExamQuestion');
 
 const MONGODB_URI = process.env.MONGODB_URI;
-const dbName = 'oblixel_academy';
+const dbName = 'udecca';
 
 // -------- 15 CCP MODULES --------
 const ccpModules = [

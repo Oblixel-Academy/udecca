@@ -1,7 +1,7 @@
-{
-  "name": "oblixel-backend",
+﻿{
+  "name": "udecca-backend",
   "version": "1.0.0",
-  "description": "OBliXel Academy Backend",
+  "description": "Udecca Backend",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

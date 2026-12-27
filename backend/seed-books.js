@@ -13,7 +13,7 @@ require('dotenv').config();
     const testBooks = [
       {
         title: 'The AI Era',
-        author: 'Oblixel Faculty',
+        author: 'Udecca Faculty',
         category: 'AI & ML',
         description: 'A deep dive into LLMs, neural networks, and the future of machine learning.',
         price: 19.00,
@@ -25,7 +25,7 @@ require('dotenv').config();
       },
       {
         title: 'NCP Study Guide',
-        author: 'Oblixel Faculty',
+        author: 'Udecca Faculty',
         category: 'Networking',
         description: 'Complete study companion for the Network Certified Professional exam.',
         price: 0, // FREE
@@ -37,7 +37,7 @@ require('dotenv').config();
       },
       {
         title: 'Hacking 101',
-        author: 'Oblixel Faculty',
+        author: 'Udecca Faculty',
         category: 'Cybersecurity',
         description: 'Ethical hacking fundamentals — from recon to exploitation.',
         price: 29.00,

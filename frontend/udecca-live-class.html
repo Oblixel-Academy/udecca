@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Class | Oblixel Academy</title>
+<title>Live Class | Udecca</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;color:#f5f7fb;font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
@@ -315,7 +315,7 @@ window.addEventListener('DOMContentLoaded', function() {
   if(nameEl) nameEl.innerHTML = currentTeacherName + '<small>Lesson ' + (new URLSearchParams(window.location.search).get('moduleId')||'1') + ' · Live</small>';
   if(inputEl) inputEl.placeholder = 'Ask ' + currentTeacherName + ' anything...';
   
-  document.title = currentTeacherName + ' | Oblixel Academy';
+  document.title = currentTeacherName + ' | Udecca';
 });
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5002/api' : '/api';
 var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
@@ -792,7 +792,7 @@ async function playSegments(segments,opts){ opts=opts||{}; var gen=window.__gen=
   if(opts.from!=null)segments=(window.__allSegs||[]).slice(opts.from);
   window.__allSegs=window.__allSegs||[];
   for(var i=0;i<segments.length;i++){ await waitWhilePaused(); if(gen!==window.__gen)return;
-    var seg=segments[i]; seg.__boardIndex=document.getElementById('teachingBoard').children.length; if(window.__allSegs.indexOf(seg)<0)window.__allSegs.push(seg); window.__curSeg=window.__allSegs.indexOf(seg); try{localStorage.setItem('oblixel_script_pos_'+courseId+'_'+moduleId,String(window.__curSeg));}catch(e){} updateVideoBar(window.__curSeg,Math.max(segments.length,window.__allSegs.length),seg);
+    var seg=segments[i]; seg.__boardIndex=document.getElementById('teachingBoard').children.length; if(window.__allSegs.indexOf(seg)<0)window.__allSegs.push(seg); window.__curSeg=window.__allSegs.indexOf(seg); try{localStorage.setItem('udecca_script_pos_'+courseId+'_'+moduleId,String(window.__curSeg));}catch(e){} updateVideoBar(window.__curSeg,Math.max(segments.length,window.__allSegs.length),seg);
     if(!seg) continue;
     var visuals=Array.isArray(seg.visuals)?seg.visuals:[];
     // render visuals first for this segment
@@ -835,7 +835,7 @@ async function callTeach(userMessage){
         var script=await sr.json();
         window.__scriptLoaded=true; window.__lessonScript=script;
         currentStage='teaching'; showLessonBoard();
-        var savedPos=0; try{savedPos=parseInt(localStorage.getItem('oblixel_script_pos_'+courseId+'_'+moduleId)||'0',10)||0;}catch(e){}
+        var savedPos=0; try{savedPos=parseInt(localStorage.getItem('udecca_script_pos_'+courseId+'_'+moduleId)||'0',10)||0;}catch(e){}
           console.log('[script] savedPos',savedPos,'of',script.segments.length);
           if(savedPos>0&&savedPos<script.segments.length){
             window.__allSegs=script.segments.slice();
@@ -845,7 +845,7 @@ async function callTeach(userMessage){
           } else {
             await waitForTap('Start lesson'); await playSegments(script.segments);
           }
-          if(!window.__interrupted&&(window.__curSeg||0)>=script.segments.length-1){try{localStorage.removeItem('oblixel_script_pos_'+courseId+'_'+moduleId);}catch(e){}}
+          if(!window.__interrupted&&(window.__curSeg||0)>=script.segments.length-1){try{localStorage.removeItem('udecca_script_pos_'+courseId+'_'+moduleId);}catch(e){}}
         setOrbState('idle');
         return;
       }
@@ -954,7 +954,7 @@ function closeProfessor(){
   }
 }
 function resetDemo(){
-  try{localStorage.removeItem('oblixel_script_pos_'+courseId+'_'+moduleId);}catch(e){}
+  try{localStorage.removeItem('udecca_script_pos_'+courseId+'_'+moduleId);}catch(e){}
   try{fetch(API_BASE+'/sessions/'+courseId+'/'+moduleId,{method:'DELETE'}).catch(function(){});}catch(e){}
   location.reload();
 }

@@ -2,7 +2,7 @@
 
 const libraryBookSchema = new mongoose.Schema({
   title: { type: String, required: true },
-  author: { type: String, default: 'Oblixel Faculty' },
+  author: { type: String, default: 'Udecca Faculty' },
   category: { type: String, default: 'General' },
   description: { type: String, default: '' },
   price: { type: Number, default: 0, min: 0 },

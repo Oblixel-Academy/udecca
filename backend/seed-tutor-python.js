@@ -1,10 +1,10 @@
-const mongoose = require("mongoose");
+﻿const mongoose = require("mongoose");
 require("dotenv").config();
 async function seed(){
   await mongoose.connect(process.env.MONGODB_URI);
   const Course = require("./models/Course");
   const lessons = [
-    { moduleId: 1, title: "What is Python? + Your First Code", explain: "Python is like talking to your computer in simple English. You tell it what to do, it does it. Fun and easy peasy!", code: "print('Hello ObliXel!')\nprint('I am learning Python')", task: "Change the message to your name and run it in your mind. What will it print?" },
+    { moduleId: 1, title: "What is Python? + Your First Code", explain: "Python is like talking to your computer in simple English. You tell it what to do, it does it. Fun and easy peasy!", code: "print('Hello Udecca!')\nprint('I am learning Python')", task: "Change the message to your name and run it in your mind. What will it print?" },
     { moduleId: 2, title: "Variables, Data Types & Input", explain: "A variable is a box with a name. You put a value inside, you can use it later.", code: "name = 'Joe'\nage = 20\nprint(name, 'is', age)", task: "Make a variable called city, put your city in it, print it." },
     { moduleId: 3, title: "Numbers, Strings & String Tricks", explain: "Numbers do maths, strings are text in quotes. You can join strings, repeat them, make them shout.", code: "print(2 + 3)\nprint('Hi ' * 3)\nprint('python'.upper())", task: "Print your name in UPPERCASE using .upper()." },
     { moduleId: 4, title: "If / Else - Decisions", explain: "If this is true, do this. Else, do that. Like real life decisions.", code: "age = 18\nif age >= 18:\n    print('You can vote!')\nelse:\n    print('Wait a bit!')", task: "Change age to 15. What prints now?" },

@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+﻿const mongoose = require("mongoose");
 require("dotenv").config();
 async function seed(){
   await mongoose.connect(process.env.MONGODB_URI);
@@ -35,8 +35,8 @@ async function seed(){
     price: 10.99,
     enrollPrice: 10.99,
     bundlePrice: 10.99,
-    thumbnail: "https://www.oblixelacademy.com/images/python-course.jpg",
-    image: "https://www.oblixelacademy.com/images/python-course.jpg",
+    thumbnail: "https://udecca.com/images/python-course.jpg",
+    image: "https://udecca.com/images/python-course.jpg",
     icon: "fa-code",
     category: "Coding",
     color: "green",
@@ -49,7 +49,7 @@ async function seed(){
     slug: "python-programming",
     displayOrder: 0,
   });
-  console.log("✅ CREATED:", doc.name, "| courseId:", doc.courseId, "| price:", doc.price, "| modules:", doc.modules.length);
+  console.log("âœ… CREATED:", doc.name, "| courseId:", doc.courseId, "| price:", doc.price, "| modules:", doc.modules.length);
   await mongoose.disconnect();
 }
 seed();

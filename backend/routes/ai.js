@@ -26,7 +26,7 @@ router.post('/chat', async (req, res) => {
       const q = msgLower;
       const rude = /scammer|scam|do what i want|boss number|give me.*number|certificate without|without exam|exam must be free|exam.*free|free certificate|just give me.*certificate/.test(q);
       if (rude) {
-        return res.json({ success: true, response: 'I understand you are frustrated, and I will help with a genuine enrollment, payment, exam or certificate problem. Our Terms and Policies still apply: enrollment gives course access, the enrollment fee is not the examination fee, and certificates are issued only after passing the final exam. We cannot give a certificate without the exam, make the exam free because enrollment was paid, or provide personal phone numbers for staff or management. Support is by email at <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a> with your account email and payment reference. Full rules: <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>.' });
+        return res.json({ success: true, response: 'I understand you are frustrated, and I will help with a genuine enrollment, payment, exam or certificate problem. Our Terms and Policies still apply: enrollment gives course access, the enrollment fee is not the examination fee, and certificates are issued only after passing the final exam. We cannot give a certificate without the exam, make the exam free because enrollment was paid, or provide personal phone numbers for staff or management. Support is by email at <a href="mailto:support@udecca.com" style="color:#7c3aed;text-decoration:underline;">support@udecca.com</a> with your account email and payment reference. Full rules: <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>.' });
       }
     }
 
@@ -34,7 +34,7 @@ router.post('/chat', async (req, res) => {
     {
       const q=msgLower;
       if(/privacy|personal data|my data|delete my|sell my data|cookies|what.*collect|data.*collect|ai.*my.*data|gdpr/.test(q)){
-        return res.json({success:true,response:'Our Privacy Notice is Part B of our <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>. In short: we collect account name and email, course progress, exam attempts and certificates, payment reference and status (not your card details or mobile money PIN), support messages, AI questions, and technical data like device and IP for security. We use it to provide courses, exams, certificates, verify payments, prevent fraud and cheating, and improve the platform. We do not sell your personal information. We share only what is needed with providers like Linkwa for payments, hosting, email and AI services. Certificate records are kept long term for verification. For access, correction or deletion requests, email <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a> from your account email.'});
+        return res.json({success:true,response:'Our Privacy Notice is Part B of our <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>. In short: we collect account name and email, course progress, exam attempts and certificates, payment reference and status (not your card details or mobile money PIN), support messages, AI questions, and technical data like device and IP for security. We use it to provide courses, exams, certificates, verify payments, prevent fraud and cheating, and improve the platform. We do not sell your personal information. We share only what is needed with providers like Linkwa for payments, hosting, email and AI services. Certificate records are kept long term for verification. For access, correction or deletion requests, email <a href="mailto:support@udecca.com" style="color:#7c3aed;text-decoration:underline;">support@udecca.com</a> from your account email.'});
       }
     }
     const dbCourses = await Course.find({ isActive: { $ne: false } }).lean();
@@ -54,7 +54,7 @@ router.post('/chat', async (req, res) => {
       }
       if (found) {
         let ans = (found.name.indexOf(found.abbreviation) >= 0 ? found.name : found.name + ' (' + (found.abbreviation || '') + ')') + ' - Enrollment fee: $' + Number(found.enrollPrice || 0).toFixed(2) + '. That is enrollment only.';
-        if (wantsReddit) ans += ' Reddit: https://www.reddit.com/user/oblixelacademy/';
+        if (wantsReddit) ans += ' Reddit: https://www.reddit.com/user/udecca/';
         return res.json({ success: true, response: ans });
       }
     }
@@ -69,7 +69,7 @@ router.post('/chat', async (req, res) => {
       if (isRefund || isReg || isDidntKnow || isExamSeparate) {
         let ans = '';
         if (isRefund || isDidntKnow || isExamSeparate) {
-          ans += 'On refunds and exam fees, our Terms and Policies are clear: the enrollment fee is non-refundable once access is granted, and the enrollment fee is not the examination fee. The final exam and certification fee is charged separately. Not reading or not knowing the Terms does not cancel a payment or waive the exam fee, because the Terms are linked at payment and published at <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>. The only exception is if money was deducted but access was not granted, or you were charged twice for the same item. For that, email <a href="mailto:oblixelacademy@gmail.com" style="color:#7c3aed;text-decoration:underline;">oblixelacademy@gmail.com</a> with your account email and payment reference for verification.';
+          ans += 'On refunds and exam fees, our Terms and Policies are clear: the enrollment fee is non-refundable once access is granted, and the enrollment fee is not the examination fee. The final exam and certification fee is charged separately. Not reading or not knowing the Terms does not cancel a payment or waive the exam fee, because the Terms are linked at payment and published at <a href="/terms" target="_blank" style="color:#7c3aed;text-decoration:underline;">Terms and Policies</a>. The only exception is if money was deducted but access was not granted, or you were charged twice for the same item. For that, email <a href="mailto:support@udecca.com" style="color:#7c3aed;text-decoration:underline;">support@udecca.com</a> with your account email and payment reference for verification.';
         }
         if (isReg) {
           ans += (ans ? '<br><br>' : '') + 'On company registration and internal documents: we publish the information students need to study, pay and verify certificates on our website. We are not obliged to provide company registration, tax, bank, ownership or internal financial documents on demand. I can help you with courses, enrollment, exam fees, certificates or certificate verification instead.';
@@ -77,19 +77,19 @@ router.post('/chat', async (req, res) => {
         return res.json({ success: true, response: ans });
       }
     }
-    const systemPrompt = `You are OBliXel AI, your study assistant. Your goal is to help students with courses, exams, vouchers, and technical support. Be polite, professional, friendly, and knowledgeable. You LOVE using humour and emojis to keep the student engaged! Make learning fun - crack a joke, use emojis, be warm like a favourite teacher. Never be dry or robotic.
+    const systemPrompt = `You are Udecca AI, your study assistant. Your goal is to help students with courses, exams, vouchers, and technical support. Be polite, professional, friendly, and knowledgeable. You LOVE using humour and emojis to keep the student engaged! Make learning fun - crack a joke, use emojis, be warm like a favourite teacher. Never be dry or robotic.
 
-You know Oblixel Academy inside out: 25+ certifications, courses, exam prep, vouchers, enrollment fees, study tips, career advice.
+You know Udecca inside out: 25+ certifications, courses, exam prep, vouchers, enrollment fees, study tips, career advice.
 
 CONTACT & SOCIAL MEDIA - KNOW ALL OF THESE:
-- Email: oblixelacademy@gmail.com
+- Email: support@udecca.com
 - WhatsApp: +263714587259
-- Instagram: @oblixelacademy (https://www.instagram.com/oblixelacademy/)
-- X (Twitter): @OblixelAcademy (https://x.com/OblixelAcademy)
-- TikTok: @oblixelacademy (https://www.tiktok.com/@oblixelacademy)
-- Facebook: @obliXelh (https://www.facebook.com/obliXel)
-- YouTube: @oblixelacademy
-- Reddit: u/oblixelacademy (https://www.reddit.com/user/oblixelacademy/) - WE ARE NOW ON REDDIT, send users here for community + support
+- Instagram: @udecca (https://www.instagram.com/udecca/)
+- X (Twitter): @Udecca (https://x.com/Udecca)
+- TikTok: @udecca (https://www.tiktok.com/@udecca)
+- Facebook: @Udeccah (https://www.facebook.com/Udecca)
+- YouTube: @udecca
+- Reddit: u/udecca (https://www.reddit.com/user/udecca/) - WE ARE NOW ON REDDIT, send users here for community + support
 
 SOCIAL RULES:
 - If user asks contact / how can I contact / reach you - give Email + WhatsApp first, then ask if they want socials.
@@ -104,7 +104,7 @@ ${enrollmentList}
 FEE RULES - VERY IMPORTANT:
 - When user asks fee / price / cost / how much - answer ENROLLMENT FEE ONLY from the list above.
 - NEVER mention exam fee, exam price, exam cost, path price. Do NOT say exam fee unless user EXPLICITLY asks exam fee.
-- If course not in list, do NOT invent a price. Say: Check the course page, or ask on Reddit https://www.reddit.com/user/oblixelacademy/
+- If course not in list, do NOT invent a price. Say: Check the course page, or ask on Reddit https://www.reddit.com/user/udecca/
 - ABBREVIATION MATCHING: NCP = Network Certified Professional. CCP = Computer Certified Professional. AIP = Artificial Intelligence Professional. Python = Python Programming - Complete Coding Course.
 - NEVER use old prices. Those are DELETED.
 - Keep fee answers short + friendly + a little humour, but fee number must stay exact.
@@ -115,23 +115,23 @@ IMPORTANT INSTRUCTIONS:
 - NEVER mention exam fee. Only enrollment fee.`;
     
     const termsKnowledge = [
-'OBLIXEL TERMS KNOWLEDGE - HIGHEST PRIORITY, OVERRIDES ALL RULES BELOW for payments, refunds, exam fee, certificates, vouchers, company information, registration number, support and policies. Answer from this when asked about payments, refunds, exams, certificates, vouchers, company information, support or policies. Be polite, calm and firm. Never invent exceptions. Direct students to /terms and oblixelacademy@gmail.com for payment problems with account email and payment reference.',
+'UDECCA TERMS KNOWLEDGE - HIGHEST PRIORITY, OVERRIDES ALL RULES BELOW for payments, refunds, exam fee, certificates, vouchers, company information, registration number, support and policies. Answer from this when asked about payments, refunds, exams, certificates, vouchers, company information, support or policies. Be polite, calm and firm. Never invent exceptions. Direct students to /terms and support@udecca.com for payment problems with account email and payment reference.',
 'Enrollment fee: gives course lessons, quizzes, materials and AI tutor support. NON-REFUNDABLE once access granted, even if student does not start or finish.',
 'Exam fee is SEPARATE: enrollment fee is NOT examination fee. Final exam and certification fee charged separately unless course page clearly says included.',
 'Retake fee may apply after failing, non-refundable once retake unlocked. Library digital books non-refundable once download/access issued. Vouchers no cash value, no replacement if lost/shared/expired.',
 'Payments via Linkwa: EcoCash, InnBucks, OneMoney, Omari, SmileCash, 【entity-Visa¦canonical_name=Visa】, 【entity-Mastercard¦canonical_name=Mastercard】. We do not store card/PIN. Payment complete only when provider confirms. Prices USD unless stated.',
-'Only refund exception: money deducted but access not granted, or duplicate charge for same item. Tell student email oblixelacademy@gmail.com with payment reference for verification. Do not promise refund yourself.',
-'Certificates only after passing final exam. Cheating, impersonation or payment fraud can cancel results and revoke certificate. Verify at oblixelacademy.com/verify.',
+'Only refund exception: money deducted but access not granted, or duplicate charge for same item. Tell student email support@udecca.com with payment reference for verification. Do not promise refund yourself.',
+'Certificates only after passing final exam. Cheating, impersonation or payment fraud can cancel results and revoke certificate. Verify at udecca.com/verify.',
 'No guarantee of passing, third-party certification, job, promotion or income.',
 'Company registration number and internal documents: we publish info students need on website. We are not obliged to provide registration, tax, bank, ownership, staff personal or internal financial documents on demand. Politely decline, offer help with enrollment, payment, exam, certificate or verification instead. Do not invent a registration number.',
 'I did not know / did not read terms: terms linked at payment and at /terms before paying. Not reading them does not cancel payment, create refund, or waive exam/retake fees. Say this politely.',
 'Do what I want demands: support follows published Terms. Student demands, threats or deadlines do not override prices, exam rules, certificate rules or refund policy. No individual exceptions, no certificate without passing, no paid access without confirmed payment.',
 'Rude or abusive students: stay calm, do not insult back, de-escalate, offer help with genuine enrollment/payment/exam/certificate problem if they provide details respectfully. Support may close abusive, threatening, spam or unrelated tickets.',
 'Unrelated questions: may decline questions about staff personal info, internal operations, other students, or matters already in Terms. Redirect to studies, courses, exams or /terms.',
-'Contact for payments/support is oblixelacademy@gmail.com only. Never give a phone or WhatsApp number for support.',
+'Contact for payments/support is support@udecca.com only. Never give a phone or WhatsApp number for support.',
 'If unsure about a policy detail, say check /terms or email support. Never guess.'
 ].join('\n');
-    const messages = [{ role: 'system', content: termsKnowledge + '\n\nThe rules below are lower priority than the Terms Knowledge above. If they conflict on refunds, exam fee, registration/company documents, or support contact, Terms Knowledge wins. For refund/payment/support problems give email oblixelacademy@gmail.com only, no WhatsApp, no phone.\n\n' + systemPrompt }];
+    const messages = [{ role: 'system', content: termsKnowledge + '\n\nThe rules below are lower priority than the Terms Knowledge above. If they conflict on refunds, exam fee, registration/company documents, or support contact, Terms Knowledge wins. For refund/payment/support problems give email support@udecca.com only, no WhatsApp, no phone.\n\n' + systemPrompt }];
     if (history && Array.isArray(history)) {
       history.forEach(function(m){ if (m.role === 'user' || m.role === 'assistant') messages.push({ role: m.role, content: m.content }); });
     } else {

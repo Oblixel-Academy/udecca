@@ -1,4 +1,4 @@
-// Simple PDF service without Puppeteer (works on Termux)
+﻿// Simple PDF service without Puppeteer (works on Termux)
 // This generates HTML that can be printed as PDF
 
 function generateCertificateHTML(certificateData) {
@@ -40,7 +40,7 @@ function generateCertificateHTML(certificateData) {
 </head>
 <body>
   <div class="certificate">
-    <h1>OBliXel Academy</h1>
+    <h1>Udecca</h1>
     <h2>CERTIFICATE OF COMPLETION</h2>
     <p>This is to certify that</p>
     <div class="student-name">${studentName}</div>
@@ -49,7 +49,7 @@ function generateCertificateHTML(certificateData) {
     <p>with a score of ${score}%</p>
     <div class="certificate-id">Certificate ID: ${certificateId}</div>
     <div class="date">Issued on: ${issueDate}</div>
-    <div class="seal">OBliXel Academy | Authorized Certification</div>
+    <div class="seal">Udecca | Authorized Certification</div>
   </div>
   <script>window.print();</script>
 </body>
@@ -99,7 +99,7 @@ function generateReceiptHTML(receiptData) {
 <body>
   <div class="receipt">
     <div class="header">
-      <div class="company-name">OBliXel Academy</div>
+      <div class="company-name">Udecca</div>
       <div>Professional Certification Platform</div>
     </div>
     <div class="receipt-title">PAYMENT RECEIPT</div>
@@ -112,7 +112,7 @@ function generateReceiptHTML(receiptData) {
       <tr><th>Amount Paid</th><td>$${amount.toFixed(2)} USD</td></tr>
     </table>
     <div class="total">Total: $${amount.toFixed(2)} USD</div>
-    <div class="footer">Thank you for choosing OBliXel Academy!</div>
+    <div class="footer">Thank you for choosing Udecca!</div>
   </div>
   <script>window.print();</script>
 </body>

@@ -1,7 +1,7 @@
-const jwt = require('jsonwebtoken');
+﻿const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'oblixel_super_secret_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'udecca_super_secret_key_2026';
 
 async function authenticate(req, res, next) {
   const authHeader = req.headers.authorization;
@@ -25,7 +25,7 @@ async function authenticate(req, res, next) {
       return res.status(401).json({ error: 'User not found - please login again' });
     }
 
-    console.log('[AUTH] ✅ User authenticated:', user.email);
+    console.log('[AUTH] âœ… User authenticated:', user.email);
     req.user = user;
     next();
   } catch (error) {

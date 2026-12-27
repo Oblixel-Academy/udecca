@@ -147,20 +147,20 @@ app.get('/course/:slug/og', async (req, res) => {
 
     const price = c.price || c.examPrice || 0;
     const desc = (c.description || '').substring(0, 150);
-    const url = `https://www.oblixelacademy.com/course/${c.slug}`;
+    const url = `https://udecca.com/course/${c.slug}`;
 
     res.send(`<!DOCTYPE html>
 <html><head>
 <meta charset="UTF-8">
-<title>${c.name} â€” Oblixel Academy</title>
+<title>${c.name} â€” Udecca</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:title" content="${c.name} â€” Oblixel Academy">
+<meta property="og:title" content="${c.name} â€” Udecca">
 <meta property="og:description" content="${desc} Â· Get certified for $${price}.">
-<meta property="og:image" content="https://www.oblixelacademy.com/favicon-512x512.png">
-<meta property="og:site_name" content="Oblixel Academy">
+<meta property="og:image" content="https://udecca.com/favicon-512x512.png">
+<meta property="og:site_name" content="Udecca">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${c.name} â€” Oblixel Academy">
+<meta name="twitter:title" content="${c.name} â€” Udecca">
 <meta name="twitter:description" content="${desc} Â· Get certified for $${price}.">
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
@@ -239,18 +239,15 @@ async function seedDatabase() {
     }
 
     const existingCourses = await Course.find({}, { courseId: 1 }).lean();
-    const existingCourseIds = new Set(existingCourses.map(c => c.courseId));
     const seedCoursesList = getSeedCourses();
-    const missingCourses = seedCoursesList.filter(c => !existingCourseIds.has(c.courseId));
-    if (missingCourses.length > 0) {
-      console.log('ðŸŒ± Seeding ' + missingCourses.length + ' new courses...');
-      await Course.insertMany(missingCourses);
-      console.log('âœ… Seeded ' + missingCourses.length + ' new courses (' + existingCourses.length + ' already existed)');
-    } else {
-      console.log('ðŸ“š ' + existingCourses.length + ' courses in database (all up to date)');
+    console.log('🌱 Udecca courses: ' + seedCoursesList.length);
+    for (const c of seedCoursesList) {
+      await Course.updateOne({ courseId: c.courseId }, { $set: c }, { upsert: true });
     }
-    // Clean up legacy course IDs
-    await Course.deleteMany({ courseId: { $in: ['ona', 'onp'] } });
+    const keepIds = seedCoursesList.map(c => c.courseId);
+    const del = await Course.deleteMany({ courseId: { $nin: keepIds } });
+    console.log('🗑️ Removed old courses: ' + del.deletedCount);
+    console.log('📚 Courses in database: ' + await Course.countDocuments());
 
     const questionCount = await ExamQuestion.countDocuments();
     if (questionCount < 50) {
@@ -266,80 +263,7 @@ async function seedDatabase() {
   }
 }
 
-function getSeedCourses() {
-  const mods = {
-    ncp: ['Networking Fundamentals','IP Addressing & Subnetting','Routing Protocols','Switching & VLANs','WAN Technologies','Network Security Basics','Wireless Networking','Network Troubleshooting'],
-    ccp: ['Computer Fundamentals','Hardware & Architecture','Operating Systems','Programming Basics','Networking Essentials','Database Fundamentals','Web Technologies','IT Support & Troubleshooting'],
-    oca: ['Intro to Cybersecurity','Threat Landscape','Network Security Basics','Cryptography Fundamentals','Access Control & Authentication','Incident Response Basics'],
-    ocp: ['Advanced Threat Analysis','Ethical Hacking','Penetration Testing','SOC Operations','Malware Analysis','Digital Forensics','Cloud Security','Compliance & Governance'],
-    oce: ['Threat Intelligence','Advanced Forensics','Red Team Ops','Purple Team','Zero Day Research','ICS/SCADA Security','Blockchain Security','AI Security','Quantum Security','Security Architecture'],
-    clp: ['Cloud Fundamentals','AWS Core','Azure Essentials','GCP','Docker & Containers','Kubernetes','Serverless','Cloud Security','DevOps & CI/CD','Cloud Migration'],
-    aip: ['Intro to AI','Python for AI','Data Preprocessing','Supervised Learning','Unsupervised Learning','Neural Networks','Deep Learning','NLP','Computer Vision','Reinforcement Learning','AI Ethics','AI Deployment']
-  };
-
-  const list = [
-    { courseId:'ncp',name:'Network Certified Professional (NCP)',abbreviation:'NCP',level:'Professional',description:'Professional networking certification covering switching, routing protocols, WAN technologies, network security, wireless networking, and troubleshooting.',examPrice:379,pathPrice:599,icon:'fa-network-wired',category:'Networking',color:'purple',enrolledCount:2156,duration:'7 weeks',totalModules:8},
-    { courseId:'ccp',name:'Computer Certified Professional (CCP)',abbreviation:'CCP',level:'Professional',description:'Professional computing certification covering computer fundamentals, hardware, operating systems, programming, networking, databases, web tech, and IT support.',examPrice:429,pathPrice:679,icon:'fa-laptop-code',category:'Development',color:'blue',enrolledCount:1876,duration:'8 weeks',totalModules:8},
-    { courseId:'one',name:'Oblixel Network Expert (ONE)',abbreviation:'ONE',level:'Expert',description:'Expert-level networking certification covering MPLS, BGP, SD-WAN, and network design.',examPrice:549,pathPrice:849,icon:'fa-crown',category:'Networking',color:'purple',enrolledCount:234,duration:'10 weeks',totalModules:10,prerequisite:'NCP'},
-    { courseId:'oca',name:'Oblixel Cybersecurity Associate (OCA)',abbreviation:'OCA',level:'Associate',description:'Entry-level cybersecurity certification covering security fundamentals, threat types, and basic defense mechanisms.',examPrice:349,pathPrice:549,icon:'fa-shield-haltered',category:'Cybersecurity',color:'cyan',enrolledCount:1892,duration:'6 weeks',totalModules:6},
-    { courseId:'ocp',name:'Oblixel Cybersecurity Professional (OCP)',abbreviation:'OCP',level:'Professional',description:'Professional cybersecurity certification covering ethical hacking, incident response, and security operations.',examPrice:449,pathPrice:699,icon:'fa-shield-virus',category:'Cybersecurity',color:'cyan',enrolledCount:1123,duration:'8 weeks',totalModules:8,prerequisite:'OCA'},
-    { courseId:'oce',name:'Oblixel Cybersecurity Expert (OCE)',abbreviation:'OCE',level:'Expert',description:'Expert-level cybersecurity certification for security architects.',examPrice:599,pathPrice:899,icon:'fa-skull',category:'Cybersecurity',color:'cyan',enrolledCount:312,duration:'10 weeks',totalModules:10,prerequisite:'OCP'},
-    { courseId:'tcp',name:'Telecommunications Certified Professional (TCP)',abbreviation:'TCP',level:'Professional',description:'Professional telecommunications certification covering VoIP, fiber optics, and 5G networks.',examPrice:399,pathPrice:629,icon:'fa-phone-alt',category:'Telecommunications',color:'green',enrolledCount:876,duration:'7 weeks',totalModules:7},
-    { courseId:'wdp',name:'Web Development Professional (WDP)',abbreviation:'WDP',level:'Professional',description:'Full-stack web development certification covering HTML, CSS, JavaScript, React, and Node.js.',examPrice:449,pathPrice:699,icon:'fa-code',category:'Development',color:'blue',enrolledCount:3245,duration:'10 weeks',totalModules:10},
-    { courseId:'adp',name:'App Development Professional (ADP)',abbreviation:'ADP',level:'Professional',description:'Mobile app development certification covering React Native, Flutter, iOS, and Android.',examPrice:479,pathPrice:729,icon:'fa-mobile-alt',category:'Development',color:'green',enrolledCount:1876,duration:'10 weeks',totalModules:10},
-    { courseId:'dap',name:'Data Analytics Professional (DAP)',abbreviation:'DAP',level:'Professional',description:'Data analytics certification covering SQL, Python, Excel, Tableau, and data visualization.',examPrice:499,pathPrice:749,icon:'fa-chart-bar',category:'Data Science',color:'teal',enrolledCount:2341,duration:'9 weeks',totalModules:9},
-    { courseId:'aip',name:'Artificial Intelligence Professional (AIP)',abbreviation:'AIP',level:'Professional',description:'AI certification covering machine learning, neural networks, NLP, and computer vision.',examPrice:599,pathPrice:899,icon:'fa-robot',category:'AI',color:'purple',enrolledCount:1654,duration:'12 weeks',totalModules:12},
-    { courseId:'clp',name:'Cloud Computing Professional (CLP)',abbreviation:'CLP',level:'Professional',description:'Cloud certification covering AWS, Azure, GCP, Kubernetes, and serverless architecture.',examPrice:549,pathPrice:799,icon:'fa-cloud',category:'Cloud',color:'cyan',enrolledCount:2134,duration:'10 weeks',totalModules:10},
-    { courseId:'dmp',name:'Digital Marketing Professional (DMP)',abbreviation:'DMP',level:'Professional',description:'Digital marketing certification covering SEO, SEM, social media, email, and content marketing.',examPrice:399,pathPrice:599,icon:'fa-chart-line',category:'Marketing',color:'orange',enrolledCount:2876,duration:'8 weeks',totalModules:8},
-    { courseId:'bap',name:'Business Administration Professional (BAP)',abbreviation:'BAP',level:'Professional',description:'Business administration certification covering management, operations, and business strategy.',examPrice:379,pathPrice:579,icon:'fa-building',category:'Business',color:'navy',enrolledCount:1987,duration:'8 weeks',totalModules:8},
-    { courseId:'fmp',name:'Financial Management Professional (FMP)',abbreviation:'FMP',level:'Professional',description:'Financial management certification covering accounting, budgeting, and financial analysis.',examPrice:429,pathPrice:649,icon:'fa-dollar-sign',category:'Finance',color:'green',enrolledCount:1654,duration:'8 weeks',totalModules:8},
-    { courseId:'pmp',name:'Project Management Professional (PMP)',abbreviation:'PMP',level:'Professional',description:'Project management certification covering Agile, Scrum, Waterfall, and PMBOK methodologies.',examPrice:449,pathPrice:699,icon:'fa-tasks',category:'Management',color:'blue',enrolledCount:2987,duration:'8 weeks',totalModules:8},
-    { courseId:'acp',name:'Accounting Certified Professional (ACP)',abbreviation:'ACP',level:'Professional',description:'Accounting certification covering financial accounting, managerial accounting, and tax basics.',examPrice:399,pathPrice:599,icon:'fa-calculator',category:'Finance',color:'teal',enrolledCount:1234,duration:'7 weeks',totalModules:7},
-    { courseId:'hrp',name:'Human Resources Professional (HRP)',abbreviation:'HRP',level:'Professional',description:'HR certification covering recruitment, employee relations, compensation, and labor laws.',examPrice:379,pathPrice:579,icon:'fa-users',category:'Business',color:'pink',enrolledCount:1543,duration:'7 weeks',totalModules:7},
-    { courseId:'mcp',name:'Mechanical Certified Professional (MCP)',abbreviation:'MCP',level:'Professional',description:'Mechanical engineering certification covering CAD, thermodynamics, and manufacturing processes.',examPrice:449,pathPrice:699,icon:'fa-cogs',category:'Engineering',color:'gray',enrolledCount:987,duration:'10 weeks',totalModules:10},
-    { courseId:'ecp',name:'Electrical Certified Professional (ECP)',abbreviation:'ECP',level:'Professional',description:'Electrical engineering certification covering circuits, power systems, and electronics.',examPrice:449,pathPrice:699,icon:'fa-bolt',category:'Engineering',color:'yellow',enrolledCount:876,duration:'10 weeks',totalModules:10},
-    { courseId:'acp-auto',name:'Automotive Certified Professional (ACP Auto)',abbreviation:'ACP-Auto',level:'Professional',description:'Automotive certification covering vehicle diagnostics, electrical systems, and modern auto tech.',examPrice:399,pathPrice:599,icon:'fa-car',category:'Automotive',color:'red',enrolledCount:765,duration:'8 weeks',totalModules:8},
-    { courseId:'gdp',name:'Graphic Design Professional (GDP)',abbreviation:'GDP',level:'Professional',description:'Graphic design certification covering Photoshop, Illustrator, typography, and branding.',examPrice:379,pathPrice:579,icon:'fa-palette',category:'Design',color:'purple',enrolledCount:2345,duration:'8 weeks',totalModules:8},
-    { courseId:'mep',name:'Media Editing Professional (MEP)',abbreviation:'MEP',level:'Professional',description:'Media editing certification covering Premiere Pro, After Effects, DaVinci Resolve, and Final Cut.',examPrice:399,pathPrice:599,icon:'fa-video',category:'Media',color:'red',enrolledCount:1567,duration:'8 weeks',totalModules:8},
-    { courseId:'hsp',name:'Hardware Support Professional (HSP)',abbreviation:'HSP',level:'Professional',description:'Hardware support certification covering PC repair, troubleshooting, and IT support fundamentals.',examPrice:349,pathPrice:549,icon:'fa-desktop',category:'IT Support',color:'blue',enrolledCount:1987,duration:'6 weeks',totalModules:6},
-    { courseId:'csp',name:'Customer Service Professional (CSP)',abbreviation:'CSP',level:'Professional',description:'Customer service certification covering communication, conflict resolution, and client management.',examPrice:299,pathPrice:499,icon:'fa-headset',category:'Service',color:'green',enrolledCount:2876,duration:'5 weeks',totalModules:5},
-    { courseId:'esp',name:'Entrepreneurship Skills Professional (ESP)',abbreviation:'ESP',level:'Professional',description:'Entrepreneurship certification covering business planning, funding, marketing, and growth strategies.',examPrice:429,pathPrice:649,icon:'fa-lightbulb',category:'Business',color:'gold',enrolledCount:1432,duration:'8 weeks',totalModules:8},
-    { courseId:'lcp',name:'Leadership Certified Professional (LCP)',abbreviation:'LCP',level:'Professional',description:'Leadership certification covering team management, decision making, and organizational behavior.',examPrice:399,pathPrice:599,icon:'fa-crown',category:'Leadership',color:'purple',enrolledCount:1876,duration:'6 weeks',totalModules:6},
-    { courseId:'ttp',name:'Technical Training Professional (TTP)',abbreviation:'TTP',level:'Professional',description:'Technical training certification covering instructional design, delivery methods, and assessment.',examPrice:379,pathPrice:579,icon:'fa-chalkboard-teacher',category:'Education',color:'blue',enrolledCount:876,duration:'6 weeks',totalModules:6},
-    // ===== NEW COURSES (catalog depth expansion) =====
-    { courseId:'jsd',name:'JavaScript Developer Professional (JSD)',abbreviation:'JSD',level:'Professional',description:'Modern JavaScript mastery covering ES6+, async patterns, DOM, fetch API, and testing frameworks.',examPrice:399,pathPrice:629,icon:'fa-js',category:'Development',color:'yellow',enrolledCount:1842,duration:'8 weeks',totalModules:8},
-    { courseId:'rjp',name:'React and Next.js Professional (RJP)',abbreviation:'RJP',level:'Professional',description:'React 18, Next.js 14, server components, hooks, state management, and deployment.',examPrice:449,pathPrice:699,icon:'fa-react',category:'Development',color:'cyan',enrolledCount:2231,duration:'10 weeks',totalModules:10},
-    { courseId:'pyw',name:'Python Web Developer (PYW)',abbreviation:'PYW',level:'Professional',description:'Python web development with Django, Flask, FastAPI, REST APIs, and PostgreSQL.',examPrice:429,pathPrice:679,icon:'fa-python',category:'Development',color:'blue',enrolledCount:1654,duration:'9 weeks',totalModules:9},
-    { courseId:'fsw',name:'Full-Stack Developer Professional (FSW)',abbreviation:'FSW',level:'Professional',description:'End-to-end full-stack certification: frontend, backend, databases, DevOps, and deployment.',examPrice:599,pathPrice:899,icon:'fa-layer-group',category:'Development',color:'purple',enrolledCount:2817,duration:'12 weeks',totalModules:12},
-    { courseId:'mlf',name:'Machine Learning Foundations (MLF)',abbreviation:'MLF',level:'Foundation',description:'Core ML concepts: regression, classification, clustering, model evaluation, and scikit-learn.',examPrice:399,pathPrice:629,icon:'fa-brain',category:'AI',color:'purple',enrolledCount:2453,duration:'8 weeks',totalModules:8},
-    { courseId:'dlp',name:'Deep Learning Professional (DLP)',abbreviation:'DLP',level:'Professional',description:'Neural networks, CNNs, RNNs, transformers, and TensorFlow/PyTorch mastery.',examPrice:549,pathPrice:849,icon:'fa-brain',category:'AI',color:'purple',enrolledCount:1876,duration:'10 weeks',totalModules:10},
-    { courseId:'nlp',name:'NLP Specialist (NLPS)',abbreviation:'NLPS',level:'Professional',description:'Natural language processing: tokenization, embeddings, BERT, and production NLP pipelines.',examPrice:499,pathPrice:749,icon:'fa-comment-dots',category:'AI',color:'purple',enrolledCount:1654,duration:'9 weeks',totalModules:9},
-    { courseId:'cvp',name:'Computer Vision Professional (CVP)',abbreviation:'CVP',level:'Professional',description:'Image processing, object detection, YOLO, segmentation, and vision transformers.',examPrice:499,pathPrice:749,icon:'fa-eye',category:'AI',color:'purple',enrolledCount:1342,duration:'9 weeks',totalModules:9},
-    { courseId:'llm',name:'LLM Engineering Professional (LLM)',abbreviation:'LLM',level:'Expert',description:'Build with LLMs: prompt engineering, RAG, fine-tuning, agents, and evaluation.',examPrice:649,pathPrice:949,icon:'fa-robot',category:'AI',color:'purple',enrolledCount:2187,duration:'10 weeks',totalModules:10},
-    { courseId:'aws',name:'AWS Solutions Architect (AWS)',abbreviation:'AWS',level:'Professional',description:'AWS certification prep: EC2, S3, VPC, Lambda, RDS, IAM, and architecting solutions.',examPrice:499,pathPrice:749,icon:'fa-cloud',category:'Cloud',color:'orange',enrolledCount:3241,duration:'10 weeks',totalModules:10},
-    { courseId:'azr',name:'Azure Cloud Professional (AZR)',abbreviation:'AZR',level:'Professional',description:'Microsoft Azure: VMs, AKS, Functions, DevOps, security, and cost optimization.',examPrice:499,pathPrice:749,icon:'fa-cloud',category:'Cloud',color:'blue',enrolledCount:2134,duration:'10 weeks',totalModules:10},
-    { courseId:'k8s',name:'Kubernetes Administrator (K8S)',abbreviation:'K8S',level:'Professional',description:'Kubernetes: pods, services, ingress, Helm, operators, and cluster operations.',examPrice:549,pathPrice:849,icon:'fa-cube',category:'Cloud',color:'cyan',enrolledCount:1876,duration:'9 weeks',totalModules:9},
-    { courseId:'dev',name:'DevOps Engineer Professional (DEV)',abbreviation:'DEV',level:'Professional',description:'CI/CD, Docker, Kubernetes, Terraform, monitoring, and platform engineering.',examPrice:599,pathPrice:899,icon:'fa-infinity',category:'Cloud',color:'purple',enrolledCount:2453,duration:'10 weeks',totalModules:10},
-    { courseId:'pyd',name:'Python for Data Science (PYD)',abbreviation:'PYD',level:'Foundation',description:'Python, NumPy, Pandas, Matplotlib, and Jupyter for data analysis.',examPrice:299,pathPrice:449,icon:'fa-python',category:'Data Science',color:'teal',enrolledCount:3128,duration:'6 weeks',totalModules:6},
-    { courseId:'sqm',name:'SQL Mastery Professional (SQM)',abbreviation:'SQM',level:'Foundation',description:'SQL from basics to advanced: joins, CTEs, window functions, and optimization.',examPrice:299,pathPrice:449,icon:'fa-database',category:'Data Science',color:'teal',enrolledCount:2841,duration:'6 weeks',totalModules:6},
-    { courseId:'mld',name:'ML for Data Scientists (MLD)',abbreviation:'MLD',level:'Professional',description:'Applied machine learning for analysts: scikit-learn, feature engineering, and deployment.',examPrice:499,pathPrice:749,icon:'fa-chart-line',category:'Data Science',color:'teal',enrolledCount:1987,duration:'9 weeks',totalModules:9},
-    { courseId:'bis',name:'Business Intelligence Specialist (BIS)',abbreviation:'BIS',level:'Professional',description:'Power BI, Tableau, DAX, dashboards, and data storytelling for business.',examPrice:449,pathPrice:699,icon:'fa-chart-pie',category:'Data Science',color:'teal',enrolledCount:2265,duration:'8 weeks',totalModules:8},
-    { courseId:'cnp',name:'Cisco Network Professional (CNP)',abbreviation:'CNP',level:'Professional',description:'Cisco CCNA/CCNP track: routing, switching, wireless, and automation.',examPrice:479,pathPrice:729,icon:'fa-network-wired',category:'Networking',color:'blue',enrolledCount:2876,duration:'10 weeks',totalModules:10},
-    { courseId:'sdn',name:'Software-Defined Networking (SDN)',abbreviation:'SDN',level:'Expert',description:'SDN architecture, OpenFlow, controllers, network automation, and NFV.',examPrice:599,pathPrice:899,icon:'fa-project-diagram',category:'Networking',color:'blue',enrolledCount:1187,duration:'9 weeks',totalModules:9},
-    { courseId:'nse',name:'Network Security Engineer (NSE)',abbreviation:'NSE',level:'Professional',description:'Firewalls, VPNs, IDS/IPS, zero trust, and network defense architecture.',examPrice:549,pathPrice:849,icon:'fa-shield-halved',category:'Networking',color:'blue',enrolledCount:1934,duration:'10 weeks',totalModules:10},
-    { courseId:'cet',name:'Certified Ethical Hacker Track (CET)',abbreviation:'CET',level:'Professional',description:'Ethical hacking, pen testing, exploitation, and CEH exam preparation.',examPrice:599,pathPrice:899,icon:'fa-user-secret',category:'Cybersecurity',color:'cyan',enrolledCount:2543,duration:'10 weeks',totalModules:10},
-    { courseId:'csa',name:'Cloud Security Architect (CSA)',abbreviation:'CSA',level:'Expert',description:'Cloud security architecture: IAM, encryption, compliance, and multi-cloud defense.',examPrice:649,pathPrice:949,icon:'fa-shield-virus',category:'Cybersecurity',color:'cyan',enrolledCount:1654,duration:'10 weeks',totalModules:10}
-  ];
-
-  return list.map(c => {
-    const names = mods[c.courseId] || [];
-    const modules = [];
-    for (let i = 0; i < c.totalModules; i++) {
-      modules.push({ moduleId: i+1, name: names[i] || `Module ${i+1}`, duration: '30 min', quizQuestions: 10, videoUrl: '' });
-    }
-    return { ...c, modules };
-  });
-}
+function getSeedCourses(){ return require('./udeccaCourses').getSeedCourses(); }
 
 function getSeedQuestions() {
   return [
@@ -450,7 +374,7 @@ app.get('/api/courses', async (req, res) => {
 // Clean URL for Personal Plan
 
 app.listen(PORT, () => {
-    console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ Oblixel Academy v13.0 running on http://localhost:${PORT}`);
+    console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ Udecca v13.0 running on http://localhost:${PORT}`);
     console.log(`ðŸ“š API: http://localhost:${PORT}/api`);
     console.log(`ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â Frontend: http://localhost:${PORT}`);
     console.log(`ÃƒÂ°Ã…Â¸"ÂÃ‚Â Verify: http://localhost:${PORT}/verify/:id`);

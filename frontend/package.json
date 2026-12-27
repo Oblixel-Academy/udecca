@@ -1,7 +1,7 @@
-{
-  "name": "oblixel-frontend",
+﻿{
+  "name": "udecca-frontend",
   "version": "1.0.0",
-  "description": "OBliXel Academy Frontend",
+  "description": "Udecca Frontend",
   "scripts": {
     "start": "npx live-server --port=5500 --no-browser --entry-file=index.html"
   },

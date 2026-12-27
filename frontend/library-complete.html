@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Library Purchase | Oblixel Academy</title>
-<link rel="icon" href="/images/oblixel-logo.jpg?v=3" type="image/jpeg">
+<title>Library Purchase | Udecca</title>
+<link rel="icon" href="/images/udecca-logo.jpg?v=3" type="image/jpeg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:system-ui,-apple-system,sans-serif;background:#F3F4F6;color:#111}
@@ -51,9 +51,9 @@ h1{font-size:24px;font-weight:800;color:#111;margin-bottom:8px;line-height:1.2}
 .email-box .status.err{display:block;background:#FEE2E2;color:#991B1B}
 .downloaded-badge{display:none;background:#D1FAE5;color:#065F46;padding:12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:16px;text-align:center}
 .downloaded-badge.show{display:block}
-.downloaded-badge::before{content:"✅ ";}
+.downloaded-badge::before{content:"âœ… ";}
 .not-downloaded-warn{background:#FEF3C7;color:#92400E;padding:12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:16px;text-align:center}
-.not-downloaded-warn::before{content:"⚠️ ";}
+.not-downloaded-warn::before{content:"âš ï¸ ";}
 </style>
 </head>
 <body>
@@ -105,7 +105,7 @@ function escHtml(s) {
 
 function renderLoading() {
   card.innerHTML =
-    '<span class="icon loading">⟳</span>' +
+    '<span class="icon loading">âŸ³</span>' +
     '<h1>Verifying your purchase...</h1>' +
     '<p class="sub">Please wait while we confirm your payment with Linkwa.<br>This usually takes 5-10 seconds.</p>' +
     '<div class="fine">Do not close this page.</div>';
@@ -142,7 +142,7 @@ async function checkOnce() {
 
 function renderPending(data) {
   card.innerHTML =
-    '<span class="icon pending">⏳</span>' +
+    '<span class="icon pending">â³</span>' +
     '<h1>Payment Pending</h1>' +
     '<p class="sub">Thank you for your purchase.<br>Linkwa is still confirming your payment. Checking again automatically.<br><strong>Check ' + (checkCount + 1) + ' of ' + MAX_CHECKS + '.</strong></p>' +
     renderMeta(data) +
@@ -165,7 +165,7 @@ function renderSuccess(data) {
 
   // Build the whole success card with email input + download tracking
   var html = '';
-  html += '<span class="icon success">✅</span>';
+  html += '<span class="icon success">âœ…</span>';
   html += '<h1>Payment Successful!</h1>';
   html += '<p class="sub">Thank you for your purchase.<br>Download your book below.</p>';
   html += meta;
@@ -175,11 +175,11 @@ function renderSuccess(data) {
   html += '<div class="not-downloaded-warn" id="notDownloadedWarn">Please download your book before leaving</div>';
 
   // Download button
-  html += '<button class="btn btn-success big" id="downloadBtn" onclick="triggerDownload()">📥 Download Your Book</button>';
+  html += '<button class="btn btn-success big" id="downloadBtn" onclick="triggerDownload()">ðŸ“¥ Download Your Book</button>';
 
   // Email input box
   html += '<div class="email-box">';
-  html += '<label for="emailInput">📧 Send a backup copy to:</label>';
+  html += '<label for="emailInput">ðŸ“§ Send a backup copy to:</label>';
   html += '<input type="email" id="emailInput" placeholder="your@email.com" value="' + escHtml(userEmail) + '">';
   html += '<div class="hint">We will email you the PDF book as an attachment.</div>';
   html += '<div class="status" id="emailStatus"></div>';
@@ -187,7 +187,7 @@ function renderSuccess(data) {
   html += '</div>';
 
   // Receipt
-  html += '<a href="/receipt.html?type=library&id=' + purchaseId + '" class="btn btn-secondary" style="font-size:13px;padding:10px;">📄 Download Receipt</a>';
+  html += '<a href="/receipt.html?type=library&id=' + purchaseId + '" class="btn btn-secondary" style="font-size:13px;padding:10px;">ðŸ“„ Download Receipt</a>';
 
   // Back to library (disabled until download)
   html += '<div class="btn-row" style="margin-top:16px;">';
@@ -195,7 +195,7 @@ function renderSuccess(data) {
   html += '<a href="/" class="btn btn-secondary">Dashboard</a>';
   html += '</div>';
 
-  html += '<div class="fine" style="margin-top:16px;">Secure download · 256-bit SSL<br>The book is also saved to Dashboard → My Files</div>';
+  html += '<div class="fine" style="margin-top:16px;">Secure download Â· 256-bit SSL<br>The book is also saved to Dashboard â†’ My Files</div>';
 
   card.innerHTML = html;
 
@@ -207,7 +207,7 @@ async function triggerDownload(auto) {
   try {
     var book = purchaseData.book || {};
     var purchase = purchaseData.purchase || {};
-    // __downloadFallback — try token, fallback to bearer auth
+    // __downloadFallback â€” try token, fallback to bearer auth
     var downloadToken = purchase.downloadToken || '';
     var downloadUrl;
     if (downloadToken) {
@@ -234,7 +234,7 @@ async function triggerDownload(auto) {
     var warn = document.getElementById('notDownloadedWarn');
     if (warn) warn.style.display = 'none';
     var btn = document.getElementById('downloadBtn');
-    if (btn) { btn.textContent = '📥 Download Again'; btn.classList.remove('big'); }
+    if (btn) { btn.textContent = 'ðŸ“¥ Download Again'; btn.classList.remove('big'); }
     var backBtn = document.getElementById('backBtn');
     if (backBtn) { backBtn.style.opacity = '1'; backBtn.style.pointerEvents = 'auto'; }
 
@@ -277,10 +277,10 @@ async function sendBackupEmail() {
     var data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to send');
     status.className = 'status ok';
-    status.textContent = '✅ Book sent to ' + email;
+    status.textContent = 'âœ… Book sent to ' + email;
   } catch (e) {
     status.className = 'status err';
-    status.textContent = '❌ ' + e.message;
+    status.textContent = 'âŒ ' + e.message;
   }
 }
 
@@ -298,11 +298,11 @@ function checkDownloadBeforeLeave(e) {
 
 function renderFailed() {
   card.innerHTML =
-    '<span class="icon failed">❌</span>' +
+    '<span class="icon failed">âŒ</span>' +
     '<h1>Payment Not Confirmed</h1>' +
     '<p class="sub">We could not confirm your payment after 60 seconds.<br>If you already paid, please contact support with the reference below.</p>' +
     '<div class="meta"><div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + purchaseId + '</span></div></div>' +
-    '<a href="https://wa.me/263714587259?text=' + encodeURIComponent('Hi, my library purchase ' + purchaseId + ' is not confirming.') + '" target="_blank" class="btn btn-whatsapp">💬 Contact Support</a>' +
+    '<a href="https://wa.me/263714587259?text=' + encodeURIComponent('Hi, my library purchase ' + purchaseId + ' is not confirming.') + '" target="_blank" class="btn btn-whatsapp">ðŸ’¬ Contact Support</a>' +
     '<div class="btn-row">' +
       '<a href="/library" class="btn btn-secondary">Back to Library</a>' +
       '<button class="btn btn-primary" onclick="retryFromScratch()">Check Again</button>' +
@@ -311,7 +311,7 @@ function renderFailed() {
 
 function renderFailedPayment() {
   card.innerHTML =
-    '<span class="icon failed">❌</span>' +
+    '<span class="icon failed">âŒ</span>' +
     '<h1>Payment Failed</h1>' +
     '<p class="sub">Your payment was not completed.</p>' +
     '<a href="/library" class="btn btn-primary">Try Again</a>' +
@@ -320,7 +320,7 @@ function renderFailedPayment() {
 
 function renderError(title, sub) {
   card.innerHTML =
-    '<span class="icon failed">❌</span>' +
+    '<span class="icon failed">âŒ</span>' +
     '<h1>' + title + '</h1>' +
     '<p class="sub">' + sub + '</p>' +
     '<a href="/library" class="btn btn-primary">Back to Library</a>';
@@ -334,7 +334,7 @@ function renderMeta(data) {
   var purchasedDate = purchase.createdAt ? new Date(purchase.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Pending';
   return '<div class="meta">' +
     '<div class="meta-row"><span class="meta-label">Item</span><span class="meta-value">' + escHtml(book.title || 'Book') + '</span></div>' +
-    '<div class="meta-row"><span class="meta-label">Type</span><span class="meta-value">' + escHtml(book.fileType || 'Book') + ' · ' + escHtml(book.fileSize || '') + '</span></div>' +
+    '<div class="meta-row"><span class="meta-label">Type</span><span class="meta-value">' + escHtml(book.fileType || 'Book') + ' Â· ' + escHtml(book.fileSize || '') + '</span></div>' +
     '<div class="meta-row"><span class="meta-label">Amount Paid</span><span class="meta-value">$' + Number(purchase.amountPaid || 0).toFixed(2) + '</span></div>' +
     '<div class="meta-row"><span class="meta-label">Reference</span><span class="meta-value">' + escHtml(purchase._id ? purchase._id.toString().slice(-16) : purchaseId) + '</span></div>' +
     '<div class="meta-row"><span class="meta-label">Date</span><span class="meta-value">' + purchasedDate + '</span></div>' +

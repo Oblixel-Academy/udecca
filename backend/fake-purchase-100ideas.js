@@ -26,10 +26,10 @@ require('dotenv').config();
     console.log('⚠️  Purchase already exists. Here are the URLs:');
     console.log('');
     console.log('🔗 Success page:');
-    console.log('https://oblixelacademy.com/library?success=true&purchase=' + existing._id);
+    console.log('https://udecca.com/library?success=true&purchase=' + existing._id);
     console.log('');
     console.log('🔗 Direct download (will work if resourceFileId is set):');
-    console.log('https://oblixelacademy.com/api/library/download/' + book._id + '?token=' + existing.downloadToken);
+    console.log('https://udecca.com/api/library/download/' + book._id + '?token=' + existing.downloadToken);
   } else {
     const crypto = require('crypto');
     const purchase = {
@@ -46,10 +46,10 @@ require('dotenv').config();
     console.log('✅ Fake purchase created!');
     console.log('');
     console.log('🔗 Success page (OPEN THIS):');
-    console.log('https://oblixelacademy.com/library?success=true&purchase=' + result.insertedId.toString());
+    console.log('https://udecca.com/library?success=true&purchase=' + result.insertedId.toString());
     console.log('');
     console.log('🔗 Direct download URL:');
-    console.log('https://oblixelacademy.com/api/library/download/' + book._id + '?token=' + purchase.downloadToken);
+    console.log('https://udecca.com/api/library/download/' + book._id + '?token=' + purchase.downloadToken);
   }
 
   await mongoose.disconnect();

@@ -8,7 +8,7 @@ async function run() {
       serverSelectionTimeoutMS: 30000,
       connectTimeoutMS: 30000,
       socketTimeoutMS: 60000,
-      dbName: 'oblixel_academy'
+      dbName: 'udecca'
     });
     console.log('✅ Connected to', m.connection.host);
 

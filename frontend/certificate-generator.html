@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oblixel Academy - Certificate</title>
+  <title>Udecca - Certificate</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -220,7 +220,7 @@
 </head>
 <body>
   <div class="container">
-    <h2>🎓 Oblixel Academy Certificate</h2>
+    <h2>ðŸŽ“ Udecca Certificate</h2>
 
     <div id="studentNameDisplay" class="student-name-display" style="display:none;"></div>
 
@@ -236,10 +236,10 @@
     <div id="errorMessage" class="error" style="display:none;"></div>
 
     <div id="certInfo" class="cert-info" style="display:none;">
-      <div class="cert-info-badge">📊 Score: <strong id="infoScore">-</strong></div>
-      <div class="cert-info-badge">📅 Issued: <strong id="infoDate">-</strong></div>
-      <div class="cert-info-badge" id="expiryBadge" style="display:none;">⏰ Expires: <strong id="infoExpiry">-</strong></div>
-      <div class="cert-info-badge">🔑 ID: <strong id="infoId">-</strong></div>
+      <div class="cert-info-badge">ðŸ“Š Score: <strong id="infoScore">-</strong></div>
+      <div class="cert-info-badge">ðŸ“… Issued: <strong id="infoDate">-</strong></div>
+      <div class="cert-info-badge" id="expiryBadge" style="display:none;">â° Expires: <strong id="infoExpiry">-</strong></div>
+      <div class="cert-info-badge">ðŸ”‘ ID: <strong id="infoId">-</strong></div>
     </div>
 
     <div id="verifyUrlDisplay" class="verify-url-display" style="display:none;">
@@ -247,10 +247,10 @@
     </div>
 
     <div class="button-group" id="buttonGroup" style="display:none;">
-      <button class="btn-download" onclick="downloadCertificate()">📥 Download Certificate (PNG)</button>
+      <button class="btn-download" onclick="downloadCertificate()">ðŸ“¥ Download Certificate (PNG)</button>
       <button class="btn-share" onclick="shareToLinkedIn()"><i class="fa-brands fa-linkedin"></i> Share to LinkedIn</button>
       <button class="btn-verify" onclick="openVerifyPage()"><i class="fa-solid fa-check-circle"></i> Verify Certificate</button>
-      <button class="btn-back" onclick="goBack()">← Back to Dashboard</button>
+      <button class="btn-back" onclick="goBack()">â† Back to Dashboard</button>
     </div>
   </div>
 
@@ -300,7 +300,7 @@
 
         // Display student name
         var nameDisplay = document.getElementById('studentNameDisplay');
-        nameDisplay.textContent = '🏅 ' + cert.studentName;
+        nameDisplay.textContent = 'ðŸ… ' + cert.studentName;
         nameDisplay.style.display = 'inline-block';
 
         // Display cert info
@@ -443,7 +443,7 @@
       link.download = certificateId + '.png';
       link.href = canvas.toDataURL('image/png');
       link.click();
-      showToast('Certificate downloaded successfully! 🎉');
+      showToast('Certificate downloaded successfully! ðŸŽ‰');
     }
 
     function shareToLinkedIn() {
