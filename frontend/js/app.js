@@ -942,7 +942,8 @@ window.__udShell=function(){
   +'#udShell a:hover{color:#5022c3}'
   +'#udCartDrawer aside{border-radius:0!important;font-family:"【entity-Udemy¦canonical_name=Udemy】 Sans",Roboto,Arial,sans-serif!important}'
   +'#udCartDrawer button{border-radius:0!important}'
-  +'@media(max-width:900px){.ud-hide-m{display:none!important}}'
+  +'@media(max-width:900px){.ud-hide-m{display:none!important}#udShell header{gap:10px!important;padding:0 12px!important}#udShell form{min-width:0!important;flex:1!important}#udShell header>a:first-child span{display:none!important}#udShell input{min-width:0!important}}'
+  +'#app-root{padding-top:0!important;margin-top:0!important}.ml-tab{flex:0 0 auto!important}'
   +'</style>'
   +'<header style="position:fixed;top:0;left:0;right:0;height:72px;background:#fff;z-index:9990;display:flex;align-items:center;gap:18px;padding:0 24px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.08)">'
   +'<a onclick="window.renderPage(\'dashboard\')" style="display:flex;align-items:center;gap:8px"><img src="/images/udecca-logo.jpg" style="width:38px;height:38px;object-fit:cover;border-radius:50%"><span style="font-size:24px;font-weight:800;letter-spacing:-1px;color:#1c1d1f">udecca</span></a>'
@@ -951,11 +952,11 @@ window.__udShell=function(){
   +'<form onsubmit="event.preventDefault();window.__udSearch(this.q.value)" style="flex:1;max-width:640px;display:flex;align-items:center;border:1px solid #2d2f31;border-radius:999px;padding:0 16px;height:46px;background:#f7f9fa"><i class="fa-solid fa-magnifying-glass" style="color:#2d2f31"></i><input name="q" placeholder="Search for anything" style="flex:1;border:0;outline:0;background:transparent;padding:0 12px;font-size:14px;color:#2d2f31"></form>'
   +''
   +''
-  +(isAdmin?'<a onclick="window.renderPage(\'admin\')" style="font-weight:700;color:#5022c3">Admin</a>':'')
-  +'<a onclick="window.renderPage(\'dashboard\')">My learning</a>'
-  +'<a onclick="window.__udWish()" title="Wishlist"><i class="fa-regular fa-heart" style="font-size:20px"></i></a>'
+  +(isAdmin?'<a class="ud-hide-m" onclick="window.renderPage(\'admin\')" style="font-weight:700;color:#5022c3">Admin</a>':'')
+  +'<a class="ud-hide-m" onclick="window.renderPage(\'dashboard\')">My learning</a>'
+  +'<a onclick="window.__udWish()" class="ud-hide-m" title="Wishlist"><i class="fa-regular fa-heart" style="font-size:20px"></i></a>'
   +'<a onclick="window.openCart()" title="Cart" style="position:relative"><i class="fa-solid fa-cart-shopping" style="font-size:20px"></i>'+(cartN?'<span style="position:absolute;top:-8px;right:-10px;background:#a435f0;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 6px">'+cartN+'</span>':'')+'</a>'
-  +'<a title="Notifications"><i class="fa-regular fa-bell" style="font-size:20px"></i></a>'
+  +'<a class="ud-hide-m" title="Notifications"><i class="fa-regular fa-bell" style="font-size:20px"></i></a>'
   +'<div style="position:relative;display:flex;align-items:center;gap:14px"><a title="Menu" onclick="var m=document.getElementById(\'udAvatarMenu\');m.style.display=m.style.display===\'block\'?\'none\':\'block\'" style="cursor:pointer"><i class="fa-solid fa-bars" style="font-size:22px;color:#2d2f31"></i></a><div onclick="window.renderPage(\'profile\')" title="Profile" style="width:40px;height:40px;border-radius:50%;background:#2d2f31;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer">'+initial+'</div>'
   +'<div id="udAvatarMenu" style="display:none;position:absolute;right:0;top:48px;width:260px;background:#fff;border:1px solid #d1d7dc;box-shadow:0 4px 16px rgba(0,0,0,.16);padding:16px 0;z-index:9991">'
   +'<div style="padding:0 16px 12px;border-bottom:1px solid #d1d7dc"><b style="color:#1c1d1f">'+escapeHtml(currentUser.name||'Student')+'</b><div style="font-size:12px;color:#6a6f73">'+escapeHtml(currentUser.email||'')+'</div></div>'
@@ -3319,7 +3320,7 @@ window.addEventListener('resize', function() {
 });
 
 async function renderDashboard(){
-  if(typeof renderMobileBottomNav==='function')renderMobileBottomNav('dashboard');
+  if(typeof renderMobileBottomNav==='function')(function(){var b=document.getElementById('mobileBottomNav');if(b)b.remove()})();
   if(!currentUser){renderPage('login');return}
   hideAIWidget();document.body.classList.remove('landing-mode');
   const root=document.getElementById('app-root');
