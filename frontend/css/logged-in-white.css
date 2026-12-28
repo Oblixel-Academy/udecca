@@ -368,8 +368,8 @@ body .auth-buttons .register-btn:hover,body #register-nav-btn:hover{background:#
 body.auth-mode #mainNavbar{display:none!important}
 body.auth-mode{overflow:hidden!important}
 body.auth-mode #app-root{padding-top:0!important;margin-top:0!important}
-body.auth-mode .auth-wrap{position:fixed!important;inset:0!important;min-height:100dvh!important;height:100dvh!important;padding:20px!important;overscroll-behavior:none!important;touch-action:none!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
-body.auth-mode .auth-card{width:100%!important;max-width:min(400px,calc(100vw - 40px))!important;max-height:calc(100dvh - 40px)!important;overflow:hidden!important;padding:22px 22px 18px!important;border-radius:20px!important;box-shadow:0 18px 50px rgba(0,0,0,.10)!important;box-sizing:border-box!important}
+body.auth-mode .auth-wrap{position:fixed!important;inset:0!important;min-height:100dvh!important;height:100dvh!important;padding:20px!important;overscroll-behavior:contain!important;touch-action:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+body.auth-mode .auth-card{width:100%!important;max-width:min(400px,calc(100vw - 40px))!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;padding:22px 22px 18px!important;border-radius:20px!important;box-shadow:0 18px 50px rgba(0,0,0,.10)!important;box-sizing:border-box!important}
 body.auth-mode .auth-logo{width:46px!important;height:46px!important;border-radius:14px!important;font-size:20px!important;margin:2px auto 10px!important}
 body.auth-mode .auth-title{font-size:21px!important}
 body.auth-mode .auth-sub{margin-bottom:16px!important}

@@ -104,7 +104,7 @@ function renderPending(data) {
   card.innerHTML =
     '<span class="icon pending">⏳</span>' +
     '<h1>Payment Pending</h1>' +
-    '<p class="sub">Your Final Exam will unlock once payment is confirmed.<br>Linkwa is still confirming your payment. This can take up to 2 minutes.<br><strong>Check ' + (checkCount + 1) + ' of ' + MAX_CHECKS + '.</strong></p>' +
+    '<p class="sub">Your courses will unlock once payment is confirmed.<br>Linkwa is still confirming your payment. This can take up to 2 minutes.<br><strong>Check ' + (checkCount + 1) + ' of ' + MAX_CHECKS + '.</strong></p>' +
     renderMeta(data) +
     '<button class="btn btn-primary" onclick="manualCheck()">🔄 Check Again</button>' +
     '<div class="btn-row">' +
@@ -114,6 +114,9 @@ function renderPending(data) {
 }
 
 function renderSuccess(data) {
+  if (data.type === 'cart') { localStorage.removeItem('udecca_cart'); }
+  localStorage.setItem('udecca_open_mine','1');
+  setTimeout(function(){ window.location.href='/?page=dashboard'; }, 1600);
   card.innerHTML =
     '<span class="icon success">✅</span>' +
     '<h1>Payment Confirmed!</h1>' +

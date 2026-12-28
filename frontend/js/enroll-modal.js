@@ -50,6 +50,8 @@
 
   function getCourseFee(course) {
     // v16: Show ENROLL fee (not bundle total) — exam fee shown later at the exam wall
+    var whole = Number(course.price || 0);
+    if (whole > 0) return whole;
     var enroll = Number(course.enrollPrice || 0);
     if (enroll > 0) return enroll;
     var p = Number(course.pathPrice || 0);
@@ -314,6 +316,8 @@
 
   function getCourseFee(course) {
     // v16: Show ENROLL fee (not bundle total) — exam fee shown later at the exam wall
+    var whole = Number(course.price || 0);
+    if (whole > 0) return whole;
     var enroll = Number(course.enrollPrice || 0);
     if (enroll > 0) return enroll;
     var p = Number(course.pathPrice || 0);
@@ -363,7 +367,7 @@
 
     var priceEl = document.getElementById('enrollPathPrice');
     if (priceEl) {
-      priceEl.textContent = '$' + currentPrice.toFixed(0);
+      priceEl.textContent = '$' + currentPrice.toFixed(2);
     }
 
     switchEnrollTab('linkwa');

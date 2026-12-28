@@ -31,7 +31,7 @@ console.log("✅ app.js - card fmtPrice + admin cents");
 let b = fs.readFileSync("backend/app.js","utf8");
 let lines = b.split("\n");
 let before = lines.length;
-lines = lines.filter(l => !(l.includes("ocp-core") && l.includes("Oblixel Certified Professional")));
+lines = lines.filter(l => !(l.includes("ocp-core") && l.includes("Udecca Certified Professional")));
 fs.writeFileSync("backend/app.js", lines.join("\n"));
 console.log("✅ backend/app.js - removed OCP Core seed lines: " + (before - lines.length));
 console.log("DONE");

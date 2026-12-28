@@ -89,6 +89,12 @@ async function enrollUser({ userId, course, type, amountPaid, originalPrice, vou
 }
 
 // ==================== VALIDATE VOUCHER ====================
+async function __applyPaidPayment(payment){
+  if(payment.type==='retake'){await __applyRetakePayment(payment);return;}
+  const items=(payment.items&&payment.items.length)?payment.items:[{courseId:payment.courseId,amount:payment.amount}];
+  for(const it of items){const course=await Course.findOne({courseId:it.courseId});
+    if(course)await enrollUser({userId:payment.userId,course,type:'enroll_only',amountPaid:it.amount,originalPrice:it.amount,voucherCode:null,paymentMethod:'linkwa'});}
+}
 router.post('/validate-voucher', async (req, res) => {
   const { code, courseId } = req.body;
   if (!code) return res.status(400).json({ error: 'Voucher code is required' });
@@ -147,8 +153,8 @@ router.post('/create-checkout', authenticate, async (req, res) => {
     if (type === 'retake') {
       if (!existing) return res.status(400).json({ error: 'Must be enrolled' });
       if (!existing.retakeFeeRequired) return res.status(400).json({ error: 'No retake fee required' });
-      const base = course.pathPrice || course.examPrice || 0;
-      const retakeFee = Math.max(15, Math.round(base * 0.30));
+      const base = course.price || course.enrollPrice || course.pathPrice || course.examPrice || 0;
+      const retakeFee = Math.round(base * 0.30 * 100) / 100;
       const sessionId = uuidv4();
       await Payment.create({
         sessionId,
@@ -229,7 +235,7 @@ router.post('/create-checkout', authenticate, async (req, res) => {
       if (existing.examFeePaid) return res.status(400).json({ error: 'Exam fee already paid', alreadyPaid: true });
     }
 
-    let amount = type === 'exam_only' ? course.examPrice : (course.pathPrice || course.examPrice);
+    let amount = course.price || course.enrollPrice || course.pathPrice || course.examPrice || 0;
     let discount = 0;
     let voucherInfo = null;
 
@@ -323,6 +329,29 @@ router.post('/create-checkout', authenticate, async (req, res) => {
   }
 });
 
+﻿// ==================== CART PAYMENT ====================
+router.post('/cart/initiate', authenticate, async (req, res) => {
+  try {
+    const ids=[...new Set((req.body.courseIds||[]).map(x=>String(x).toLowerCase()))];
+    if(!ids.length) return res.status(400).json({error:'Cart is empty'});
+    const courses=await Course.find({courseId:{$in:ids},isActive:true});
+    if(courses.length!==ids.length) return res.status(404).json({error:'A course in your cart was not found'});
+    const enrolled=await Enrollment.find({userId:req.user._id,courseId:{$in:ids}}).select('courseId');
+    const owned=new Set(enrolled.map(e=>e.courseId));
+    const items=courses.filter(c=>!owned.has(c.courseId)).map(c=>({courseId:c.courseId,name:c.name,amount:Math.round((c.price||c.enrollPrice||c.pathPrice||c.examPrice||0)*100)/100}));
+    if(!items.length) return res.status(400).json({error:'You already own every course in your cart',alreadyEnrolled:true});
+    const total=Math.round(items.reduce((sum,i)=>sum+i.amount,0)*100)/100;
+    const sessionId='OMX-'+Date.now()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    const appUrl=process.env.APP_URL||'http://localhost:5002';
+    const urls=buildEnrollCallbackUrls(sessionId);
+    const link=await linkwa.createPaymentLink({amount:total,name:'Udecca - '+items.length+' course'+(items.length>1?'s':''),description:items.map(i=>i.name).join(', '),returnUrl:urls.returnUrl,cancelUrl:urls.cancelUrl,failureUrl:urls.failureUrl,phone:req.body.phone||req.user.phone,email:req.user.email,imageUrl:appUrl+'/favicon.svg'});
+    if(!link.success) return res.status(400).json({error:link.message||'Linkwa failed'});
+    await Payment.create({sessionId,userId:req.user._id,courseId:items[0].courseId,type:'cart',items,originalAmount:total,discountAmount:0,amount:total,status:'pending',paymentMethod:'linkwa',linkwaCheckoutUrl:link.checkoutUrl,linkwaExternalLinkId:link.externalPaymentLinkId,linkwaShortUrl:link.shortUrl||null,billingInfo:{firstName:req.user.name||'Student',lastName:'',email:req.user.email,phone:'',country:'Zimbabwe'}});
+    console.log('[CART] Linkwa initiated:',sessionId,items.length,'courses total',total);
+    return res.json({sessionId,checkoutUrl:link.checkoutUrl,total,items,removed:[...owned]});
+  } catch(e){console.error('[CART]',e.message);return res.status(500).json({error:'Failed to start cart payment'});}
+});
+
 // ==================== GENERAL PAYMENTS (/payments) - NO LOGIN ====================
 router.post('/general/initiate', async (req, res) => {
   const { category, amount, name, phone, email, note } = req.body;
@@ -377,8 +406,8 @@ router.post('/initiate', authenticate, async (req, res) => {
     if (type === 'retake') {
       if (!existing) return res.status(400).json({ error: 'Must be enrolled to pay retake' });
       if (!existing.retakeFeeRequired) return res.status(400).json({ error: 'No retake fee required' });
-      const base = course.pathPrice || course.examPrice || 0;
-      const retakeFee = Math.max(15, Math.round(base * 0.30));
+      const base = course.price || course.enrollPrice || course.pathPrice || course.examPrice || 0;
+      const retakeFee = Math.round(base * 0.30 * 100) / 100;
       const retakeSessionId = `OMX-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
       const appUrl = process.env.APP_URL || 'http://localhost:5002';
       const urls = buildCallbackUrls(retakeSessionId);
@@ -439,24 +468,8 @@ router.post('/initiate', authenticate, async (req, res) => {
       if (existing.examFeePaid) return res.status(400).json({ error: 'Exam fee already paid', alreadyPaid: true });
     }
 
-    // v16 — Separate enroll vs exam pricing
-    let amount;
-    if (type === 'exam_only') {
-      amount = course.examPrice;
-    } else if (type === 'exam_fee') {
-      amount = course.examPrice;
-    } else if (type === 'enroll_only' || type === 'learning') {
-      // Enroll-only: user pays ONLY the enroll fee now.
-      // Exam fee is charged separately later at the exam wall.
-      amount = course.enrollPrice || Math.round((course.examPrice || 50) * 0.25);
-    } else if (type === 'full') {
-      // Bundle: pay enroll + exam upfront (optional future tier)
-      amount = course.pathPrice || (course.enrollPrice || 0) + (course.examPrice || 0);
-    } else {
-      // Legacy fallback
-      amount = course.pathPrice || course.examPrice;
-    }
-    console.log('[INITIATE] Type:', type, '| Amount:', amount, '| enrollPrice:', course.enrollPrice, '| examPrice:', course.examPrice, '| pathPrice:', course.pathPrice);
+    let amount = course.price || course.enrollPrice || course.pathPrice || course.examPrice || 0;
+    console.log('[INITIATE] Type:', type, '| Amount:', amount, '| price:', course.price);
     const sessionId = `OMX-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
     const appUrl = process.env.APP_URL || 'http://localhost:5002';
     const urls = buildEnrollCallbackUrls(sessionId);
@@ -465,7 +478,7 @@ router.post('/initiate', authenticate, async (req, res) => {
 
     const link = await linkwa.createPaymentLink({
       amount,
-      name: `${course.name} - ${type === 'exam_only' ? 'Exam Only' : 'Full Learning Path'}`,
+      name: course.name,
       description: `Enrollment for ${course.name} (${course.abbreviation || course.courseId})`,
       returnUrl: urls.returnUrl,
       cancelUrl: urls.cancelUrl,
