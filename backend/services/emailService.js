@@ -4,41 +4,31 @@
  * Send a 6-digit password reset code.
  */
 async function sendPasswordResetCode({ to, name, code, expiresMinutes = 15 }) {
-  const html = `
-    <div style="font-family: system-ui, -apple-system, sans-serif; background: #0a0a1a; padding: 40px 20px;">
-      <div style="max-width: 520px; margin: 0 auto; background: linear-gradient(160deg, #1a1035, #0f0f23); border: 1px solid rgba(168,85,247,0.25); border-radius: 24px; padding: 40px 32px; color: #fff;">
-        <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 900; background: linear-gradient(90deg,#a855f7,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent;">Udecca</h1>
-        <p style="color: #9ca3af; font-size: 13px; margin: 0 0 24px;">Password Reset Code</p>
-
-        <p style="font-size: 15px; margin: 0 0 16px;">Hi ${name || 'there'},</p>
-        <p style="font-size: 14px; color: #d1d5db; margin: 0 0 24px;">
-          You requested a password reset. Use the code below to set a new password.
-        </p>
-
-        <div style="background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.4); border-radius: 16px; padding: 24px; text-align: center; margin: 0 0 24px;">
-          <p style="margin: 0 0 8px; font-size: 11px; color: #9ca3af; letter-spacing: 2px; text-transform: uppercase;">Your Code</p>
-          <p style="margin: 0; font-size: 38px; font-weight: 900; letter-spacing: 12px; color: #06b6d4; font-family: monospace;">${code}</p>
-        </div>
-
-        <p style="font-size: 13px; color: #9ca3af; margin: 0 0 24px;">
-          ⏱ This code expires in <strong style="color: #fff;">${expiresMinutes} minutes</strong>.
-        </p>
-
-        <p style="font-size: 12px; color: #6b7280; margin: 24px 0 0; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px;">
-          If you didn't request this, ignore this email. Your password won't change.
-        </p>
-      </div>
-    </div>
-  `;
-
-  const text = `Udecca — Password Reset\n\nHi ${name || 'there'},\n\nYour reset code is: ${code}\n\nExpires in ${expiresMinutes} minutes.\n\nIf you didn't request this, ignore this email.`;
-
-  return sendEmail({
-    to,
-    subject: `${code} is your Udecca password reset code`,
-    html,
-    text
-  });
+  const safeName = String(name || 'there').replace(/[<>&"]/g,'');
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+    + '<body style="margin:0;padding:0;background:#f3f6fb;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f6fb;padding:36px 16px;"><tr><td align="center">'
+    + '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;">'
+    + '<tr><td style="padding:28px 36px 20px;border-bottom:1px solid #eef2f7;"><table role="presentation" cellpadding="0" cellspacing="0"><tr>'
+    + '<td valign="middle"><img src="https://udecca.com/images/udecca-logo.jpg" width="44" height="44" alt="Udecca" style="display:block;border-radius:10px;"></td>'
+    + '<td valign="middle" style="padding-left:12px;"><div style="font-size:21px;font-weight:900;color:#111827;letter-spacing:-.3px;">Udecca</div>'
+    + '<div style="font-size:12px;color:#6b7280;">Online University &middot; udecca.com</div></td></tr></table></td></tr>'
+    + '<tr><td style="padding:32px 36px 8px;"><div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#2563eb;text-transform:uppercase;">Account Security</div>'
+    + '<h1 style="margin:10px 0 10px;font-size:26px;line-height:1.2;color:#111827;letter-spacing:-.4px;">Reset your password</h1>'
+    + '<p style="margin:0;font-size:15px;line-height:1.65;color:#4b5563;">Hi ' + safeName + ', use the verification code below to set a new password for your Udecca account.</p></td></tr>'
+    + '<tr><td style="padding:24px 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;"><tr><td align="center" style="padding:26px 16px;">'
+    + '<div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#2563eb;text-transform:uppercase;margin-bottom:10px;">Your Code</div>'
+    + '<div style="font-size:40px;font-weight:900;letter-spacing:12px;color:#111827;font-family:Consolas,Menlo,monospace;">' + code + '</div>'
+    + '<div style="font-size:13px;color:#6b7280;margin-top:12px;">Expires in <strong style="color:#111827;">' + expiresMinutes + ' minutes</strong></div>'
+    + '</td></tr></table></td></tr>'
+    + '<tr><td style="padding:0 36px 30px;"><p style="margin:0;font-size:13px;line-height:1.65;color:#6b7280;">Never share this code with anyone. Udecca staff will never ask for it. If you did not request a password reset, ignore this email and your password will not change.</p></td></tr>'
+    + '<tr><td style="padding:22px 36px;background:#f9fafb;border-top:1px solid #e5e7eb;text-align:center;">'
+    + '<div style="font-size:13px;font-weight:800;color:#111827;">Learn a skill. Get certified. Build your future.</div>'
+    + '<div style="font-size:12px;color:#9ca3af;margin-top:6px;">Udecca &middot; Global Online University &middot; <a href="https://udecca.com" style="color:#2563eb;text-decoration:none;font-weight:700;">udecca.com</a></div>'
+    + '<div style="font-size:12px;color:#9ca3af;margin-top:4px;">Support: udecca.com@gmail.com</div>'
+    + '</td></tr></table></td></tr></table></body></html>';
+  const text = 'Udecca - Password Reset\n\nHi ' + safeName + ',\n\nYour reset code is: ' + code + '\n\nExpires in ' + expiresMinutes + ' minutes.\n\nNever share this code. If you did not request this, ignore this email.';
+  return sendEmail({ to, subject: code + ' is your Udecca password reset code', html, text });
 }
 
 module.exports = { sendPasswordResetCode, sendLibraryBook };
