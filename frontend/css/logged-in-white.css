@@ -55,7 +55,7 @@ body:not(.landing-mode) .course-card p,body:not(.landing-mode) .course-card span
 .rc-rating{color:#111!important}
 .rc-rating-stars{color:#111!important}
 .rc-discount,.rc-btn-enroll.rc-enrolled{background:#F3EFFF!important;color:#0a7d42!important;border:1px solid #E9E2FF!important}
-.rc-btn-enroll{background:#a435f0!important;color:#fff!important}
+.rc-btn-enroll{background:#2563eb!important;color:#fff!important}
 .rc-btn-share{background:#fff!important;border:1px solid #E5E7EB!important;color:#111!important}
 .rc-btn-share:hover{background:#F3F4F6!important}
 /* Inline dark styles in app.js */
@@ -95,7 +95,7 @@ body .back-to-home-btn i{color:#0a7d42!important}
 
 #mobileMenuBtn{display:none!important}
 
-body.landing-mode .rc-card button.rc-btn-enroll{color:#FFFFFF!important;background:#a435f0!important}
+body.landing-mode .rc-card button.rc-btn-enroll{color:#FFFFFF!important;background:#2563eb!important}
 body.landing-mode .rc-card button.rc-btn-enroll.rc-enrolled{color:#0a7d42!important;background:#F3EFFF!important}
 
 .hero-slideshow h1{color:#FFFFFF!important}
@@ -413,3 +413,15 @@ html body #aiChatModal .ai-chat-container #chatMessages .bg-purple-600{color:#ff
 html body #aiChatModal .ai-chat-container>div:first-child{background:#fff!important}
 html body #aiChatModal .ai-chat-container>div:first-child h3,html body #aiChatModal .ai-chat-container>div:first-child i,html body #aiChatModal .ai-chat-container>div:first-child button{color:#1c1d1f!important;-webkit-text-fill-color:#1c1d1f!important;background:transparent!important}
 
+
+/* AUTH WIDE OVERRIDE */
+body.auth-mode .auth-wrap{padding:12px!important}
+body.auth-mode .auth-card{max-width:min(560px,calc(100vw - 24px))!important;width:100%!important;padding:24px 18px 20px!important;border-radius:24px!important;max-height:calc(100dvh - 24px)!important}
+@media(max-width:600px){
+ body.auth-mode .auth-wrap{padding:0!important}
+ body.auth-mode .auth-card{max-width:100vw!important;min-height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:20px 16px 28px!important}
+}
+
+/* ENROLL BLUE */
+.rc-btn-enroll{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+.rc-btn-cart{background:#fff!important;border-color:#2563eb!important;color:#2563eb!important}

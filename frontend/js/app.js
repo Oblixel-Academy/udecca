@@ -518,7 +518,7 @@ window.__showExamStartScreen = function(courseId, response) {
           '<div style="font-size:12px;color:#9CA3AF;margin-top:8px;">One-time payment . Unlocks final exam + certificate</div>' +
         '</div>' +
         '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:16px;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
-'<p style="text-align:center;font-size:12px;color:#6B7280;margin:0 0 14px 0;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#0a7d42;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>' +
+'<p style="text-align:center;font-size:12px;color:#6B7280;margin:0 0 14px 0;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>' +
         '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi Udecca support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
         '<button onclick="window.renderCourseDashboard(\'' + courseId + '\')" class="w-full glass px-6 py-3 rounded-xl font-bold text-sm">← Back to course</button>' +
       '</div>' +
@@ -629,7 +629,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
         '<div style="font-size:12px;color:#6B7280;margin-top:4px;">30% of course fee . minimum </div>' +
       '</div>' +
       '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
-'<p style="text-align:center;font-size:12px;color:#6B7280;margin:0 0 14px 0;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#0a7d42;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>' +
+'<p style="text-align:center;font-size:12px;color:#6B7280;margin:0 0 14px 0;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>' +
       '<a href="https://wa.me/263714587259?text=' + encodeURIComponent("Hi Udecca support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
       '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
       '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;">Cancel</button>' +
@@ -939,7 +939,7 @@ window.__udShell=function(){
   +'#udShell a{color:#2d2f31!important;text-decoration:none;font-size:14px;white-space:nowrap;cursor:pointer}'
   +'#udShell span,#udShell i{color:#2d2f31!important}'
   +'#udAvatarMenu{background:#fff!important}'
-  +'#udShell a:hover{color:#5022c3}'
+  +'#udShell a:hover{color:#2563eb}'
   +'#udCartDrawer aside{border-radius:0!important;font-family:"【entity-Udemy¦canonical_name=Udemy】 Sans",Roboto,Arial,sans-serif!important}'
   +'#udCartDrawer button{border-radius:0!important}'
   +'@media(max-width:900px){.ud-hide-m{display:none!important}#udShell header{gap:10px!important;padding:0 12px!important}#udShell form{min-width:0!important;flex:1!important}#udShell header>a:first-child span{display:none!important}#udShell input{min-width:0!important}}'
@@ -952,16 +952,16 @@ window.__udShell=function(){
   +'<form onsubmit="event.preventDefault();window.__udSearch(this.q.value)" style="flex:1;max-width:640px;display:flex;align-items:center;border:1px solid #2d2f31;border-radius:999px;padding:0 16px;height:46px;background:#f7f9fa"><i class="fa-solid fa-magnifying-glass" style="color:#2d2f31"></i><input name="q" placeholder="Search for anything" style="flex:1;border:0;outline:0;background:transparent;padding:0 12px;font-size:14px;color:#2d2f31"></form>'
   +''
   +''
-  +(isAdmin?'<a class="ud-hide-m" onclick="window.renderPage(\'admin\')" style="font-weight:700;color:#5022c3">Admin</a>':'')
+  +(isAdmin?'<a class="ud-hide-m" onclick="window.renderPage(\'admin\')" style="font-weight:700;color:#2563eb">Admin</a>':'')
   +'<a class="ud-hide-m" onclick="window.renderPage(\'dashboard\')">My learning</a>'
   +'<a onclick="window.__udWish()" class="ud-hide-m" title="Wishlist"><i class="fa-regular fa-heart" style="font-size:20px"></i></a>'
-  +'<a onclick="window.openCart()" title="Cart" style="position:relative"><i class="fa-solid fa-cart-shopping" style="font-size:20px"></i>'+(cartN?'<span style="position:absolute;top:-8px;right:-10px;background:#a435f0;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 6px">'+cartN+'</span>':'')+'</a>'
+  +'<a onclick="window.openCart()" title="Cart" style="position:relative"><i class="fa-solid fa-cart-shopping" style="font-size:20px"></i>'+(cartN?'<span style="position:absolute;top:-8px;right:-10px;background:#2563eb;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 6px">'+cartN+'</span>':'')+'</a>'
   +'<a class="ud-hide-m" title="Notifications"><i class="fa-regular fa-bell" style="font-size:20px"></i></a>'
   +'<div style="position:relative;display:flex;align-items:center;gap:14px"><a title="Menu" onclick="var m=document.getElementById(\'udAvatarMenu\');m.style.display=m.style.display===\'block\'?\'none\':\'block\'" style="cursor:pointer"><i class="fa-solid fa-bars" style="font-size:22px;color:#2d2f31"></i></a><div onclick="window.renderPage(\'profile\')" title="Profile" style="width:40px;height:40px;border-radius:50%;background:#2d2f31;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer">'+initial+'</div>'
   +'<div id="udAvatarMenu" style="display:none;position:absolute;right:0;top:48px;width:260px;background:#fff;border:1px solid #d1d7dc;box-shadow:0 4px 16px rgba(0,0,0,.16);padding:16px 0;z-index:9991">'
   +'<div style="padding:0 16px 12px;border-bottom:1px solid #d1d7dc"><b style="color:#1c1d1f">'+escapeHtml(currentUser.name||'Student')+'</b><div style="font-size:12px;color:#6a6f73">'+escapeHtml(currentUser.email||'')+'</div></div>'
   +[['My learning','dashboard'],['My cart','__cart'],['Wishlist','__wish'],['Certificates','certificates'],['Exams','exams'],['Labs & Community','community'],['Profile','profile']].map(function(x){return '<a style="display:block;padding:10px 16px" onclick="document.getElementById(\'udAvatarMenu\').style.display=\'none\';'+(x[1]==='__cart'?'window.openCart()':x[1]==='__wish'?'window.__udWish()':'window.renderPage(\''+x[1]+'\')')+'">'+x[0]+'</a>'}).join('')
-  +(isAdmin?'<a style="display:block;padding:10px 16px;font-weight:700;color:#5022c3" onclick="window.renderPage(\'admin\')">Admin</a>':'')
+  +(isAdmin?'<a style="display:block;padding:10px 16px;font-weight:700;color:#2563eb" onclick="window.renderPage(\'admin\')">Admin</a>':'')
   +'<a style="display:block;padding:10px 16px;border-top:1px solid #d1d7dc" onclick="window.logout()">Log out</a>'
   +'</div></div></header>';
   document.body.appendChild(d);
@@ -1099,7 +1099,7 @@ function renderLibraryBooks(books) {
 window.filterLibraryByCat = function(cat) {
   document.querySelectorAll('.lib-cat-btn').forEach(b => {
     const isActive = b.getAttribute('data-cat') === cat;
-    b.style.background = isActive ? 'linear-gradient(90deg,#0a7d42,#0a7d42)' : 'rgba(255,255,255,0.05)';
+    b.style.background = isActive ? 'linear-gradient(90deg,#2563eb,#2563eb)' : 'rgba(255,255,255,0.05)';
     b.style.borderColor = isActive ? 'transparent' : 'rgba(255,255,255,0.1)';
   });
   window._activeLibraryCat = cat;
@@ -1432,15 +1432,15 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     .trusted-business-cta {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 14px; font-weight: 700;
-      color: #0a7d42;
+      color: #2563eb;
       text-decoration: none;
       padding: 12px 24px;
-      border: 2px solid #0a7d42;
+      border: 2px solid #2563eb;
       border-radius: 12px;
       transition: background .2s ease, color .2s ease;
     }
     .trusted-business-cta:hover {
-      background: #0a7d42;
+      background: #2563eb;
       color: #fff;
     }
     @media (max-width: 640px) {
@@ -1545,7 +1545,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     }
     .whyus-check {
       width: 28px; height: 28px; border-radius: 8px;
-      background: linear-gradient(135deg, #0a7d42, #0a7d42);
+      background: linear-gradient(135deg, #2563eb, #2563eb);
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; color: #fff; flex-shrink: 0;
     }
@@ -1570,8 +1570,8 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       display: inline-flex; align-items: center; gap: 8px;
       padding: 14px 28px; border-radius: 14px;
       background: transparent;
-      color: #0a7d42;
-      border: 2px solid #0a7d42;
+      color: #2563eb;
+      border: 2px solid #2563eb;
       font-weight: 800; font-size: 15px;
       text-decoration: none;
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
@@ -1596,12 +1596,12 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
       transition: transform .2s ease, border-color .2s ease;
     }
     .testi-card:hover { transform: translateY(-3px); border-color: rgba(168,85,247,0.4); }
-    .testi-quote { font-size: 32px; color: #0a7d42; line-height: 1; margin-bottom: 8px; }
+    .testi-quote { font-size: 32px; color: #2563eb; line-height: 1; margin-bottom: 8px; }
     .testi-text { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin-bottom: 20px; }
     .testi-user { display: flex; align-items: center; gap: 12px; }
     .testi-avatar {
       width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #0a7d42, #0a7d42);
+      background: linear-gradient(135deg, #2563eb, #2563eb);
       display: flex; align-items: center; justify-content: center;
       color: #fff; font-weight: 800; font-size: 15px;
       flex-shrink: 0;
@@ -1671,7 +1671,7 @@ window.__getModuleHeaderBg = __getModuleHeaderBg;
     .final-cta-btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 16px 36px; border-radius: 14px;
-      background: linear-gradient(90deg, #0a7d42, #0a7d42);
+      background: linear-gradient(90deg, #2563eb, #2563eb);
       color: #fff; font-weight: 800; font-size: 15px;
       border: none; cursor: pointer;
       text-decoration: none;
@@ -1781,7 +1781,7 @@ function renderCategoryPage(tileId, levelFilter) {
   levels.forEach(function(lvl) {
     var isActive = (!levelFilter && lvl === 'all') || (levelFilter === lvl);
     var label = lvl === 'all' ? 'All Levels' : lvl;
-    h += '<button onclick="window.renderCategoryPage(\'' + tileId + '\', \'' + lvl + '\')" style="padding:8px 16px;border-radius:10px;background:' + (isActive ? 'linear-gradient(90deg,#0a7d42,#0a7d42)' : 'rgba(255,255,255,0.08)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.15)') + ';color:' + (isActive ? '#fff' : '#e2e8f0') + ';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + label + '</button>';
+    h += '<button onclick="window.renderCategoryPage(\'' + tileId + '\', \'' + lvl + '\')" style="padding:8px 16px;border-radius:10px;background:' + (isActive ? 'linear-gradient(90deg,#2563eb,#2563eb)' : 'rgba(255,255,255,0.08)') + ';border:1px solid ' + (isActive ? 'transparent' : 'rgba(255,255,255,0.15)') + ';color:' + (isActive ? '#fff' : '#e2e8f0') + ';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + label + '</button>';
   });
   h += '</div>';
 
@@ -1985,7 +1985,7 @@ function renderTrustedBy() {
   html += '</div>';
   html += '<div style="text-align:center;margin-top:32px">';
   html += '<a href="#" class="trusted-business-cta">Try Udecca for Business <i class="fa-solid fa-arrow-right"></i></a>';
-  html += '<div style="text-align:center;margin-top:14px;"><a href="/terms" class="trusted-terms-link" style="color:#0a7d42;font-weight:700;font-size:14px;text-decoration:underline;">Terms and Policies</a></div>';
+  html += '<div style="text-align:center;margin-top:14px;"><a href="/terms" class="trusted-terms-link" style="color:#2563eb;font-weight:700;font-size:14px;text-decoration:underline;">Terms and Policies</a></div>';
   html += '</div>';
   html += '</section>';
   return html;
@@ -2032,7 +2032,7 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode .ai-fab,
     body.landing-mode [onclick*="toggleAI"],
     body.landing-mode [onclick*="openAI"] {
-      background: linear-gradient(135deg, #0a7d42, #0a7d42) !important;
+      background: linear-gradient(135deg, #2563eb, #2563eb) !important;
       color: #ffffff !important;
       border: none !important;
       box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4) !important;
@@ -2081,10 +2081,10 @@ window.renderTrustedBy = renderTrustedBy;
     body.landing-mode .cat-tile { border: 1px solid #e2e8f0 !important; }
     body.landing-mode .cat-name { color: #0f172a !important; }
     body.landing-mode .cat-desc { color: #64748b !important; }
-    body.landing-mode .cat-explore { color: #0a7d42 !important; }
+    body.landing-mode .cat-explore { color: #2563eb !important; }
     body.landing-mode .cat-icon {
       background: rgba(255,255,255,0.85) !important;
-      color: #0a7d42 !important;
+      color: #2563eb !important;
     }
 
     /* Testimonials */
@@ -2124,7 +2124,7 @@ window.renderTrustedBy = renderTrustedBy;
     }
     body.landing-mode footer p { color: #64748b !important; }
     body.landing-mode footer a { color: #475569 !important; }
-    body.landing-mode footer a:hover { color: #0a7d42 !important; }
+    body.landing-mode footer a:hover { color: #2563eb !important; }
 
     /* Featured cert header */
     body.landing-mode #certifications h2 { color: #0f172a !important; }
@@ -2178,7 +2178,7 @@ window.renderTrustedBy = renderTrustedBy;
       backdrop-filter: blur(8px);
     }
     .rc-badge-best { background: #fef3c7; color: #92400e; }
-    .rc-badge-prem { background: #0a7d42; color: #fff; }
+    .rc-badge-prem { background: #2563eb; color: #fff; }
     .rc-icon-overlay {
       position: absolute; bottom: 12px; right: 12px;
       width: 40px; height: 40px; border-radius: 12px;
@@ -2253,7 +2253,7 @@ window.renderTrustedBy = renderTrustedBy;
     .rc-cta-row { display: flex; gap: 8px; }
     .rc-btn-enroll {
       flex: 1;
-      background: linear-gradient(90deg, #0a7d42 0%, #0a7d42 100%);
+      background: linear-gradient(90deg, #2563eb 0%, #2563eb 100%);
       color: #fff; font-weight: 700;
       padding: 11px 16px; border-radius: 12px;
       border: none; cursor: pointer;
@@ -2444,7 +2444,7 @@ function renderCourseCard(cert) {
           ${discountPct > 0 ? `<span class="rc-off">-${discountPct}%</span>` : ''}
         </div>
         <div class="rc-cta-row" style="display:flex;gap:8px;align-items:stretch">
-          ${enrolled ? `<button class="rc-btn-enroll rc-enrolled" onclick="event.stopPropagation();window.handleEnrollClick('${cert.id}')">Continue Learning</button>` : `<button class="rc-btn-enroll" style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;background:#5022c3;color:#fff;border:2px solid #5022c3;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;margin:0;padding:0" onclick="event.stopPropagation();window.handleEnrollClick('${cert.id}')">Enroll now</button><button data-cart-id="${cert.id}" class="rc-btn-cart" style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#5022c3;border:2px solid #5022c3;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;margin:0;padding:0" onclick="event.stopPropagation();window.addToCart('${cert.id}')"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>`}
+          ${enrolled ? `<button class="rc-btn-enroll rc-enrolled" onclick="event.stopPropagation();window.handleEnrollClick('${cert.id}')">Continue Learning</button>` : `<button class="rc-btn-enroll" style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;background:#2563eb;color:#fff;border:2px solid #2563eb;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;margin:0;padding:0" onclick="event.stopPropagation();window.handleEnrollClick('${cert.id}')">Enroll now</button><button data-cart-id="${cert.id}" class="rc-btn-cart" style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;margin:0;padding:0" onclick="event.stopPropagation();window.addToCart('${cert.id}')"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>`}
         </div>
       </div>
     </div>
@@ -2714,7 +2714,7 @@ function renderLibrarySection() {
 
   // See More Button
   h += '<div style="text-align:center;margin-top:40px;">';
-  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#0a7d42,#0a7d42);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;"> See more books →</button>';
+  h += '<button onclick="window.renderPage(' + String.fromCharCode(39) + 'library' + String.fromCharCode(39) + ')" style="padding:14px 32px;border-radius:12px;background:linear-gradient(90deg,#2563eb,#2563eb);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;"> See more books →</button>';
   h += '</div>';
 
   h += '</div></section>';
@@ -2825,12 +2825,12 @@ function renderRegister() {
   hideAIWidget();
   const root = document.getElementById('app-root');
   root.innerHTML = `
-    <div class="auth-wrap" style="background:#fff!important;min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:16px;box-sizing:border-box">
-      <div class="auth-card" style="background:#fff!important;border:1px solid #e5e7eb!important;box-shadow:0 18px 45px rgba(0,0,0,.12)!important;border-radius:22px!important;width:100%;max-width:400px;padding:26px 22px!important;box-sizing:border-box;margin:auto 0;text-align:center">
+    <div class="auth-wrap" style="background:#fff!important;min-height:100dvh;display:flex;justify-content:center;align-items:stretch;padding:0;box-sizing:border-box">
+      <div class="auth-card" style="background:#fff!important;border:1px solid #e5e7eb!important;box-shadow:0 18px 45px rgba(0,0,0,.12)!important;border-radius:22px!important;width:100%;max-width:540px;padding:28px 24px!important;box-sizing:border-box;margin:0 auto;text-align:center;display:flex;flex-direction:column;justify-content:center">
         <a class="auth-back" style="display:block!important;text-align:left;color:#0d0d0d;font-size:15px;cursor:pointer;margin-bottom:18px" onclick="window.renderPage('landing');window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;setTimeout(function(){window.scrollTo(0,0)},50);setTimeout(function(){window.scrollTo(0,0)},300)"><i class="fa-solid fa-arrow-left"></i> Back</a>
 
-        <img class="auth-logo" src="/images/udecca-favicon.jpg?v=1" alt="" style="width:44px!important;height:44px!important;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px">
-        <div class="auth-title" style="font-size:28px;font-weight:600;color:#0d0d0d;margin-bottom:18px">Create your account</div>
+        <img class="auth-logo" src="/images/udecca-favicon.jpg?v=1" alt="" style="width:56px!important;height:56px!important;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px">
+        <div class="auth-title" style="font-size:27px;font-weight:800;color:#0d0d0d;margin-bottom:22px;letter-spacing:-.3px">Create your account</div>
         <div class="cg-social" style="display:grid;gap:12px"><button style="height:48px;border:1px solid #c2c8d0;background:#fff;border-radius:999px;font-size:16px;color:#0d0d0d;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%" type="button" onclick="showToast('Google sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" style="width:20px;height:20px">Continue with Google</button><button type="button" onclick="showToast('Microsoft sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" style="width:20px;height:20px">Continue with Microsoft</button><button type="button" onclick="showToast('Apple sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" style="width:18px;height:22px">Continue with Apple</button></div><div class="cg-or" style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6e6e80;font-size:12px"><span>OR</span></div>
 
         <div id="regError" class="auth-error hidden"><i class="fa-solid fa-circle-exclamation"></i><span id="regErrorText"></span></div>
@@ -2860,9 +2860,9 @@ function renderRegister() {
           </div>
         </div>
 
-        <button id="doRegister" class="auth-cta" style="width:100%;height:52px;background:#000!important;color:#fff!important;border:0;border-radius:999px;font-size:16px;font-weight:600;cursor:pointer" style="margin-top:14px;" type="button">Continue</button>
+        <button id="doRegister" class="auth-cta" style="width:100%;height:52px;background:#2563eb!important;color:#fff!important;border:0;border-radius:999px;font-size:16px;font-weight:800;margin-top:6px;cursor:pointer" style="margin-top:14px;" type="button">Continue</button>
 
-        <p style="text-align:center;font-size:12px;color:#6B7280;margin:12px 0 0 0;line-height:1.5;">By signing up, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#0a7d42;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>
+        <p style="text-align:center;font-size:12px;color:#6B7280;margin:12px 0 0 0;line-height:1.5;">By signing up, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>
 
         <div class="auth-switch">
           Already have an account?
@@ -3015,12 +3015,12 @@ function renderLogin() {
   hideAIWidget();
   const root = document.getElementById('app-root');
   root.innerHTML = `
-    <div class="auth-wrap" style="background:#fff!important;min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:16px;box-sizing:border-box">
-      <div class="auth-card" style="background:#fff!important;border:1px solid #e5e7eb!important;box-shadow:0 18px 45px rgba(0,0,0,.12)!important;border-radius:22px!important;width:100%;max-width:400px;padding:26px 22px!important;box-sizing:border-box;margin:auto 0;text-align:center">
+    <div class="auth-wrap" style="background:#fff!important;min-height:100dvh;display:flex;justify-content:center;align-items:stretch;padding:0;box-sizing:border-box">
+      <div class="auth-card" style="background:#fff!important;border:1px solid #e5e7eb!important;box-shadow:0 18px 45px rgba(0,0,0,.12)!important;border-radius:22px!important;width:100%;max-width:540px;padding:28px 24px!important;box-sizing:border-box;margin:0 auto;text-align:center;display:flex;flex-direction:column;justify-content:center">
         <a class="auth-back" style="display:block!important;text-align:left;color:#0d0d0d;font-size:15px;cursor:pointer;margin-bottom:18px" onclick="window.renderPage('landing');window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;setTimeout(function(){window.scrollTo(0,0)},50);setTimeout(function(){window.scrollTo(0,0)},300)"><i class="fa-solid fa-arrow-left"></i> Back</a>
 
-        <img class="auth-logo" src="/images/udecca-favicon.jpg?v=1" alt="" style="width:44px!important;height:44px!important;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px">
-        <div class="auth-title" style="font-size:28px;font-weight:600;color:#0d0d0d;margin-bottom:18px">Welcome back</div>
+        <img class="auth-logo" src="/images/udecca-favicon.jpg?v=1" alt="" style="width:56px!important;height:56px!important;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px">
+        <div class="auth-title" style="font-size:27px;font-weight:800;color:#0d0d0d;margin-bottom:22px;letter-spacing:-.3px">Welcome back</div>
         <div class="cg-social" style="display:grid;gap:12px"><button style="height:48px;border:1px solid #c2c8d0;background:#fff;border-radius:999px;font-size:16px;color:#0d0d0d;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%" type="button" onclick="showToast('Google sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" style="width:20px;height:20px">Continue with Google</button><button type="button" onclick="showToast('Microsoft sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" style="width:20px;height:20px">Continue with Microsoft</button><button type="button" onclick="showToast('Apple sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" style="width:18px;height:22px">Continue with Apple</button></div><div class="cg-or" style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6e6e80;font-size:12px"><span>OR</span></div>
 
         <div id="loginError" class="auth-error hidden"><i class="fa-solid fa-circle-exclamation"></i><span id="loginErrorText"></span></div>
@@ -3039,7 +3039,7 @@ function renderLogin() {
             <button id="togglePassword" class="auth-toggle-pass" type="button" tabindex="-1" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
           </div>
           <div style="text-align:right; margin-top:8px; margin-bottom:2px;">
-            <a id="forgotPasswordLink" style="font-size:13px; color:#0a7d42; cursor:pointer;">Forgot password?</a>
+            <a id="forgotPasswordLink" style="font-size:13px; color:#2563eb; cursor:pointer;">Forgot password?</a>
           </div>
         </div>
         <label class="auth-check-row">
@@ -3047,7 +3047,7 @@ function renderLogin() {
           <span>Keep me signed in</span>
         </label>
 
-        <button id="doLogin" class="auth-cta" style="width:100%;height:52px;background:#000!important;color:#fff!important;border:0;border-radius:999px;font-size:16px;font-weight:600;cursor:pointer" type="button">Continue</button>
+        <button id="doLogin" class="auth-cta" style="width:100%;height:52px;background:#2563eb!important;color:#fff!important;border:0;border-radius:999px;font-size:16px;font-weight:800;margin-top:6px;cursor:pointer" type="button">Continue</button>
 
         <div class="auth-switch">
           Don't have an account?
@@ -3330,7 +3330,7 @@ async function renderDashboard(){
       +'<img src="'+img+'" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid #d1d7dc">'
       +'<h3 style="font-size:16px;line-height:1.3;margin:10px 0 4px;color:#2d2f31">'+escapeHtml(c.name||'Course')+'</h3>'
       +'<p style="font-size:12px;color:#6a6f73;margin:0 0 8px">Udecca Faculty</p>'
-      +(p>0?'<div style="height:2px;background:#d1d7dc"><div style="height:100%;width:'+p+'%;background:#a435f0"></div></div><p style="font-size:12px;color:#2d2f31;margin:6px 0 2px">'+p+'% complete</p>'
+      +(p>0?'<div style="height:2px;background:#d1d7dc"><div style="height:100%;width:'+p+'%;background:#2563eb"></div></div><p style="font-size:12px;color:#2d2f31;margin:6px 0 2px">'+p+'% complete</p>'
             :'<p style="font-size:12px;font-weight:700;letter-spacing:.5px;color:#2d2f31;margin:6px 0 2px">START COURSE</p>')
       +'<p style="font-size:12px;color:#6a6f73;margin:2px 0">★★★★★ <u>Leave a rating</u></p></article>';
     };
@@ -3338,7 +3338,7 @@ async function renderDashboard(){
     const archivedCards=enrollmentsData.filter(e=>(e.progress||0)>=100).map(e=>card((coursesData||[]).find(x=>x.id===e.courseId)||{id:e.courseId},e.progress)).join('');
     const wishCards=(coursesData||[]).filter(c=>wishIds.includes(c.id)).map(c=>card(c,0)).join('');
     const cats=[...new Set((coursesData||[]).map(c=>c.category).filter(Boolean))];
-    const empty='<div style="text-align:center;padding:60px 20px"><h2 style="font-size:24px;color:#2d2f31">Start learning today.</h2><p style="color:#2d2f31">When you purchase a course, it will appear here. <a onclick="window.renderPage(\'courses\')" style="color:#a435f0;font-weight:700;cursor:pointer;text-decoration:underline">Browse now.</a></p></div>';
+    const empty='<div style="text-align:center;padding:60px 20px"><h2 style="font-size:24px;color:#2d2f31">Start learning today.</h2><p style="color:#2d2f31">When you purchase a course, it will appear here. <a onclick="window.renderPage(\'courses\')" style="color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline">Browse now.</a></p></div>';
     const grid=function(inner){return inner?'<div class="ml-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px">'+inner+'</div>':empty};
     let h='<style>@media(max-width:900px){.ml-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:520px){.ml-grid{grid-template-columns:1fr!important}.ml-filters{flex-wrap:wrap}}</style>';
     h+='<div style="background:#fff!important;min-height:100vh;padding-bottom:90px">';
@@ -3359,7 +3359,7 @@ async function renderDashboard(){
     h+='<section class="ml-pane" data-pane="all">'+grid(enrolledCards)+'</section>';
     var rec=(coursesData||[]).filter(c=>!enrollmentsData.some(e=>e.courseId===c.id)).slice(0,4);
     h+='<div style="margin-top:48px"><h2 style="color:#1c1d1f!important;font-size:24px">Recommended for you</h2><p style="color:#2d2f31!important">Explore courses by category, search above, or pick from these.</p><div class="ml-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px">'
-      +rec.map(function(c){var img=window.__courseThumb(c);return '<article style="background:#fff"><img src="'+img+'" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid #d1d7dc"><h3 style="font-size:16px;margin:10px 0 4px;color:#1c1d1f">'+escapeHtml(c.name||'')+'</h3><p style="font-size:12px;color:#6a6f73;margin:0 0 6px">Udecca Faculty</p><b style="color:#1c1d1f">$'+Number(c.price||c.enrollPrice||0).toFixed(2)+'</b> <button data-cart-id="'+c.id+'" onclick="window.addToCart(\''+c.id+'\')" style="background:#5022c3;color:#fff;border:0;padding:9px 14px;font-weight:700;cursor:pointer">Add to cart</button></article>'}).join('')+'</div></div>';
+      +rec.map(function(c){var img=window.__courseThumb(c);return '<article style="background:#fff"><img src="'+img+'" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid #d1d7dc"><h3 style="font-size:16px;margin:10px 0 4px;color:#1c1d1f">'+escapeHtml(c.name||'')+'</h3><p style="font-size:12px;color:#6a6f73;margin:0 0 6px">Udecca Faculty</p><b style="color:#1c1d1f">$'+Number(c.price||c.enrollPrice||0).toFixed(2)+'</b> <button data-cart-id="'+c.id+'" onclick="window.addToCart(\''+c.id+'\')" style="background:#2563eb;color:#fff;border:0;padding:9px 14px;font-weight:700;cursor:pointer">Add to cart</button></article>'}).join('')+'</div></div>';
     h+='<section class="ml-pane" data-pane="lists" style="display:none"><div style="text-align:center;padding:60px 20px"><h2 style="color:#2d2f31">Organize and access your courses faster!</h2><p>Go to the All Courses tab to create a list.</p></div></section>';
     h+='<section class="ml-pane" data-pane="wish" style="display:none">'+grid(wishCards)+'</section>';
     h+='<section class="ml-pane" data-pane="arch" style="display:none">'+grid(archivedCards)+'</section>';
@@ -3533,7 +3533,7 @@ async function renderCourses() {
   /* old nav off */ var _bn=document.getElementById('mobileBottomNav'); if(_bn)_bn.remove(); if(window.__udShell)window.__udShell();
   
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#0a7d42;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading courses...</p></div>';
+  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#2563eb;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading courses...</p></div>';
 
   try {
     if (!coursesData || coursesData.length === 0) {
@@ -3589,7 +3589,7 @@ async function renderCourses() {
     let h = '<div style="max-width:1280px;margin:0 auto;padding:100px 16px 60px;background:' + __wrapBg + ';min-height:100vh;box-sizing:border-box;">';
     
     // Clean Back Button
-    h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><a onclick="window.renderPage(\'landing\');window.scrollTo(0,0)" style="display:inline-flex;align-items:center;gap:10px;background:#5022c3;color:#ffffff!important;padding:14px 26px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px rgba(80,34,195,.3)"><i class="fa-solid fa-arrow-left"></i> Back to Home</a><span class="ud-cart-btn" title="Cart" onclick="window.openCart()">' + window.__cartSvg + '<span class="ud-cart-count">0</span></span></div>';
+    h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><a onclick="window.renderPage(\'landing\');window.scrollTo(0,0)" style="display:inline-flex;align-items:center;gap:10px;background:#2563eb;color:#ffffff!important;padding:14px 26px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px rgba(80,34,195,.3)"><i class="fa-solid fa-arrow-left"></i> Back to Home</a><span class="ud-cart-btn" title="Cart" onclick="window.openCart()">' + window.__cartSvg + '<span class="ud-cart-count">0</span></span></div>';
     
     h += '<div style="margin-bottom:20px;">';
     h += '<div class="u-hero-stats"><span class="u-hero-stat"><i class="fa-solid fa-book"></i> ' + coursesData.length + ' courses available</span></div>';
@@ -3941,8 +3941,8 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       border: 2px solid rgba(255,255,255,0.1);
     }
     .orb-blob { position: absolute; width: 100%; height: 100%; border-radius: 50%; filter: blur(25px); opacity: 0.8; }
-    .orb-blob-1 { background: #0a7d42; top: -20%; left: -20%; animation: orbSpin1 6s linear infinite; }
-    .orb-blob-2 { background: #0a7d42; bottom: -20%; right: -20%; animation: orbSpin2 8s linear infinite; }
+    .orb-blob-1 { background: #2563eb; top: -20%; left: -20%; animation: orbSpin1 6s linear infinite; }
+    .orb-blob-2 { background: #2563eb; bottom: -20%; right: -20%; animation: orbSpin2 8s linear infinite; }
     .orb-blob-3 { background: #ec4899; top: 20%; left: 20%; animation: orbSpin3 10s linear infinite; }
     
     @keyframes orbSpin1 { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
@@ -3963,9 +3963,9 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
 
     #chalkboardControls { min-height: 80px; padding: 12px 16px; background: #161b22; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     #chalkboardInput { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; outline: none; }
-    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #0a7d42, #0a7d42); color: #fff; font-size: 20px; flex-shrink: 0; }
+    .send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #2563eb, #2563eb); color: #fff; font-size: 20px; flex-shrink: 0; }
     .send-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
-    .play-btn { background: linear-gradient(90deg,#0a7d42,#0a7d42); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; flex-shrink: 0; }
+    .play-btn { background: linear-gradient(90deg,#2563eb,#2563eb); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; flex-shrink: 0; }
 
     @media (max-width: 768px) {
       #chalkboardOverlay { padding-bottom: 70px; }
@@ -4009,7 +4009,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
         <svg id="chalkboardSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
   <defs>
     <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#0a7d42" />
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb" />
     </marker>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="4" result="blur" />
@@ -4305,7 +4305,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
           var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
           g.setAttribute('class', 'chalk-group');
           var marker = act.type === 'arrow' ? 'marker-end="url(#arrowhead)"' : '';
-          g.innerHTML = `<line x1="${act.x1}" y1="${act.y1}" x2="${act.x2}" y2="${act.y2}" stroke="${act.color || '#0a7d42'}" stroke-width="4" ${marker} filter="url(#glow)" class="chalk-line" />`;
+          g.innerHTML = `<line x1="${act.x1}" y1="${act.y1}" x2="${act.x2}" y2="${act.y2}" stroke="${act.color || '#2563eb'}" stroke-width="4" ${marker} filter="url(#glow)" class="chalk-line" />`;
           svg.appendChild(g);
           setTimeout(() => { g.classList.add('visible'); g.querySelector('.chalk-line').classList.add('draw'); }, 50);
         }
@@ -4327,19 +4327,19 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
   // --- 8. SVG ASSETS ---
   function getAssetSvg(type, x, y) {
     if (type === 'pc') {
-      return `<rect x="${x-70}" y="${y-60}" width="140" height="85" rx="8" stroke="#0a7d42" stroke-width="3" fill="#1e293b"/><rect x="${x-55}" y="${y-45}" width="110" height="55" rx="4" fill="#0f172a" stroke="#0a7d42" stroke-width="2"/><circle cx="${x-35}" cy="${y-30}" r="4" fill="#10b981"/><rect x="${x-25}" y="${y-35}" width="60" height="4" fill="#0a7d42" opacity="0.6"/><rect x="${x-25}" y="${y-25}" width="40" height="4" fill="#0a7d42" opacity="0.6"/><path d="M ${x-20} ${y+25} L ${x+20} ${y+25} L ${x+30} ${y+40} L ${x-30} ${y+40} Z" fill="#0a7d42" opacity="0.3"/>`;
+      return `<rect x="${x-70}" y="${y-60}" width="140" height="85" rx="8" stroke="#2563eb" stroke-width="3" fill="#1e293b"/><rect x="${x-55}" y="${y-45}" width="110" height="55" rx="4" fill="#0f172a" stroke="#2563eb" stroke-width="2"/><circle cx="${x-35}" cy="${y-30}" r="4" fill="#10b981"/><rect x="${x-25}" y="${y-35}" width="60" height="4" fill="#2563eb" opacity="0.6"/><rect x="${x-25}" y="${y-25}" width="40" height="4" fill="#2563eb" opacity="0.6"/><path d="M ${x-20} ${y+25} L ${x+20} ${y+25} L ${x+30} ${y+40} L ${x-30} ${y+40} Z" fill="#2563eb" opacity="0.3"/>`;
     }
     if (type === 'server') {
       return `<rect x="${x-60}" y="${y-80}" width="120" height="160" rx="8" stroke="#a78bfa" stroke-width="3" fill="#1e293b"/><rect x="${x-45}" y="${y-65}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y-50}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y-55}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-45}" y="${y-20}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y-5}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y-10}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-45}" y="${y+25}" width="90" height="35" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><circle cx="${x-35}" cy="${y+40}" r="4" fill="#10b981"/><rect x="${x-20}" y="${y+35}" width="50" height="4" fill="#a78bfa" opacity="0.5"/><rect x="${x-40}" y="${y+75}" width="80" height="5" fill="#a78bfa"/>`;
     }
         if (type === 'database') {
       return `<g filter="url(#glow)">
-        <path d="M ${x-50} ${y-60} L ${x+50} ${y-60} L ${x+70} ${y-40} L ${x-30} ${y-40} Z" fill="#1e293b" stroke="#0a7d42" stroke-width="2"/>
-        <path d="M ${x-30} ${y-40} L ${x+70} ${y-40} L ${x+70} ${y+60} L ${x-30} ${y+60} Z" fill="url(#serverGrad)" stroke="#0a7d42" stroke-width="2"/>
-        <path d="M ${x-50} ${y-60} L ${x-30} ${y-40} L ${x-30} ${y+60} L ${x-50} ${y+40} Z" fill="#161b22" stroke="#0a7d42" stroke-width="2"/>
-        <ellipse cx="${x-10}" cy="${y-40}" rx="40" ry="10" fill="#0d1117" stroke="#0a7d42" stroke-width="2"/>
-        <ellipse cx="${x-10}" cy="${y-20}" rx="40" ry="10" fill="#0d1117" stroke="#0a7d42" stroke-width="2"/>
-        <ellipse cx="${x-10}" cy="${y}" rx="40" ry="10" fill="#0d1117" stroke="#0a7d42" stroke-width="2"/>
+        <path d="M ${x-50} ${y-60} L ${x+50} ${y-60} L ${x+70} ${y-40} L ${x-30} ${y-40} Z" fill="#1e293b" stroke="#2563eb" stroke-width="2"/>
+        <path d="M ${x-30} ${y-40} L ${x+70} ${y-40} L ${x+70} ${y+60} L ${x-30} ${y+60} Z" fill="url(#serverGrad)" stroke="#2563eb" stroke-width="2"/>
+        <path d="M ${x-50} ${y-60} L ${x-30} ${y-40} L ${x-30} ${y+60} L ${x-50} ${y+40} Z" fill="#161b22" stroke="#2563eb" stroke-width="2"/>
+        <ellipse cx="${x-10}" cy="${y-40}" rx="40" ry="10" fill="#0d1117" stroke="#2563eb" stroke-width="2"/>
+        <ellipse cx="${x-10}" cy="${y-20}" rx="40" ry="10" fill="#0d1117" stroke="#2563eb" stroke-width="2"/>
+        <ellipse cx="${x-10}" cy="${y}" rx="40" ry="10" fill="#0d1117" stroke="#2563eb" stroke-width="2"/>
         <circle cx="${x+20}" cy="${y-40}" r="3" fill="#10b981"/>
         <circle cx="${x+20}" cy="${y-20}" r="3" fill="#10b981"/>
         <circle cx="${x+20}" cy="${y}" r="3" fill="#10b981"/>
@@ -4366,7 +4366,7 @@ window.__showCooldownFullScreen = function(courseId, score, retakeTimeIso, fee) 
       return `<rect x="${x-30}" y="${y-15}" width="60" height="50" rx="8" stroke="#fbbf24" stroke-width="4" fill="#1e293b"/><path d="M ${x-18} ${y-15} L ${x-18} ${y-45} A 18 18 0 0 1 ${x+18} ${y-45} L ${x+18} ${y-15}" stroke="#fbbf24" stroke-width="4" fill="none"/><circle cx="${x}" cy="${y+10}" r="6" fill="#fbbf24"/><rect x="${x-2}" y="${y+10}" width="4" height="12" fill="#fbbf24"/>`;
     }
     if (type === 'packet') {
-      return `<rect x="${x-25}" y="${y-25}" width="50" height="50" rx="6" fill="#0a7d42" opacity="0.9"/><text x="${x}" y="${y+7}" fill="#000" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">PKT</text>`;
+      return `<rect x="${x-25}" y="${y-25}" width="50" height="50" rx="6" fill="#2563eb" opacity="0.9"/><text x="${x}" y="${y+7}" fill="#000" font-size="16" font-weight="bold" font-family="monospace" text-anchor="middle">PKT</text>`;
     }
     if (type === 'domain') {
       return `<rect x="${x-110}" y="${y-25}" width="220" height="50" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="3"/><text x="${x}" y="${y+10}" fill="#a78bfa" font-size="28" font-weight="bold" font-family="monospace" text-anchor="middle">google.com</text>`;
@@ -4390,7 +4390,7 @@ async function renderCourseDashboard(courseId) { savePlace({type:'course',course
   hideAIWidget();
   if (!currentUser) { renderPage('login'); return; }
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#0a7d42;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading course...</p></div>';
+  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#2563eb;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading course...</p></div>';
 
   try {
     // Fetch fresh course + progress
@@ -5375,7 +5375,7 @@ let currentModuleInfo = null;
 async function renderModulePage(courseId, moduleId) { savePlace({type:'lesson',courseId:courseId,moduleId:moduleId});
   hideAIWidget();
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#0a7d42;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading lesson...</p></div>';
+  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#2563eb;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading lesson...</p></div>';
 
   if (currentStudyTimer) { clearInterval(currentStudyTimer); currentStudyTimer = null; currentStudySeconds = 0; }
 
@@ -5849,13 +5849,13 @@ function _pauseExam() {
     ov = document.createElement('div');
     ov.id = 'exam-pause-overlay';
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.85);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
-    ov.innerHTML = '<div style="max-width:480px;background:rgba(30,30,50,0.95);border:2px solid rgba(239,68,68,0.6);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
+    ov.innerHTML = '<div style="max-width:540px;background:rgba(30,30,50,0.95);border:2px solid rgba(239,68,68,0.6);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
       '<div style="font-size:64px;margin-bottom:16px;">⚠️</div>' +
       '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;">Exam Paused</h2>' +
       '<p style="font-size:14px;color:#cbd5e1;margin-bottom:8px;">Tab switch detected.</p>' +
       '<p id="exam-pause-warning" style="font-size:13px;color:#fbbf24;margin-bottom:20px;"></p>' +
       '<p style="font-size:12px;color:#94a3b8;margin-bottom:24px;">Time is frozen. Click below to continue.<br>On the 3rd switch, your attempt will be voided.</p>' +
-      '<button id="exam-pause-resume" style="background:linear-gradient(90deg,#0a7d42,#0a7d42);color:#fff;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Resume Exam</button>' +
+      '<button id="exam-pause-resume" style="background:linear-gradient(90deg,#2563eb,#2563eb);color:#fff;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Resume Exam</button>' +
       '</div>';
     document.body.appendChild(ov);
   }
@@ -5891,12 +5891,12 @@ function _voidSessionForCheating(reason) {
   const ov = document.createElement('div');
   ov.id = 'exam-void-overlay';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,20,0.95);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
-  ov.innerHTML = '<div style="max-width:480px;background:rgba(40,20,30,0.95);border:2px solid rgba(239,68,68,0.8);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
+  ov.innerHTML = '<div style="max-width:540px;background:rgba(40,20,30,0.95);border:2px solid rgba(239,68,68,0.8);border-radius:24px;padding:32px;text-align:center;color:#fff;">' +
     '<div style="font-size:64px;margin-bottom:16px;">🚫</div>' +
     '<h2 style="font-size:22px;font-weight:900;margin-bottom:8px;color:#fca5a5;">Exam Voided</h2>' +
     '<p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;">' + reason + '</p>' +
     '<p style="font-size:12px;color:#94a3b8;margin-bottom:24px;">This attempt has been marked void. A cooldown applies before your next attempt, and you will receive a fresh set of questions.</p>' +
-    '<button id="exam-void-back" style="background:linear-gradient(90deg,#0a7d42,#0a7d42);color:#fff;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Back to Course</button>' +
+    '<button id="exam-void-back" style="background:linear-gradient(90deg,#2563eb,#2563eb);color:#fff;padding:14px 28px;border-radius:14px;font-weight:800;font-size:15px;border:none;cursor:pointer;">Back to Course</button>' +
     '</div>';
   document.body.appendChild(ov);
 
@@ -6154,7 +6154,7 @@ function renderExamPage(courseId, examData) {
   if (typeof window.stopAntiCheat === 'function') window.stopAntiCheat();
     clearInterval(timerInterval);
     const timeSpent = (examData.timeLimit || 3600) - timeLeft;
-    root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#0a7d42;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4 text-lg">Submitting your exam...</p></div>';
+    root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#2563eb;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4 text-lg">Submitting your exam...</p></div>';
     try {
       const result = await submitExam(examData.sessionId, courseId, userAnswers, timeSpent);
       const studentName = result.studentName || currentUser?.fullName || currentUser?.name || 'Student';
@@ -6296,7 +6296,7 @@ window.openCheckout = async (courseId) => {
         </div>
 
         <button id="enrollPayBtn" style="width:100%;padding:16px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">🔒 Pay $${coursePrice.toFixed(2)} Securely</button>
-<div style="text-align:center;font-size:12px;color:#6B7280;margin-top:12px;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#0a7d42;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</div>
+<div style="text-align:center;font-size:12px;color:#6B7280;margin-top:12px;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</div>
 
         <div id="autoEnrollStatus" class="hidden" style="margin-top:16px;padding:16px;background:#ECFDF5;border-radius:8px;text-align:center;">
           <p style="color:#10B981;font-weight:700;margin:0;">🎉 Enrolled Successfully!</p>
@@ -7328,7 +7328,7 @@ async function renderAdmin() {
   hideAIWidget();
   if (!currentUser || currentUser.role !== 'admin') { renderPage('dashboard'); showToast('Admin access required', 'error'); return; }
   const root = document.getElementById('app-root');
-  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#0a7d42;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading admin panel...</p></div>';
+  root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#2563eb;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading admin panel...</p></div>';
 
   // Reset state
   _adminState = {
@@ -7581,27 +7581,27 @@ window.loadInvestorsAdmin = async function(){
   const esc=x=>String(x||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const money=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
   const pub=d.expensesPublished===true;
-  const pill=pub?'<span style="background:#0a7d42;color:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px">PUBLISHED</span>'
+  const pill=pub?'<span style="background:#2563eb;color:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px">PUBLISHED</span>'
                :'<span style="background:#000;color:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px">PENDING ON PAGE</span>';
   let h='<div style="padding:22px;max-width:980px;margin:0 auto">';
   h+='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">';
   h+='<div><h2 style="font-size:28px;margin:0">Investor Relations</h2><p style="margin:5px 0 0">Controls the public investors page live.</p></div>';
   h+='<div style="display:flex;gap:10px;align-items:center">'+pill+'<a href="/investors" target="_blank" style="padding:11px 20px;border:2px solid #000;border-radius:999px;background:#000;color:#fff;font-weight:800;text-decoration:none">View Live Page</a></div></div>';
   h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px">';
-  h+='<div style="'+card+';margin:0"><div style="font-size:26px;font-weight:900">'+money(live.revenue)+'</div><div style="color:#0a7d42;font-weight:800;font-size:12px;margin-top:4px">REVENUE - LIVE AUTO</div></div>';
-  h+='<div style="'+card+';margin:0"><div style="font-size:26px;font-weight:900">'+(live.students||0)+'</div><div style="color:#0a7d42;font-weight:800;font-size:12px;margin-top:4px">STUDENTS - LIVE AUTO</div></div>';
-  h+='<div style="'+card+';margin:0"><div id="invExpCard" style="font-size:26px;font-weight:900">'+(pub?money(d.expenses):'Pending')+'</div><div style="color:#0a7d42;font-weight:800;font-size:12px;margin-top:4px">EXPENSES ON PAGE</div></div>';
-  h+='<div style="'+card+';margin:0"><div id="invProfitCard" style="font-size:26px;font-weight:900">'+(pub?money(live.revenue-(d.expenses||0)):'Pending')+'</div><div style="color:#0a7d42;font-weight:800;font-size:12px;margin-top:4px">PROFIT ON PAGE</div></div></div>';
+  h+='<div style="'+card+';margin:0"><div style="font-size:26px;font-weight:900">'+money(live.revenue)+'</div><div style="color:#2563eb;font-weight:800;font-size:12px;margin-top:4px">REVENUE - LIVE AUTO</div></div>';
+  h+='<div style="'+card+';margin:0"><div style="font-size:26px;font-weight:900">'+(live.students||0)+'</div><div style="color:#2563eb;font-weight:800;font-size:12px;margin-top:4px">STUDENTS - LIVE AUTO</div></div>';
+  h+='<div style="'+card+';margin:0"><div id="invExpCard" style="font-size:26px;font-weight:900">'+(pub?money(d.expenses):'Pending')+'</div><div style="color:#2563eb;font-weight:800;font-size:12px;margin-top:4px">EXPENSES ON PAGE</div></div>';
+  h+='<div style="'+card+';margin:0"><div id="invProfitCard" style="font-size:26px;font-weight:900">'+(pub?money(live.revenue-(d.expenses||0)):'Pending')+'</div><div style="color:#2563eb;font-weight:800;font-size:12px;margin-top:4px">PROFIT ON PAGE</div></div></div>';
   h+='<div style="'+card+'"><h3 style="margin:0 0 4px;font-size:19px">Publish Finances</h3>';
   h+='<p style="margin:0 0 18px">Type expenses, check profit preview, switch Publish ON, then Publish. Switch OFF = page shows Pending again.</p>';
   h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">';
   h+='<div><label style="'+lbl+'">Total Expenses (USD)</label><input id="invExpenses" type="number" step="0.01" min="0" value="'+(d.expenses||0)+'" oninput="invPreview()" style="'+inp+'"></div>';
   h+='<div><label style="'+lbl+'">Period Label</label><input id="invExpLabel" placeholder="e.g. Dec 2026 / Q4 2026" value="'+esc(d.expensesLabel)+'" style="'+inp+'"></div>';
-  h+='<div><label style="'+lbl+'">Profit Preview</label><div id="invPreview" style="padding:12px 14px;border:1px dashed #0a7d42;border-radius:12px;font-weight:900;color:#0a7d42">'+money(live.revenue-(d.expenses||0))+'</div></div></div>';
-  h+='<label style="display:flex;align-items:center;gap:12px;margin:20px 0;font-weight:800;cursor:pointer"><input id="invExpPub" type="checkbox" '+(pub?'checked':'')+' onchange="invPreview()" style="width:22px;height:22px;accent-color:#0a7d42"> Publish expenses + profit on investors page</label>';
+  h+='<div><label style="'+lbl+'">Profit Preview</label><div id="invPreview" style="padding:12px 14px;border:1px dashed #2563eb;border-radius:12px;font-weight:900;color:#2563eb">'+money(live.revenue-(d.expenses||0))+'</div></div></div>';
+  h+='<label style="display:flex;align-items:center;gap:12px;margin:20px 0;font-weight:800;cursor:pointer"><input id="invExpPub" type="checkbox" '+(pub?'checked':'')+' onchange="invPreview()" style="width:22px;height:22px;accent-color:#2563eb"> Publish expenses + profit on investors page</label>';
   h+='<label style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font-weight:800;cursor:pointer"><input id="invRevPending" type="checkbox" '+(d.revenuePending?'checked':'')+' style="width:22px;height:22px;accent-color:#000"> Show Revenue as Pending on investors page (profit also Pending)</label>';
   h+='<label style="display:flex;align-items:center;gap:12px;margin:0 0 20px;font-weight:800;cursor:pointer"><input id="invFreeze" type="checkbox" '+(d.frozenNumbers?'checked':'')+' style="width:22px;height:22px;accent-color:#000"> Freeze numbers '+(d.frozenNumbers&&d.frozenSnapshot?'(frozen '+new Date(d.frozenSnapshot.at).toLocaleDateString()+')':'')+' - revenue/students stop rising on page until unfreeze</label>';
-  h+='<button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#0a7d42;color:#fff;font-weight:900;font-size:15px;cursor:pointer">Publish To Investors Page</button> <button id="invFreezeBtn" onclick="invFreezeToggle()" style="padding:13px 28px;border:2px solid #000;border-radius:999px;background:'+(d.frozenNumbers?'#000':'#fff')+';color:'+(d.frozenNumbers?'#fff':'#000')+';font-weight:900;font-size:15px;cursor:pointer;margin-left:10px">'+(d.frozenNumbers?'Unfreeze Numbers':'Freeze Numbers')+'</button></div>';
+  h+='<button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#2563eb;color:#fff;font-weight:900;font-size:15px;cursor:pointer">Publish To Investors Page</button> <button id="invFreezeBtn" onclick="invFreezeToggle()" style="padding:13px 28px;border:2px solid #000;border-radius:999px;background:'+(d.frozenNumbers?'#000':'#fff')+';color:'+(d.frozenNumbers?'#fff':'#000')+';font-weight:900;font-size:15px;cursor:pointer;margin-left:10px">'+(d.frozenNumbers?'Unfreeze Numbers':'Freeze Numbers')+'</button></div>';
   h+='<div style="'+card+'"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">';
   h+='<div><h3 style="margin:0;font-size:19px">Documents</h3><p style="margin:4px 0 0">Public = anyone views. Private = Request Access.</p></div>';
   h+='<button onclick="invAddDoc()" style="padding:11px 20px;border:2px solid #000;border-radius:999px;background:#fff;font-weight:800;cursor:pointer">+ Add Document</button></div><div id="invDocs">';
@@ -7609,19 +7609,19 @@ window.loadInvestorsAdmin = async function(){
   if(!(d.documents||[]).length)h+='<p>No documents yet. Add Pitch Deck, Quarterly Report, Financial Summary.</p>';
   h+='</div><button onclick="invSave()" style="padding:13px 28px;border:none;border-radius:999px;background:#000;color:#fff;font-weight:900;cursor:pointer;margin-top:6px">Save Documents</button></div>';
   const newCount=(d.requests||[]).filter(x=>x.status==='new').length;
-  h+='<div style="'+card+'"><h3 style="margin:0 0 14px;font-size:19px">Investor Requests '+(newCount?'<span style="background:#0a7d42;color:#fff;padding:3px 12px;border-radius:999px;font-size:12px">'+newCount+' NEW</span>':'')+'</h3>';
+  h+='<div style="'+card+'"><h3 style="margin:0 0 14px;font-size:19px">Investor Requests '+(newCount?'<span style="background:#2563eb;color:#fff;padding:3px 12px;border-radius:999px;font-size:12px">'+newCount+' NEW</span>':'')+'</h3>';
   if(!(d.requests||[]).length)h+='<p>No requests yet. When a shareholder requests a document or submits Invest form, they land here.</p>';
   (d.requests||[]).forEach(x=>{
-   h+='<div style="border:1px solid #E5E7EB;border-left:5px solid '+(x.status==='new'?'#0a7d42':'#000')+';border-radius:14px;padding:16px;margin-bottom:12px">';
-   h+='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b style="font-size:16px">'+esc(x.name)+'</b><span style="font-weight:900;color:#0a7d42;text-transform:uppercase;font-size:12px">'+esc(x.status)+'</span></div>';
+   h+='<div style="border:1px solid #E5E7EB;border-left:5px solid '+(x.status==='new'?'#2563eb':'#000')+';border-radius:14px;padding:16px;margin-bottom:12px">';
+   h+='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b style="font-size:16px">'+esc(x.name)+'</b><span style="font-weight:900;color:#2563eb;text-transform:uppercase;font-size:12px">'+esc(x.status)+'</span></div>';
    h+='<p style="margin:6px 0"><b>'+esc(x.docTitle)+'</b>'+(x.amount?' - Amount: <b>'+esc(x.amount)+'</b>':'')+'</p>';
    if(x.message)h+='<p style="margin:6px 0">'+esc(x.message)+'</p>';
    h+='<small>'+esc(x.email)+' - '+new Date(x.createdAt).toLocaleString()+'</small><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">';
-   h+='<a href="mailto:'+esc(x.email)+'" style="padding:8px 16px;border-radius:999px;background:#0a7d42;color:#fff;font-weight:800;text-decoration:none">Email Them</a>';
+   h+='<a href="mailto:'+esc(x.email)+'" style="padding:8px 16px;border-radius:999px;background:#2563eb;color:#fff;font-weight:800;text-decoration:none">Email Them</a>';
    h+='<button onclick="invReqStatus(\''+x.id+'\',\'seen\')" style="padding:8px 16px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Mark Seen</button>';
    h+='<button onclick="invReqStatus(\''+x.id+'\',\'contacted\')" style="padding:8px 16px;border-radius:999px;border:none;background:#000;color:#fff;font-weight:700;cursor:pointer">Contacted</button></div></div>';});
   h+='</div></div>'; box.innerHTML=h;
- }catch(e){box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+' <button onclick="loadInvestorsAdmin()" style="padding:8px 18px;border-radius:999px;border:none;background:#0a7d42;color:#fff;font-weight:800;cursor:pointer">Retry</button></p>';}
+ }catch(e){box.innerHTML='<p style="padding:20px">Failed to load: '+e.message+' <button onclick="loadInvestorsAdmin()" style="padding:8px 18px;border-radius:999px;border:none;background:#2563eb;color:#fff;font-weight:800;cursor:pointer">Retry</button></p>';}
 };
 window.invFreezeToggle=function(){const c=document.getElementById('invFreeze');c.checked=!c.checked;invSave();};
 window.invPreview=function(){const exp=Number(document.getElementById('invExpenses').value)||0;
@@ -7640,7 +7640,7 @@ window.invDocRow = function(doc,i){
  +'<select class="d-vis" style="padding:10px;border:1px solid #000;border-radius:10px;background:#fff;color:#000;font-weight:700">'
  +'<option value="private"'+(doc.visibility!=='public'?' selected':'')+'>Private - Request Access</option>'
  +'<option value="public"'+(doc.visibility==='public'?' selected':'')+'>Public - Anyone Views</option></select>'
- +'<label style="font-weight:800;cursor:pointer"><input type="checkbox" class="d-pub"'+(doc.published!==false?' checked':'')+' style="width:18px;height:18px;accent-color:#0a7d42"> Published</label>'
+ +'<label style="font-weight:800;cursor:pointer"><input type="checkbox" class="d-pub"'+(doc.published!==false?' checked':'')+' style="width:18px;height:18px;accent-color:#2563eb"> Published</label>'
  +'<button onclick="this.parentElement.parentElement.remove()" style="margin-left:auto;padding:8px 16px;border-radius:999px;border:1px solid #000;background:#fff;font-weight:700;cursor:pointer">Remove</button></div></div>';
 };
 window.invAddDoc = function(){
@@ -7771,7 +7771,7 @@ function renderAdminLibraryTab() {
   h += '<div class="admin-panel">';
   h += '<div class="admin-toolbar" style="justify-content:space-between;">';
   h += '<div class="admin-panel-title" style="margin:0"><i class="fa-solid fa-book"></i> Library Vault</div>';
-  h += '<button class="admin-btn" id="adminAddLibraryBtn" style="background:linear-gradient(90deg,#0a7d42,#0a7d42);border:none;"><i class="fa-solid fa-plus"></i> Upload New Resource</button>';
+  h += '<button class="admin-btn" id="adminAddLibraryBtn" style="background:linear-gradient(90deg,#2563eb,#2563eb);border:none;"><i class="fa-solid fa-plus"></i> Upload New Resource</button>';
   h += '</div>';
 
   h += '<div class="admin-kpi-grid" style="margin-bottom:16px;">';
@@ -8549,7 +8549,7 @@ function renderAdminCertTemplateContent() {
   }
 
   h += posBlock('Student Name', 'posNameX', 'posNameY', pos.nameX || 800, pos.nameY || 455, '#8b5cf6');
-  h += posBlock('Course Name', 'posCourseX', 'posCourseY', pos.courseX || 800, pos.courseY || 620, '#0a7d42');
+  h += posBlock('Course Name', 'posCourseX', 'posCourseY', pos.courseX || 800, pos.courseY || 620, '#2563eb');
   h += posBlock('Issue Date', 'posDateX', 'posDateY', pos.dateX || 470, pos.dateY || 885, '#10b981');
   h += posBlock('Certificate ID', 'posCertIdX', 'posCertIdY', pos.certIdX || 1180, pos.certIdY || 885, '#f59e0b');
   h += posBlock('✍️ Signature', 'posSignatureX', 'posSignatureY', pos.signatureX || 800, pos.signatureY || 980, '#fbbf24');
@@ -8577,7 +8577,7 @@ function renderAdminCertTemplateContent() {
   }
 
   h += fontBlock('› Student Name', 'fontNameSize', 'fontNameColor', 'fontNameColorText', sty.nameFontSize || 52, sty.nameFontColor || '#1a1a1a', '#8b5cf6');
-  h += fontBlock('🎓 Course Name', 'fontCourseSize', 'fontCourseColor', 'fontCourseColorText', sty.courseFontSize || 36, sty.courseFontColor || '#1a1a1a', '#0a7d42');
+  h += fontBlock('🎓 Course Name', 'fontCourseSize', 'fontCourseColor', 'fontCourseColorText', sty.courseFontSize || 36, sty.courseFontColor || '#1a1a1a', '#2563eb');
   h += fontBlock('… Issue Date', 'fontDateSize', 'fontDateColor', 'fontDateColorText', sty.dateFontSize || 28, sty.dateFontColor || '#1a1a1a', '#10b981');
   h += fontBlock('🏷️ Certificate ID', 'fontCertIdSize', 'fontCertIdColor', 'fontCertIdColorText', sty.certIdFontSize || 28, sty.certIdFontColor || '#1a1a1a', '#f59e0b');
   h += '</div>';
@@ -9020,7 +9020,7 @@ window.showForcePassModal = async function(user) {
 
     inner += '<div style="display:flex;gap:8px;justify-content:flex-end;">';
     inner += '<button class="admin-btn admin-btn-ghost" onclick="document.getElementById(\'forcePassModal\').remove()">Cancel</button>';
-    inner += '<button class="admin-btn" id="forcePassBtn" style="background:linear-gradient(90deg,#0a7d42,#0a7d42);border:none;"><i class="fa-solid fa-medal"></i> Force Pass</button>';
+    inner += '<button class="admin-btn" id="forcePassBtn" style="background:linear-gradient(90deg,#2563eb,#2563eb);border:none;"><i class="fa-solid fa-medal"></i> Force Pass</button>';
     inner += '</div>';
 
     content.innerHTML = inner;
@@ -10071,11 +10071,11 @@ async function sendAIChatMessage() {
     // Auto-linkify
     finalResponse = finalResponse.replace(/(https?:\/\/[^\s<>"]+)/g, function(url) {
       if (finalResponse.indexOf('<a href="' + url) !== -1) return url;
-      return '<a href="' + url + '" target="_blank" style="color:#0a7d42;text-decoration:underline;">' + url + '</a>';
+      return '<a href="' + url + '" target="_blank" style="color:#2563eb;text-decoration:underline;">' + url + '</a>';
     });
     finalResponse = finalResponse.replace(/([a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, function(email) {
       if (finalResponse.indexOf('mailto:' + email) !== -1) return email;
-      return '<a href="mailto:' + email + '" style="color:#0a7d42;text-decoration:underline;">' + email + '</a>';
+      return '<a href="mailto:' + email + '" style="color:#2563eb;text-decoration:underline;">' + email + '</a>';
     });
     
     rd.innerHTML = '<div class="text-sm whitespace-pre-wrap">' + finalResponse + '</div><div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2"><button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition"><i class="fa-regular fa-copy"></i></button><button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition"><i class="fa-regular fa-thumbs-up"></i></button><button class="ai-dislike-btn text-xs text-gray-400 hover:text-red-400 transition"><i class="fa-regular fa-thumbs-down"></i></button><button class="ai-regenerate-btn text-xs text-gray-400 hover:text-yellow-400 transition"><i class="fa-solid fa-rotate"></i></button></div>';
@@ -11183,7 +11183,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // __skeletonBootGuarded__ - logged in? NEVER inject hero skeleton
   if (localStorage.getItem('auth_token')) {
     var r = document.getElementById('app-root');
-    if (r) r.innerHTML = '<div style="position:fixed;inset:0;z-index:100000;background:#F7F7F8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;margin:0;padding:0;padding-bottom:80px;box-sizing:border-box;text-align:center;"><div style="width:40px;height:40px;border:3px solid #E9E2FF;border-top-color:#0a7d42;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#0a7d42;font-size:14px;text-align:center;width:100%;">Loading your dashboard...</div></div>';
+    if (r) r.innerHTML = '<div style="position:fixed;inset:0;z-index:100000;background:#F7F7F8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;margin:0;padding:0;padding-bottom:80px;box-sizing:border-box;text-align:center;"><div style="width:40px;height:40px;border:3px solid #E9E2FF;border-top-color:#2563eb;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="color:#2563eb;font-size:14px;text-align:center;width:100%;">Loading your dashboard...</div></div>';
     return;
   }
   var root = document.getElementById('app-root');
@@ -11195,7 +11195,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.documentElement.style.setProperty('background', '#F7F7F8', 'important');
       return;
     }
-    if(false) root.innerHTML = "\n<div id=\"initialWhiteSkeleton\" style=\"background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0; overflow-x:hidden;\">\n  <style>\n    #mainNavbar { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; }\n    #mainNavbar *, #mainNavbar a, #mainNavbar span, #mainNavbar button { color: #1C1D1F !important; }\n    #navbarLogo { display: flex !important; }\n  </style>\n\n  <!-- REAL HERO SECTION -->\n  <div style=\"width:100vw; min-height:80vh; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display:flex; align-items:center; padding-top: 80px;\">\n    <div style=\"max-width:1280px; margin:0 auto; width:100%; padding:0 24px;\">\n      <p style=\"color:#22d3ee; text-transform:uppercase; letter-spacing:6px; font-size:14px; margin-bottom:24px;\">Future Of Professional Certification</p>\n      <h1 style=\"color:#FFFFFF; font-size:64px; font-weight:900; line-height:1.1; margin-bottom:24px;\">Build Your <span style=\"background:linear-gradient(90deg, #0a7d42, #0a7d42); -webkit-background-clip:text; -webkit-text-fill-color:transparent;\">Global Skills</span></h1>\n      <p style=\"color:#e2e8f0; font-size:18px; margin-bottom:40px; max-width:600px;\">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>\n      <div style=\"display:flex; gap:16px; margin-bottom:48px;\">\n        <button style=\"background:linear-gradient(90deg, #0a7d42, #0a7d42); color:#FFFFFF; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Start Learning</button>\n        <button style=\"background:#FFFFFF; color:#1C1D1F; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Explore</button>\n      </div>\n      <div style=\"display:grid; grid-template-columns: repeat(4, 1fr); gap:32px; max-width:600px;\">\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">42,000+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Students</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">200+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Certifications</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">98%</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Success</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">40+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Countries</p></div>\n      </div>\n    </div>\n  </div>\n\n  <!-- REAL AI SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding:64px 24px;\">\n    <div style=\"background:#F7F9FA; border:1px solid #E5E7EB; border-radius:24px; padding:40px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin-top:0;\">Reimagine your career<br>in the AI era</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-bottom:24px;\">Future-proof your skills with Udecca. Get certified in weeks, not months. Learn from industry experts and practice with real-world labs.</p>\n      <div style=\"display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px;\">\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Learn AI and emerging tech</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Prep for industry certifications</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Practice with hands-on labs</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Advance your career</div>\n      </div>\n      <a href=\"#certifications\" style=\"color:#0a7d42; font-weight:700; text-decoration:none; font-size:18px;\">Explore Certifications →</a>\n      <p style=\"color:#6A6F73; font-size:14px; margin-top:12px;\">Grab an industrial certification</p>\n    </div>\n  </div>\n\n  <!-- SKELETON COURSES SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Featured <span style=\"color:#0a7d42;\">Certifications</span></h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Industry-recognized credentials</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n\n  <!-- SKELETON LIBRARY SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Udecca Resources</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Read exclusive guides, books, and resources.</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n</div>\n";
+    if(false) root.innerHTML = "\n<div id=\"initialWhiteSkeleton\" style=\"background:#FFFFFF; width:100vw; min-height:100vh; margin:0; padding:0; overflow-x:hidden;\">\n  <style>\n    #mainNavbar { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; }\n    #mainNavbar *, #mainNavbar a, #mainNavbar span, #mainNavbar button { color: #1C1D1F !important; }\n    #navbarLogo { display: flex !important; }\n  </style>\n\n  <!-- REAL HERO SECTION -->\n  <div style=\"width:100vw; min-height:80vh; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display:flex; align-items:center; padding-top: 80px;\">\n    <div style=\"max-width:1280px; margin:0 auto; width:100%; padding:0 24px;\">\n      <p style=\"color:#22d3ee; text-transform:uppercase; letter-spacing:6px; font-size:14px; margin-bottom:24px;\">Future Of Professional Certification</p>\n      <h1 style=\"color:#FFFFFF; font-size:64px; font-weight:900; line-height:1.1; margin-bottom:24px;\">Build Your <span style=\"background:linear-gradient(90deg, #2563eb, #2563eb); -webkit-background-clip:text; -webkit-text-fill-color:transparent;\">Global Skills</span></h1>\n      <p style=\"color:#e2e8f0; font-size:18px; margin-bottom:40px; max-width:600px;\">Enterprise-level certification platform. Join 42,000+ successful professionals with 25+ certifications</p>\n      <div style=\"display:flex; gap:16px; margin-bottom:48px;\">\n        <button style=\"background:linear-gradient(90deg, #2563eb, #2563eb); color:#FFFFFF; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Start Learning</button>\n        <button style=\"background:#FFFFFF; color:#1C1D1F; padding:14px 32px; border-radius:16px; font-weight:700; border:none; cursor:pointer;\">Explore</button>\n      </div>\n      <div style=\"display:grid; grid-template-columns: repeat(4, 1fr); gap:32px; max-width:600px;\">\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">42,000+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Students</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">200+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Certifications</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">98%</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Success</p></div>\n        <div><h2 style=\"color:#22d3ee; font-size:32px; margin:0;\">40+</h2><p style=\"color:#94a3b8; font-size:14px; margin:0;\">Countries</p></div>\n      </div>\n    </div>\n  </div>\n\n  <!-- REAL AI SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding:64px 24px;\">\n    <div style=\"background:#F7F9FA; border:1px solid #E5E7EB; border-radius:24px; padding:40px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin-top:0;\">Reimagine your career<br>in the AI era</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-bottom:24px;\">Future-proof your skills with Udecca. Get certified in weeks, not months. Learn from industry experts and practice with real-world labs.</p>\n      <div style=\"display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px;\">\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Learn AI and emerging tech</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Prep for industry certifications</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Practice with hands-on labs</div>\n        <div style=\"color:#1C1D1F; font-size:16px;\">✅ Advance your career</div>\n      </div>\n      <a href=\"#certifications\" style=\"color:#2563eb; font-weight:700; text-decoration:none; font-size:18px;\">Explore Certifications →</a>\n      <p style=\"color:#6A6F73; font-size:14px; margin-top:12px;\">Grab an industrial certification</p>\n    </div>\n  </div>\n\n  <!-- SKELETON COURSES SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Featured <span style=\"color:#2563eb;\">Certifications</span></h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Industry-recognized credentials</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:200px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n\n  <!-- SKELETON LIBRARY SECTION -->\n  <div style=\"max-width:1280px; margin:0 auto; padding: 0 24px 64px 24px;\">\n    <div style=\"text-align:center; margin-bottom:48px;\">\n      <h2 style=\"color:#1C1D1F; font-size:36px; font-weight:800; margin:0;\">Udecca Resources</h2>\n      <p style=\"color:#6A6F73; font-size:16px; margin-top:8px;\">Read exclusive guides, books, and resources.</p>\n    </div>\n    <div class=\"skeleton-white-grid\" style=\"display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:32px;\">\n      <div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div><div class=\"skeleton-white-card\"><div class=\"skeleton-white-card-img\" style=\"height:150px;\"></div><div class=\"skeleton-white-card-body\" style=\"padding:24px;\"><div class=\"skeleton-white-text lg\" style=\"height:24px; margin-bottom:12px;\"></div><div class=\"skeleton-white-text sm\" style=\"height:16px; margin-bottom:16px; width:70%;\"></div><div class=\"skeleton-white\" style=\"height:20px; width:40%; border-radius:4px;\"></div></div></div>\n    </div>\n  </div>\n</div>\n";
   }
 });
 // ==============================================================
@@ -11384,7 +11384,7 @@ function renderLibraryBooks(books) {
 window.filterLibraryByCat = function(cat) {
   document.querySelectorAll('.lib-cat-btn').forEach(function(b) {
     var isActive = b.getAttribute('data-cat') === cat;
-    b.style.background = isActive ? 'linear-gradient(90deg,#0a7d42,#0a7d42)' : 'rgba(255,255,255,0.05)';
+    b.style.background = isActive ? 'linear-gradient(90deg,#2563eb,#2563eb)' : 'rgba(255,255,255,0.05)';
     b.style.borderColor = isActive ? 'transparent' : 'rgba(255,255,255,0.1)';
   });
   window._activeLibraryCat = cat;
@@ -11475,7 +11475,7 @@ window.openGuestCheckout = async function(fileId) {
   }
   var btnText = isFree ? 'Get Free Download' : '🔒 PAY $' + price.toFixed(2);
   m += '<button onclick="window.processGuestCheckout(\'' + fileId + '\', ' + isFree + ')" id="guestCheckoutBtn" style="width:100%;padding:16px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;">' + btnText + '</button>';
-  m += '<div style="text-align:center;font-size:12px;color:#6B7280;margin-top:12px;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#0a7d42;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</div>';
+  m += '<div style="text-align:center;font-size:12px;color:#6B7280;margin-top:12px;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</div>';
  m += '<div style="text-align:center;margin-top:16px;font-size:12px;color:#9CA3AF;">🛡️ 256-bit SSL Encryption • Powered by Linkwa</div>';
   m += '</div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
@@ -11750,7 +11750,7 @@ window.manageCertStatus = async function(certificateId, currentStatus) {
 
         <div style="display:flex;gap:10px;margin-top:24px;">
           <button onclick="document.getElementById('certStatusModal').remove()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #30363d;background:transparent;color:#fff;cursor:pointer;">Cancel</button>
-          <button id="saveCertStatusBtn" style="flex:1;padding:10px;border-radius:8px;background:#0a7d42;border:none;color:#fff;font-weight:700;cursor:pointer;">Save</button>
+          <button id="saveCertStatusBtn" style="flex:1;padding:10px;border-radius:8px;background:#2563eb;border:none;color:#fff;font-weight:700;cursor:pointer;">Save</button>
         </div>
       </div>
     </div>
@@ -11904,7 +11904,7 @@ window.switchLibraryTab = function(tabId) {
     
     /* Force USER messages to be purple with white text */
     '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
-    '  background-color: #0a7d42 !important;' +
+    '  background-color: #2563eb !important;' +
     '  color: #ffffff !important;' +
     '}' +
     '#aiChatWidget .user-message *, #aiChatWidget .sent-message *, #aiChatWidget .message.user * {' +
@@ -11942,7 +11942,7 @@ window.switchLibraryTab = function(tabId) {
     
     /* Force USER messages to be purple with white text */
     '#aiChatWidget .user-message, #aiChatWidget .sent-message, #aiChatWidget .message.user {' +
-    '  background-color: #0a7d42 !important;' +
+    '  background-color: #2563eb !important;' +
     '  color: #ffffff !important;' +
     '}' +
     '#aiChatWidget .user-message *, #aiChatWidget .sent-message *, #aiChatWidget .message.user * {' +
@@ -11974,7 +11974,7 @@ window.switchLibraryTab = function(tabId) {
         if (isUser) {
           // User message: Purple background, white text
           el.style.setProperty('color', '#ffffff', 'important');
-          el.parentElement.style.setProperty('background-color', '#0a7d42', 'important');
+          el.parentElement.style.setProperty('background-color', '#2563eb', 'important');
         } else {
           // AI message: White background, black text
           el.style.setProperty('color', '#1C1D1F', 'important');
@@ -12066,13 +12066,13 @@ window.switchLibraryTab = function(tabId) {
 
 // ==================== CONSOLE DEBUGGER ====================
 (function() {
-  console.log('%c🐛 Udecca Debug Mode ACTIVE', 'background:#0a7d42;color:#fff;padding:4px 12px;border-radius:4px;font-weight:bold;font-size:14px;');
+  console.log('%c🐛 Udecca Debug Mode ACTIVE', 'background:#2563eb;color:#fff;padding:4px 12px;border-radius:4px;font-weight:bold;font-size:14px;');
   
   // 1. CLICK LOGGER
   document.addEventListener('click', function(e) {
     var el = e.target.closest('button, a, [onclick]');
     if (el) {
-      void('%c[CLICK]', 'color:#0a7d42;font-weight:bold;', el.tagName, el.id || el.className);
+      void('%c[CLICK]', 'color:#2563eb;font-weight:bold;', el.tagName, el.id || el.className);
     }
   }, true);
 
@@ -12111,7 +12111,7 @@ window.switchLibraryTab = function(tabId) {
     '}' +
     /* Force ALL user messages to be purple with white text */
     '.flex.justify-end.mb-3 > div, [class*="user-message"], [class*="sent-message"] {' +
-    '  background-color: #0a7d42 !important;' +
+    '  background-color: #2563eb !important;' +
     '  color: #ffffff !important;' +
     '  padding: 12px 16px !important;' +
     '  border-radius: 12px !important;' +
@@ -12524,7 +12524,7 @@ if (!window.__courseFilterDelegated) {
 /* __KEEP_SIGNED_SMALL_MOBILE__ */
 (function(){
   var s = document.createElement('style');
-  s.textContent = '@media (max-width:768px){ .auth-check-row{gap:8px !important; font-size:13px !important; margin:12px 0 !important;} .auth-check-row input[type="checkbox"]{width:16px !important; height:16px !important; min-width:16px !important; accent-color:#0a7d42;} }';
+  s.textContent = '@media (max-width:768px){ .auth-check-row{gap:8px !important; font-size:13px !important; margin:12px 0 !important;} .auth-check-row input[type="checkbox"]{width:16px !important; height:16px !important; min-width:16px !important; accent-color:#2563eb;} }';
   document.head.appendChild(s);
 })();
 
@@ -12585,15 +12585,15 @@ document.addEventListener('click', function(e){
     #adaBoardArea { flex: 1; position: relative; overflow: hidden; background: #0d1117; }
     #adaBoardSvg { width: 100%; height: 100%; position: absolute; inset: 0; }
     .ada-text { fill: #e6edf3; font-family: 'Kalam', 'Caveat', 'Comic Sans MS', cursive, sans-serif; font-weight: 700; }
-    .ada-code { fill: #0a7d42; font-family: monospace; font-weight: 700; }
+    .ada-code { fill: #2563eb; font-family: monospace; font-weight: 700; }
     .ada-laptop { stroke: #fff; stroke-width: 3; fill: #161b22; }
-    .ada-box { stroke: #0a7d42; stroke-width: 3; fill: none; }
-    .ada-arrow { stroke: #0a7d42; stroke-width: 3; }
+    .ada-box { stroke: #2563eb; stroke-width: 3; fill: none; }
+    .ada-arrow { stroke: #2563eb; stroke-width: 3; }
     #adaBoardControls { min-height: 80px; padding: 12px 16px; background: #1a0b2e; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     #adaBoardInput { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; outline: none; }
-    .ada-send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #0a7d42, #0a7d42); color: #fff; font-size: 20px; }
-    .ada-play-btn { background: linear-gradient(90deg,#0a7d42,#0a7d42); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; }
-    .ada-try-badge { position: absolute; top: 70px; right: 16px; background: #0a7d42; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; z-index: 20; }
+    .ada-send-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #2563eb, #2563eb); color: #fff; font-size: 20px; }
+    .ada-play-btn { background: linear-gradient(90deg,#2563eb,#2563eb); border: none; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .ada-try-badge { position: absolute; top: 70px; right: 16px; background: #2563eb; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; z-index: 20; }
   `;
   document.head.appendChild(style);
   var html = `
@@ -12625,7 +12625,7 @@ document.addEventListener('click', function(e){
     document.getElementById('adaBoardTitle').textContent = '👩🏾‍🏫 Prof. Ada - Lesson ' + adaState.moduleId;
     window.adaClearBoard();
     window.adaPlaceText(50, 80, 'Hi! I am Prof. Ada!', 32, '#fff');
-    window.adaPlaceText(50, 130, 'Today we learn Lesson ' + adaState.moduleId, 22, '#0a7d42');
+    window.adaPlaceText(50, 130, 'Today we learn Lesson ' + adaState.moduleId, 22, '#2563eb');
   };
   window.closeAdaBoard = function(){
     document.getElementById('adaBoardOverlay').style.display = 'none';
@@ -12648,7 +12648,7 @@ document.addEventListener('click', function(e){
     var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     t.setAttribute('x', x); t.setAttribute('y', y);
     t.setAttribute('font-size', size || 20);
-    t.setAttribute('fill', '#0a7d42');
+    t.setAttribute('fill', '#2563eb');
     t.setAttribute('class', 'ada-code');
     t.setAttribute('font-family', 'monospace');
     t.textContent = code;
@@ -12721,7 +12721,7 @@ document.addEventListener('click', function(e){
     var yy = y + 40;
     (codeLines || []).forEach(function(line){
       var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      t.setAttribute('x', x + 20); t.setAttribute('y', yy); t.setAttribute('fill', '#0a7d42'); t.setAttribute('font-size', 18); t.setAttribute('font-family', 'monospace');
+      t.setAttribute('x', x + 20); t.setAttribute('y', yy); t.setAttribute('fill', '#2563eb'); t.setAttribute('font-size', 18); t.setAttribute('font-family', 'monospace');
       t.textContent = line;
       g.appendChild(t); yy += 28;
     });
@@ -12790,7 +12790,7 @@ document.addEventListener('click', function(e){
     var quiz = quizzes[moduleId] || quizzes[1];
     window.adaClearBoard();
     window.adaPlaceText(50, 80, 'Ada Quiz - Lesson ' + moduleId, 28, '#fff');
-    window.adaPlaceText(50, 130, quiz.q, 22, '#0a7d42');
+    window.adaPlaceText(50, 130, quiz.q, 22, '#2563eb');
     var yy = 180;
     quiz.opts.forEach(function(opt, i){
       window.adaPlaceText(70, yy, (i + 1) + '. ' + opt, 20, '#fff');
@@ -13608,7 +13608,7 @@ document.addEventListener('click', function(e){
     + '<button data-eb="copilotBtn" title="Copilot" style="border:0;background:#e8f0fe;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;">&#10024;</button>'
     + '<button data-eb="split" title="Split screen" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#8865;</button>'
     + '<button data-eb="collections" title="Collections" style="border:0;background:transparent;font-size:16px;cursor:pointer;">&#128214;</button>'
-    + '<button data-eb="profile" title="Profile - Joel" style="border:0;background:#0a7d42;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-weight:700;">J</button>'
+    + '<button data-eb="profile" title="Profile - Joel" style="border:0;background:#2563eb;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-weight:700;">J</button>'
     + '<button data-eb="menu" title="Settings and more (...)" style="border:0;background:transparent;font-size:20px;cursor:pointer;padding:0 6px;">&#8942;</button></div>'
     // 3. FAVORITES BAR
     + '<div style="display:flex;gap:14px;align-items:center;padding:5px 12px;background:#f8f9fa;font-size:12px;border-bottom:1px solid #eee;"><span>&#9733; Favorites bar</span><span data-eb="fav" data-url="newtab" style="cursor:pointer;">Udecca</span><span data-eb="fav" data-url="vscode" style="cursor:pointer;">Visual Studio Code</span><span data-eb="fav" data-url="deepseek" style="cursor:pointer;">DeepSeek</span><span data-eb="fav" data-url="bing" style="cursor:pointer;">Bing</span><span style="margin-left:auto;cursor:pointer;" data-eb="manageFav">Manage favorites &gt;</span></div>'
@@ -14691,7 +14691,7 @@ window.openActivityLogModal = function() {
   modal.onclick = function(e) { if (e.target === modal) modal.remove(); };
 
   modal.innerHTML = '<div style="background:#1a1a2e;border:1px solid #35354d;border-radius:16px;width:100%;max-width:720px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #35354d;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:stretch;padding:0 20px;border-bottom:1px solid #35354d;">' +
       '<div><div style="font-size:18px;font-weight:800;color:#fff;">All Activity</div><div style="font-size:12px;color:#71717a;margin-top:2px;">Complete history</div></div>' +
       '<button onclick="document.getElementById(\'activityLogModal\').remove()" style="background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;">×</button>' +
     '</div>' +
@@ -14827,7 +14827,7 @@ window.loadFreezeMyDashboardSetting = async function() {
 window.__updateFreezeSlider = function(on) {
   const slider = document.getElementById('freezeMyDashboardSlider');
   const knob = document.getElementById('freezeMyDashboardKnob');
-  if (slider) slider.style.background = on ? '#0a7d42' : '#475569';
+  if (slider) slider.style.background = on ? '#2563eb' : '#475569';
   if (knob) knob.style.left = on ? '25px' : '3px';
 };
 
@@ -14985,7 +14985,7 @@ window.toggleSelectAll = function(checked) {
 
 window.showDeleteActivityModal = function(id, source) {
   window.__privPaused = true;
-  var m = '<div id="privDeleteModal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;"><div style="background:#1a1a2e;border:1px solid #ef4444;border-radius:16px;max-width:480px;width:100%;padding:24px;"><div style="font-size:20px;font-weight:800;color:#ef4444;margin-bottom:8px;">⚠️ Delete Activity?</div><p style="color:#71717a;font-size:12px;margin-bottom:20px;">Source: ' + source + ' · This cannot be undone.</p>';
+  var m = '<div id="privDeleteModal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;"><div style="background:#1a1a2e;border:1px solid #ef4444;border-radius:16px;max-width:540px;width:100%;padding:24px;"><div style="font-size:20px;font-weight:800;color:#ef4444;margin-bottom:8px;">⚠️ Delete Activity?</div><p style="color:#71717a;font-size:12px;margin-bottom:20px;">Source: ' + source + ' · This cannot be undone.</p>';
   m += '<div style="display:flex;gap:10px;"><button onclick="window.cancelPrivModal()" style="flex:1;padding:12px;background:#333;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Cancel</button>';
   m += '<button onclick="window.confirmDeleteActivity(' + String.fromCharCode(39) + id + String.fromCharCode(39) + ', ' + String.fromCharCode(39) + source + String.fromCharCode(39) + ')" style="flex:1;padding:12px;background:#ef4444;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Delete Permanently</button></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
@@ -15012,7 +15012,7 @@ window.showBulkDeleteModal = function() {
   window.__privPaused = true;
   var count = window.__privSelected.size;
   if (!count) return;
-  var m = '<div id="privBulkDeleteModal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;"><div style="background:#1a1a2e;border:1px solid #ef4444;border-radius:16px;max-width:480px;width:100%;padding:24px;"><div style="font-size:20px;font-weight:800;color:#ef4444;margin-bottom:8px;">⚠️ Delete ' + count + ' Activities?</div><p style="color:#71717a;font-size:13px;margin-bottom:20px;">All selected will be permanently deleted. Signup rows skipped (delete via View User).</p>';
+  var m = '<div id="privBulkDeleteModal" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;"><div style="background:#1a1a2e;border:1px solid #ef4444;border-radius:16px;max-width:540px;width:100%;padding:24px;"><div style="font-size:20px;font-weight:800;color:#ef4444;margin-bottom:8px;">⚠️ Delete ' + count + ' Activities?</div><p style="color:#71717a;font-size:13px;margin-bottom:20px;">All selected will be permanently deleted. Signup rows skipped (delete via View User).</p>';
   m += '<div style="display:flex;gap:10px;"><button onclick="window.cancelPrivModal()" style="flex:1;padding:12px;background:#333;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Cancel</button>';
   m += '<button onclick="window.confirmBulkDelete()" style="flex:1;padding:12px;background:#ef4444;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">Delete All</button></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', m);
@@ -15328,7 +15328,7 @@ window.openLiveLesson = function(courseId, moduleId){
   if(src && src.indexOf('autoplay=1')<0)src=src+(src.indexOf('?')>=0?'&':'?')+'autoplay=1&rel=0';
   var box=document.createElement('div'); box.id='noLiveLessonBox';
   box.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif';
-  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;background:#fff;color:#111827"><div><div style="font-weight:900;font-size:19px">No live lesson in progress</div><div style="color:#374151;margin-top:3px;font-size:14px">Watch the recorded lesson for this topic.</div></div><button id="closeNoLive" style="background:#F5F3FF;color:#0a7d42;border:none;width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer;flex-shrink:0">&times;</button></div>'+
+  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;background:#fff;color:#111827"><div><div style="font-weight:900;font-size:19px">No live lesson in progress</div><div style="color:#374151;margin-top:3px;font-size:14px">Watch the recorded lesson for this topic.</div></div><button id="closeNoLive" style="background:#F5F3FF;color:#2563eb;border:none;width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer;flex-shrink:0">&times;</button></div>'+
     (src?'<iframe src="'+src+'" style="flex:1;width:100%;border:none;background:#000" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>'
         :'<div style="flex:1;display:flex;align-items:center;justify-content:center;background:#fff;color:#374151;font-weight:700;padding:24px;text-align:center">No recorded video for this lesson yet.</div>');
   document.body.appendChild(box);
@@ -15348,7 +15348,7 @@ window.openAITutorsList = function(){
  rows+='<button type="button" class="tutor-row" data-course="wdp" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Alex</b><div style="color:#374151;font-size:13px;margin-top:3px">Web Development</div></button>';
  rows+='<button type="button" class="tutor-row" data-course="ehp" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor Marcus</b><div style="color:#374151;font-size:13px;margin-top:3px">Ethical Hacking</div></button>';
  rows+='<button type="button" class="tutor-row" data-course="oca" style="width:100%;text-align:left;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;cursor:pointer;font-family:inherit"><b style="color:#111827">Professor David</b><div style="color:#374151;font-size:13px;margin-top:3px">Oracle</div></button>';
- box.innerHTML='<div style="background:#fff;border-radius:22px;padding:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font-weight:900;font-size:20px;color:#111827">AI Tutors</div><div style="color:#374151;margin-top:4px">Discover AI tutors</div></div><button id="closeTutors" style="background:#F5F3FF;color:#0a7d42;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer">&times;</button></div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+rows+'</div></div>';
+ box.innerHTML='<div style="background:#fff;border-radius:22px;padding:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font-weight:900;font-size:20px;color:#111827">AI Tutors</div><div style="color:#374151;margin-top:4px">Discover AI tutors</div></div><button id="closeTutors" style="background:#F5F3FF;color:#2563eb;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer">&times;</button></div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+rows+'</div></div>';
  document.body.appendChild(box);
  box.querySelectorAll('.tutor-row').forEach(function(btn){
    btn.addEventListener('click',function(){
@@ -15390,7 +15390,7 @@ window.__udFilter=function(cat,btn){
   var list=(cat==='All')?coursesData:coursesData.filter(function(c){return String(c.category||'').toLowerCase().includes(cat.toLowerCase())||String(c.name||'').toLowerCase().includes(cat.toLowerCase())});
   __udRenderCards(list.length?list:coursesData);
 };
-window.__udHighlight=function(q){q=String(q||'').toLowerCase();var tries=0;var iv=setInterval(function(){tries++;var els=[].slice.call(document.querySelectorAll('h1,h2,h3,h4'));var h=els.find(function(e){return e.textContent.toLowerCase().includes(q)});if(h){clearInterval(iv);var card=h.closest('article')||h.parentElement.parentElement;card.scrollIntoView({behavior:'smooth',block:'center'});card.style.transition='all .4s';card.style.outline='4px solid #5022c3';card.style.boxShadow='0 0 0 8px rgba(80,34,195,.25),0 18px 40px rgba(80,34,195,.35)';card.style.transform='scale(1.03)';setTimeout(function(){card.style.transform='';card.style.outline='';card.style.boxShadow=''},3500);}if(tries>20)clearInterval(iv);},200);};window.__udSearch=function(q){window.__adminUserCourseState={filter:'all',search:String(q||'').toLowerCase(),categories:[]};window.renderPage('courses');window.scrollTo(0,0);setTimeout(function(){window.__udHighlight(q)},350);};
+window.__udHighlight=function(q){q=String(q||'').toLowerCase();var tries=0;var iv=setInterval(function(){tries++;var els=[].slice.call(document.querySelectorAll('h1,h2,h3,h4'));var h=els.find(function(e){return e.textContent.toLowerCase().includes(q)});if(h){clearInterval(iv);var card=h.closest('article')||h.parentElement.parentElement;card.scrollIntoView({behavior:'smooth',block:'center'});card.style.transition='all .4s';card.style.outline='4px solid #2563eb';card.style.boxShadow='0 0 0 8px rgba(80,34,195,.25),0 18px 40px rgba(80,34,195,.35)';card.style.transform='scale(1.03)';setTimeout(function(){card.style.transform='';card.style.outline='';card.style.boxShadow=''},3500);}if(tries>20)clearInterval(iv);},200);};window.__udSearch=function(q){window.__adminUserCourseState={filter:'all',search:String(q||'').toLowerCase(),categories:[]};window.renderPage('courses');window.scrollTo(0,0);setTimeout(function(){window.__udHighlight(q)},350);};
 function renderLandingPage(){
   if(localStorage.getItem('auth_token')){ if(typeof renderPage==='function') renderPage('dashboard'); return; }
   document.body.classList.add('landing-mode');
@@ -15462,7 +15462,7 @@ function renderLandingPage(){
 
   +'<style>.ud-hero{position:relative!important;background:url(\'/images/udecca-hero2.jpg\') center/cover no-repeat!important;overflow:hidden}.ud-hero:before{content:\'\';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,5,30,.85),rgba(10,5,30,.6) 55%,rgba(10,5,30,.25))}.ud-hero-in,.ud-hero-card{position:relative;z-index:2;background:transparent!important;box-shadow:none!important;border:0!important}.ud-hero-img{display:none!important}.ud-hero-card h1{font-family:Georgia,serif!important;font-size:clamp(42px,6vw,68px)!important;line-height:1.05!important;letter-spacing:-.5px;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.5);margin:0 0 14px!important}.ud-hero-card p{font-family:-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif!important;font-size:clamp(17px,2.4vw,22px)!important;line-height:1.45!important;color:#f3f0ff!important;text-shadow:0 1px 10px rgba(0,0,0,.5)}.ud-arrow{z-index:3}</style><section class="ud-hero"><div class="ud-hero-in">'
   +'<div class="ud-hero-card"><h1 style="color:#ffffff!important">Welcome to Udecca</h1><p>Learn a skill. Get certified. Build your future.</p>'
-  +'<style>.ud-hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.ud-hero-btns button{flex:1;min-width:160px;padding:15px 20px;font-weight:800;font-size:16px;cursor:pointer;border-radius:999px;transition:all .2s}.ud-start{background:#5022c3;color:#fff;border:2px solid #5022c3}.ud-start:hover{background:#3d1a99;transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,34,195,.3)}.ud-explore{background:#fff;color:#5022c3;border:2px solid #5022c3}.ud-explore:hover{background:#f3f0ff;transform:translateY(-2px)}@media(max-width:700px){.ud-hero-btns button{flex:1 1 100%}}</style><div class="ud-hero-btns"><button class="ud-start" onclick="window.renderPage(\'register\')">Start learning →</button><button class="ud-explore" onclick="window.__adminUserCourseState={filter:\'all\',search:\'\',categories:[]};window.renderPage(\'courses\')">Explore courses</button></div>'
+  +'<style>.ud-hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.ud-hero-btns button{flex:1;min-width:160px;padding:15px 20px;font-weight:800;font-size:16px;cursor:pointer;border-radius:999px;transition:all .2s}.ud-start{background:#2563eb;color:#fff;border:2px solid #2563eb}.ud-start:hover{background:#3d1a99;transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,34,195,.3)}.ud-explore{background:#fff;color:#2563eb;border:2px solid #2563eb}.ud-explore:hover{background:#f3f0ff;transform:translateY(-2px)}@media(max-width:700px){.ud-hero-btns button{flex:1 1 100%}}</style><div class="ud-hero-btns"><button class="ud-start" onclick="window.renderPage(\'register\')">Start learning →</button><button class="ud-explore" onclick="window.__adminUserCourseState={filter:\'all\',search:\'\',categories:[]};window.renderPage(\'courses\')">Explore courses</button></div>'
   +'<p style="margin-top:16px;color:#ffffff!important;font-size:13px">No experience needed · Learn at your own pace</p></div>'
   +'<img class="ud-hero-img" src="/images/udecca-hero2.jpg" alt="Udecca"></div></section>'
 
@@ -15470,23 +15470,23 @@ function renderLandingPage(){
 
   +'<section class="ud-sec"><h2>Learn essential career and life skills</h2><p class="ud-sub">Udecca helps you build in-demand skills fast and advance your career in a changing job market.</p><div class="ud-tiles">'
   +tiles.map(function(t){return '<div class="ud-tile" style="cursor:pointer" onclick="window.__udSearch(\''+t[1]+'\')"><img src="https://images.unsplash.com/'+t[2]+'?w=800&q=80&fit=crop"><label>'+t[0]+' <span>→</span></label></div>'}).join('')
-  +'</div><style>.ud-seeall{display:flex;justify-content:center;margin-top:28px}.ud-seeall a{display:inline-flex;align-items:center;gap:12px;border:2px solid #5022c3;color:#5022c3!important;background:#fff;padding:14px 28px;font-weight:800;font-size:16px;cursor:pointer;border-radius:999px;transition:all .2s}.ud-seeall a:hover{background:#5022c3;color:#fff!important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,34,195,.25)}.ud-seeall a span{transition:transform .2s}.ud-seeall a:hover span{transform:translateX(4px)}@media(max-width:700px){.ud-seeall{margin-top:20px}.ud-seeall a{width:100%;justify-content:center;padding:16px;font-size:15px}}</style><div class="ud-seeall"><a onclick="window.__adminUserCourseState={filter:\'all\',search:\'\',categories:[]};window.renderPage(\'courses\');window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},50);setTimeout(function(){window.scrollTo(0,0)},300)">See all learning courses <span>→</span></a></div></section>'
+  +'</div><style>.ud-seeall{display:flex;justify-content:center;margin-top:28px}.ud-seeall a{display:inline-flex;align-items:center;gap:12px;border:2px solid #2563eb;color:#2563eb!important;background:#fff;padding:14px 28px;font-weight:800;font-size:16px;cursor:pointer;border-radius:999px;transition:all .2s}.ud-seeall a:hover{background:#2563eb;color:#fff!important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,34,195,.25)}.ud-seeall a span{transition:transform .2s}.ud-seeall a:hover span{transform:translateX(4px)}@media(max-width:700px){.ud-seeall{margin-top:20px}.ud-seeall a{width:100%;justify-content:center;padding:16px;font-size:15px}}</style><div class="ud-seeall"><a onclick="window.__adminUserCourseState={filter:\'all\',search:\'\',categories:[]};window.renderPage(\'courses\');window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},50);setTimeout(function(){window.scrollTo(0,0)},300)">See all learning courses <span>→</span></a></div></section>'
 
   +'<section class="ud-dark"><div><h2 style="color:#ffffff!important">Reimagine your career in the AI era</h2><p style="color:#ffffff!important">Future-proof your skills with Udecca. Get certified in weeks, not months. Learn from industry experts and practice with real-world labs, AI tutors, exams and certificates.</p>'
   +'<div class="ud-points"><div><i class="fa-solid fa-brain"></i><b>Learn AI and emerging tech</b><br>LLMs, agents, automation</div><div><i class="fa-solid fa-certificate"></i><b>Prep for certifications</b><br>Practice exams + feedback</div><div><i class="fa-solid fa-laptop-code"></i><b>Hands-on labs</b><br>Real code, real networks</div><div><i class="fa-solid fa-arrow-trend-up"></i><b>Advance your career</b><br>Portfolio + verified certificate</div></div>'
   +'</div>'
   +'<div class="ud-collage"><img src="/images/udecca-1.jpg"><img src="/images/udecca-2.jpg"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80&fit=crop"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80&fit=crop"></div></section>'
-+'<section class="ud-trusted"><div style="text-align:center"><span style="display:inline-block;font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#5022c3;border-bottom:3px solid #5022c3;padding-bottom:8px">Trusted by professionals from</span></div><div class="ud-trusted-logos" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:34px;margin-top:18px"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/microsoft" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/amazonaws" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/cisco" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/oracle" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/ibm" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/nvidia" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/tesla" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/netflix" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/spotify" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/adobe" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/meta" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/intel" alt="" style="height:38px;width:auto"></div></section>'
++'<section class="ud-trusted"><div style="text-align:center"><span style="display:inline-block;font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#2563eb;border-bottom:3px solid #2563eb;padding-bottom:8px">Trusted by professionals from</span></div><div class="ud-trusted-logos" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:34px;margin-top:18px"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/microsoft" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/amazonaws" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/cisco" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/oracle" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/ibm" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/nvidia" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/tesla" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/netflix" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/spotify" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/adobe" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/meta" alt="" style="height:38px;width:auto"><img src="https://cdn.simpleicons.org/intel" alt="" style="height:38px;width:auto"></div></section>'
 
   +'<section class="ud-sec"><h2>Join others transforming their careers</h2><p class="ud-sub">Real students, real results</p><div class="ud-test">'
-  +[['Sarah Mitchell','Data Scientist · Data Science Graduate','I went from spreadsheets to Python, dashboards and machine learning. Landed a data analyst role in 2 months.','women/44','Data Science'],['David Carter','Prompt Engineer · Prompt Engineering Graduate','Prompt engineering changed how I work with AI. Now I build agents and automations for clients.','men/22','Prompt Engineering'],['Grace Thompson','Cybersecurity Analyst · Cybersecurity Graduate','The hacking labs and real scenarios made security click. Got my first SOC job after graduating.','women/68','Cybersecurity'],['Brian Walker','Cloud Engineer · Cloud Graduate','AWS and Azure finally made sense with the hands-on labs. I deployed real projects and got hired.','men/75','Cloud']].map(function(t){return '<div class="ud-test-card"><div style="font-size:30px">❝</div><p>'+t[2]+'</p><a href="#" onclick="event.preventDefault();window.renderPage(\'courses\')" style="color:#0a7d42;font-weight:800">View '+t[4]+' course →</a><div class="ud-person"><img src="https://randomuser.me/api/portraits/'+t[3]+'.jpg"><div><b>'+t[0]+'</b><br><small>'+t[1]+'</small></div></div></div>'}).join('')
+  +[['Sarah Mitchell','Data Scientist · Data Science Graduate','I went from spreadsheets to Python, dashboards and machine learning. Landed a data analyst role in 2 months.','women/44','Data Science'],['David Carter','Prompt Engineer · Prompt Engineering Graduate','Prompt engineering changed how I work with AI. Now I build agents and automations for clients.','men/22','Prompt Engineering'],['Grace Thompson','Cybersecurity Analyst · Cybersecurity Graduate','The hacking labs and real scenarios made security click. Got my first SOC job after graduating.','women/68','Cybersecurity'],['Brian Walker','Cloud Engineer · Cloud Graduate','AWS and Azure finally made sense with the hands-on labs. I deployed real projects and got hired.','men/75','Cloud']].map(function(t){return '<div class="ud-test-card"><div style="font-size:30px">❝</div><p>'+t[2]+'</p><a href="#" onclick="event.preventDefault();window.renderPage(\'courses\')" style="color:#2563eb;font-weight:800">View '+t[4]+' course →</a><div class="ud-person"><img src="https://randomuser.me/api/portraits/'+t[3]+'.jpg"><div><b>'+t[0]+'</b><br><small>'+t[1]+'</small></div></div></div>'}).join('')
   +'</div></section>'
 
   +'<section class="ud-dark"><div><h2>Get certified and get ahead in your career</h2><p>Prep for industry-recognized certifications by solving real-world challenges, earning badges along the way.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">Explore certifications</button><img class="ud-student-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=85&fit=crop"></div>'
   +'<div class="ud-cert-list">'+featured.slice(0,3).map(function(c,i){var pics=['photo-1558494949-ef010cbdcc31','photo-1516321318423-f06f85e504b3','photo-1498050108023-c5249f4df085'];return '<div class="ud-cert-card"><img class="ud-cert-img" src="https://images.unsplash.com/'+pics[i]+'?w=600&q=80&fit=crop"><div class="ud-cert-body"><span class="ud-badge">'+escapeHtml(c.abbreviation||c.id.toUpperCase())+'</span><h3>'+escapeHtml(c.name)+'</h3><p>⭐ 4.8 · '+Number(c.enrolledCount||0).toLocaleString()+' students · '+(c.duration||'')+'</p><button class="ud-btn" data-cart-id="'+c.id+'" onclick="window.addToCart(\''+c.id+'\')"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button></div></div>'}).join('')+'</div></section>'
 
 
-+'<section style="padding:64px 0"><p style="color:#0a7d42;font-weight:700">UDECCA GOALS</p><h2 style="font-size:36px;color:#0d0d0d;margin:8px 0">Learning focused on your goals</h2><p style="font-size:17px;color:#2d2f31;max-width:720px">Certifications, labs, AI tutors and career roadmaps. Everything in one place, built to get you hired.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:30px">'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Grab an industrial certification</h3><p style="color:#2d2f31;line-height:1.55">Test prep, practice exams and vouchers in one path.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">Explore certifications</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Hands-on labs</h3><p style="color:#2d2f31;line-height:1.55">Real code and real networks, marked instantly.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">Start a lab</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">AI tutors Ada and Nova</h3><p style="color:#2d2f31;line-height:1.55">Ask anytime, get explained like a real teacher.</p><button class="ud-btn" onclick="window.renderPage(\'register\')">Meet your tutors</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Plans for teams</h3><p style="color:#2d2f31;line-height:1.55">Structured learning for your whole team.</p><button class="ud-btn" onclick="window.renderPage(\'register\')">Try Team Plan</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Career accelerators</h3><p style="color:#2d2f31;line-height:1.55">Roadmaps from beginner to job-ready.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">See roadmaps</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Practice exams</h3><p style="color:#2d2f31;line-height:1.55">Timed exams with feedback on every answer.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">Practice now</button></div></article>'+'</div>'+'<h2 style="font-size:32px;color:#0d0d0d;margin-top:54px">How Udecca works</h2><div class="ud-how" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px"><div style="background:#f7f7f8;border-radius:16px;padding:26px"><b style="font-size:28px;color:#0a7d42">1</b><h3>Pick a certification</h3><p>Choose Azure, AWS, Python and more.</p></div><div style="background:#f7f7f8;border-radius:16px;padding:26px"><b style="font-size:28px;color:#0a7d42">2</b><h3>Learn and practice</h3><p>Lessons, labs and AI tutor feedback.</p></div><div style="background:#f7f7f8;border-radius:16px;padding:26px"><b style="font-size:28px;color:#0a7d42">3</b><h3>Get certified</h3><p>Pass the exam, share your verified certificate.</p></div></div>'+'</section>'+'<section style="padding:20px 0 64px"><h2 style="font-size:32px;color:#0d0d0d">Trending skills right now</h2><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">'+['Python','Cybersecurity','AWS','AI Agents','Networking','JavaScript','Data Science','Cloud','Linux','React','SQL','Ethical Hacking'].map(function(s){return '<button class="ud-btn" style="border-radius:999px" onclick="window.__udSearch&&window.__udSearch(\''+s+'\')">'+s+'</button>'}).join('')+'</div>'+'<h2 style="font-size:32px;color:#0d0d0d;margin-top:52px">Learn from real-world experts</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:24px">'+'<article style="border-radius:18px;overflow:hidden;border:1px solid #d1d2e0"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80&fit=crop" style="width:100%;height:240px;object-fit:cover"><div style="padding:20px"><h3>Network engineers</h3><p>Switches, routers and real labs.</p></div></article>'+'<article style="border-radius:18px;overflow:hidden;border:1px solid #d1d2e0"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80&fit=crop" style="width:100%;height:240px;object-fit:cover"><div style="padding:20px"><h3>Cloud architects</h3><p>AWS and Azure, step by step.</p></div></article>'+'<article style="border-radius:18px;overflow:hidden;border:1px solid #d1d2e0"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=900&q=80&fit=crop" style="width:100%;height:240px;object-fit:cover"><div style="padding:20px"><h3>AI builders</h3><p>LLMs, agents and automation.</p></div></article>'+'</div><h2 style="font-size:32px;color:#0d0d0d;margin-top:52px">Questions, answered</h2>'+[['How long does certification take?','Weeks, not months, if you learn a little every day.'],['Are certificates verified?','Yes, every certificate can be verified online.'],['Can teams join?','Yes, Team Plan tracks progress for everyone.']].map(function(q){return '<details style="border-bottom:1px solid #d1d2e0;padding:18px 4px"><summary style="font-weight:700;font-size:17px;cursor:pointer">'+q[0]+'</summary><p style="color:#2d2f31">'+q[1]+'</p></details>'}).join('')+'</section>'+'<section style="padding:10px 0 30px"><h2 style="font-size:32px;color:#0d0d0d">Popular Skills</h2><div style="background:#f7f7f8;border-radius:18px;padding:26px;margin-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px"><div><h3 style="font-size:24px;margin:0">ChatGPT is a top skill</h3><p style="color:#0a7d42;font-weight:700">653,442 learners</p></div><button class="ud-btn ud-btn-fill" onclick="window.__udSearch&&window.__udSearch(\'ChatGPT\')">Explore ChatGPT</button></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:30px">'+'<div><h3 style="font-size:20px">Development</h3>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Python\')">Python<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">850,342 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Web Development\')">Web Development<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">1,462,986 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'JavaScript\')">JavaScript<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">5,085,019 learners</span></a>'+'</div>'+'<div><h3 style="font-size:20px">Design</h3>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'UX Design\')">UX Design<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">318,723 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Graphic Design\')">Graphic Design<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">220,061 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Design Tools\')">Design Tools<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">474,609 learners</span></a>'+'</div>'+'<div><h3 style="font-size:20px">Business</h3>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Project Management\')">Project Management<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">309,257 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Marketing\')">Marketing<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">54,160 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#0a7d42;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Microsoft Excel\')">Microsoft Excel<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">534,431 learners</span></a>'+'</div>'+'</div></section>'
++'<section style="padding:64px 0"><p style="color:#2563eb;font-weight:700">UDECCA GOALS</p><h2 style="font-size:36px;color:#0d0d0d;margin:8px 0">Learning focused on your goals</h2><p style="font-size:17px;color:#2d2f31;max-width:720px">Certifications, labs, AI tutors and career roadmaps. Everything in one place, built to get you hired.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:30px">'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Grab an industrial certification</h3><p style="color:#2d2f31;line-height:1.55">Test prep, practice exams and vouchers in one path.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">Explore certifications</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Hands-on labs</h3><p style="color:#2d2f31;line-height:1.55">Real code and real networks, marked instantly.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">Start a lab</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">AI tutors Ada and Nova</h3><p style="color:#2d2f31;line-height:1.55">Ask anytime, get explained like a real teacher.</p><button class="ud-btn" onclick="window.renderPage(\'register\')">Meet your tutors</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Plans for teams</h3><p style="color:#2d2f31;line-height:1.55">Structured learning for your whole team.</p><button class="ud-btn" onclick="window.renderPage(\'register\')">Try Team Plan</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Career accelerators</h3><p style="color:#2d2f31;line-height:1.55">Roadmaps from beginner to job-ready.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">See roadmaps</button></div></article>'+'<article style="border:1px solid #d1d2e0;border-radius:18px;overflow:hidden;background:#fff"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80&fit=crop" style="width:100%;height:190px;object-fit:cover"><div style="padding:22px"><h3 style="font-size:21px;color:#0d0d0d">Practice exams</h3><p style="color:#2d2f31;line-height:1.55">Timed exams with feedback on every answer.</p><button class="ud-btn" onclick="window.renderPage(\'courses\')">Practice now</button></div></article>'+'</div>'+'<h2 style="font-size:32px;color:#0d0d0d;margin-top:54px">How Udecca works</h2><div class="ud-how" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px"><div style="background:#f7f7f8;border-radius:16px;padding:26px"><b style="font-size:28px;color:#2563eb">1</b><h3>Pick a certification</h3><p>Choose Azure, AWS, Python and more.</p></div><div style="background:#f7f7f8;border-radius:16px;padding:26px"><b style="font-size:28px;color:#2563eb">2</b><h3>Learn and practice</h3><p>Lessons, labs and AI tutor feedback.</p></div><div style="background:#f7f7f8;border-radius:16px;padding:26px"><b style="font-size:28px;color:#2563eb">3</b><h3>Get certified</h3><p>Pass the exam, share your verified certificate.</p></div></div>'+'</section>'+'<section style="padding:20px 0 64px"><h2 style="font-size:32px;color:#0d0d0d">Trending skills right now</h2><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">'+['Python','Cybersecurity','AWS','AI Agents','Networking','JavaScript','Data Science','Cloud','Linux','React','SQL','Ethical Hacking'].map(function(s){return '<button class="ud-btn" style="border-radius:999px" onclick="window.__udSearch&&window.__udSearch(\''+s+'\')">'+s+'</button>'}).join('')+'</div>'+'<h2 style="font-size:32px;color:#0d0d0d;margin-top:52px">Learn from real-world experts</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:24px">'+'<article style="border-radius:18px;overflow:hidden;border:1px solid #d1d2e0"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80&fit=crop" style="width:100%;height:240px;object-fit:cover"><div style="padding:20px"><h3>Network engineers</h3><p>Switches, routers and real labs.</p></div></article>'+'<article style="border-radius:18px;overflow:hidden;border:1px solid #d1d2e0"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80&fit=crop" style="width:100%;height:240px;object-fit:cover"><div style="padding:20px"><h3>Cloud architects</h3><p>AWS and Azure, step by step.</p></div></article>'+'<article style="border-radius:18px;overflow:hidden;border:1px solid #d1d2e0"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=900&q=80&fit=crop" style="width:100%;height:240px;object-fit:cover"><div style="padding:20px"><h3>AI builders</h3><p>LLMs, agents and automation.</p></div></article>'+'</div><h2 style="font-size:32px;color:#0d0d0d;margin-top:52px">Questions, answered</h2>'+[['How long does certification take?','Weeks, not months, if you learn a little every day.'],['Are certificates verified?','Yes, every certificate can be verified online.'],['Can teams join?','Yes, Team Plan tracks progress for everyone.']].map(function(q){return '<details style="border-bottom:1px solid #d1d2e0;padding:18px 4px"><summary style="font-weight:700;font-size:17px;cursor:pointer">'+q[0]+'</summary><p style="color:#2d2f31">'+q[1]+'</p></details>'}).join('')+'</section>'+'<section style="padding:10px 0 30px"><h2 style="font-size:32px;color:#0d0d0d">Popular Skills</h2><div style="background:#f7f7f8;border-radius:18px;padding:26px;margin-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px"><div><h3 style="font-size:24px;margin:0">ChatGPT is a top skill</h3><p style="color:#2563eb;font-weight:700">653,442 learners</p></div><button class="ud-btn ud-btn-fill" onclick="window.__udSearch&&window.__udSearch(\'ChatGPT\')">Explore ChatGPT</button></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:30px">'+'<div><h3 style="font-size:20px">Development</h3>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Python\')">Python<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">850,342 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Web Development\')">Web Development<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">1,462,986 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'JavaScript\')">JavaScript<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">5,085,019 learners</span></a>'+'</div>'+'<div><h3 style="font-size:20px">Design</h3>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'UX Design\')">UX Design<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">318,723 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Graphic Design\')">Graphic Design<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">220,061 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Design Tools\')">Design Tools<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">474,609 learners</span></a>'+'</div>'+'<div><h3 style="font-size:20px">Business</h3>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Project Management\')">Project Management<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">309,257 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Marketing\')">Marketing<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">54,160 learners</span></a>'+'<a style="display:block;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer;color:#2563eb;font-weight:600;text-decoration:underline" onclick="window.__udSearch&&window.__udSearch(\'Microsoft Excel\')">Microsoft Excel<span style="display:block;color:#6a6f73;font-weight:400;text-decoration:none;font-size:13px">534,431 learners</span></a>'+'</div>'+'</div></section>'
   +'</main>'
   +`<style>.ud-footer{background:#1c1d1f!important;color:#fff!important}.ud-footer h3,.ud-footer h4,.ud-footer b{color:#fff!important}.ud-footer a{color:#d1d7dc!important;text-decoration:none;display:block;padding:4px 0;font-size:14px}.ud-footer a:hover{color:#fff!important;text-decoration:underline}.ud-footer p,.ud-footer div,.ud-footer span{color:#d1d7dc}</style><footer class="ud-footer">
 <div class="ud-foot-skills"><div class="ud-foot-skills-in"><h3>Explore top skills and certifications</h3><div class="ud-foot-cols">
@@ -15579,8 +15579,8 @@ window.openCart=function(){
  +'<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#111">Shopping cart</h2><button onclick="document.getElementById(\'udCartDrawer\').remove()" style="border:0;background:#f3f4f6;width:36px;height:36px;border-radius:50%;cursor:pointer">✕</button></div>'
  +'<p style="color:#6b7280">'+cart.length+' course(s) in cart</p>'
  +(cart.length?cart.map(function(x){return '<div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee"><img src="'+x.thumb+'" style="width:96px;height:56px;object-fit:cover;border-radius:8px"><div style="flex:1"><b style="color:#111">'+x.name+'</b><div style="color:#6b7280;font-size:13px">'+(x.category||'')+' · Udecca Faculty</div><button onclick="window.removeFromCart(\''+x.id+'\')" style="border:0;background:none;color:#7c3aed;cursor:pointer;padding:4px 0">Remove</button></div><b style="color:#111">$'+Number(x.price).toFixed(2)+'</b></div>'}).join('')
-   :'<p style="color:#111;padding:30px 0">Your cart is empty.</p><button onclick="document.getElementById(\'udCartDrawer\').remove();window.renderPage(\'courses\')" style="background:#7c3aed;color:#fff;border:0;padding:12px 18px;border-radius:8px;cursor:pointer">Keep shopping</button>')
- +(cart.length?'<div style="display:flex;justify-content:space-between;font-size:20px;margin:20px 0;color:#111"><span>Total:</span><b>$'+total.toFixed(2)+'</b></div><button onclick="window.checkoutCart()" style="width:100%;height:52px;background:#5022c3!important;color:#ffffff!important;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;display:block">Pay</button><p style="color:#6b7280;font-size:13px;text-align:center">EcoCash · InnBucks · OneMoney · Visa/MC</p>':'')
+   :'<p style="color:#111;padding:30px 0">Your cart is empty.</p><button onclick="document.getElementById(\'udCartDrawer\').remove();window.renderPage(\'courses\')" style="background:#2563eb;color:#fff;border:0;padding:13px 22px;border-radius:999px;font-weight:800;cursor:pointer">Keep shopping</button>')
+ +(cart.length?'<div style="display:flex;justify-content:space-between;font-size:20px;margin:20px 0;color:#111"><span>Total:</span><b>$'+total.toFixed(2)+'</b></div><button onclick="window.checkoutCart()" style="width:100%;height:52px;background:#2563eb!important;color:#ffffff!important;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;display:block">Pay</button><p style="color:#6b7280;font-size:13px;text-align:center">EcoCash · InnBucks · OneMoney · Visa/MC</p>':'')
  +'</aside>';
  document.body.appendChild(d);
 };
@@ -15613,7 +15613,7 @@ document.addEventListener('DOMContentLoaded',function(){ setTimeout(window.__car
  var css=document.createElement('style');
  css.textContent=
  '.rc-card{background:#fff!important;border:1px solid #d1d2e0!important;border-radius:8px!important;box-shadow:none!important}'
- +'.rc-card:hover{transform:none!important;box-shadow:0 4px 16px rgba(0,0,0,.12)!important;border-color:#a435f0!important}'
+ +'.rc-card:hover{transform:none!important;box-shadow:0 4px 16px rgba(0,0,0,.12)!important;border-color:#2563eb!important}'
  +'.rc-thumb{aspect-ratio:16/9!important;background-color:#f7f9fa!important}'
  +'.rc-thumb::after{display:none!important}'
  +'.rc-icon-overlay,.rc-chips{display:none!important}'
@@ -15626,11 +15626,11 @@ document.addEventListener('DOMContentLoaded',function(){ setTimeout(window.__car
  +'.rc-meta,.rc-stats{color:#6a6f73!important;font-size:12px!important}'
  +'.rc-price{color:#1c1d1f!important;font-size:17px!important;font-weight:800!important}'
  +'.rc-price-old{color:#6a6f73!important;text-decoration:line-through!important;font-size:13px!important;margin-left:6px!important}'
- +'.rc-btn-enroll{background:#a435f0!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:11px!important;font-weight:700!important;cursor:pointer!important;width:100%!important;margin-top:10px!important}'
- +'.rc-btn-enroll:hover{background:#8710d8!important}'
+ +'.rc-btn-enroll{background:#2563eb!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:11px!important;font-weight:700!important;cursor:pointer!important;width:100%!important;margin-top:10px!important}'
+ +'.rc-btn-enroll:hover{background:#1d4ed8!important}'
  +'.ud-cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;cursor:pointer;color:#1c1d1f;background:#fff;border:1px solid #d1d2e0}'
  +'.ud-cart-btn:hover{background:#f7f9fa}'
- +'.ud-cart-count{position:absolute;top:-4px;right:-4px;background:#a435f0;color:#fff;border-radius:50%;min-width:19px;height:19px;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}';
+ +'.ud-cart-count{position:absolute;top:-4px;right:-4px;background:#2563eb;color:#fff;border-radius:50%;min-width:19px;height:19px;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}';
  document.head.appendChild(css);
  window.__cartSvg='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>';
  setInterval(function(){ if(window.__cartBtnSync) window.__cartBtnSync(); else if(window.__cartBadge) window.__cartBadge(); },800);
@@ -15642,10 +15642,10 @@ document.addEventListener('DOMContentLoaded',function(){ setTimeout(window.__car
 (function(){
  var css=document.createElement('style');
  css.textContent=
- 'body .ud-card button.ud-add,body .ud button.ud-add,body button.ud-add{background:#a435f0!important;background-image:none!important;color:#fff!important;border:1px solid #a435f0!important;border-radius:6px!important;padding:11px 14px!important;font-weight:700!important;cursor:pointer!important;width:100%!important}'
- +'body .ud-card button.ud-add:hover{background:#8710d8!important}'
- +'body .rc-card button.rc-btn-enroll{background:#a435f0!important;background-image:none!important;color:#fff!important}'
- +'body .rc-card button.rc-btn-enroll:hover{background:#8710d8!important}'
+ 'body .ud-card button.ud-add,body .ud button.ud-add,body button.ud-add{background:#2563eb!important;background-image:none!important;color:#fff!important;border:1px solid #2563eb!important;border-radius:6px!important;padding:11px 14px!important;font-weight:700!important;cursor:pointer!important;width:100%!important}'
+ +'body .ud-card button.ud-add:hover{background:#1d4ed8!important}'
+ +'body .rc-card button.rc-btn-enroll{background:#2563eb!important;background-image:none!important;color:#fff!important}'
+ +'body .rc-card button.rc-btn-enroll:hover{background:#1d4ed8!important}'
  +'.ud-card img{width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;display:block!important}';
  document.head.appendChild(css);
 
@@ -15694,7 +15694,7 @@ try{__getCourseThumbnail__=window.__courseThumb;__getUniqueCourseImage__=window.
  window.renderCommunity=function(){
   if(window.__udShell)window.__udShell();
   var root=document.getElementById('app-root');
-  function card(t,d,btn,act){return '<div style="border:1px solid #d1d7dc;padding:24px;background:#fff"><h3 style="color:#1c1d1f!important;margin:0 0 8px">'+t+'</h3><p style="color:#2d2f31!important">'+d+'</p><button onclick="'+act+'" style="background:#5022c3;color:#fff;border:0;padding:11px 18px;font-weight:700;cursor:pointer">'+btn+'</button></div>'}
+  function card(t,d,btn,act){return '<div style="border:1px solid #d1d7dc;padding:24px;background:#fff"><h3 style="color:#1c1d1f!important;margin:0 0 8px">'+t+'</h3><p style="color:#2d2f31!important">'+d+'</p><button onclick="'+act+'" style="background:#2563eb;color:#fff;border:0;padding:11px 18px;font-weight:700;cursor:pointer">'+btn+'</button></div>'}
   var h='<div style="background:#2d2f31"><div style="max-width:1180px;margin:0 auto;padding:32px 24px"><h1 style="font-family:Georgia,serif;font-size:40px;margin:0;color:#fff!important">Community</h1><p style="color:#fff!important">Learn together with other students</p></div></div>';
   h+='<div style="max-width:1180px;margin:0 auto;padding:32px 24px;background:#fff"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">';
   h+=card('WhatsApp Community','Join 3,000+ students. Exam tips, study groups, updates.','Join',"window.open('https://wa.me/','_blank')");
@@ -15721,11 +15721,11 @@ window.__udShell=function(){
  var initial=((currentUser.name||'U').trim().charAt(0)||'U').toUpperCase();
  var cartN=0;try{cartN=(window.__cartGet?window.__cartGet():[]).length}catch(e){}
  var d=document.createElement('div');d.id='udShell';
- d.innerHTML='<style>#udShell header{background:#ffffff!important;color:#1c1d1f!important}#udShell{font-family:Inter,system-ui,Arial,sans-serif}#udShell a{cursor:pointer;text-decoration:none}.udapp-nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:#fff;border-top:1px solid #e5e7eb;z-index:9999;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}.udapp-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#6a6f73;cursor:pointer;flex:1}.udapp-nav a.on{color:#5022c3}.udapp-nav i{font-size:20px}@media(min-width:900px){.udapp-nav{left:50%;right:auto;transform:translateX(-50%);width:560px;border:1px solid #e5e7eb;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.08)}}</style>'
+ d.innerHTML='<style>#udShell header{background:#ffffff!important;color:#1c1d1f!important}#udShell{font-family:Inter,system-ui,Arial,sans-serif}#udShell a{cursor:pointer;text-decoration:none}.udapp-nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:#fff;border-top:1px solid #e5e7eb;z-index:9999;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}.udapp-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#6a6f73;cursor:pointer;flex:1}.udapp-nav a.on{color:#2563eb}.udapp-nav i{font-size:20px}@media(min-width:900px){.udapp-nav{left:50%;right:auto;transform:translateX(-50%);width:560px;border:1px solid #e5e7eb;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.08)}}</style>'
  +'<header style="position:fixed;top:0;left:0;right:0;height:64px;background:#ffffff!important;color:#1c1d1f!important;z-index:9990;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid #eef0f3">'
  +'<a onclick="window.renderPage(\'dashboard\')" style="display:flex;align-items:center;gap:8px"><img src="/images/udecca-logo.jpg" style="width:36px;height:36px;object-fit:cover;border-radius:50%"></a>'
  +'<span style="flex:1"></span>'
- +'<a onclick="window.openCart()" style="color:#1c1d1f;font-size:20px;position:relative"><i class="fa-solid fa-cart-shopping"></i>'+'<span class="ud-cart-count" style="position:absolute;top:-8px;right:-10px;background:#5022c3;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 6px;display:'+(cartN?'flex':'none')+'">'+cartN+'</span>'+'</a>'
+ +'<a onclick="window.openCart()" style="color:#1c1d1f;font-size:20px;position:relative"><i class="fa-solid fa-cart-shopping"></i>'+'<span class="ud-cart-count" style="position:absolute;top:-8px;right:-10px;background:#2563eb;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 6px;display:'+(cartN?'flex':'none')+'">'+cartN+'</span>'+'</a>'
  +'<a onclick="window.logout()" title="Log out" style="color:#1c1d1f;font-size:19px"><i class="fa-solid fa-right-from-bracket" style="font-size:19px"></i></a>'
  +'</header>';
  document.body.appendChild(d);document.body.style.paddingTop='64px';
@@ -15760,42 +15760,42 @@ async function renderDashboard(){
    +'<div style="padding:12px;display:flex;flex-direction:column;gap:4px;flex:1"><h3 style="font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.2px;margin:0;color:#1c1d1f">'+escapeHtml(c.name||'Course')+'</h3>'
    +'<p style="font-size:12px;color:#6a6f73;margin:0">Udecca Faculty</p><p style="font-size:13px;margin:0;color:#1c1d1f"><b style="color:#b4690e">4.9</b> <span style="color:#e59819">★★★★★</span></p>'
    +'<p style="font-size:17px;font-weight:900;margin:2px 0 8px;color:#1c1d1f">'+fmtPrice(c.price||19.99)+'</p><span style="flex:1"></span>'
-   +(en?'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="height:40px;border:0;border-radius:999px;background:#5022c3;color:#fff;font-weight:800;cursor:pointer">Continue</button>'
-       :'<div style="display:flex;gap:6px"><button onclick="window.handleEnrollClick(\''+c.id+'\')" style="flex:1;height:40px;border:2px solid #5022c3;border-radius:999px;background:#5022c3;color:#fff;font-weight:800;font-size:13px;cursor:pointer;padding:0">Enroll now</button><button data-cart-id="'+c.id+'" onclick="window.addToCart(\''+c.id+'\')" style="flex:1;height:40px;border:2px solid #5022c3;border-radius:999px;background:#fff;color:#5022c3;font-weight:800;font-size:13px;cursor:pointer;padding:0"><i class="fa-solid fa-cart-shopping" style="font-size:15px"></i></button></div>')
+   +(en?'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="height:40px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer">Continue</button>'
+       :'<div style="display:flex;gap:6px"><button onclick="window.handleEnrollClick(\''+c.id+'\')" style="flex:1;height:40px;border:2px solid #2563eb;border-radius:999px;background:#2563eb;color:#fff;font-weight:800;font-size:13px;cursor:pointer;padding:0">Enroll now</button><button data-cart-id="'+c.id+'" onclick="window.addToCart(\''+c.id+'\')" style="flex:1;height:40px;border:2px solid #2563eb;border-radius:999px;background:#fff;color:#2563eb;font-weight:800;font-size:13px;cursor:pointer;padding:0"><i class="fa-solid fa-cart-shopping" style="font-size:15px"></i></button></div>')
    +'</div></article>';};
   var tips=['Put your certificate link on LinkedIn. Recruiters search by skill, not by name.','Build one small project this week and post it. Proof beats promises.','Apply before you feel ready. Job posts are wish lists, not checklists.','Learn to explain your work in 30 seconds. That is the interview.','Message one person in your field today. Careers grow through people.','Keep a wins file. Screenshot every good result for your CV.','One hour of focused practice beats five hours of scrolling tutorials.'];
   var tipI=(window.__tipI!=null?window.__tipI:new Date().getDate()%tips.length);window.__tipI=tipI;
   window.__careerNext=function(){window.__tipI=(window.__tipI+1)%7;var e=document.getElementById('udTip');if(e)e.textContent=['Put your certificate link on LinkedIn. Recruiters search by skill, not by name.','Build one small project this week and post it. Proof beats promises.','Apply before you feel ready. Job posts are wish lists, not checklists.','Learn to explain your work in 30 seconds. That is the interview.','Message one person in your field today. Careers grow through people.','Keep a wins file. Screenshot every good result for your CV.','One hour of focused practice beats five hours of scrolling tutorials.'][window.__tipI];};
-  var h='<style>html,body{overflow:hidden!important;height:100dvh!important}#app-root{min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}.udhome{height:calc(100dvh - 152px);display:flex;flex-direction:column;gap:10px;padding:12px 16px 6px;box-sizing:border-box;overflow:hidden;background:#fff;font-family:Inter,system-ui,Arial,sans-serif;letter-spacing:-.2px}.udhome h1,.udhome h2{color:#1c1d1f!important}.udhome h1{font-size:min(19px,4.8vw)!important;line-height:1.2!important}.udhome h2{font-size:min(17px,4.4vw)!important;line-height:1.2!important}.udhome p{font-size:min(13px,3.6vw)!important}.udcard b{font-size:min(15px,4vw)!important}.udcard p{font-size:min(12.5px,3.5vw)!important;line-height:1.35!important}.udcont p{white-space:nowrap!important}.udcont h2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.udcont button{flex:0 0 auto!important}.udcont button{font-size:min(14px,3.8vw)!important;padding:10px 16px!important}.udcard{border:1px solid #e5e7eb;border-radius:20px;background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:0}.udcard b{color:#1c1d1f;font-size:clamp(13px,4vw,15px);white-space:nowrap}.udcard p{color:#6a6f73;margin:2px 0 0;font-size:clamp(11px,3.4vw,13px);line-height:1.35}.udico{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#f3efff;color:#5022c3;display:flex;align-items:center;justify-content:center;font-size:19px}@media(min-width:900px){html,body{overflow:hidden!important;height:100dvh!important}#app-root{height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important}.udhome{height:calc(100dvh - 138px);max-width:none;margin:0;padding:18px 28px 20px;gap:14px;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr 1fr 1fr}.udhome>div:first-child{grid-column:1/3}.udcont{grid-row:2/5}.udhome h1{font-size:28px!important}.udhome p{font-size:15px!important}.udhome h2{font-size:22px!important}.udcont{flex:1.35;display:flex;flex-direction:column;min-height:0}.udcont img{flex:1;height:auto!important;min-height:0;width:100%;object-fit:cover}.udcard{padding:18px 22px;min-height:0}.udcard b{font-size:18px!important}.udcard p{font-size:14px!important}.udico{width:56px;height:56px;flex-basis:56px;font-size:24px}}@media(max-height:700px){.udhome{gap:9px;padding:10px 14px}.udcont img{height:84px!important}.udcard{padding:10px 14px}.udico{width:38px;height:38px;flex-basis:38px}}</style>';
+  var h='<style>html,body{overflow:hidden!important;height:100dvh!important}#app-root{min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}.udhome{height:calc(100dvh - 152px);display:flex;flex-direction:column;gap:10px;padding:12px 16px 6px;box-sizing:border-box;overflow:hidden;background:#fff;font-family:Inter,system-ui,Arial,sans-serif;letter-spacing:-.2px}.udhome h1,.udhome h2{color:#1c1d1f!important}.udhome h1{font-size:min(19px,4.8vw)!important;line-height:1.2!important}.udhome h2{font-size:min(17px,4.4vw)!important;line-height:1.2!important}.udhome p{font-size:min(13px,3.6vw)!important}.udcard b{font-size:min(15px,4vw)!important}.udcard p{font-size:min(12.5px,3.5vw)!important;line-height:1.35!important}.udcont p{white-space:nowrap!important}.udcont h2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.udcont button{flex:0 0 auto!important}.udcont button{font-size:min(14px,3.8vw)!important;padding:10px 16px!important}.udcard{border:1px solid #e5e7eb;border-radius:20px;background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:0}.udcard b{color:#1c1d1f;font-size:clamp(13px,4vw,15px);white-space:nowrap}.udcard p{color:#6a6f73;margin:2px 0 0;font-size:clamp(11px,3.4vw,13px);line-height:1.35}.udico{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#f3efff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:19px}@media(min-width:900px){html,body{overflow:hidden!important;height:100dvh!important}#app-root{height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important}.udhome{height:calc(100dvh - 138px);max-width:none;margin:0;padding:18px 28px 20px;gap:14px;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr 1fr 1fr}.udhome>div:first-child{grid-column:1/3}.udcont{grid-row:2/5}.udhome h1{font-size:28px!important}.udhome p{font-size:15px!important}.udhome h2{font-size:22px!important}.udcont{flex:1.35;display:flex;flex-direction:column;min-height:0}.udcont img{flex:1;height:auto!important;min-height:0;width:100%;object-fit:cover}.udcard{padding:18px 22px;min-height:0}.udcard b{font-size:18px!important}.udcard p{font-size:14px!important}.udico{width:56px;height:56px;flex-basis:56px;font-size:24px}}@media(max-height:700px){.udhome{gap:9px;padding:10px 14px}.udcont img{height:84px!important}.udcard{padding:10px 14px}.udico{width:38px;height:38px;flex-basis:38px}}</style>';
   h+='<div class="udhome">';
   h+='<div><h1 style="font-size:clamp(14px,4.6vw,20px);font-weight:800;letter-spacing:-.4px;margin:0;white-space:nowrap">Welcome back, '+name+' 👋</h1><p style="color:#6a6f73;margin:2px 0 0;font-size:clamp(12px,3.8vw,14px);white-space:nowrap">What do you want to learn today?</p></div>';
-  if(cont)h+='<section class="udcont" style="border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;background:#fff;flex:0 1 auto;min-height:0"><img id="udContImg" src="'+window.__courseThumb(cont)+'" style="width:100%;height:118px;object-fit:cover;display:block"><div style="padding:12px 16px 14px"><div style="display:flex;align-items:center;gap:10px;margin:0 0 6px"><p style="color:#5022c3!important;font-weight:900;font-size:11px;letter-spacing:1px;margin:0;flex:1">'+contLabel+'</p>'+'<button id="udContBtn" onclick="window.handleEnrollClick(\''+cont.id+'\')" style="background:#5022c3!important;color:#fff!important;border:0;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;white-space:nowrap;flex:0 0 auto">'+contBtn+'</button></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><h2 id="udContTitle" style="margin:0;color:#1c1d1f;font-size:clamp(14px,4.4vw,18px);white-space:nowrap">'+escapeHtml(cont.name||'Course')+'</h2><p id="udContSub" style="color:#6a6f73!important;margin:2px 0 0;font-size:13px">'+contSub+'</p></div></div><div style="height:7px;background:#d9ccff;border-radius:999px;overflow:hidden;margin-top:10px"><div style="height:100%;width:'+prog+'%;background:#5022c3"></div></div></div></section>';
-  h+='<div class="udcard" style="flex:1" onclick="window.openAIChatModal&&window.openAIChatModal()"><span class="udico"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div style="flex:1;min-width:0"><b>Ask AI</b><p>Stuck on a lesson? Ask Ada anything, anytime.</p></div><span style="color:#5022c3;font-weight:900">›</span></div>';
-  h+='<div class="udcard" style="flex:1" onclick="window.renderPage(\'library\')"><span class="udico"><i class="fa-solid fa-book-open"></i></span><div style="flex:1;min-width:0"><b>Library</b><p>Books and resources to grow beyond the course.</p></div><span style="color:#5022c3;font-weight:900">›</span></div>';
-  h+='<div class="udcard" style="flex:1;cursor:default"><span class="udico"><i class="fa-solid fa-briefcase"></i></span><div style="flex:1;min-width:0"><b>Career tip</b><p id="udTip">'+tips[tipI]+'</p></div><a onclick="window.__careerNext()" style="color:#5022c3;font-weight:900;cursor:pointer;white-space:nowrap;font-size:13px">Next ›</a></div>';
+  if(cont)h+='<section class="udcont" style="border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;background:#fff;flex:0 1 auto;min-height:0"><img id="udContImg" src="'+window.__courseThumb(cont)+'" style="width:100%;height:118px;object-fit:cover;display:block"><div style="padding:12px 16px 14px"><div style="display:flex;align-items:center;gap:10px;margin:0 0 6px"><p style="color:#2563eb!important;font-weight:900;font-size:11px;letter-spacing:1px;margin:0;flex:1">'+contLabel+'</p>'+'<button id="udContBtn" onclick="window.handleEnrollClick(\''+cont.id+'\')" style="background:#2563eb!important;color:#fff!important;border:0;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;white-space:nowrap;flex:0 0 auto">'+contBtn+'</button></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><h2 id="udContTitle" style="margin:0;color:#1c1d1f;font-size:clamp(14px,4.4vw,18px);white-space:nowrap">'+escapeHtml(cont.name||'Course')+'</h2><p id="udContSub" style="color:#6a6f73!important;margin:2px 0 0;font-size:13px">'+contSub+'</p></div></div><div style="height:7px;background:#d9ccff;border-radius:999px;overflow:hidden;margin-top:10px"><div style="height:100%;width:'+prog+'%;background:#2563eb"></div></div></div></section>';
+  h+='<div class="udcard" style="flex:1" onclick="window.openAIChatModal&&window.openAIChatModal()"><span class="udico"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div style="flex:1;min-width:0"><b>Ask AI</b><p>Stuck on a lesson? Ask Ada anything, anytime.</p></div><span style="color:#2563eb;font-weight:900">›</span></div>';
+  h+='<div class="udcard" style="flex:1" onclick="window.renderPage(\'library\')"><span class="udico"><i class="fa-solid fa-book-open"></i></span><div style="flex:1;min-width:0"><b>Library</b><p>Books and resources to grow beyond the course.</p></div><span style="color:#2563eb;font-weight:900">›</span></div>';
+  h+='<div class="udcard" style="flex:1;cursor:default"><span class="udico"><i class="fa-solid fa-briefcase"></i></span><div style="flex:1;min-width:0"><b>Career tip</b><p id="udTip">'+tips[tipI]+'</p></div><a onclick="window.__careerNext()" style="color:#2563eb;font-weight:900;cursor:pointer;white-space:nowrap;font-size:13px">Next ›</a></div>';
   h+='</div>';root.innerHTML=h;window.scrollTo(0,0);document.body.style.overflow='';
- }catch(e){root.innerHTML='<div style="padding:60px;text-align:center"><h2>Something went wrong</h2><p>'+escapeHtml(e.message||'')+'</p><button onclick="window.renderPage(\'dashboard\')" style="background:#5022c3;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer">Retry</button></div>';}
+ }catch(e){root.innerHTML='<div style="padding:60px;text-align:center"><h2>Something went wrong</h2><p>'+escapeHtml(e.message||'')+'</p><button onclick="window.renderPage(\'dashboard\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer">Retry</button></div>';}
 }
 
 ﻿// ===== UDECCA APP v2 =====
 (function(){var st=document.createElement('style');st.id='udapp-v2';st.textContent=
 '#udShell header{background:#fff!important;gap:10px!important;padding:0 12px!important;box-sizing:border-box!important}'
 +'#udShell header a{width:auto!important;height:auto!important;min-width:0!important;flex:0 0 auto!important;white-space:nowrap!important;padding:0!important;margin:0!important}'
-+'#udShell header a[onclick*="admin"]{background:#5022c3!important;color:#fff!important;padding:8px 14px!important;border-radius:999px!important;font-size:13px!important}'
++'#udShell header a[onclick*="admin"]{background:#2563eb!important;color:#fff!important;padding:8px 14px!important;border-radius:999px!important;font-size:13px!important}'
 +'.udapp-wrap h1,.udapp-wrap h2,.udapp-wrap h3{color:#1c1d1f!important;text-shadow:none!important}'
 +'.udapp-wrap p{color:#6a6f73!important;text-shadow:none!important}'
 +'.udapp-wrap button{white-space:nowrap!important;box-shadow:none!important;text-shadow:none!important}'
 +'.udapp-grid button{height:40px!important;min-height:40px!important;font-size:11px!important;padding:0 2px!important;letter-spacing:-.2px!important;border-radius:999px!important}'
 +'.udapp-pill{height:34px!important;min-height:34px!important;padding:0 13px!important;font-size:13px!important;flex:0 0 auto!important;display:inline-flex!important;align-items:center!important}'
 +'.udapp-nav a{color:#6a6f73!important}.udapp-nav a i{color:#6a6f73!important;font-size:20px!important}'
-+'.udapp-nav a.on,.udapp-nav a.on i,.udapp-nav a.on span{color:#5022c3!important}'
++'.udapp-nav a.on,.udapp-nav a.on i,.udapp-nav a.on span{color:#2563eb!important}'
 +'.udapp-menu a{display:flex!important;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px solid #eef0f3;color:#1c1d1f!important;font-weight:700;cursor:pointer;text-decoration:none}'
-+'.udapp-menu i{width:24px;text-align:center;color:#5022c3!important;font-size:18px}';
++'.udapp-menu i{width:24px;text-align:center;color:#2563eb!important;font-size:18px}';
 document.head.appendChild(st);})();
 async function renderMyLearning(){
  if(!currentUser){renderPage('login');return;}
  if(window.__udShell)window.__udShell();renderMobileBottomNav('mylearning');
- var root=document.getElementById('app-root');root.innerHTML='<div style="padding:60px;text-align:center;color:#5022c3;font-weight:800">Loading...</div>';
+ var root=document.getElementById('app-root');root.innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';
  var enrollments=[];try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
  var all=coursesData||[];
  var rows=enrollments.map(function(e){
@@ -15805,11 +15805,11 @@ async function renderMyLearning(){
   +'<img src="'+window.__courseThumb(c)+'" style="width:104px;height:64px;object-fit:cover;border-radius:12px;flex:0 0 auto">'
   +'<div style="flex:1;min-width:0"><h3 style="margin:0 0 3px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escapeHtml(c.name||'Course')+'</h3>'
   +'<p style="margin:0 0 8px;font-size:12px">Udecca Faculty · '+prog+'% complete</p>'
-  +'<div style="height:7px;background:#e9e2ff;border-radius:999px;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:'+prog+'%;background:#5022c3"></div></div>'
-  +'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="background:#5022c3;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:800;font-size:13px;cursor:pointer">'+(prog>0?'Continue':'Start course')+'</button></div></article>';}).join('');
+  +'<div style="height:7px;background:#e9e2ff;border-radius:999px;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:'+prog+'%;background:#2563eb"></div></div>'
+  +'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:800;font-size:13px;cursor:pointer">'+(prog>0?'Continue':'Start course')+'</button></div></article>';}).join('');
  root.innerHTML='<div style="background:#fff;min-height:100vh"><div class="udapp-wrap udfit">'
  +'<h1 style="font-size:26px;font-weight:800;margin:4px 0 4px">My Learning</h1><p style="margin:0 0 20px">'+enrollments.length+' course'+(enrollments.length===1?'':'s')+' in progress</p>'
- +(rows||'<div style="text-align:center;padding:50px 20px;border:1px dashed #d1d2e0;border-radius:20px"><i class="fa-solid fa-book-open" style="color:#5022c3;font-size:42px"></i><h3 style="margin:14px 0 6px">Nothing here yet</h3><p style="margin:0 0 18px">Pick a course and start learning.</p><button onclick="window.renderPage(\'courses\')" style="background:#5022c3;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Browse courses</button></div>')
+ +(rows||'<div style="text-align:center;padding:50px 20px;border:1px dashed #d1d2e0;border-radius:20px"><i class="fa-solid fa-book-open" style="color:#2563eb;font-size:42px"></i><h3 style="margin:14px 0 6px">Nothing here yet</h3><p style="margin:0 0 18px">Pick a course and start learning.</p><button onclick="window.renderPage(\'courses\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Browse courses</button></div>')
  +'</div></div>';window.scrollTo(0,0);
 }
 window.renderMyLearning=renderMyLearning;
@@ -15821,9 +15821,9 @@ async function renderCertificates(){
  var doing=enrollments.filter(function(e){return (e.progress||0)<100});
  root.innerHTML='<div style="background:#fff;min-height:100vh"><div class="udapp-wrap udfit">'
  +'<h1 style="font-size:26px;font-weight:800;margin:4px 0 4px">Certificates</h1><p style="margin:0 0 20px">Your achievements, all in one place.</p>'
- +'<div style="display:flex;gap:12px;margin-bottom:22px"><div style="flex:1;background:#f3f0ff;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#5022c3">'+done.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700">Earned</p></div><div style="flex:1;background:#f7f7f8;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#1c1d1f">'+doing.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700">In progress</p></div></div>'
- +(done.length?done.map(function(e){return '<div style="border:1px solid #e5e7eb;border-radius:18px;padding:20px;margin-bottom:12px"><i class="fa-solid fa-award" style="color:#5022c3;font-size:30px"></i><h3 style="margin:10px 0 4px">'+escapeHtml(e.courseName||'Course')+'</h3><p style="margin:0">Completed · Udecca Faculty</p></div>'}).join('')
- :'<div style="text-align:center;padding:44px 20px;border:1px dashed #d1d2e0;border-radius:20px"><i class="fa-solid fa-award" style="color:#5022c3;font-size:42px"></i><h3 style="margin:14px 0 6px">No certificates yet</h3><p style="margin:0 0 18px">Finish a course to earn your first one.</p><button onclick="window.__appMine()" style="background:#5022c3;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Go to My Learning</button></div>')
+ +'<div style="display:flex;gap:12px;margin-bottom:22px"><div style="flex:1;background:#f3f0ff;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#2563eb">'+done.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700">Earned</p></div><div style="flex:1;background:#f7f7f8;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#1c1d1f">'+doing.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700">In progress</p></div></div>'
+ +(done.length?done.map(function(e){return '<div style="border:1px solid #e5e7eb;border-radius:18px;padding:20px;margin-bottom:12px"><i class="fa-solid fa-award" style="color:#2563eb;font-size:30px"></i><h3 style="margin:10px 0 4px">'+escapeHtml(e.courseName||'Course')+'</h3><p style="margin:0">Completed · Udecca Faculty</p></div>'}).join('')
+ :'<div style="text-align:center;padding:44px 20px;border:1px dashed #d1d2e0;border-radius:20px"><i class="fa-solid fa-award" style="color:#2563eb;font-size:42px"></i><h3 style="margin:14px 0 6px">No certificates yet</h3><p style="margin:0 0 18px">Finish a course to earn your first one.</p><button onclick="window.__appMine()" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Go to My Learning</button></div>')
  +'</div></div>';window.scrollTo(0,0);
 }
 async function renderProfile(){
@@ -15836,9 +15836,9 @@ async function renderProfile(){
  var rows=[['fa-book-open','My Learning','window.__appMine()'],['fa-award','Certificates','window.renderPage(\'certificates\')'],['fa-pen-to-square','Exams','window.renderPage(\'exams\')'],['fa-heart','Wishlist','window.__udWish()'],['fa-cart-shopping','My cart','window.openCart()'],['fa-users','Labs & Community','window.renderPage(\'community\')']];
  if(isAdmin)rows.push(['fa-crown','Admin','window.renderPage(\'admin\')']);
  root.innerHTML='<div style="background:#fff;min-height:100vh"><div class="udapp-wrap udfit">'
- +'<div style="text-align:center;margin:0 0 10px"><div style="width:54px;height:54px;border-radius:50%;background:#5022c3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 8px">'+initial+'</div>'
+ +'<div style="text-align:center;margin:0 0 10px"><div style="width:54px;height:54px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 8px">'+initial+'</div>'
  +'<h1 style="font-size:24px;font-weight:800;margin:0">'+escapeHtml(currentUser.name||'Student')+'</h1><p style="margin:3px 0 0">'+escapeHtml(currentUser.email||'')+'</p></div>'
- +'<div style="display:flex;gap:12px;margin-bottom:22px"><div style="flex:1;background:#f3f0ff;border-radius:18px;padding:16px;text-align:center"><div style="font-size:24px;font-weight:900;color:#5022c3">'+enrollments.length+'</div><p style="margin:2px 0 0;font-size:12px;font-weight:700">Courses</p></div><div style="flex:1;background:#f7f7f8;border-radius:18px;padding:16px;text-align:center"><div style="font-size:24px;font-weight:900;color:#1c1d1f">'+done+'</div><p style="margin:2px 0 0;font-size:12px;font-weight:700">Certificates</p></div></div>'
+ +'<div style="display:flex;gap:12px;margin-bottom:22px"><div style="flex:1;background:#f3f0ff;border-radius:18px;padding:16px;text-align:center"><div style="font-size:24px;font-weight:900;color:#2563eb">'+enrollments.length+'</div><p style="margin:2px 0 0;font-size:12px;font-weight:700">Courses</p></div><div style="flex:1;background:#f7f7f8;border-radius:18px;padding:16px;text-align:center"><div style="font-size:24px;font-weight:900;color:#1c1d1f">'+done+'</div><p style="margin:2px 0 0;font-size:12px;font-weight:700">Certificates</p></div></div>'
  +'<div class="udapp-menu">'+rows.map(function(r){return '<a onclick="'+r[2]+'"><i class="fa-solid '+r[0]+'"></i><span style="flex:1">'+r[1]+'</span><i class="fa-solid fa-chevron-right" style="color:#c2c8d0!important;font-size:13px;width:auto"></i></a>'}).join('')
  +'<a onclick="window.logout()"><i class="fa-solid fa-right-from-bracket"></i><span style="flex:1">Log out</span></a></div>'
  +'</div></div>';window.scrollTo(0,0);
@@ -15865,8 +15865,8 @@ window.__appMine=function(){renderMyLearning();}; // __appMineFix
  +'@media(min-width:900px){'
  +'#udSide{display:flex;flex-direction:column;position:fixed;left:0;top:60px;bottom:0;width:220px;background:#fff;border-right:1px solid #eef0f3;padding:20px 14px;z-index:9989;box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}'
  +'#udSide a{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;color:#1c1d1f!important;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;margin-bottom:4px}'
- +'#udSide a:hover{background:#f3f0ff;color:#5022c3!important}'
- +'#udSide a i{width:22px;text-align:center;color:#5022c3!important;font-size:18px}'
+ +'#udSide a:hover{background:#f3f0ff;color:#2563eb!important}'
+ +'#udSide a i{width:22px;text-align:center;color:#2563eb!important;font-size:18px}'
  +'.udapp-nav{display:none!important}'
  +'body{padding-left:220px!important}'
  +'}';
