@@ -425,3 +425,18 @@ body.auth-mode .auth-card{max-width:min(560px,calc(100vw - 24px))!important;widt
 /* ENROLL BLUE */
 .rc-btn-enroll{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
 .rc-btn-cart{background:#fff!important;border-color:#2563eb!important;color:#2563eb!important}
+
+/* LIBRARY VIBES */
+.lib-tab{padding:10px 18px!important;border-radius:999px!important;border:1.5px solid #dbeafe!important;background:#fff!important;color:#111827!important;font-weight:800!important;cursor:pointer;white-space:nowrap}
+.lib-tab-active{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+.lib-tab-active span{color:#fff!important}
+.lib-book-btn{background:#2563eb!important;color:#fff!important}
+
+/* BUY BUTTON BLUE FORCE */
+html body #app-root #libraryGrid button.lib-book-btn,html body #app-root button[data-lib-id].lib-book-btn,#app-root button.lib-book-btn{background:#2563eb!important;background-color:#2563eb!important;background-image:none!important;color:#fff!important;border:none!important;border-radius:999px!important}
+html body #app-root #libraryGrid button.lib-book-btn:hover,#app-root button.lib-book-btn:hover{background:#1d4ed8!important;background-color:#1d4ed8!important}
+
+/* LIBRARY NO SPACE WHITE HERO */
+html body #app-root .lib-hero,html body #app-root .lib-hero h1,html body #app-root .lib-hero p{color:#fff!important}
+html body #app-root button.lib-tab.lib-tab-active{background:#2563eb!important;background-color:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+html body #app-root button.lib-tab.lib-tab-active span{color:#fff!important}

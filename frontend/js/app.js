@@ -1074,19 +1074,19 @@ function renderLibraryBooks(books) {
   books.forEach(function(book) {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
-    var priceColor = '#111111';
+    var priceColor = '#2563eb';
     var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
     
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
-    h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<button onclick="event.stopPropagation(); window.shareBook(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" title="Share this book" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(15,23,42,0.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all 0.2s;"><i class="fa-solid fa-link"></i></button>'; // __bookShareIconAdded
+    h += '<div style="height:210px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
+    h += '<button onclick="event.stopPropagation(); window.shareBook(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" title="Share this book" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#fff;border:0;color:#2563eb;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all 0.2s;"><i class="fa-solid fa-link"></i></button>'; // __bookShareIconAdded
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '' : '') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#2563eb;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '' : '') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + ((book.author || 'Udecca Faculty').replace(/udecca/gi,'Udecca')) + (book.fileSize ? ' . ' + book.fileSize : '') + '</div>';
-    h += '<button data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<button data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:13px;border-radius:999px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
     if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += 'Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button>';
@@ -1754,7 +1754,7 @@ function renderCategoryPage(tileId, levelFilter) {
   }).length;
 
   var h = '<div style="max-width:1280px;margin:0 auto;padding:100px 20px 60px;">';
-  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
+  h += '<a onclick="window.renderPage(\'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#fff;border:1.5px solid #dbeafe;color:#2563eb;box-shadow:0 4px 16px rgba(37,99,235,.12);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:24px;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>';
 
   // Category banner image - unique per tile
   var bannerImgs = {
@@ -2692,7 +2692,7 @@ function renderLibrarySection() {
   books.forEach(function(book) {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
-    var priceColor = '#111111';
+    var priceColor = '#2563eb';
     var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
 
     h += '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">';
@@ -2700,7 +2700,7 @@ function renderLibrarySection() {
     h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #0f172a);"></div>';
     h += '</div>';
     h += '<div style="padding:16px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:4px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '' : '') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#2563eb;text-transform:uppercase;margin-bottom:4px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '' : '') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:16px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">By ' + ((book.author || 'Udecca Faculty').replace(/udecca/gi,'Udecca')) + (book.fileSize ? ' . ' + book.fileSize : '') + '</div>';
     h += '<button data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:10px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
@@ -11302,23 +11302,25 @@ if (currentUser && !window._userLibraryPurchases) {
   const books = window.libraryBooksData || [];
   window._activeLibraryTab = window._activeLibraryTab || 'all';
 
-  var h = '<div style="max-width:1280px;margin:0 auto;padding:40px 20px 80px;">';
+  var h = '<div style="max-width:1280px;margin:0 auto;padding:0 16px 90px;margin-top:-70px;background:#f8fafc;min-height:100dvh;">';
   
   // BACK BUTTON
-  h += '<div style="margin-bottom:24px;">';
-  h += '<a onclick="window.__allowLeaveLibrary=true;window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#1C1D1F;border:1px solid #1C1D1F;color:#FFFFFF;box-shadow:0 4px 16px rgba(0,0,0,0.4);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
+  h += '<div style="margin-bottom:12px;">';
+  h += '<a onclick="window.__allowLeaveLibrary=true;window.renderPage(currentUser ? \'dashboard\' : \'landing\')" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#fff;border:1.5px solid #dbeafe;color:#2563eb;box-shadow:0 4px 16px rgba(37,99,235,.12);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;"><i class="fa-solid fa-arrow-left"></i> Back</a>';
   h += '</div>';
 
   // HEADER
-  h += '<div style="text-align:center;margin-bottom:40px;"><h1 style="font-size:42px;font-weight:900;color:#111;margin-bottom:12px;">Udecca Resources</h1><p style="font-size:16px;color:#111111;max-width:600px;margin:0 auto;">Exclusive guides, business templates, and legal forms. Built for professionals.</p></div>';
+  h += '<div class="lib-hero" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:24px;padding:26px 22px;margin-bottom:22px;color:#fff;"><h1 style="font-size:30px;font-weight:900;margin:0 0 5px;color:#fff;">📚 Udecca Library</h1><p style="margin:0;font-size:14px;opacity:.92;">' + books.length + ' books · Guides for professionals.</p></div>';
   
   // TABS
   h += '<div style="display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">';
   const tabs = [
-    { id: 'all', label: '– All Resources' },
-    { id: 'book', label: ' Books & Guides' },
-    { id: 'template', label: ' Business Templates' },
-    { id: 'legal', label: '⚖️ Legal Forms' }
+    { id: 'all', label: 'All' },
+    { id: 'book', label: 'Books' },
+    { id: 'AI & ML', label: 'AI' },
+    { id: 'Business', label: 'Business' },
+    { id: 'Marketing', label: 'Marketing' },
+    { id: 'free', label: 'Free' }
   ];
   tabs.forEach(t => {
     var isActive = window._activeLibraryTab === t.id;
@@ -11328,11 +11330,11 @@ if (currentUser && !window._userLibraryPurchases) {
   
   // SEARCH
   h += '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px;justify-content:center;">';
-  h += '<input id="librarySearch" type="text" placeholder="🔍 Search resources..." style="width:100%;max-width:600px;padding:14px 20px;border-radius:12px;background:#FFFFFF;border:1px solid #111111;color:#111111;font-size:15px;outline:none;" oninput="window.filterLibraryBooks()">';
+  h += '<input id="librarySearch" type="text" placeholder="🔍 Search books..." style="width:100%;max-width:640px;padding:15px 20px;border-radius:999px;background:#FFFFFF;border:1.5px solid #dbeafe;color:#000;-webkit-text-fill-color:#000;font-size:15px;outline:none;box-shadow:0 6px 20px rgba(37,99,235,.10);" oninput="window.filterLibraryBooks()">';
   h += '</div>';
   
   // GRID
-  h += '<div id="libraryGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:24px;">';
+  h += '<div id="libraryGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(170px, 1fr));gap:16px;">';
   h += window.renderLibraryBooks(window.filterLibraryData());
   h += '</div></div>';
   
@@ -11350,7 +11352,7 @@ window.filterLibraryData = function() {
   var tab = window._activeLibraryTab || 'all';
   var all = window.libraryBooksData || [];
   return all.filter(function(b) {
-    var matchTab = (tab === 'all' || (b.fileType || 'book') === tab);
+    var matchTab = (tab === 'all' || (tab === 'book' ? ((b.fileType || 'book') === 'book' || b.fileType === 'pdf') : tab === 'free' ? b.price === 0 : (b.category || '') === tab));
     var matchSearch = !search || (b.title || '').toLowerCase().includes(search) || (b.description || '').toLowerCase().includes(search);
     return matchTab && matchSearch;
   });
@@ -11362,18 +11364,18 @@ function renderLibraryBooks(books) {
   books.forEach(function(book) {
     var isFree = book.price === 0;
     var priceTag = isFree ? 'FREE' : '$' + book.price.toFixed(2);
-    var priceColor = '#111111';
+    var priceColor = '#2563eb';
     var cover = book.thumbnailFileId ? ('/api/library/file/' + book.thumbnailFileId) : (book.thumbnail || book.coverImage || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=70&fit=crop');
     
-    h += '<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden;">';
-    h += '<div style="height:320px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
-    h += '<button onclick="event.stopPropagation(); window.shareBook(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" title="Share this book" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(15,23,42,0.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all 0.2s;"><i class="fa-solid fa-link"></i></button>'; // __bookShareBtnActive
-    h += '<div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent, #FFFFFF);"></div></div>';
+    h += '<div style="background:#FFFFFF;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(15,23,42,.06);">';
+    h += '<div style="height:210px;background-image:url(' + String.fromCharCode(39) + cover + String.fromCharCode(39) + ');background-size:cover;background-position:center;position:relative;">';
+    h += '<button onclick="event.stopPropagation(); window.shareBook(' + String.fromCharCode(39) + book._id + String.fromCharCode(39) + ')" title="Share this book" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#fff;border:0;color:#2563eb;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all 0.2s;"><i class="fa-solid fa-link"></i></button>'; // __bookShareBtnActive
+    h += '<span style="position:absolute;top:12px;left:12px;background:#fff;color:#2563eb;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.16);">' + priceTag + '</span></div>';
     h += '<div style="padding:18px;">';
-    h += '<div style="font-size:11px;font-weight:700;color:#a855f7;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '' : '') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
+    h += '<div style="font-size:11px;font-weight:700;color:#2563eb;text-transform:uppercase;margin-bottom:6px;">' + ((book.fileType === 'template' ? '' : book.fileType === 'legal' ? '⚖️' : book.fileType === 'pdf' ? '' : '') + ' ' + (book.fileType || 'Book').charAt(0).toUpperCase() + (book.fileType || 'Book').slice(1) + ' . ' + (book.category || 'General')) + '</div>';
     h += '<div style="font-size:17px;font-weight:800;color:#111111;line-height:1.3;margin-bottom:6px;">' + (book.title || 'Untitled') + '</div>';
     h += '<div style="font-size:12px;color:#111111;margin-bottom:12px;">By ' + ((book.author || 'Udecca Faculty').replace(/udecca/gi,'Udecca')) + (book.fileSize ? ' . ' + book.fileSize : '') + '</div>';
-    h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:12px;border-radius:10px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
+    h += '<button data-lib-id="' + book._id + '" data-lib-id="' + book._id + '" class="lib-book-btn" style="width:100%;padding:13px;border-radius:999px;background:' + priceColor + ';color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;">';
     var isPurchased = (window._userLibraryPurchases || []).indexOf(book._id) !== -1;
     if (isPurchased) { h += '⬇️ Download'; } else if (isFree) { h += 'Read Free'; } else { h += '🛒 Buy ' + priceTag; }
     h += '</button></div></div>';
@@ -15130,7 +15132,7 @@ function showBookShareModal(book, url) {
   var shareTextPlain = '📚 Check out "' + (book.title || 'this book') + '" by ' + (book.author || 'Udecca Faculty') + ' on Udecca';
   
   modal.innerHTML = `
-    <div class="glass rounded-3xl w-full max-w-md overflow-hidden" style="background: #131320; border: 1px solid #35354d;">
+    <div class="glass rounded-3xl w-full max-w-md overflow-hidden" style="background:#fff; border:1px solid #e5e7eb;">
       <div class="flex justify-between items-center px-6 py-4" style="border-bottom:1px solid #E5E7EB;">
         <div>
           <div style="font-size:11px;color:#111111;text-transform:uppercase;letter-spacing:.6px;font-weight:700;">Share this book</div>
@@ -15139,10 +15141,10 @@ function showBookShareModal(book, url) {
         <button onclick="document.getElementById('bookShareModal').remove()" class="text-2xl" style="color:#111111;" style="line-height:1;">×</button>
       </div>
       <div class="p-6">
-        <div style="padding:12px 14px;background:#FFFFFF;border:1px solid #111111;border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-          <i class="fa-solid fa-link" style="color:#a78bfa;font-size:13px;"></i>
+        <div style="padding:12px 14px;background:#FFFFFF;border:1.5px solid #dbeafe;border-radius:14px;background:#eff6ff;display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <i class="fa-solid fa-link" style="color:#2563eb;font-size:13px;"></i>
           <div style="flex:1;min-width:0;font-family:monospace;font-size:12px;color:#111111;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${url}</div>
-          <button id="bookShareCopyBtn" style="background:#8b5cf6;border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">
+          <button id="bookShareCopyBtn" style="background:#2563eb;border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">
             <i class="fa-solid fa-copy" style="margin-right:4px;"></i>Copy
           </button>
         </div>
@@ -15152,7 +15154,7 @@ function showBookShareModal(book, url) {
             <i class="fa-brands fa-whatsapp" style="font-size:20px;color:#25D366;"></i>WhatsApp
           </button>
           <button onclick="window.open('mailto:?subject=${shareText}&body=${urlEnc}','_blank')" style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:14px 8px;color:#111111;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
-            <i class="fa-solid fa-envelope" style="font-size:20px;color:#a78bfa;"></i>Email
+            <i class="fa-solid fa-envelope" style="font-size:20px;color:#2563eb;"></i>Email
           </button>
           <button onclick="window.open('https://twitter.com/intent/tweet?url=${urlEnc}&text=${shareText}','_blank')" style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:14px 8px;color:#111111;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
             <i class="fa-brands fa-x-twitter" style="font-size:20px;color:#111111;"></i>Twitter
@@ -15164,13 +15166,13 @@ function showBookShareModal(book, url) {
             <i class="fa-brands fa-linkedin" style="font-size:20px;color:#0A66C2;"></i>LinkedIn
           </button>
           <button onclick="window.open('sms:?body=${shareText}%20${urlEnc}','_blank')" style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:14px 8px;color:#111111;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
-            <i class="fa-solid fa-comment-sms" style="font-size:20px;color:#a78bfa;"></i>SMS
+            <i class="fa-solid fa-comment-sms" style="font-size:20px;color:#2563eb;"></i>SMS
           </button>
           <button id="bookShareNativeBtn" style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:14px 8px;color:#111111;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
-            <i class="fa-solid fa-share" style="font-size:20px;color:#a78bfa;"></i>More
+            <i class="fa-solid fa-share" style="font-size:20px;color:#2563eb;"></i>More
           </button>
           <button onclick="window.open('https://api.whatsapp.com/send?text=${shareText}%20${urlEnc}','_blank')" style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:14px 8px;color:#111111;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;font-family:inherit;">
-            <i class="fa-solid fa-qrcode" style="font-size:20px;color:#a78bfa;"></i>QR
+            <i class="fa-solid fa-qrcode" style="font-size:20px;color:#2563eb;"></i>QR
           </button>
         </div>
       </div>
@@ -15190,7 +15192,7 @@ function showBookShareModal(book, url) {
           copyBtn.style.background = '#10b981';
           setTimeout(function() {
             copyBtn.innerHTML = '<i class="fa-solid fa-copy" style="margin-right:4px;"></i>Copy';
-            copyBtn.style.background = '#8b5cf6';
+            copyBtn.style.background = '#2563eb';
           }, 2000);
           if (typeof showToast === 'function') showToast('Link copied!', 'success');
         } catch (e) {
@@ -15763,9 +15765,9 @@ async function renderDashboard(){
    +(en?'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="height:40px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer">Continue</button>'
        :'<div style="display:flex;gap:6px"><button onclick="window.handleEnrollClick(\''+c.id+'\')" style="flex:1;height:40px;border:2px solid #2563eb;border-radius:999px;background:#2563eb;color:#fff;font-weight:800;font-size:13px;cursor:pointer;padding:0">Enroll now</button><button data-cart-id="'+c.id+'" onclick="window.addToCart(\''+c.id+'\')" style="flex:1;height:40px;border:2px solid #2563eb;border-radius:999px;background:#fff;color:#2563eb;font-weight:800;font-size:13px;cursor:pointer;padding:0"><i class="fa-solid fa-cart-shopping" style="font-size:15px"></i></button></div>')
    +'</div></article>';};
-  var tips=['Put your certificate link on LinkedIn. Recruiters search by skill, not by name.','Build one small project this week and post it. Proof beats promises.','Apply before you feel ready. Job posts are wish lists, not checklists.','Learn to explain your work in 30 seconds. That is the interview.','Message one person in your field today. Careers grow through people.','Keep a wins file. Screenshot every good result for your CV.','One hour of focused practice beats five hours of scrolling tutorials.'];
+  var tips=["Put your certificate link on LinkedIn. Recruiters search by skill, not by name.","Build one small project this week and post it. Proof beats promises.","Apply before you feel ready. Job posts are wish lists, not checklists.","Learn to explain your work in 30 seconds. That is the interview.","Message one person in your field today. Careers grow through people.","Keep a wins file. Screenshot every good result for your CV.","One hour of focused practice beats five hours of scrolling tutorials.","Your CV should show results with numbers, not just duties.","Post what you learn every week. Visibility creates opportunities.","Ask for feedback, not permission. Feedback makes you better faster.","Learn Excel, email and AI tools. Every job needs them now.","Make a portfolio page. One link beats a long CV.","Practice typing fast and clear. Communication is a skill.","Follow companies you want, not just job posts.","Prepare 3 stories: a problem, your action, the result.","Certifications open doors, projects keep you in the room.","Be early, be reliable, be easy to work with. Managers remember that.","Learn one skill deeply before jumping to the next shiny one.","Write your goals down. Vague goals give vague results.","Ask smart questions in interviews. It shows you think.","Keep your LinkedIn headline as skill + value, not student.","Save job adverts you like. Their keywords belong in your CV.","Freelance small gigs build experience before the big job.","Learn to sell yourself without bragging: facts, proof, story.","Network before you need a job, not after.","Read one industry article a day. Small knowledge compounds.","Finish what you start. Completion is rare and valuable.","Make your email professional. First impressions start there.","Turn every lesson into a post, project or example.","Your future salary grows with skills people can verify."];window.__tips=tips;
   var tipI=(window.__tipI!=null?window.__tipI:new Date().getDate()%tips.length);window.__tipI=tipI;
-  window.__careerNext=function(){window.__tipI=(window.__tipI+1)%7;var e=document.getElementById('udTip');if(e)e.textContent=['Put your certificate link on LinkedIn. Recruiters search by skill, not by name.','Build one small project this week and post it. Proof beats promises.','Apply before you feel ready. Job posts are wish lists, not checklists.','Learn to explain your work in 30 seconds. That is the interview.','Message one person in your field today. Careers grow through people.','Keep a wins file. Screenshot every good result for your CV.','One hour of focused practice beats five hours of scrolling tutorials.'][window.__tipI];};
+  window.__careerNext=function(){window.__tipI=(window.__tipI+1)%window.__tips.length;var e=document.getElementById('udTip');if(e)e.textContent=window.__tips[window.__tipI];};
   var h='<style>html,body{overflow:hidden!important;height:100dvh!important}#app-root{min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}.udhome{height:calc(100dvh - 152px);display:flex;flex-direction:column;gap:10px;padding:12px 16px 6px;box-sizing:border-box;overflow:hidden;background:#fff;font-family:Inter,system-ui,Arial,sans-serif;letter-spacing:-.2px}.udhome h1,.udhome h2{color:#1c1d1f!important}.udhome h1{font-size:min(19px,4.8vw)!important;line-height:1.2!important}.udhome h2{font-size:min(17px,4.4vw)!important;line-height:1.2!important}.udhome p{font-size:min(13px,3.6vw)!important}.udcard b{font-size:min(15px,4vw)!important}.udcard p{font-size:min(12.5px,3.5vw)!important;line-height:1.35!important}.udcont p{white-space:nowrap!important}.udcont h2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.udcont button{flex:0 0 auto!important}.udcont button{font-size:min(14px,3.8vw)!important;padding:10px 16px!important}.udcard{border:1px solid #e5e7eb;border-radius:20px;background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:0}.udcard b{color:#1c1d1f;font-size:clamp(13px,4vw,15px);white-space:nowrap}.udcard p{color:#6a6f73;margin:2px 0 0;font-size:clamp(11px,3.4vw,13px);line-height:1.35}.udico{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#f3efff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:19px}@media(min-width:900px){html,body{overflow:hidden!important;height:100dvh!important}#app-root{height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important}.udhome{height:calc(100dvh - 138px);max-width:none;margin:0;padding:18px 28px 20px;gap:14px;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr 1fr 1fr}.udhome>div:first-child{grid-column:1/3}.udcont{grid-row:2/5}.udhome h1{font-size:28px!important}.udhome p{font-size:15px!important}.udhome h2{font-size:22px!important}.udcont{flex:1.35;display:flex;flex-direction:column;min-height:0}.udcont img{flex:1;height:auto!important;min-height:0;width:100%;object-fit:cover}.udcard{padding:18px 22px;min-height:0}.udcard b{font-size:18px!important}.udcard p{font-size:14px!important}.udico{width:56px;height:56px;flex-basis:56px;font-size:24px}}@media(max-height:700px){.udhome{gap:9px;padding:10px 14px}.udcont img{height:84px!important}.udcard{padding:10px 14px}.udico{width:38px;height:38px;flex-basis:38px}}</style>';
   h+='<div class="udhome">';
   h+='<div><h1 style="font-size:clamp(14px,4.6vw,20px);font-weight:800;letter-spacing:-.4px;margin:0;white-space:nowrap">Welcome back, '+name+' 👋</h1><p style="color:#6a6f73;margin:2px 0 0;font-size:clamp(12px,3.8vw,14px);white-space:nowrap">What do you want to learn today?</p></div>';
