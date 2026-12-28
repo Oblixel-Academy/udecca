@@ -118,15 +118,15 @@ body .auth-card button.auth-cta:hover{background:#0a7d42!important;color:#FFFFFF
 body .fp-modal{background:#FFFFFF!important;color:#000000!important;border:1px solid #E5E7EB!important}
 body .fp-modal h2,body .fp-modal h3{color:#000000!important}
 body .fp-modal p,body .fp-modal .hint{color:#000000!important}
-body .fp-modal .text-purple-400{color:#0a7d42!important}
+body .fp-modal .text-purple-400{color:#2563eb!important}
 body .fp-close{background:#FFFFFF!important;color:#000000!important;border:1px solid #E5E7EB!important}
 body .fp-input{background:#FFFFFF!important;color:#000000!important;border:1px solid #D1D5DB!important}
 body .fp-input::placeholder{color:#0a7d42!important}
-body .fp-cta{background:#000000!important;color:#FFFFFF!important;border:none!important}
-body .fp-cta:hover{background:#0a7d42!important;color:#FFFFFF!important}
+body .fp-cta{background:#2563eb!important;color:#FFFFFF!important;border:none!important}
+body .fp-cta:hover{background:#1d4ed8!important;color:#FFFFFF!important}
 body .fp-secondary{background:#FFFFFF!important;color:#000000!important;border:1px solid #E5E7EB!important}
 body .fp-step-dot{background:#E9E2FF!important}
-body .fp-step-dot.active{background:#0a7d42!important}
+body .fp-step-dot.active{background:#2563eb!important}
 
 /* COURSE A: foundation specificity */
 body:not(.landing-mode),body:not(.landing-mode) #app-root,body:not(.landing-mode) main{background:#F7F7F8!important;background-color:#F7F7F8!important;color:#111!important}
