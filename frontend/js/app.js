@@ -4495,13 +4495,13 @@ async function renderCourseDashboard(courseId) { savePlace({type:'course',course
           <div class="lg:col-span-2">
             <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
               <h2 class="text-xl font-black"><i class="fa-solid fa-list-check text-cyan-400 mr-2"></i>Lessons</h2>
-              <div class="flex gap-1 glass rounded-xl p-1">
-                <button onclick="window.filterModules('all')" data-filter="all" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold bg-purple-600">All</button>
-                <button onclick="window.filterModules('todo')" data-filter="todo" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold text-gray-400 hover:text-white">To Do</button>
-                <button onclick="window.filterModules('done')" data-filter="done" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold text-gray-400 hover:text-white">Done</button>
-                <button onclick="window.filterModules('bookmark')" data-filter="bookmark" class="filter-btn px-3 py-1 text-xs rounded-lg font-semibold text-gray-400 hover:text-white">⭐</button>
-              </div>
+              <button onclick="var e=document.getElementById('courseOutline');e.style.display=e.style.display==='none'?'block':'none';this.innerHTML=e.style.display==='none'?'Course outline':'Hide outline'" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer">Course outline</button>
             </div>
+            <div id="courseOutline" style="display:none;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:18px;margin-bottom:16px">
+<h3 style="margin:0 0 4px;font-size:17px;font-weight:900;color:#1c1d1f">Course outline</h3>
+<p style="margin:0 0 14px;color:#6a6f73;font-size:13px">Full syllabus · ${totalModules} lessons · ${totalHours}h ${totalMins}m</p>
+${lessons.map(m=>'<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid #f0f0f0"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#eff6ff;color:#2563eb;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">'+m.moduleId+'</span><div style="flex:1;min-width:0"><b style="color:#1c1d1f;font-size:14px">'+escapeHtml(m.name||'')+'</b>'+((m.description||m.summary)?'<p style="margin:3px 0 0;color:#6a6f73;font-size:13px;line-height:1.45">'+escapeHtml(m.description||m.summary)+'</p>':'')+((m.topics&&m.topics.length)?'<p style="margin:5px 0 0;color:#2563eb;font-size:12px;font-weight:700">'+m.topics.map(t=>escapeHtml(typeof t==='string'?t:(t.title||t.name||''))).join(' · ')+'</p>':'')+'</div><span style="color:#6a6f73;font-size:12px;white-space:nowrap">'+(m.estimatedMinutes||30)+' min</span></div>').join('')}
+</div>
             <div class="space-y-3" id="moduleListContainer">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">${moduleCardsHtml}</div>
             </div>
@@ -4547,7 +4547,7 @@ async function renderCourseDashboard(courseId) { savePlace({type:'course',course
             <div class="glass rounded-2xl p-5 border-l-4 border-cyan-500/60">
               <p class="text-xs uppercase tracking-widest text-cyan-400 font-bold mb-1">Next Up</p>
               <h3 class="font-black text-base mb-1">${escapeHtml(progress.nextModuleName || '')}</h3>
-              <button onclick="window.openAdaBoard(${progress.nextModuleId})" class="mt-3 w-full py-2 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-xl font-bold text-sm">
+              <button onclick="window.openAdaBoard('${courseId}', ${progress.nextModuleId})" style="background:#2563eb;color:#fff;border:0" class="mt-3 w-full py-2 rounded-xl font-bold text-sm">
                 <i class="fa-solid fa-play mr-1"></i>Continue
               </button>
             </div>` : ''}
