@@ -186,7 +186,6 @@
         throw new Error(data.error || 'Failed to initiate payment');
       }
 
-      document.getElementById('linkwaRedirectOverlay').classList.add('active');
       sessionStorage.setItem('linkwa_last_ref', data.sessionId);
       sessionStorage.setItem('linkwa_last_course', currentCourse.courseId);
 
@@ -194,7 +193,6 @@
         window.open(data.checkoutUrl, '_blank', 'noopener');
         closeEnrollModal();
         setTimeout(function() {
-          document.getElementById('linkwaRedirectOverlay').classList.remove('active');
         }, 1500);
       }, 500);
 
@@ -452,7 +450,6 @@
         throw new Error(data.error || 'Failed to initiate payment');
       }
 
-      document.getElementById('linkwaRedirectOverlay').classList.add('active');
       sessionStorage.setItem('linkwa_last_ref', data.sessionId);
       sessionStorage.setItem('linkwa_last_course', currentCourse.courseId);
 
@@ -460,7 +457,6 @@
         window.open(data.checkoutUrl, '_blank', 'noopener');
         closeEnrollModal();
         setTimeout(function() {
-          document.getElementById('linkwaRedirectOverlay').classList.remove('active');
         }, 1500);
       }, 500);
 
