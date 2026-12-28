@@ -307,3 +307,6 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none!im
  .auth-back{margin-bottom:10px!important}
 }
 @media(min-width:601px){.auth-wrap{align-items:center!important;padding:24px!important}.auth-card{min-height:0!important}}
+
+/* HERO FILL SCREEN */
+@media(min-width:901px){.ud-hero{max-width:none!important;width:100%!important;margin:0!important}.ud-hero-in{max-width:none!important;min-height:calc(100dvh - 72px)!important;background-size:cover!important;background-position:center!important}}
