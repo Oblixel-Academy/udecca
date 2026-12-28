@@ -1156,6 +1156,21 @@ window.renderLibraryPage = renderLibraryPage;
 })();
 function savePlace(p){try{localStorage.setItem('udecca_place',JSON.stringify(p));}catch(e){}}
 function renderPage(page) {
+  // __routeRestore: refresh returns to exact page from URL
+  if(!window.__routeRestored){
+    window.__routeRestored=true;
+    var __routes={'/courses':'courses','/library':'library','/certificates':'certificates','/profile':'profile','/admin':'admin','/exams':'exams','/community':'community','/dashboard':'dashboard','/home':'dashboard','/login':'login','/register':'register'};
+    var __rp=window.location.pathname.replace(/\/+$/,'')||'/';
+    if(__routes[__rp])window.__routePage=__routes[__rp];
+    if((page==='dashboard'||page==='landing')&&__routes[__rp])page=__routes[__rp];
+    if(__rp==='/my-learning')window.__routePage='my-learning';
+    document.addEventListener('click',function(){window.__userNav=true;},true);
+    if((page==='dashboard'||page==='landing')&&__rp==='/my-learning'){ page='dashboard'; setTimeout(function(){if(window.__appMine)window.__appMine();},80); }
+    if(!window.__popstateBound){window.__popstateBound=true;window.addEventListener('popstate',function(){window.__routeRestored=false;renderPage('dashboard');});}
+  }
+  if(!window.__userNav&&window.__routePage&&(page==='dashboard'||page==='landing')){if(window.__routePage==='my-learning'){page='dashboard';setTimeout(function(){if(window.__appMine&&!window.__userNav)window.__appMine();},80);}else page=window.__routePage;}
+  if(page==='dashboard')console.trace('[DASH CALLER] userNav='+window.__userNav+' route='+window.__routePage);
+  if(page&&page!=='landing'&&page!=='login'&&page!=='register'&&page!=='__restore') savePlace({type:'page',page:page});
   if(page==='dashboard'&&currentUser&&!window.__placeRestored){
     window.__placeRestored=true;
     try{
@@ -1210,13 +1225,8 @@ function renderPage(page) {
   // Update URL for shareable links
   // Update URL for shareable links - but DON'T overwrite if there are query params
   if (!window.location.search) {
-    if (page === 'library') {
-      window.history.pushState({ page: 'library' }, '', '/library');
-    } else if (page === 'courses') {
-      window.history.pushState({ page: 'courses' }, '', '/courses'); // __coursesRouteFix
-    } else if (page === 'landing' || page === 'dashboard') {
-      window.history.pushState({ page: page }, '', '/');
-    }
+    var __urls={library:'/library',courses:'/courses',certificates:'/certificates',profile:'/profile',admin:'/admin',exams:'/exams',community:'/community',login:'/login',register:'/register',landing:'/',dashboard:'/'};
+    if(__urls[page]&&window.location.pathname!==__urls[page]) window.history.pushState({page:page},'',__urls[page]);
   }
   if (page !== 'landing' && typeof window.__stopHeroSlideshow__ === 'function') window.__stopHeroSlideshow__();
   // Handle ?page=dashboard&enrolled=xyz from payment redirect
@@ -10164,11 +10174,10 @@ document.addEventListener('DOMContentLoaded', async function() {
     // 1. Kill loader INSTANTLY - no 6s progress, no fade
     if (loader) loader.style.display = 'none';
     // 2. Show landing INSTANTLY - don't wait for API
-    if (window.location.pathname === '/library') {
-      renderPage('library');
-    } else if (window.location.pathname === '/courses') {
-      renderPage('courses'); // __coursesRouteFix
-    } else {
+    var __initRoutes={'/library':'library','/courses':'courses','/certificates':'certificates','/profile':'profile','/admin':'admin','/exams':'exams','/community':'community'};
+    if(window.location.pathname==='/my-learning'){if(window.__appMine)window.__appMine();else renderPage('dashboard');}
+    else if(__initRoutes[window.location.pathname]){renderPage(__initRoutes[window.location.pathname]);}
+    else {
       if(!document.querySelector('.auth-wrap'))renderPage('landing');
     }
     // 3. Load data in BACKGROUND - FILL IN PLACE, NEVER re-render whole page (no flash)
@@ -10181,13 +10190,15 @@ document.addEventListener('DOMContentLoaded', async function() {
       var msg = document.getElementById('instant-loading-msg');
       if (msg) msg.textContent = 'Showing ' + (coursesData ? coursesData.length : 0) + ' courses';
     }).catch(function(e){ console.warn('bg loadCourses failed', e); });
-    checkAuth().then(function() {
+    checkAuth().then(function() { window.__authChecked=true; window.__authChecked=true;
       if(currentUser&&!window.__authRestored){
         window.__authRestored=true; window.__placeRestored=true;
         try{
           var pl=JSON.parse(localStorage.getItem('udecca_place')||'null');
           if(pl&&pl.courseId&&pl.type==='course')renderCourseDashboard(pl.courseId);
           else if(pl&&pl.courseId&&(pl.type==='lesson'||pl.type==='live')){renderModulePage(pl.courseId,pl.moduleId||1); if(pl.type==='live')window.startLiveClass(pl.courseId,pl.moduleId||1);}
+          else if(pl&&pl.type==='page'&&pl.page==='my-learning')window.__appMine();
+          else if(pl&&pl.type==='page'&&pl.page)renderPage(pl.page);
           else if(localStorage.getItem('auth_token'))renderPage('dashboard');
         }catch(e){}
       }
@@ -15458,11 +15469,11 @@ window.addToCart=function(id){
  var c=(typeof coursesData!=='undefined'?coursesData:[]).find(function(x){return x.id===id||x.courseId===id});
  if(!c){ if(typeof showToast==='function') showToast('Course not found','warning'); return; }
  var cart=window.__cartGet();
- if(cart.some(function(x){return x.id===c.id})){ window.openCart(); return; }
+ if(cart.some(function(x){return x.id===c.id})){ if(typeof showToast==='function') showToast('Already in cart: '+c.name,'info'); window.__cartBtnSync(); return; }
  cart.push({id:c.id,name:c.name,price:Number(c.price||c.enrollPrice||c.examPrice||0),category:c.category,thumb:window.__courseThumb(c)});
  window.__cartSet(cart);
  if(typeof showToast==='function') showToast('Added to cart: '+c.name,'success');
- window.openCart();
+  window.__cartBtnSync();
 };
 window.__cartBtnSync=function(){
  var cart=window.__cartGet();
@@ -15647,7 +15658,7 @@ window.renderMobileBottomNav=renderMobileBottomNav;
 window.__appMine=function(){window.__appShowMine=true;window.renderPage('dashboard');setTimeout(function(){var e=document.getElementById('udMine');if(e)e.scrollIntoView({behavior:'smooth'})},500);};
 window.__appCat=function(c){window.__appCatSel=c;renderDashboard();};
 async function renderDashboard(){
- if(!currentUser){renderPage('login');return;}
+ if(!currentUser){if(localStorage.getItem('auth_token')&&!window.__authChecked){document.getElementById('app-root').innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';setTimeout(renderDashboard,250);return;}renderPage('login');return;}
  hideAIWidget();document.body.classList.remove('landing-mode');document.body.classList.remove('auth-mode');
  if(window.__udShell)window.__udShell();renderMobileBottomNav('dashboard');
  var root=document.getElementById('app-root');root.innerHTML='<style>.ud-skel{background:linear-gradient(100deg,#eef0f3 40%,#f7f8fa 50%,#eef0f3 60%);background-size:200% 100%;animation:udShimmer 1.3s infinite linear}@keyframes udShimmer{to{background-position:-200% 0}}html,body{overflow:hidden!important;height:100dvh!important}#app-root{min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}@media(min-width:900px){html,body{overflow:hidden!important;height:100dvh!important}#app-root{height:calc(100dvh - 64px)!important;overflow:hidden!important}}</style><div style="height:calc(100dvh - 152px);display:flex;flex-direction:column;gap:10px;padding:12px 16px 6px;box-sizing:border-box;background:#fff;max-width:1100px;margin:0 auto;width:100%"><div><div class="ud-skel" style="height:26px;width:68%;border-radius:7px;margin-bottom:2px"></div><div class="ud-skel" style="height:21px;width:58%;border-radius:6px"></div></div><div style="border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;flex:1.25;display:flex;flex-direction:column;min-height:0"><div class="ud-skel" style="flex:1;min-height:132px;width:100%"></div><div style="padding:12px 16px 14px"><div class="ud-skel" style="height:13px;width:38%;border-radius:5px;margin-bottom:4px"></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="ud-skel" style="height:22px;width:76%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:16px;width:58%;border-radius:6px"></div></div><div class="ud-skel" style="height:46px;width:118px;flex:0 0 118px;border-radius:999px"></div></div><div class="ud-skel" style="height:7px;width:100%;border-radius:999px;margin-top:10px"></div></div></div><div style="flex:1;border:1px solid #e5e7eb;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:0"><div class="ud-skel" style="width:52px;height:52px;flex:0 0 52px;border-radius:14px"></div><div style="flex:1"><div class="ud-skel" style="height:20px;width:38%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:19px;width:84%;border-radius:6px"></div></div><div class="ud-skel" style="width:10px;height:18px;border-radius:5px"></div></div><div style="flex:1;border:1px solid #e5e7eb;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:0"><div class="ud-skel" style="width:52px;height:52px;flex:0 0 52px;border-radius:14px"></div><div style="flex:1"><div class="ud-skel" style="height:20px;width:38%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:19px;width:84%;border-radius:6px"></div></div><div class="ud-skel" style="width:10px;height:18px;border-radius:5px"></div></div><div style="flex:1;border:1px solid #e5e7eb;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:0"><div class="ud-skel" style="width:52px;height:52px;flex:0 0 52px;border-radius:14px"></div><div style="flex:1"><div class="ud-skel" style="height:20px;width:38%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:19px;width:84%;border-radius:6px"></div></div><div class="ud-skel" style="width:10px;height:18px;border-radius:5px"></div></div></div>';
@@ -15699,7 +15710,7 @@ async function renderDashboard(){
 +'.udapp-menu i{width:24px;text-align:center;color:#2563eb!important;font-size:18px}';
 document.head.appendChild(st);})();
 async function renderMyLearning(){
- if(!currentUser){renderPage('login');return;}
+ if(!currentUser){if(localStorage.getItem('auth_token')&&!window.__authChecked){document.getElementById('app-root').innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';setTimeout(renderMyLearning,250);return;}renderPage('login');return;}
  if(window.__udShell)window.__udShell();renderMobileBottomNav('mylearning');
  var root=document.getElementById('app-root');root.innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';
  var enrollments=[];try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
@@ -15720,7 +15731,7 @@ async function renderMyLearning(){
 }
 window.renderMyLearning=renderMyLearning;
 async function renderCertificates(){
- if(!currentUser){renderPage('login');return;}
+ if(!currentUser){if(localStorage.getItem('auth_token')&&!window.__authChecked){document.getElementById('app-root').innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';setTimeout(renderCertificates,250);return;}renderPage('login');return;}
  if(window.__udShell)window.__udShell();renderMobileBottomNav('certificates');
  var root=document.getElementById('app-root');var enrollments=[];try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
  var done=enrollments.filter(function(e){return (e.progress||0)>=100});
@@ -15733,7 +15744,7 @@ async function renderCertificates(){
  +'</div></div>';window.scrollTo(0,0);
 }
 async function renderProfile(){
- if(!currentUser){renderPage('login');return;}
+ if(!currentUser){if(localStorage.getItem('auth_token')&&!window.__authChecked){document.getElementById('app-root').innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';setTimeout(renderProfile,250);return;}renderPage('login');return;}
  if(window.__udShell)window.__udShell();renderMobileBottomNav('profile');
  var root=document.getElementById('app-root');var enrollments=[];try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
  var isAdmin=currentUser.role==='admin'||currentUser.isMainAdmin;
@@ -15762,7 +15773,7 @@ async function renderProfile(){
 +'.udfit{height:calc(100dvh - 152px)!important;display:flex!important;flex-direction:column!important;padding:12px 16px 6px!important;box-sizing:border-box!important;overflow:hidden!important}'+'body:has(.udfit){overflow:hidden!important;height:100dvh!important}#app-root:has(.udfit){height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important}'+'.udfit h1{font-size:20px!important;margin:0 0 2px!important}.udfit>p{margin:0 0 12px!important;font-size:13px!important}'+'.udfit>div{margin-bottom:12px!important}.udfit>div:last-child{margin-bottom:0!important;flex:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:0!important}'+'.udfit>div.udapp-menu{align-items:stretch!important;justify-content:flex-start!important;width:100%!important}.udfit:has(.udapp-menu)>div:first-child{margin:0 0 10px!important;text-align:center!important}.udfit:has(.udapp-menu)>div:nth-child(2){display:flex!important;flex-direction:row!important}'+'.udfit .udapp-menu a{flex:1!important;display:flex!important;align-items:center!important;padding:8px 14px!important;min-height:0!important}'+'@media(min-width:900px){.udfit{height:auto!important;overflow:visible!important}body:has(.udfit){overflow:auto!important;height:auto!important}#app-root:has(.udfit){height:auto!important;overflow:visible!important}.udfit>div:last-child{flex:none!important}}'+'@media(max-width:380px){.udapp-wrap{padding:14px 12px 100px!important}.udapp-grid{gap:8px!important}.udapp-grid button{font-size:9px!important}}';
 document.head.appendChild(st);})();
 
-window.__appMine=function(){renderMyLearning();}; // __appMineFix
+window.__appMine=function(){try{localStorage.setItem('udecca_place',JSON.stringify({type:'page',page:'my-learning'}));if(window.location.pathname!=='/my-learning')window.history.pushState({page:'my-learning'},'','/my-learning');}catch(e){} renderMyLearning();}; // __appMineFix
 
 ﻿// ===== UDECCA APP v6 desktop sidebar =====
 (function(){
