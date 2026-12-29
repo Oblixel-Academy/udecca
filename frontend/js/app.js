@@ -15809,3 +15809,6 @@ window.__appMine=function(){try{localStorage.setItem('udecca_place',JSON.stringi
 
 // after cart payment open My Learning
 setInterval(function(){try{if(localStorage.getItem('udecca_open_mine')&&typeof currentUser!=='undefined'&&currentUser){localStorage.removeItem('udecca_open_mine');window.__appMine();}}catch(e){}},700);
+
+// udSide-lines faint separators desktop only
+(function(){var st=document.createElement('style');st.id='udSide-lines';st.textContent='@media(min-width:900px){#udSide a{border-bottom:1px solid #d4d8e0!important;border-radius:0!important;margin-bottom:0!important;padding-bottom:15px!important}#udSide a:last-child{border-bottom:none!important}}';document.head.appendChild(st);})();
