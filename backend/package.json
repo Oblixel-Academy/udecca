@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "udecca-backend",
   "version": "1.0.0",
   "description": "Udecca Backend",
@@ -21,6 +21,7 @@
     "mongoose-gridfs": "^1.3.0",
     "multer": "^2.2.0",
     "multer-gridfs-storage": "^6.2.3",
+    "pdfkit": "^0.21.0",
     "resend": "^6.30.0",
     "uuid": "^9.0.1"
   },

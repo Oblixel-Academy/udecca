@@ -1,4 +1,5 @@
 ﻿const { sendEmail } = require('../utils/resendClient');
+const { generateCertificatePdfBuffer } = require('./certificatePdf');
 
 /**
  * Send a 6-digit password reset code.
@@ -52,7 +53,7 @@ async function sendWelcomeEmail({to,name}){
   +'<p style="margin:26px 0;"><a href="https://udecca.com/courses" style="background:#2563eb;color:#fff;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:800;">Explore Courses</a></p>');
  return sendEmail({to,subject:'Welcome to Udecca - your account is ready',html,text:'Welcome to Udecca, '+n+'. Your account is ready. Explore courses: https://udecca.com/courses'});
 }
-async function sendCertificateEmail({to,name,courseName,score,certificateId,verifyUrl}){
+async function sendCertificateEmail({to,name,courseName,score,certificateId,verifyUrl,issueDate,expiryDate}){
  const n=esc(name)||'there', c=esc(courseName), code=esc(certificateId);
  const url=String(verifyUrl||'').startsWith('http')?verifyUrl:'https://'+String(verifyUrl||('udecca.com/verify/'+code));
  const html=shell('Certificate Issued','Congratulations, you passed',
@@ -60,7 +61,8 @@ async function sendCertificateEmail({to,name,courseName,score,certificateId,veri
   +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;margin:22px 0;"><tr><td align="center" style="padding:20px;"><div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#2563eb;">CERTIFICATE ID</div><div style="font-size:22px;font-weight:900;color:#111827;font-family:Consolas,monospace;margin-top:6px;">'+code+'</div></td></tr></table>'
   +'<p style="margin:24px 0;"><a href="'+url+'" style="background:#2563eb;color:#fff;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:800;">Verify Certificate</a> <a href="https://udecca.com" style="color:#2563eb;font-weight:800;text-decoration:none;margin-left:10px;">Download in My Learning</a></p>'
   +'<p style="font-size:13px;line-height:1.6;color:#6b7280;">Share your verify link with employers. Anyone can confirm your certificate is genuine.</p>');
- return sendEmail({to,subject:'Your Udecca certificate: '+c+' ('+score+'%)',html,text:'Congratulations '+n+', you passed '+c+' with '+score+'%. Certificate ID: '+code+' Verify: '+url});
+ let attachments; try{const pdf=await generateCertificatePdfBuffer({name,courseName,score,certificateId,verifyUrl,issueDate,expiryDate}); attachments=[{filename:'Udecca-Certificate-'+code+'.pdf',content:pdf}];}catch(err){console.error('[EMAIL] Cert PDF failed:',err.message);}
+ return sendEmail({to,subject:'Your Udecca certificate: '+c+' ('+score+'%)',html,attachments,text:'Congratulations '+n+', you passed '+c+' with '+score+'%. Certificate ID: '+code+' Verify: '+url});
 }
 
 module.exports = { sendPasswordResetCode, sendLibraryBook, sendWelcomeEmail, sendCertificateEmail };
