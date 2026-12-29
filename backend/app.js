@@ -238,10 +238,12 @@ async function seedDatabase() {
       console.log(`ðŸ‘¥ ${userCount} users in database`);
     }
 
-    const existingCourses = await Course.find({}, { courseId: 1 }).lean();
+    const existingCourses = await Course.find({}, { courseId: 1, modules: 1 }).lean();
+    const existingMap = {}; existingCourses.forEach(x => { existingMap[x.courseId] = x; });
     const seedCoursesList = getSeedCourses();
-    console.log('🌱 Udecca courses: ' + seedCoursesList.length);
     for (const c of seedCoursesList) {
+      const ex = existingMap[c.courseId];
+      if (ex && Array.isArray(c.modules)) c.modules = c.modules.map(m => { const old=(ex.modules||[]).find(x=>x.moduleId===m.moduleId); if(old){ if(!m.lessonContent&&old.lessonContent)m.lessonContent=old.lessonContent; if((!m.keyTerms||!m.keyTerms.length)&&old.keyTerms&&old.keyTerms.length)m.keyTerms=old.keyTerms; if(old.readingTime)m.readingTime=old.readingTime; if(!m.videoUrl&&old.videoUrl)m.videoUrl=old.videoUrl; } return m; });
       await Course.updateOne({ courseId: c.courseId }, { $set: c }, { upsert: true });
     }
     const keepIds = seedCoursesList.map(c => c.courseId);
