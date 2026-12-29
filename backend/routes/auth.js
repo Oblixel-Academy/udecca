@@ -3,6 +3,7 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const { sendWelcomeEmail } = require('../services/emailService');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'udecca_super_secret_key_2026';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
@@ -32,6 +33,7 @@ router.post('/register', async (req, res) => {
     });
 
     console.log(`[AUTH] Registered: ${user.email}`);
+    sendWelcomeEmail({ to: user.email, name: user.name }).catch(err => console.error('[EMAIL] Welcome failed:', err.message));
     res.status(201).json({ success: true, message: 'Account created! Please login.' });
   } catch (error) {
     console.error('[AUTH] Register error:', error.message);

@@ -9,6 +9,7 @@ const Certificate = require('../models/Certificate');
 const Course = require('../models/Course');
 const ModuleProgress = require('../models/ModuleProgress');
 const User = require('../models/User');
+const { sendCertificateEmail } = require('../services/emailService');
 
 const { parseExpiryPeriod, calculateExpiryDate } = require('../utils/certExpiry');
 
@@ -372,6 +373,7 @@ router.post('/submit', authenticate, async (req, res) => {
         console.log('[EXAM] Expiry set: ' + (expiryDate ? expiryDate.toISOString() : 'never') + ' (from ' + expiryPeriodStr + ')');
         
         enrollment.certificateId = certificateCode;
+        sendCertificateEmail({ to: req.user.email, name: studentFullName, courseName: enrollment.courseName, score, certificateId: certificateCode, verifyUrl }).catch(err => console.error('[EMAIL] Certificate failed:', err.message));
         
         console.log(`[EXAM] ✅ Certificate auto-issued: ${certificateCode} for ${studentFullName} (${req.user.email})`);
       } else {

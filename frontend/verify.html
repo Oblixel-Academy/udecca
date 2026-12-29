@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certificate Verification Ч Udecca</title>
-  <link rel="icon" href="/images/udecca-logo.jpg?v=3" type="image/jpeg">
+  <title>Certificate Verification - Udecca</title>
+  <link rel="icon" href="/images/udecca-logo.jpg?v=4" type="image/jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-:root{--bg:#FFFFFF;--panel:#FFFFFF;--border:#E5E7EB;--text:#111111;--muted:#6A6F73;--accent:#7C3AED;--green:#059669;--yellow:#D97706;--red:#DC2626}
+:root{--bg:#FFFFFF;--panel:#FFFFFF;--border:#E5E7EB;--text:#111111;--muted:#6A6F73;--accent:#2563eb;--green:#059669;--yellow:#D97706;--red:#DC2626}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#FFFFFF;color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
 .container{width:100%;max-width:640px;padding:36px 20px 28px}
 .brand{text-align:center;margin-bottom:26px}
-.brand-logo{width:58px;height:58px;background:#7C3AED;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#fff;margin-bottom:12px;overflow:hidden}
+.brand-logo{width:58px;height:58px;background:#2563eb;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#fff;margin-bottom:12px;overflow:hidden}
 .brand-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .brand-title{font-size:26px;font-weight:900;letter-spacing:-.5px;color:#111}
 .brand-subtitle{color:var(--muted);font-size:14px;margin-top:5px}
 .search-box{display:flex;gap:10px;margin-bottom:22px;background:#fff;border:1px solid var(--border);padding:8px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
 .search-box input{flex:1;min-width:0;padding:13px 14px;border-radius:10px;border:none;background:#F9FAFB;color:#111;font-size:15px;font-family:monospace;letter-spacing:.5px;outline:none}
 .search-box input::placeholder{color:#9CA3AF;font-family:'Inter',sans-serif;letter-spacing:0}
-.search-box button{padding:13px 26px;border-radius:10px;border:none;background:#7C3AED;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.search-box button:hover{background:#6D28D9}
+.search-box button{padding:13px 26px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.search-box button:hover{background:#1d4ed8}
 .result{display:none;animation:slideUp .35s ease}
 .result.show{display:block}
 @keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
@@ -71,8 +71,8 @@ body{background:#FFFFFF;color:var(--text);font-family:'Inter',system-ui,sans-ser
   <div class="container">
     
     <div class="brand">
-      <div class="brand-logo"><img src="/images/udecca-logo.jpg?v=3" alt="Udecca logo" style="width:64px;height:64px;border-radius:18px;display:block"></div>
-      <div class="brand-title">Udecca <span style="color:#7C3AED;">Academy</span></div>
+      <div class="brand-logo"><img src="/images/udecca-logo.jpg?v=4" alt="Udecca logo" style="width:64px;height:64px;border-radius:18px;display:block"></div>
+      <div class="brand-title">udecca<span style="color:#2563eb;">.</span></div>
       <div class="brand-subtitle">Certificate Verification Portal</div>
     </div>
 
@@ -83,20 +83,20 @@ body{background:#FFFFFF;color:var(--text);font-family:'Inter',system-ui,sans-ser
 
     <div class="result" id="verifyResult">
       <div class="status-banner" id="statusBanner">
-        <div class="status-icon" id="statusIcon">?</div>
+        <div class="status-icon" id="statusIcon">&#10003;</div>
         <div class="status-title" id="statusTitle">Certificate Valid</div>
         <div class="status-desc" id="statusDesc">This certificate is authentic and currently valid.</div>
         <div class="status-reason" id="statusReason" style="display:none;"></div>
       </div>
 
       <div class="details">
-        <div class="detail-row"><span class="detail-label">Student</span><span class="detail-value" id="certStudent">Ч</span></div>
-        <div class="detail-row"><span class="detail-label">Course</span><span class="detail-value" id="certCourse">Ч</span></div>
-        <div class="detail-row"><span class="detail-label">Issued</span><span class="detail-value" id="certIssued">Ч</span></div>
-        <div class="detail-row"><span class="detail-label">Expires</span><span class="detail-value" id="certExpires">Ч</span></div>
-        <div class="detail-row"><span class="detail-label">Score</span><span class="detail-value" id="certScore">Ч</span></div>
-        <div class="detail-row"><span class="detail-label">Certificate Number</span><span class="detail-value mono" id="certId">Ч</span></div>
-        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value" id="certStatus">Ч</span></div>
+        <div class="detail-row"><span class="detail-label">Student</span><span class="detail-value" id="certStudent">-</span></div>
+        <div class="detail-row"><span class="detail-label">Course</span><span class="detail-value" id="certCourse">-</span></div>
+        <div class="detail-row"><span class="detail-label">Issued</span><span class="detail-value" id="certIssued">-</span></div>
+        <div class="detail-row"><span class="detail-label">Expires</span><span class="detail-value" id="certExpires">-</span></div>
+        <div class="detail-row"><span class="detail-label">Score</span><span class="detail-value" id="certScore">-</span></div>
+        <div class="detail-row"><span class="detail-label">Certificate Number</span><span class="detail-value mono" id="certId">-</span></div>
+        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value" id="certStatus">-</span></div>
       </div>
 
       <div class="support" id="supportBox">
@@ -109,7 +109,7 @@ body{background:#FFFFFF;color:var(--text);font-family:'Inter',system-ui,sans-ser
     </div>
 
     <div class="footer">
-      Udecca Ч Verify certificates issued by our platform.<br><br>
+      Udecca - Verify certificates issued by our platform.<br><br>
       <a href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to Udecca</a>
     </div>
   </div>
@@ -138,7 +138,9 @@ body{background:#FFFFFF;color:var(--text);font-family:'Inter',system-ui,sans-ser
         const status = data.status || 'active';
 
         document.getElementById('certStudent').textContent = cert.studentName || 'Student';
-        document.getElementById('certCourse').textContent = cert.courseName || 'Certification';
+        var cred=String(cert.courseName||'Certification').replace(/^(learn|master|complete|study)\s+/i,'').trim();
+        var credMap={'Go':'Go Programming','Python':'Python Programming','Java':'Java Programming','PHP':'PHP Programming','Ruby':'Ruby Programming','Dart':'Dart Programming','Kotlin':'Kotlin Programming','Swift':'Swift Programming','ChatGPT':'ChatGPT AI','SEO':'Search Engine Optimization (SEO)','AWS':'Amazon Web Services (AWS)','SOC Analyst Skills':'SOC Analyst','Computer Basics':'Computer Fundamentals','HTML and CSS':'HTML & CSS','Git and GitHub':'Git & GitHub'};
+        document.getElementById('certCourse').textContent = credMap[cred] || cred;
         document.getElementById('certIssued').textContent = cert.issueDate ? new Date(cert.issueDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'N/A';
         document.getElementById('certExpires').textContent = cert.expiryDate ? new Date(cert.expiryDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'No Expiry';
         document.getElementById('certScore').textContent = cert.score ? cert.score + '%' : 'N/A';
@@ -151,26 +153,26 @@ body{background:#FFFFFF;color:var(--text);font-family:'Inter',system-ui,sans-ser
 
         if (status === 'suspended') {
           statusBanner.classList.add('theme-suspended');
-          statusIcon.textContent = 'тЪая╕П';
+          statusIcon.textContent = '!';
           statusTitle.textContent = 'Certificate Suspended';
           statusDesc.textContent = 'This certificate has been temporarily suspended and is not currently valid.';
           if (data.reason) { statusReason.style.display = 'block'; statusReason.textContent = 'Reason: ' + data.reason; }
           supportBox.classList.add('show');
         } else if (status === 'revoked') {
           statusBanner.classList.add('theme-revoked');
-          statusIcon.textContent = '??';
+          statusIcon.textContent = '\u2715';
           statusTitle.textContent = 'Certificate Revoked';
           statusDesc.textContent = 'This certificate has been permanently revoked and is no longer valid.';
           if (data.reason) { statusReason.style.display = 'block'; statusReason.textContent = 'Reason: ' + data.reason; }
           supportBox.classList.add('show');
         } else if (status === 'expired') {
           statusBanner.classList.add('theme-expired');
-          statusIcon.textContent = '?';
+          statusIcon.textContent = '!';
           statusTitle.textContent = 'Certificate Expired';
           statusDesc.textContent = 'This certificate has passed its expiry date. It is no longer valid.';
         } else {
           statusBanner.classList.add('theme-valid');
-          statusIcon.textContent = '?';
+          statusIcon.textContent = '\u2713';
           statusTitle.textContent = 'Certificate Valid';
           statusDesc.textContent = 'This certificate is authentic and currently valid.';
         }

@@ -408,6 +408,7 @@ async function forgotPassword(email) {
 
 function logout() {
   localStorage.removeItem('auth_token');
+  window.__cartItems=[]; localStorage.removeItem('udecca_cart'); localStorage.removeItem('udecca_cart_owner'); if(window.__cartBadge)window.__cartBadge();
   localStorage.removeItem('remember_me');
   currentUser = null;
   if(window.__udShell)window.__udShell(); var _sh=document.getElementById('udShell'); if(_sh)_sh.remove(); document.body.style.paddingTop='';
@@ -15673,10 +15674,10 @@ window.__courseThumb=function(c){
 };
 try{ __getUniqueCourseImage__=window.__courseThumb; }catch(e){}
 
-window.__cartGet=function(){ try{return JSON.parse(localStorage.getItem('udecca_cart')||'[]')}catch(e){return[]} };
-window.__cartSet=function(v){ localStorage.setItem('udecca_cart',JSON.stringify(v)); window.__cartBadge(); if(window.__cartPush)window.__cartPush(); };
+window.__cartItems=[]; window.__cartGet=function(){return window.__cartItems||[]};
+window.__cartSet=function(v){ window.__cartItems=v||[]; window.__cartBadge(); if(window.__cartPush)window.__cartPush(); };
 window.__cartPush=function(){ var t=localStorage.getItem('auth_token'); if(!t)return; clearTimeout(window.__cartPushT); window.__cartPushT=setTimeout(function(){ fetch(API_BASE_URL+'/user/cart',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({items:window.__cartGet()})}).catch(function(){}); },400); };
-window.__cartPull=async function(){ var t=localStorage.getItem('auth_token'); if(!t||window.__cartPulling)return; window.__cartPulling=true; try{ var res=await fetch(API_BASE_URL+'/user/cart',{headers:{'Authorization':'Bearer '+t}}); if(!res.ok)return; var data=await res.json(); var server=data.items||[], local=window.__cartGet(), map={}; server.forEach(function(x){map[x.id]=x}); local.forEach(function(x){map[x.id]=x}); var merged=Object.values(map); localStorage.setItem('udecca_cart',JSON.stringify(merged)); window.__cartBadge(); if(window.__cartBtnSync)window.__cartBtnSync(); if(merged.length!==server.length)window.__cartPush(); }catch(e){} finally{window.__cartPulling=false;} };
+window.__cartPull=async function(){ var t=localStorage.getItem('auth_token'); if(!t||window.__cartPulling)return; window.__cartPulling=true; try{ var res=await fetch(API_BASE_URL+'/user/cart',{headers:{'Authorization':'Bearer '+t}}); if(!res.ok)return; var data=await res.json(); window.__cartItems=data.items||[]; window.__cartBadge(); if(window.__cartBtnSync)window.__cartBtnSync(); }catch(e){} finally{window.__cartPulling=false;} };
 window.__cartLastToken=null; setInterval(function(){ var t=localStorage.getItem('auth_token'); if(t&&t!==window.__cartLastToken){window.__cartLastToken=t; window.__cartPull();} if(!t)window.__cartLastToken=null; },1500);
 window.__cartBadge=function(){
  var n=window.__cartGet().length;

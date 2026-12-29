@@ -25,13 +25,45 @@ async function sendPasswordResetCode({ to, name, code, expiresMinutes = 15 }) {
     + '<tr><td style="padding:22px 36px;background:#f9fafb;border-top:1px solid #e5e7eb;text-align:center;">'
     + '<div style="font-size:13px;font-weight:800;color:#111827;">Learn a skill. Get certified. Build your future.</div>'
     + '<div style="font-size:12px;color:#9ca3af;margin-top:6px;">Udecca &middot; Global Online University &middot; <a href="https://udecca.com" style="color:#2563eb;text-decoration:none;font-weight:700;">udecca.com</a></div>'
-    + '<div style="font-size:12px;color:#9ca3af;margin-top:4px;">Support: udecca.com@gmail.com</div>'
+    + '<div style="font-size:12px;color:#9ca3af;margin-top:4px;">Support: support@udecca.com</div>'
     + '</td></tr></table></td></tr></table></body></html>';
   const text = 'Udecca - Password Reset\n\nHi ' + safeName + ',\n\nYour reset code is: ' + code + '\n\nExpires in ' + expiresMinutes + ' minutes.\n\nNever share this code. If you did not request this, ignore this email.';
   return sendEmail({ to, subject: code + ' is your Udecca password reset code', html, text });
 }
 
-module.exports = { sendPasswordResetCode, sendLibraryBook };
+
+function shell(kicker,title,bodyHtml){
+ return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+ +'<body style="margin:0;background:#f3f6fb;font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:36px 16px;">'
+ +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">'
+ +'<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;">'
+ +'<tr><td style="padding:24px 36px;border-bottom:1px solid #eef2f7;"><img src="https://udecca.com/images/udecca-logo.jpg" width="44" height="44" alt="Udecca" style="border-radius:10px;vertical-align:middle;"> <span style="font-size:21px;font-weight:900;color:#111827;">Udecca</span><div style="font-size:12px;color:#6b7280;margin-top:4px;">Online University &middot; udecca.com</div></td></tr>'
+ +'<tr><td style="padding:30px 36px;"><div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#2563eb;text-transform:uppercase;">'+kicker+'</div>'
+ +'<h1 style="margin:10px 0;font-size:26px;color:#111827;">'+title+'</h1>'+bodyHtml+'</td></tr>'
+ +'<tr><td style="padding:20px 36px;background:#f9fafb;border-top:1px solid #e5e7eb;text-align:center;font-size:12px;color:#9ca3af;">Learn a skill. Get certified. Build your future.<br>Support: <a href="mailto:support@udecca.com" style="color:#2563eb;text-decoration:none;font-weight:700;">support@udecca.com</a></td></tr>'
+ +'</table></td></tr></table></body></html>';
+}
+const esc=s=>String(s||'').replace(/[<>&"]/g,'');
+async function sendWelcomeEmail({to,name}){
+ const n=esc(name)||'there';
+ const html=shell('Welcome to Udecca','Your account is ready',
+  '<p style="font-size:15px;line-height:1.65;color:#4b5563;">Hi '+n+', welcome to Udecca. Your account has been created successfully.</p>'
+  +'<p style="font-size:15px;line-height:1.65;color:#4b5563;">Explore courses, learn with AI tutors, pass your exam and earn a verifiable certificate.</p>'
+  +'<p style="margin:26px 0;"><a href="https://udecca.com/courses" style="background:#2563eb;color:#fff;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:800;">Explore Courses</a></p>');
+ return sendEmail({to,subject:'Welcome to Udecca - your account is ready',html,text:'Welcome to Udecca, '+n+'. Your account is ready. Explore courses: https://udecca.com/courses'});
+}
+async function sendCertificateEmail({to,name,courseName,score,certificateId,verifyUrl}){
+ const n=esc(name)||'there', c=esc(courseName), code=esc(certificateId);
+ const url=String(verifyUrl||'').startsWith('http')?verifyUrl:'https://'+String(verifyUrl||('udecca.com/verify/'+code));
+ const html=shell('Certificate Issued','Congratulations, you passed',
+  '<p style="font-size:15px;line-height:1.65;color:#4b5563;">Hi '+n+', you passed <strong style="color:#111827;">'+c+'</strong> with <strong style="color:#111827;">'+score+'%</strong>. Your Udecca certificate has been issued.</p>'
+  +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;margin:22px 0;"><tr><td align="center" style="padding:20px;"><div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#2563eb;">CERTIFICATE ID</div><div style="font-size:22px;font-weight:900;color:#111827;font-family:Consolas,monospace;margin-top:6px;">'+code+'</div></td></tr></table>'
+  +'<p style="margin:24px 0;"><a href="'+url+'" style="background:#2563eb;color:#fff;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:800;">Verify Certificate</a> <a href="https://udecca.com" style="color:#2563eb;font-weight:800;text-decoration:none;margin-left:10px;">Download in My Learning</a></p>'
+  +'<p style="font-size:13px;line-height:1.6;color:#6b7280;">Share your verify link with employers. Anyone can confirm your certificate is genuine.</p>');
+ return sendEmail({to,subject:'Your Udecca certificate: '+c+' ('+score+'%)',html,text:'Congratulations '+n+', you passed '+c+' with '+score+'%. Certificate ID: '+code+' Verify: '+url});
+}
+
+module.exports = { sendPasswordResetCode, sendLibraryBook, sendWelcomeEmail, sendCertificateEmail };
 /**
  * Send a library book PDF as email attachment.
  * __sendLibraryBook

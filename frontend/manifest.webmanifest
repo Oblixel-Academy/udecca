@@ -5,10 +5,10 @@
     "scope":  "/",
     "display":  "standalone",
     "background_color":  "#FFFFFF",
-    "theme_color":  "#7C3AED",
+    "theme_color":  "#2563eb",
     "icons":  [
                   {
-                      "src":  "/images/udecca-logo.jpg",
+                      "src":  "/images/udecca-logo.jpg?v=4",
                       "sizes":  "any",
                       "type":  "image/jpeg",
                       "purpose":  "any"
