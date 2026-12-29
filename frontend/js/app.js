@@ -519,7 +519,7 @@ window.__showExamStartScreen = function(courseId, response) {
         '</div>' +
         '<button id="examFeePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:16px;">🔒 Pay $' + examFee + ' & Take Exam</button>' +
 '<p style="text-align:center;font-size:12px;color:#6B7280;margin:0 0 14px 0;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>' +
-        '<a href="mailto:udecca.com@gmail.com?text=' + encodeURIComponent("Hi Udecca support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
+        '<a href="mailto:support@udecca.com?text=' + encodeURIComponent("Hi Udecca support, I have trouble paying the exam fee.\n\nCourse: " + courseName + "\nExam fee: $" + examFee + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-semibold text-sm mb-3"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
         '<button onclick="window.renderCourseDashboard(\'' + courseId + '\')" class="w-full glass px-6 py-3 rounded-xl font-bold text-sm">← Back to course</button>' +
       '</div>' +
     '</div>';
@@ -630,7 +630,7 @@ window.__showRetakePaymentScreen = function(courseId, feeAmount) {
       '</div>' +
       '<button id="retakePayBtn" class="lib-pay-btn" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">🔒 Pay $' + feeAmount + ' to Retake</button>' +
 '<p style="text-align:center;font-size:12px;color:#6B7280;margin:0 0 14px 0;">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:underline;">Terms and Policies</a>.</p>' +
-      '<a href="mailto:udecca.com@gmail.com?text=' + encodeURIComponent("Hi Udecca support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
+      '<a href="mailto:support@udecca.com?text=' + encodeURIComponent("Hi Udecca support, I have trouble paying the retake fee.\n\nCourse: " + courseName + "\nRetake fee: $" + feeAmount + "\nUser: " + ((typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'not logged in')) + '" target="_blank" class="block w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;"><i class="fa-brands fa-whatsapp mr-2" style="color:#25D366;"></i> Having trouble? Contact support</a>' +
       '<button id="retakeRecoverBtn" class="w-full glass py-3 rounded-xl font-bold text-sm mb-3" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;"><i class="fa-solid fa-bolt mr-2"></i> I already paid - Recover access</button>' +
       '<button id="retakeCancelBtn" class="w-full glass py-3 rounded-xl font-bold text-sm" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#111827;text-decoration:none;">Cancel</button>' +
       '<p class="text-xs text-gray-600 mt-4" style="text-align:center;">Secured by Linkwa . EcoCash . InnBucks . Visa/MC</p>' +
@@ -2842,7 +2842,7 @@ function renderLandingPage() {
       ${renderLibrarySection()}
       ${renderTrustedBy()}
       
-      <footer class="border-t border-white/10 py-6 sm:py-12 mt-6 sm:mt-10"><div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-3 sm:mb-6 text-xl sm:text-2xl"><a href="https://www.facebook.com/Udecca" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a><a href="https://www.instagram.com/udecca/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/company/udecca" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://www.youtube.com/@udecca" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a><a href="https://www.tiktok.com/@udecca" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a><a href="https://x.com/Udecca" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a><a href="mailto:udecca.com@gmail.com" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a></div><p class="text-center text-gray-500 text-xs sm:text-sm">&copy; 2026 Udecca - The future of professional certification</p></footer>
+      <footer class="border-t border-white/10 py-6 sm:py-12 mt-6 sm:mt-10"><div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-3 sm:mb-6 text-xl sm:text-2xl"><a href="https://www.facebook.com/Udecca" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a><a href="https://www.instagram.com/udecca/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/company/udecca" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://www.youtube.com/@udecca" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a><a href="https://www.tiktok.com/@udecca" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a><a href="https://x.com/Udecca" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a><a href="mailto:support@udecca.com" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a></div><p class="text-center text-gray-500 text-xs sm:text-sm">&copy; 2026 Udecca - The future of professional certification</p></footer>
     </div>
   `;
 
@@ -3719,7 +3719,7 @@ window.saveLegalName = async function() {
         + "\n\nAccount email: " + (currentUser.email || "")
         + "\nCurrent name: " + (currentUser.firstName || "") + " " + (currentUser.lastName || "");
       setTimeout(function() {
-        window.open("mailto:udecca.com@gmail.com?subject=Udecca%20Support&body=" + encodeURIComponent(msg), "_blank");
+        window.open("mailto:support@udecca.com?subject=Udecca%20Support&body=" + encodeURIComponent(msg), "_blank");
       }, 800);
       return;
     }
@@ -10587,7 +10587,7 @@ async function renderCommunity() {
   h += '<div style="font-size:15px;font-weight:700;color:var(--u-text);">Support</div>';
   h += '<div style="font-size:13px;color:var(--u-meta);margin-top:2px;">Questions about payments, vouchers, or certificates?</div>';
   h += '</div>';
-  h += '<a href="mailto:udecca.com@gmail.com" target="_blank" class="u-btn u-btn-ghost"><i class="fa-brands fa-whatsapp"></i> Chat</a>';
+  h += '<a href="mailto:support@udecca.com" target="_blank" class="u-btn u-btn-ghost"><i class="fa-brands fa-whatsapp"></i> Chat</a>';
   h += '</div>';
   h += '</div>';
 
@@ -15631,9 +15631,9 @@ function renderLandingPage(){
 <div><h4>Business Analytics & Intelligence</h4><a href="#">Microsoft Microsoft Excel</a><a href="#">SQL</a><a href="#">Microsoft Power BI</a><a href="#">Data Analysis</a><a href="#">Business Analysis</a></div>
 </div></div></div>
 <div class="ud-foot-bottom"><div class="ud-foot-bottom-in">
-<div><h4>About</h4><a href="#">About us</a><a href="#">Careers</a><a href="#">Contact us</a><a href="#">Blog</a><a href="#">Investors</a></div>
+<div><h4>About</h4><a href="#">About us</a><a href="#">Careers</a><a href="mailto:support@udecca.com">Contact us</a><a href="#">Blog</a><a href="#">Investors</a></div>
 <div><h4>Discover Udecca</h4><a href="#">Get the app</a><a href="#">Plans and Pricing</a><a href="#">Affiliate</a><a href="#">Help and Support</a></div>
-<div><h4>Follow Udecca</h4><a href="https://www.instagram.com/udecca_university/" target="_blank" rel="me noopener"><i class="fa-brands fa-instagram" style="margin-right:8px;font-size:18px"></i>Instagram</a><a href="https://www.facebook.com/Udecca" target="_blank" rel="me noopener"><i class="fa-brands fa-facebook" style="margin-right:8px;font-size:18px"></i>Facebook</a></div>
+<div><h4>Follow Udecca</h4><a href="https://www.instagram.com/udecca_university/" target="_blank" rel="me noopener"><i class="fa-brands fa-instagram" style="margin-right:8px;font-size:18px"></i>Instagram</a><a href="https://www.facebook.com/Udecca" target="_blank" rel="me noopener"><i class="fa-brands fa-facebook" style="margin-right:8px;font-size:18px"></i>Facebook</a><a href="mailto:support@udecca.com"><i class="fa-solid fa-envelope" style="margin-right:8px;font-size:18px"></i>support@udecca.com</a></div>
 <div><h4>Legal & Accessibility</h4><a href="#">Accessibility statement</a><a href="#">Privacy policy</a><a href="/terms.html">Terms</a><a href="#">Sitemap</a></div>
 </div><div class="ud-foot-copy"><span class="ud-logo">Udecca<span>.</span></span><span>&copy; 2026 Udecca, Inc.</span></div></div>
 </footer>`+'</div>';
@@ -15835,7 +15835,7 @@ try{__getCourseThumbnail__=window.__courseThumb;__getUniqueCourseImage__=window.
   h+=card('fa-brands fa-whatsapp','#e7f8ee','#128C4B','WhatsApp Channel','Daily exam tips, new lesson alerts, voucher drops and certificate celebrations. No spam, only learning.','Follow Channel',wa,'#25D366');
   h+=card('fa-brands fa-instagram','#fdeef4','#D62976','Instagram','Short lessons, prompting tricks and student stories. Follow @udecca_university and learn in your feed.','Follow on Instagram','https://www.instagram.com/udecca_university/','#2563eb');
   h+=card('fa-solid fa-comments','#eaf1fe','#2563eb','AI Study Tutor','Stuck on a lesson, quiz or exam topic? Ask Ada and Nova anytime, explained like a real teacher.','Ask AI','#',' #2563eb'.trim());
-  h+=card('fa-solid fa-headset','#fff4e0','#B45309','Support','Payments, vouchers or certificates, email us and a human replies.','Email Support','mailto:udecca.com@gmail.com','#1c1d1f');
+  h+=card('fa-solid fa-headset','#fff4e0','#B45309','Support','Payments, vouchers or certificates, email us and a human replies.','Email Support','mailto:support@udecca.com','#1c1d1f');
   h+='</div><div style="margin-top:28px;border:1px solid #d1d7dc;border-radius:16px;padding:24px;background:#f7f9fa"><h2 style="color:#1c1d1f!important;margin:0 0 12px">What you get in the channel</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;color:#1c1d1f!important;font-weight:700"><span><i class="fa-solid fa-bullseye" style="color:#2563eb"></i> Exam tips weekly</span><span><i class="fa-solid fa-book-open" style="color:#2563eb"></i> New lessons first</span><span><i class="fa-solid fa-ticket" style="color:#2563eb"></i> Voucher drops</span><span><i class="fa-solid fa-certificate" style="color:#2563eb"></i> Student certificates</span></div></div></div>';
   root.innerHTML=h;
   var ai=root.querySelectorAll('a')[3]; if(ai)ai.onclick=function(e){e.preventDefault(); if(window.showAIWidget)window.showAIWidget(); else window.renderPage('dashboard');};
