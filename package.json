@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "udecca",
   "version": "4.0.0",
   "description": "Professional Certification Platform",
@@ -19,6 +19,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^9.7.0",
     "multer": "^2.2.0",
+    "pdfkit": "^0.21.0",
     "resend": "^6.51.2",
     "uuid": "^9.0.1"
   },
