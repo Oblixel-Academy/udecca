@@ -946,3 +946,15 @@
     font-size: 1.05rem;
   }
 }
+
+/* __udlessonFix white lesson page */
+.udlesson .lesson-toc{position:static!important;background:#fff!important;border:1px solid #e5e7eb!important;border-radius:14px;padding:16px 18px;margin:0 0 18px;max-height:none!important;overflow:visible!important}
+.udlesson .lesson-toc h3{color:#6a6f73!important;margin:0 0 8px}
+.udlesson .lesson-toc li{border-bottom:1px solid #f1f5f9}
+.udlesson .lesson-toc a{color:#1c1d1f!important;font-weight:600}
+.udlesson .lesson-body{color:#1c1d1f!important}
+.udlesson .lesson-body p,.udlesson .lesson-body li{color:#1c1d1f!important}
+.udlesson .lesson-body pre{white-space:pre-wrap!important;word-break:break-word;background:#f7f9fa!important;color:#1c1d1f!important;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6}
+.udlesson .lesson-glossary h2{color:#1c1d1f!important}
+.udlesson .lesson-term{background:#fff!important;border:1px solid #e5e7eb!important}
+.udlesson .lesson-term .definition{color:#1c1d1f!important}

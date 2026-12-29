@@ -1046,7 +1046,7 @@ router.get('/receipt/:type/:id', async (req, res) => {
       const book = await LibraryBook.findById(purchase.fileId);
       const user = await User.findById(purchase.userId);
       return res.json({
-        receiptNumber: 'OBX-LIB-' + purchase._id.toString().slice(-8).toUpperCase(),
+        receiptNumber: 'UDC-LIB-' + purchase._id.toString().slice(-8).toUpperCase(),
         date: purchase.createdAt ? new Date(purchase.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A',
         customerName: user ? user.name : 'Guest',
         customerEmail: user ? user.email : '',
@@ -1071,7 +1071,7 @@ router.get('/receipt/:type/:id', async (req, res) => {
       const user = await User.findById(payment.userId);
       const course = await Course.findOne({ courseId: payment.courseId });
       return res.json({
-        receiptNumber: 'OBX-EXM-' + payment._id.toString().slice(-8).toUpperCase(),
+        receiptNumber: 'UDC-EXM-' + payment._id.toString().slice(-8).toUpperCase(),
         date: (payment.paidAt || payment.createdAt) ? new Date(payment.paidAt || payment.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A',
         customerName: user ? user.name : 'Guest',
         customerEmail: user ? user.email : '',

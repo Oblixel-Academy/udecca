@@ -1853,7 +1853,7 @@ router.post('/users/:userId/force-pass', isMainAdmin, async (req, res) => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
     for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
-    const certificateCode = 'OBX-' + courseId.toUpperCase() + '-' + code;
+    const SHORT={'learn-ai-prompting':'AIP'};const slug=(courseId||'').toLowerCase();const short=SHORT[slug]||(slug.includes('-')?slug.split('-').map(w=>w[0]).join('').toUpperCase():slug.toUpperCase());const certificateCode = 'UDC-' + short + '-' + code;
 
     const now = new Date();
     const template = await CertificateTemplate.findOne();

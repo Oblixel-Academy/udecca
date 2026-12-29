@@ -535,3 +535,7 @@
 .enroll-modal{transition:transform .12s ease!important;will-change:transform}
 button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.98)}
+
+/* MODAL TRULY HIDDEN */
+.enroll-modal-backdrop{display:none!important;visibility:hidden!important}
+.enroll-modal-backdrop.active{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}

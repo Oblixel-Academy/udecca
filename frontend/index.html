@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" style="background:#FFFFFF;color:#111;">
 <head>
   <meta charset="UTF-8">
@@ -143,8 +143,8 @@
     }]
   }
   </script>
-  <link rel="stylesheet" href="/css/enroll-modal.css?v=1798457438089">
-  <link rel="stylesheet" href="/css/forgot-password.css">
+  <link rel="stylesheet" href="/css/enroll-modal.css?v=hide2">
+  <link rel="stylesheet" href="/css/forgot-password.css?v=hide2">
   <link rel="stylesheet" href="/css/lesson.css?v=2">
 <!-- SortableJS for drag-and-drop ordering -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
@@ -277,7 +277,7 @@
       <div class="flex gap-2">
         <div style="width:34px;height:34px;border-radius:50%;background:#fff url(/images/udecca-favicon.jpg) center/contain no-repeat;flex:0 0 34px;overflow:hidden"></div>
         <div class="glass rounded-2xl p-3 max-w-[80%]">
-          <p class="text-xs sm:text-sm">Hi! I'm your AI study assistant. Ask me anything about certifications, exam prep, or course recommendations! Ã¢â€šÂ¬Ã…â€œ</p>
+          <p class="text-xs sm:text-sm">Hi! I'm your AI study assistant. Ask me anything about certifications, exam prep, or course recommendations! â‚¬Å“</p>
           <div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2">
             <button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition" title="Copy"><i class="fa-regular fa-copy"></i></button>
             <button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition" title="Like"><i class="fa-regular fa-thumbs-up"></i></button>
@@ -304,7 +304,7 @@
     <!-- Teacher Header - DYNAMICALLY UPDATED BY JS -->
     <div id="aiTeacherHeader" class="px-5 py-4 flex justify-between items-center shrink-0 teacher-header-ncp">
       <div class="flex items-center gap-2">
-        <span id="aiTeacherAvatar" class="text-2xl">??ï¿½Â¡</span>
+        <span id="aiTeacherAvatar" class="text-2xl">??�¡</span>
         <div>
           <h3 id="aiTeacherName" class="font-bold text-white text-sm sm:text-base">Professor Carlos</h3>
           <p id="aiTeacherTitle" class="text-xs text-white/70">Network Certified Professional</p>
@@ -324,9 +324,9 @@
     <!-- Teacher Messages Area -->
     <div id="teacherChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 hide-scrollbar" style="min-height: 300px;">
       <div id="teacherWelcomeMessage" class="flex gap-2">
-        <div class="w-8 h-8 rounded-full teacher-avatar-bg-ncp flex items-center justify-center text-xs text-white shrink-0">??ï¿½Â¡</div>
+        <div class="w-8 h-8 rounded-full teacher-avatar-bg-ncp flex items-center justify-center text-xs text-white shrink-0">??�¡</div>
         <div class="glass rounded-2xl p-3 max-w-[80%]">
-          <p class="text-xs sm:text-sm">Hello! I'm Professor Carlos. I specialize in networking certifications. How can I help you master NCP today? ??ï¿½Â¡</p>
+          <p class="text-xs sm:text-sm">Hello! I'm Professor Carlos. I specialize in networking certifications. How can I help you master NCP today? ??�¡</p>
           <div class="ai-action-buttons mt-2 pt-2 border-t border-white/10 flex gap-2">
             <button class="ai-copy-btn text-xs text-gray-400 hover:text-cyan-400 transition" title="Copy"><i class="fa-regular fa-copy"></i></button>
             <button class="ai-like-btn text-xs text-gray-400 hover:text-green-400 transition" title="Like"><i class="fa-regular fa-thumbs-up"></i></button>
@@ -354,7 +354,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-  <script src="js/app.js?v=1798539240542" defer></script>
+  <script src="js/app.js?v=1798554920584" defer></script>
 <script>
   if (window.AOS) { AOS.init({ duration: 800, once: true }); }
 </script>
@@ -378,13 +378,13 @@
 <div style="padding:16px 20px 20px">
 <p style="font-size:11px;font-weight:900;color:#2563eb;letter-spacing:1px;margin:0 0 3px">ENROLL NOW</p>
 <h2 id="enrollCourseName" style="font-size:21px;font-weight:900;color:#1c1d1f;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Loading...</h2>
-<p style="color:#6a6f73;font-size:13px;margin:4px 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Udecca Faculty · <span style="color:#e59819">★</span> 4.9 · Certificate included</p>
+<p style="color:#6a6f73;font-size:13px;margin:4px 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Udecca Faculty � <span style="color:#e59819">?</span> 4.9 � Certificate included</p>
 <div style="display:flex;background:#f4f4f6;border-radius:999px;padding:4px;margin-bottom:16px">
 <button class="enroll-tab active" data-tab="linkwa" onclick="switchEnrollTab('linkwa')">Pay Online</button>
 <button class="enroll-tab" data-tab="voucher" onclick="switchEnrollTab('voucher')">Voucher</button></div>
 <div class="enroll-pane active" id="pane-linkwa">
 <p style="font-weight:800;color:#1c1d1f;margin:0 0 10px">Pay with</p>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px"><div class="pay-tile sel" onclick="window.__payPick(this)"><span class="pay-tick">✓</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#e20a1c">EcoC</tspan><tspan fill="#00539d">ash</tspan></text></svg><span>EcoCash</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">✓</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#13294b">InnB</tspan><tspan fill="#f0b323">ucks</tspan></text></svg><span>InnBucks</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">✓</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#f26522">OneM</tspan><tspan fill="#1c1d1f">oney</tspan></text></svg><span>OneMoney</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">✓</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#009444">O'm</tspan><tspan fill="#1c1d1f">ari</tspan></text></svg><span>Omari</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">✓</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#f26522">Smile</tspan><tspan fill="#00539d">Cash</tspan></text></svg><span>SmileCash</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">✓</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="32" y="18" text-anchor="middle" font-size="15" font-weight="900" font-style="italic" fill="#1a1f71" font-family="Arial">VISA</text><circle cx="66" cy="13" r="9" fill="#eb001b"/><circle cx="78" cy="13" r="9" fill="#f79e1b" fill-opacity=".85"/></svg><span>Visa/MC</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px"><div class="pay-tile sel" onclick="window.__payPick(this)"><span class="pay-tick">?</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#e20a1c">EcoC</tspan><tspan fill="#00539d">ash</tspan></text></svg><span>EcoCash</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">?</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#13294b">InnB</tspan><tspan fill="#f0b323">ucks</tspan></text></svg><span>InnBucks</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">?</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#f26522">OneM</tspan><tspan fill="#1c1d1f">oney</tspan></text></svg><span>OneMoney</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">?</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#009444">O'm</tspan><tspan fill="#1c1d1f">ari</tspan></text></svg><span>Omari</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">?</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="50" y="18" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#f26522">Smile</tspan><tspan fill="#00539d">Cash</tspan></text></svg><span>SmileCash</span></div><div class="pay-tile" onclick="window.__payPick(this)"><span class="pay-tick">?</span><svg viewBox="0 0 100 26" class="pay-logo"><text x="32" y="18" text-anchor="middle" font-size="15" font-weight="900" font-style="italic" fill="#1a1f71" font-family="Arial">VISA</text><circle cx="66" cy="13" r="9" fill="#eb001b"/><circle cx="78" cy="13" r="9" fill="#f79e1b" fill-opacity=".85"/></svg><span>Visa/MC</span></div></div>
 <button id="enrollPayBtn" onclick="startLinkwaPayment()" style="width:100%;padding:15px;background:#2563eb;color:#fff;border:0;border-radius:999px;font-size:16px;font-weight:900;cursor:pointer">Pay <span id="enrollPayAmount">$0</span></button>
 <p style="text-align:center;font-size:12px;color:#6a6f73;margin:12px 0 6px">By clicking Pay, you agree to our <a href="/terms" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700">Terms and Policies</a>.</p>
 <div class="enroll-msg" id="enrollLinkwaMsg"></div>
@@ -395,7 +395,7 @@
 <input type="text" class="enroll-voucher-input" id="enrollVoucherInput" placeholder="UDC-XXXX-XXXX" oninput="resetVoucherMsg()" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid #e5e7eb;border-radius:14px;font-size:15px;color:#000;-webkit-text-fill-color:#000">
 <button id="enrollVoucherBtn" onclick="applyVoucher()" style="width:100%;margin-top:12px;padding:15px;background:#2563eb;color:#fff;border:0;border-radius:999px;font-size:15px;font-weight:900;cursor:pointer"><i class="fa-solid fa-ticket"></i> Apply Voucher</button>
 <div class="enroll-msg" id="enrollVoucherMsg"></div>
-<p style="text-align:center;font-size:13px;color:#6a6f73">Don't have a code? <a href="#" onclick="requestVoucher(); return false;" style="color:#2563eb;font-weight:800">Get a Voucher →</a></p>
+<p style="text-align:center;font-size:13px;color:#6a6f73">Don't have a code? <a href="#" onclick="requestVoucher(); return false;" style="color:#2563eb;font-weight:800">Get a Voucher ?</a></p>
 </div>
 </div></div></div>
 <script>window.__payPick=function(el){document.querySelectorAll('.pay-tile').forEach(function(t){t.classList.remove('sel')});el.classList.add('sel')};</script>

@@ -18,7 +18,7 @@ require('dotenv').config();
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
     for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
-    return 'OBX-' + courseId.toUpperCase() + '-' + code;
+    return 'UDC-' + courseId.toUpperCase() + '-' + code;
   }
 
   for (const courseId of ['aip', 'oca']) {

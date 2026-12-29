@@ -6,221 +6,34 @@
   <title>Udecca - Certificate</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #050816;
-      color: white;
-      font-family: 'Inter', 'Georgia', serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-
-    .container {
-      text-align: center;
-      max-width: 900px;
-      width: 100%;
-    }
-
-    h2 {
-      font-size: 24px;
-      margin-bottom: 20px;
-      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .canvas-wrapper {
-      background: rgba(255,255,255,0.05);
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid rgba(255,255,255,0.1);
-      backdrop-filter: blur(18px);
-    }
-
-    canvas {
-      max-width: 100%;
-      height: auto !important;
-      border-radius: 8px;
-    }
-
-    .student-name-display {
-      font-size: 18px;
-      font-weight: 600;
-      color: #06b6d4;
-      margin-bottom: 16px;
-      padding: 10px 20px;
-      background: rgba(6, 182, 212, 0.1);
-      border-radius: 12px;
-      border: 1px solid rgba(6, 182, 212, 0.2);
-      display: inline-block;
-    }
-
-    .button-group {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-
-    button {
-      padding: 14px 28px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .btn-download {
-      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-      color: white;
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
-    }
-
-    .btn-download:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
-    }
-
-    .btn-share {
-      background: rgba(10, 102, 194, 0.3);
-      color: white;
-      border: 1px solid rgba(10, 102, 194, 0.5);
-    }
-
-    .btn-share:hover {
-      background: rgba(10, 102, 194, 0.5);
-    }
-
-    .btn-verify {
-      background: rgba(34, 197, 94, 0.3);
-      color: white;
-      border: 1px solid rgba(34, 197, 94, 0.5);
-    }
-
-    .btn-verify:hover {
-      background: rgba(34, 197, 94, 0.5);
-    }
-
-    .btn-back {
-      background: rgba(255,255,255,0.1);
-      color: white;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-
-    .btn-back:hover {
-      background: rgba(255,255,255,0.2);
-    }
-
-    .loading {
-      font-size: 16px;
-      color: #06b6d4;
-      margin: 40px 0;
-    }
-
-    .thinking-dots {
-      display: inline-flex;
-      gap: 4px;
-      align-items: center;
-    }
-
-    .thinking-dots span {
-      width: 6px;
-      height: 6px;
-      background-color: #06b6d4;
-      border-radius: 50%;
-      animation: dotPulse 1.4s infinite ease-in-out;
-    }
-
-    .thinking-dots span:nth-child(1) { animation-delay: 0s; }
-    .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes dotPulse {
-      0%, 60%, 100% { transform: scale(0.6); opacity: 0.4; }
-      30% { transform: scale(1.2); opacity: 1; }
-    }
-
-    .error {
-      color: #ef4444;
-      font-size: 16px;
-      margin: 40px 0;
-      padding: 20px;
-      background: rgba(239,68,68,0.1);
-      border-radius: 12px;
-      border: 1px solid rgba(239,68,68,0.3);
-    }
-
-    .success-toast {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: #1e293b;
-      border-left: 4px solid #22c55e;
-      padding: 12px 24px;
-      border-radius: 16px;
-      font-weight: 500;
-      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
-      animation: slideIn 0.3s ease-out;
-      font-size: 14px;
-      z-index: 9999;
-    }
-
-    @keyframes slideIn {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    .cert-info {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .cert-info-badge {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 8px 16px;
-      font-size: 13px;
-      color: #a0aec0;
-    }
-
-    .cert-info-badge strong {
-      color: #e2e8f0;
-    }
-
-    .verify-url-display {
-      margin-top: 12px;
-      padding: 10px 16px;
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.2);
-      border-radius: 10px;
-      font-size: 12px;
-      color: #06b6d4;
-      word-break: break-all;
-      display: inline-block;
-    }
-
-    .verify-url-display i {
-      margin-right: 6px;
-    }
-  </style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;color:#111;font-family:Inter,system-ui,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:28px 16px 48px}
+.container{text-align:center;max-width:900px;width:100%}
+h2{font-size:28px;font-weight:800;margin-bottom:18px;color:#111}
+.canvas-wrapper{background:#fff;border-radius:18px;padding:14px;border:1px solid #e5e7eb;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+canvas{max-width:100%;height:auto!important;border-radius:8px;display:block;margin:0 auto}
+.student-name-display{font-size:18px;font-weight:700;color:#111;margin-bottom:16px;padding:10px 20px;background:#eff6ff;border-radius:999px;border:1px solid #bfdbfe;display:inline-block}
+.button-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+button{padding:14px 24px;border-radius:999px;border:2px solid #2563eb;cursor:pointer;font-size:15px;font-weight:800;font-family:inherit;background:#fff;color:#2563eb}
+.btn-download{background:#2563eb;color:#fff}
+button:hover{opacity:.92}
+.loading{font-size:16px;color:#2563eb;margin:32px 0;font-weight:700}
+.thinking-dots{display:inline-flex;gap:4px;align-items:center}
+.thinking-dots span{width:7px;height:7px;background:#2563eb;border-radius:50%;animation:dotPulse 1.4s infinite ease-in-out}
+.thinking-dots span:nth-child(2){animation-delay:.2s}.thinking-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dotPulse{0%,60%,100%{transform:scale(.6);opacity:.4}30%{transform:scale(1.2);opacity:1}}
+.error{color:#b91c1c;font-size:16px;margin:32px 0;padding:20px;background:#fef2f2;border-radius:14px;border:1px solid #fecaca}
+.success-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;z-index:9999;max-width:92vw;text-align:center}
+.cert-info{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}
+.cert-info-badge{background:#f7f7f8;border:1px solid #e5e7eb;border-radius:999px;padding:9px 15px;font-size:13px;color:#111}
+.cert-info-badge strong{color:#111}
+.verify-url-display{margin-top:12px;padding:10px 16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;font-size:13px;color:#2563eb;word-break:break-all;display:inline-block;font-weight:700}
+@media(max-width:640px){body{padding:20px 12px 36px}h2{font-size:23px}.canvas-wrapper{padding:8px;border-radius:14px}.button-group{flex-direction:column}.button-group button{width:100%}.cert-info-badge{width:100%;border-radius:14px}}
+</style>
 </head>
 <body>
   <div class="container">
-    <h2>ðŸŽ“ Udecca Certificate</h2>
+    <h2>Udecca Certificate</h2>
 
     <div id="studentNameDisplay" class="student-name-display" style="display:none;"></div>
 
@@ -236,10 +49,10 @@
     <div id="errorMessage" class="error" style="display:none;"></div>
 
     <div id="certInfo" class="cert-info" style="display:none;">
-      <div class="cert-info-badge">ðŸ“Š Score: <strong id="infoScore">-</strong></div>
-      <div class="cert-info-badge">ðŸ“… Issued: <strong id="infoDate">-</strong></div>
-      <div class="cert-info-badge" id="expiryBadge" style="display:none;">â° Expires: <strong id="infoExpiry">-</strong></div>
-      <div class="cert-info-badge">ðŸ”‘ ID: <strong id="infoId">-</strong></div>
+      <div class="cert-info-badge">Score: <strong id="infoScore">-</strong></div>
+      <div class="cert-info-badge">Issued: <strong id="infoDate">-</strong></div>
+      <div class="cert-info-badge" id="expiryBadge" style="display:none;">Expires: <strong id="infoExpiry">-</strong></div>
+      <div class="cert-info-badge">Certificate ID: <strong id="infoId">-</strong></div>
     </div>
 
     <div id="verifyUrlDisplay" class="verify-url-display" style="display:none;">
@@ -247,10 +60,10 @@
     </div>
 
     <div class="button-group" id="buttonGroup" style="display:none;">
-      <button class="btn-download" onclick="downloadCertificate()">ðŸ“¥ Download Certificate (PNG)</button>
+      <button class="btn-download" onclick="downloadCertificate()">Download Certificate (PNG)</button>
       <button class="btn-share" onclick="shareToLinkedIn()"><i class="fa-brands fa-linkedin"></i> Share to LinkedIn</button>
       <button class="btn-verify" onclick="openVerifyPage()"><i class="fa-solid fa-check-circle"></i> Verify Certificate</button>
-      <button class="btn-back" onclick="goBack()">â† Back to Dashboard</button>
+      <button class="btn-back" onclick="goBack()">Back to Dashboard</button>
     </div>
   </div>
 
@@ -300,7 +113,7 @@
 
         // Display student name
         var nameDisplay = document.getElementById('studentNameDisplay');
-        nameDisplay.textContent = 'ðŸ… ' + cert.studentName;
+        nameDisplay.textContent = cert.studentName;
         nameDisplay.style.display = 'inline-block';
 
         // Display cert info
@@ -316,11 +129,7 @@
         
         document.getElementById('certInfo').style.display = 'flex';
 
-        // Display verify URL
-        if (cert.verifyUrl && cert.verifyUrl.length > 0) {
-          document.getElementById('verifyUrlText').textContent = cert.verifyUrl;
-          document.getElementById('verifyUrlDisplay').style.display = 'inline-block';
-        }
+        
 
         // Draw certificate
         var canvas = document.getElementById('certificateCanvas');
@@ -351,7 +160,10 @@
           // Course Name
           ctx.font = (styles.courseFontSize || 36) + 'px ' + fontFamily;
           ctx.fillStyle = styles.courseFontColor || '#1a1a1a';
-          ctx.fillText(cert.courseName, pos.courseX || 800, pos.courseY || 620);
+          var credTitle=String(cert.courseName||'').replace(/^(learn|master|complete|study)\s+/i,'').trim();
+          var credMap={'Go':'Go Programming','Python':'Python Programming','Java':'Java Programming','PHP':'PHP Programming','Ruby':'Ruby Programming','Dart':'Dart Programming','Kotlin':'Kotlin Programming','Swift':'Swift Programming','ChatGPT':'ChatGPT AI','SEO':'Search Engine Optimization (SEO)','AWS':'Amazon Web Services (AWS)','SOC Analyst Skills':'SOC Analyst','Computer Basics':'Computer Fundamentals','HTML and CSS':'HTML & CSS','Git and GitHub':'Git & GitHub'};
+          if(credMap[credTitle])credTitle=credMap[credTitle];
+          ctx.fillText(credTitle.toUpperCase(), pos.courseX || 800, pos.courseY || 620);
 
           // Issue Date
           ctx.font = (styles.dateFontSize || 28) + 'px ' + fontFamily;
@@ -371,13 +183,7 @@
           ctx.fillStyle = styles.certIdFontColor || '#1a1a1a';
           ctx.fillText(cert.certificateId, pos.certIdX || 1180, pos.certIdY || 885);
 
-          // Verify URL (NEW)
-          if (cert.verifyUrl && cert.verifyUrl.length > 0) {
-            console.log('[CERT GEN] Drawing verify URL:', cert.verifyUrl);
-            ctx.font = (styles.verifyUrlFontSize || 20) + 'px ' + fontFamily;
-            ctx.fillStyle = styles.verifyUrlFontColor || '#1a1a1a';
-            ctx.fillText(cert.verifyUrl, pos.verifyUrlX || 1180, pos.verifyUrlY || 920);
-          }
+          
 
           // Custom Text Fields (NEW)
           if (template.customTexts && template.customTexts.length > 0) {

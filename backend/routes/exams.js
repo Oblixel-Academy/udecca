@@ -20,7 +20,8 @@ const COURSE_EXAM_CONFIG = {
   clp:  { questions: 20, timeLimitSec: 45 * 60 },
   oca:  { questions: 20, timeLimitSec: 10 * 60 },  // v16: 10 min
   ocp:  { questions: 40, timeLimitSec: 90 * 60 },
-  aip:  { questions: 40, timeLimitSec: 10 * 60 }   // v16: 10 min
+  aip:  { questions: 40, timeLimitSec: 10 * 60 },  // v16: 10 min
+  'learn-ai-prompting': { questions: 30, timeLimitSec: 45 * 60 }
 };
 const DEFAULT_EXAM_CONFIG = { questions: 25, timeLimitSec: 60 * 60 };
 
@@ -44,7 +45,7 @@ function generateCertificateCode(courseId) {
   for (let i = 0; i < 6; i++) {
     code += chars.charAt(Math.floor(Math.random() * chars.length));
   }
-  return `OBX-${courseId.toUpperCase()}-${code}`;
+  const SHORT={'learn-ai-prompting':'AIP'};const slug=(courseId||'').toLowerCase();const short=SHORT[slug]||(slug.includes('-')?slug.split('-').map(w=>w[0]).join('').toUpperCase():slug.toUpperCase());return `UDC-${short}-${code}`;
 }
 
 // ==================== VOID SESSION (anti-cheat) ====================
@@ -141,6 +142,7 @@ router.post('/start', authenticate, async (req, res) => {
 
       return res.status(403).json({
         error: 'Cooldown',
+        score: enrollment.score || 0,
         message: `Retake available at ${retakeTime} on ${retakeDate}`,
         retakeTime: enrollment.cooldownUntil.toISOString(),
         hoursLeft,
@@ -154,6 +156,7 @@ router.post('/start', authenticate, async (req, res) => {
       const fee = calculateRetakeFee(courseDoc || {});
       return res.status(402).json({
         error: 'Retake fee required',
+        score: enrollment.score || 0,
         retakeFeeRequired: true,
         feeAmount: fee,
         currency: 'USD',

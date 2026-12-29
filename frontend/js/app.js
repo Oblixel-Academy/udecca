@@ -1169,6 +1169,7 @@ window.renderLibraryPage = renderLibraryPage;
 })();
 function savePlace(p){try{localStorage.setItem('udecca_place',JSON.stringify(p));}catch(e){}}
 function renderPage(page) {
+  document.body.classList.remove('exam-full');
   // __routeRestore: refresh returns to exact page from URL
   if(!window.__routeRestored){
     window.__routeRestored=true;
@@ -3440,58 +3441,242 @@ window.showLegalNameModal = function() {
   const existingLastName = currentUser.lastName || '';
   const existingIdNumber = currentUser.idNumber || '';
   const existingPhone = currentUser.phone || '';
-  const existingCountry = currentUser.country || 'Zimbabwe';
+  const existingCountry = currentUser.country || 'United States';
   
   const modal = document.createElement('div');
   modal.id = 'legalNameModal';
-  modal.className = 'fixed inset-0 bg-black/90 z-[1200] flex items-center justify-center p-4';
-  modal.style.backdropFilter = 'blur(4px)';
-  modal.innerHTML = `
-    <div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-      <div class="sticky top-0 bg-gradient-to-r from-green-600 to-emerald-500 px-6 py-4 flex justify-between items-center rounded-t-3xl">
+  modal.className = 'fixed inset-0 z-[1200] flex items-center justify-center'; modal.style.background='rgba(255,255,255,0.20)'; modal.style.padding='76px 16px 28px'; modal.style.boxSizing='border-box';
+  modal.style.backdropFilter = 'blur(6px) saturate(1.2)'; modal.style.webkitBackdropFilter='blur(6px) saturate(1.2)';
+  modal.innerHTML = `<style id="legalNameStyle">#legalNameModal input::placeholder{color:#374151;opacity:1}#legalNameModal input:focus,#legalNameModal select:focus{border-color:#2563eb!important;background:#eff6ff!important;box-shadow:0 0 0 3px #93c5fd}@media(max-width:640px){#legalNameModal{padding:64px 12px 14px!important;align-items:flex-start!important}#legalNameModal>div{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 86px)!important;border-radius:20px!important;overflow-y:auto!important}#legalNameModal input,#legalNameModal select{min-height:44px!important;font-size:16px!important}#legalNameModal h2{font-size:17px!important}#legalNameModal .pt-2{position:sticky;bottom:0;background:#ffffff;padding:10px 0 4px;z-index:2}}#legalNameModal input,#legalNameModal select{color:#000000!important;-webkit-text-fill-color:#000000!important;caret-color:#000000;font-weight:600}#legalNameModal input:-webkit-autofill{-webkit-text-fill-color:#000000!important;box-shadow:0 0 0 1000px #ffffff inset!important}</style>
+    <div class="glass rounded-3xl w-full max-w-lg [90vh] overflow-y-auto">
+      <div class="sticky top-0 px-5 py-3 flex justify-between items-center rounded-t-3xl" style="background:#2563eb;color:#ffffff">
         <h2 class="text-xl font-bold"><i class="fa-solid fa-id-card mr-2"></i> Legal Name for Certificates</h2>
-        <button onclick="closeModal('legalNameModal')" class="text-white/80 hover:text-white text-2xl">&times;</button>
+        <button onclick="closeModal('legalNameModal')" class="text-2xl" style="color:#ffffff;background:none;border:0;cursor:pointer">&times;</button>
       </div>
-      <div class="p-6">
-        <p class="text-sm text-gray-400 mb-4">This name will appear on all your certificates. Please enter your legal full name exactly as you want it displayed.</p>
-        <div class="space-y-4">
+      <div class="px-5 py-4" style="background:#ffffff;color:#000000">
+        <p class="text-sm mb-3" style="color:#000000">This name will appear on all your certificates. Please enter your legal full name exactly as you want it displayed.</p>
+        <div class="space-y-3">
           <div>
-            <label class="block text-sm font-medium mb-1">First Name *</label>
-            <input type="text" id="legalFirstName" value="${escapeHtml(existingFirstName)}" placeholder="e.g., John" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-green-400 transition" autocomplete="off">
+            <label class="block text-sm font-medium mb-1" style="color:#000000;font-weight:700">First Name *</label>
+            <input type="text" id="legalFirstName" value="${escapeHtml(existingFirstName)}" placeholder="e.g., John" class="w-full rounded-xl px-4 py-2 transition" style="background:#ffffff;color:#000000;border:2px solid #1c1d1f;outline:none;min-height:44px;font-size:16px;box-sizing:border-box;box-shadow:inset 0 1px 3px rgba(0,0,0,.18),0 1px 0 #dbeafe" autocomplete="off">
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1">Last Name *</label>
-            <input type="text" id="legalLastName" value="${escapeHtml(existingLastName)}" placeholder="e.g., Doe" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-green-400 transition" autocomplete="off">
+            <label class="block text-sm font-medium mb-1" style="color:#000000;font-weight:700">Last Name *</label>
+            <input type="text" id="legalLastName" value="${escapeHtml(existingLastName)}" placeholder="e.g., Doe" class="w-full rounded-xl px-4 py-2 transition" style="background:#ffffff;color:#000000;border:2px solid #1c1d1f;outline:none;min-height:44px;font-size:16px;box-sizing:border-box;box-shadow:inset 0 1px 3px rgba(0,0,0,.18),0 1px 0 #dbeafe" autocomplete="off">
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1">ID Number (optional)</label>
-            <input type="text" id="legalIdNumber" value="${escapeHtml(existingIdNumber)}" placeholder="e.g., 00-1234567X00" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-green-400 transition" autocomplete="off">
+            <label class="block text-sm font-medium mb-1" style="color:#000000;font-weight:700">ID Number (optional)</label>
+            <input type="text" id="legalIdNumber" value="${escapeHtml(existingIdNumber)}" placeholder="e.g., 00-1234567X00" class="w-full rounded-xl px-4 py-2 transition" style="background:#ffffff;color:#000000;border:2px solid #1c1d1f;outline:none;min-height:44px;font-size:16px;box-sizing:border-box;box-shadow:inset 0 1px 3px rgba(0,0,0,.18),0 1px 0 #dbeafe" autocomplete="off">
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1">Phone Number (optional)</label>
-            <input type="text" id="legalPhone" value="${escapeHtml(existingPhone)}" placeholder="e.g., +1 555 012 3456" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-green-400 transition" autocomplete="off">
+            <label class="block text-sm font-medium mb-1" style="color:#000000;font-weight:700">Phone Number (optional)</label>
+            <input type="text" id="legalPhone" value="${escapeHtml(existingPhone)}" placeholder="e.g., +1 555 012 3456" class="w-full rounded-xl px-4 py-2 transition" style="background:#ffffff;color:#000000;border:2px solid #1c1d1f;outline:none;min-height:44px;font-size:16px;box-sizing:border-box;box-shadow:inset 0 1px 3px rgba(0,0,0,.18),0 1px 0 #dbeafe" autocomplete="off">
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1">Country (optional)</label>
-            <select id="legalCountry" class="w-full bg-transparent border border-white/20 rounded-xl px-4 py-2 focus:border-green-400 transition">
-              <option value="Zimbabwe" ${existingCountry === 'Zimbabwe' ? 'selected' : ''}>Zimbabwe</option>
-              <option value="South Africa" ${existingCountry === 'South Africa' ? 'selected' : ''}>South Africa</option>
+            <label class="block text-sm font-medium mb-1" style="color:#000000;font-weight:700">Country (optional)</label>
+            <select id="legalCountry" class="w-full rounded-xl px-4 py-2 transition" style="background:#ffffff;color:#000000;border:2px solid #1c1d1f;outline:none;min-height:44px;font-size:16px;box-sizing:border-box;box-shadow:inset 0 1px 3px rgba(0,0,0,.18),0 1px 0 #dbeafe">
+              <option value="Afghanistan" ${existingCountry === 'Afghanistan' ? 'selected' : ''}>Afghanistan</option>
+              <option value="Albania" ${existingCountry === 'Albania' ? 'selected' : ''}>Albania</option>
+              <option value="Algeria" ${existingCountry === 'Algeria' ? 'selected' : ''}>Algeria</option>
+              <option value="Andorra" ${existingCountry === 'Andorra' ? 'selected' : ''}>Andorra</option>
+              <option value="Angola" ${existingCountry === 'Angola' ? 'selected' : ''}>Angola</option>
+              <option value="Antigua and Barbuda" ${existingCountry === 'Antigua and Barbuda' ? 'selected' : ''}>Antigua and Barbuda</option>
+              <option value="Argentina" ${existingCountry === 'Argentina' ? 'selected' : ''}>Argentina</option>
+              <option value="Armenia" ${existingCountry === 'Armenia' ? 'selected' : ''}>Armenia</option>
+              <option value="Australia" ${existingCountry === 'Australia' ? 'selected' : ''}>Australia</option>
+              <option value="Austria" ${existingCountry === 'Austria' ? 'selected' : ''}>Austria</option>
+              <option value="Azerbaijan" ${existingCountry === 'Azerbaijan' ? 'selected' : ''}>Azerbaijan</option>
+              <option value="Bahamas" ${existingCountry === 'Bahamas' ? 'selected' : ''}>Bahamas</option>
+              <option value="Bahrain" ${existingCountry === 'Bahrain' ? 'selected' : ''}>Bahrain</option>
+              <option value="Bangladesh" ${existingCountry === 'Bangladesh' ? 'selected' : ''}>Bangladesh</option>
+              <option value="Barbados" ${existingCountry === 'Barbados' ? 'selected' : ''}>Barbados</option>
+              <option value="Belarus" ${existingCountry === 'Belarus' ? 'selected' : ''}>Belarus</option>
+              <option value="Belgium" ${existingCountry === 'Belgium' ? 'selected' : ''}>Belgium</option>
+              <option value="Belize" ${existingCountry === 'Belize' ? 'selected' : ''}>Belize</option>
+              <option value="Benin" ${existingCountry === 'Benin' ? 'selected' : ''}>Benin</option>
+              <option value="Bhutan" ${existingCountry === 'Bhutan' ? 'selected' : ''}>Bhutan</option>
+              <option value="Bolivia" ${existingCountry === 'Bolivia' ? 'selected' : ''}>Bolivia</option>
+              <option value="Bosnia and Herzegovina" ${existingCountry === 'Bosnia and Herzegovina' ? 'selected' : ''}>Bosnia and Herzegovina</option>
               <option value="Botswana" ${existingCountry === 'Botswana' ? 'selected' : ''}>Botswana</option>
-              <option value="Zambia" ${existingCountry === 'Zambia' ? 'selected' : ''}>Zambia</option>
-              <option value="Malawi" ${existingCountry === 'Malawi' ? 'selected' : ''}>Malawi</option>
-              <option value="Mozambique" ${existingCountry === 'Mozambique' ? 'selected' : ''}>Mozambique</option>
-              <option value="Namibia" ${existingCountry === 'Namibia' ? 'selected' : ''}>Namibia</option>
-              <option value="Kenya" ${existingCountry === 'Kenya' ? 'selected' : ''}>Kenya</option>
-              <option value="Nigeria" ${existingCountry === 'Nigeria' ? 'selected' : ''}>Nigeria</option>
+              <option value="Brazil" ${existingCountry === 'Brazil' ? 'selected' : ''}>Brazil</option>
+              <option value="Brunei" ${existingCountry === 'Brunei' ? 'selected' : ''}>Brunei</option>
+              <option value="Bulgaria" ${existingCountry === 'Bulgaria' ? 'selected' : ''}>Bulgaria</option>
+              <option value="Burkina Faso" ${existingCountry === 'Burkina Faso' ? 'selected' : ''}>Burkina Faso</option>
+              <option value="Burundi" ${existingCountry === 'Burundi' ? 'selected' : ''}>Burundi</option>
+              <option value="Cambodia" ${existingCountry === 'Cambodia' ? 'selected' : ''}>Cambodia</option>
+              <option value="Cameroon" ${existingCountry === 'Cameroon' ? 'selected' : ''}>Cameroon</option>
+              <option value="Canada" ${existingCountry === 'Canada' ? 'selected' : ''}>Canada</option>
+              <option value="Cape Verde" ${existingCountry === 'Cape Verde' ? 'selected' : ''}>Cape Verde</option>
+              <option value="Central African Republic" ${existingCountry === 'Central African Republic' ? 'selected' : ''}>Central African Republic</option>
+              <option value="Chad" ${existingCountry === 'Chad' ? 'selected' : ''}>Chad</option>
+              <option value="Chile" ${existingCountry === 'Chile' ? 'selected' : ''}>Chile</option>
+              <option value="China" ${existingCountry === 'China' ? 'selected' : ''}>China</option>
+              <option value="Colombia" ${existingCountry === 'Colombia' ? 'selected' : ''}>Colombia</option>
+              <option value="Comoros" ${existingCountry === 'Comoros' ? 'selected' : ''}>Comoros</option>
+              <option value="Congo" ${existingCountry === 'Congo' ? 'selected' : ''}>Congo</option>
+              <option value="Costa Rica" ${existingCountry === 'Costa Rica' ? 'selected' : ''}>Costa Rica</option>
+              <option value="Croatia" ${existingCountry === 'Croatia' ? 'selected' : ''}>Croatia</option>
+              <option value="Cuba" ${existingCountry === 'Cuba' ? 'selected' : ''}>Cuba</option>
+              <option value="Cyprus" ${existingCountry === 'Cyprus' ? 'selected' : ''}>Cyprus</option>
+              <option value="Czech Republic" ${existingCountry === 'Czech Republic' ? 'selected' : ''}>Czech Republic</option>
+              <option value="DR Congo" ${existingCountry === 'DR Congo' ? 'selected' : ''}>DR Congo</option>
+              <option value="Denmark" ${existingCountry === 'Denmark' ? 'selected' : ''}>Denmark</option>
+              <option value="Djibouti" ${existingCountry === 'Djibouti' ? 'selected' : ''}>Djibouti</option>
+              <option value="Dominica" ${existingCountry === 'Dominica' ? 'selected' : ''}>Dominica</option>
+              <option value="Dominican Republic" ${existingCountry === 'Dominican Republic' ? 'selected' : ''}>Dominican Republic</option>
+              <option value="Ecuador" ${existingCountry === 'Ecuador' ? 'selected' : ''}>Ecuador</option>
+              <option value="Egypt" ${existingCountry === 'Egypt' ? 'selected' : ''}>Egypt</option>
+              <option value="El Salvador" ${existingCountry === 'El Salvador' ? 'selected' : ''}>El Salvador</option>
+              <option value="Equatorial Guinea" ${existingCountry === 'Equatorial Guinea' ? 'selected' : ''}>Equatorial Guinea</option>
+              <option value="Eritrea" ${existingCountry === 'Eritrea' ? 'selected' : ''}>Eritrea</option>
+              <option value="Estonia" ${existingCountry === 'Estonia' ? 'selected' : ''}>Estonia</option>
+              <option value="Eswatini" ${existingCountry === 'Eswatini' ? 'selected' : ''}>Eswatini</option>
+              <option value="Ethiopia" ${existingCountry === 'Ethiopia' ? 'selected' : ''}>Ethiopia</option>
+              <option value="Fiji" ${existingCountry === 'Fiji' ? 'selected' : ''}>Fiji</option>
+              <option value="Finland" ${existingCountry === 'Finland' ? 'selected' : ''}>Finland</option>
+              <option value="France" ${existingCountry === 'France' ? 'selected' : ''}>France</option>
+              <option value="Gabon" ${existingCountry === 'Gabon' ? 'selected' : ''}>Gabon</option>
+              <option value="Gambia" ${existingCountry === 'Gambia' ? 'selected' : ''}>Gambia</option>
+              <option value="Georgia" ${existingCountry === 'Georgia' ? 'selected' : ''}>Georgia</option>
+              <option value="Germany" ${existingCountry === 'Germany' ? 'selected' : ''}>Germany</option>
               <option value="Ghana" ${existingCountry === 'Ghana' ? 'selected' : ''}>Ghana</option>
+              <option value="Greece" ${existingCountry === 'Greece' ? 'selected' : ''}>Greece</option>
+              <option value="Grenada" ${existingCountry === 'Grenada' ? 'selected' : ''}>Grenada</option>
+              <option value="Guatemala" ${existingCountry === 'Guatemala' ? 'selected' : ''}>Guatemala</option>
+              <option value="Guinea" ${existingCountry === 'Guinea' ? 'selected' : ''}>Guinea</option>
+              <option value="Guinea-Bissau" ${existingCountry === 'Guinea-Bissau' ? 'selected' : ''}>Guinea-Bissau</option>
+              <option value="Guyana" ${existingCountry === 'Guyana' ? 'selected' : ''}>Guyana</option>
+              <option value="Haiti" ${existingCountry === 'Haiti' ? 'selected' : ''}>Haiti</option>
+              <option value="Honduras" ${existingCountry === 'Honduras' ? 'selected' : ''}>Honduras</option>
+              <option value="Hungary" ${existingCountry === 'Hungary' ? 'selected' : ''}>Hungary</option>
+              <option value="Iceland" ${existingCountry === 'Iceland' ? 'selected' : ''}>Iceland</option>
+              <option value="India" ${existingCountry === 'India' ? 'selected' : ''}>India</option>
+              <option value="Indonesia" ${existingCountry === 'Indonesia' ? 'selected' : ''}>Indonesia</option>
+              <option value="Iran" ${existingCountry === 'Iran' ? 'selected' : ''}>Iran</option>
+              <option value="Iraq" ${existingCountry === 'Iraq' ? 'selected' : ''}>Iraq</option>
+              <option value="Ireland" ${existingCountry === 'Ireland' ? 'selected' : ''}>Ireland</option>
+              <option value="Israel" ${existingCountry === 'Israel' ? 'selected' : ''}>Israel</option>
+              <option value="Italy" ${existingCountry === 'Italy' ? 'selected' : ''}>Italy</option>
+              <option value="Ivory Coast" ${existingCountry === 'Ivory Coast' ? 'selected' : ''}>Ivory Coast</option>
+              <option value="Jamaica" ${existingCountry === 'Jamaica' ? 'selected' : ''}>Jamaica</option>
+              <option value="Japan" ${existingCountry === 'Japan' ? 'selected' : ''}>Japan</option>
+              <option value="Jordan" ${existingCountry === 'Jordan' ? 'selected' : ''}>Jordan</option>
+              <option value="Kazakhstan" ${existingCountry === 'Kazakhstan' ? 'selected' : ''}>Kazakhstan</option>
+              <option value="Kenya" ${existingCountry === 'Kenya' ? 'selected' : ''}>Kenya</option>
+              <option value="Kiribati" ${existingCountry === 'Kiribati' ? 'selected' : ''}>Kiribati</option>
+              <option value="Kuwait" ${existingCountry === 'Kuwait' ? 'selected' : ''}>Kuwait</option>
+              <option value="Kyrgyzstan" ${existingCountry === 'Kyrgyzstan' ? 'selected' : ''}>Kyrgyzstan</option>
+              <option value="Laos" ${existingCountry === 'Laos' ? 'selected' : ''}>Laos</option>
+              <option value="Latvia" ${existingCountry === 'Latvia' ? 'selected' : ''}>Latvia</option>
+              <option value="Lebanon" ${existingCountry === 'Lebanon' ? 'selected' : ''}>Lebanon</option>
+              <option value="Lesotho" ${existingCountry === 'Lesotho' ? 'selected' : ''}>Lesotho</option>
+              <option value="Liberia" ${existingCountry === 'Liberia' ? 'selected' : ''}>Liberia</option>
+              <option value="Libya" ${existingCountry === 'Libya' ? 'selected' : ''}>Libya</option>
+              <option value="Liechtenstein" ${existingCountry === 'Liechtenstein' ? 'selected' : ''}>Liechtenstein</option>
+              <option value="Lithuania" ${existingCountry === 'Lithuania' ? 'selected' : ''}>Lithuania</option>
+              <option value="Luxembourg" ${existingCountry === 'Luxembourg' ? 'selected' : ''}>Luxembourg</option>
+              <option value="Madagascar" ${existingCountry === 'Madagascar' ? 'selected' : ''}>Madagascar</option>
+              <option value="Malawi" ${existingCountry === 'Malawi' ? 'selected' : ''}>Malawi</option>
+              <option value="Malaysia" ${existingCountry === 'Malaysia' ? 'selected' : ''}>Malaysia</option>
+              <option value="Maldives" ${existingCountry === 'Maldives' ? 'selected' : ''}>Maldives</option>
+              <option value="Mali" ${existingCountry === 'Mali' ? 'selected' : ''}>Mali</option>
+              <option value="Malta" ${existingCountry === 'Malta' ? 'selected' : ''}>Malta</option>
+              <option value="Marshall Islands" ${existingCountry === 'Marshall Islands' ? 'selected' : ''}>Marshall Islands</option>
+              <option value="Mauritania" ${existingCountry === 'Mauritania' ? 'selected' : ''}>Mauritania</option>
+              <option value="Mauritius" ${existingCountry === 'Mauritius' ? 'selected' : ''}>Mauritius</option>
+              <option value="Mexico" ${existingCountry === 'Mexico' ? 'selected' : ''}>Mexico</option>
+              <option value="Micronesia" ${existingCountry === 'Micronesia' ? 'selected' : ''}>Micronesia</option>
+              <option value="Moldova" ${existingCountry === 'Moldova' ? 'selected' : ''}>Moldova</option>
+              <option value="Monaco" ${existingCountry === 'Monaco' ? 'selected' : ''}>Monaco</option>
+              <option value="Mongolia" ${existingCountry === 'Mongolia' ? 'selected' : ''}>Mongolia</option>
+              <option value="Montenegro" ${existingCountry === 'Montenegro' ? 'selected' : ''}>Montenegro</option>
+              <option value="Morocco" ${existingCountry === 'Morocco' ? 'selected' : ''}>Morocco</option>
+              <option value="Mozambique" ${existingCountry === 'Mozambique' ? 'selected' : ''}>Mozambique</option>
+              <option value="Myanmar" ${existingCountry === 'Myanmar' ? 'selected' : ''}>Myanmar</option>
+              <option value="Namibia" ${existingCountry === 'Namibia' ? 'selected' : ''}>Namibia</option>
+              <option value="Nauru" ${existingCountry === 'Nauru' ? 'selected' : ''}>Nauru</option>
+              <option value="Nepal" ${existingCountry === 'Nepal' ? 'selected' : ''}>Nepal</option>
+              <option value="Netherlands" ${existingCountry === 'Netherlands' ? 'selected' : ''}>Netherlands</option>
+              <option value="New Zealand" ${existingCountry === 'New Zealand' ? 'selected' : ''}>New Zealand</option>
+              <option value="Nicaragua" ${existingCountry === 'Nicaragua' ? 'selected' : ''}>Nicaragua</option>
+              <option value="Niger" ${existingCountry === 'Niger' ? 'selected' : ''}>Niger</option>
+              <option value="Nigeria" ${existingCountry === 'Nigeria' ? 'selected' : ''}>Nigeria</option>
+              <option value="North Korea" ${existingCountry === 'North Korea' ? 'selected' : ''}>North Korea</option>
+              <option value="North Macedonia" ${existingCountry === 'North Macedonia' ? 'selected' : ''}>North Macedonia</option>
+              <option value="Norway" ${existingCountry === 'Norway' ? 'selected' : ''}>Norway</option>
+              <option value="Oman" ${existingCountry === 'Oman' ? 'selected' : ''}>Oman</option>
+              <option value="Pakistan" ${existingCountry === 'Pakistan' ? 'selected' : ''}>Pakistan</option>
+              <option value="Palau" ${existingCountry === 'Palau' ? 'selected' : ''}>Palau</option>
+              <option value="Palestine" ${existingCountry === 'Palestine' ? 'selected' : ''}>Palestine</option>
+              <option value="Panama" ${existingCountry === 'Panama' ? 'selected' : ''}>Panama</option>
+              <option value="Papua New Guinea" ${existingCountry === 'Papua New Guinea' ? 'selected' : ''}>Papua New Guinea</option>
+              <option value="Paraguay" ${existingCountry === 'Paraguay' ? 'selected' : ''}>Paraguay</option>
+              <option value="Peru" ${existingCountry === 'Peru' ? 'selected' : ''}>Peru</option>
+              <option value="Philippines" ${existingCountry === 'Philippines' ? 'selected' : ''}>Philippines</option>
+              <option value="Poland" ${existingCountry === 'Poland' ? 'selected' : ''}>Poland</option>
+              <option value="Portugal" ${existingCountry === 'Portugal' ? 'selected' : ''}>Portugal</option>
+              <option value="Qatar" ${existingCountry === 'Qatar' ? 'selected' : ''}>Qatar</option>
+              <option value="Romania" ${existingCountry === 'Romania' ? 'selected' : ''}>Romania</option>
+              <option value="Russia" ${existingCountry === 'Russia' ? 'selected' : ''}>Russia</option>
+              <option value="Rwanda" ${existingCountry === 'Rwanda' ? 'selected' : ''}>Rwanda</option>
+              <option value="Saint Kitts and Nevis" ${existingCountry === 'Saint Kitts and Nevis' ? 'selected' : ''}>Saint Kitts and Nevis</option>
+              <option value="Saint Lucia" ${existingCountry === 'Saint Lucia' ? 'selected' : ''}>Saint Lucia</option>
+              <option value="Saint Vincent and the Grenadines" ${existingCountry === 'Saint Vincent and the Grenadines' ? 'selected' : ''}>Saint Vincent and the Grenadines</option>
+              <option value="Samoa" ${existingCountry === 'Samoa' ? 'selected' : ''}>Samoa</option>
+              <option value="San Marino" ${existingCountry === 'San Marino' ? 'selected' : ''}>San Marino</option>
+              <option value="Sao Tome and Principe" ${existingCountry === 'Sao Tome and Principe' ? 'selected' : ''}>Sao Tome and Principe</option>
+              <option value="Saudi Arabia" ${existingCountry === 'Saudi Arabia' ? 'selected' : ''}>Saudi Arabia</option>
+              <option value="Senegal" ${existingCountry === 'Senegal' ? 'selected' : ''}>Senegal</option>
+              <option value="Serbia" ${existingCountry === 'Serbia' ? 'selected' : ''}>Serbia</option>
+              <option value="Seychelles" ${existingCountry === 'Seychelles' ? 'selected' : ''}>Seychelles</option>
+              <option value="Sierra Leone" ${existingCountry === 'Sierra Leone' ? 'selected' : ''}>Sierra Leone</option>
+              <option value="Singapore" ${existingCountry === 'Singapore' ? 'selected' : ''}>Singapore</option>
+              <option value="Slovakia" ${existingCountry === 'Slovakia' ? 'selected' : ''}>Slovakia</option>
+              <option value="Slovenia" ${existingCountry === 'Slovenia' ? 'selected' : ''}>Slovenia</option>
+              <option value="Solomon Islands" ${existingCountry === 'Solomon Islands' ? 'selected' : ''}>Solomon Islands</option>
+              <option value="Somalia" ${existingCountry === 'Somalia' ? 'selected' : ''}>Somalia</option>
+              <option value="South Africa" ${existingCountry === 'South Africa' ? 'selected' : ''}>South Africa</option>
+              <option value="South Korea" ${existingCountry === 'South Korea' ? 'selected' : ''}>South Korea</option>
+              <option value="South Sudan" ${existingCountry === 'South Sudan' ? 'selected' : ''}>South Sudan</option>
+              <option value="Spain" ${existingCountry === 'Spain' ? 'selected' : ''}>Spain</option>
+              <option value="Sri Lanka" ${existingCountry === 'Sri Lanka' ? 'selected' : ''}>Sri Lanka</option>
+              <option value="Sudan" ${existingCountry === 'Sudan' ? 'selected' : ''}>Sudan</option>
+              <option value="Suriname" ${existingCountry === 'Suriname' ? 'selected' : ''}>Suriname</option>
+              <option value="Sweden" ${existingCountry === 'Sweden' ? 'selected' : ''}>Sweden</option>
+              <option value="Switzerland" ${existingCountry === 'Switzerland' ? 'selected' : ''}>Switzerland</option>
+              <option value="Syria" ${existingCountry === 'Syria' ? 'selected' : ''}>Syria</option>
+              <option value="Taiwan" ${existingCountry === 'Taiwan' ? 'selected' : ''}>Taiwan</option>
+              <option value="Tajikistan" ${existingCountry === 'Tajikistan' ? 'selected' : ''}>Tajikistan</option>
+              <option value="Tanzania" ${existingCountry === 'Tanzania' ? 'selected' : ''}>Tanzania</option>
+              <option value="Thailand" ${existingCountry === 'Thailand' ? 'selected' : ''}>Thailand</option>
+              <option value="Timor-Leste" ${existingCountry === 'Timor-Leste' ? 'selected' : ''}>Timor-Leste</option>
+              <option value="Togo" ${existingCountry === 'Togo' ? 'selected' : ''}>Togo</option>
+              <option value="Tonga" ${existingCountry === 'Tonga' ? 'selected' : ''}>Tonga</option>
+              <option value="Trinidad and Tobago" ${existingCountry === 'Trinidad and Tobago' ? 'selected' : ''}>Trinidad and Tobago</option>
+              <option value="Tunisia" ${existingCountry === 'Tunisia' ? 'selected' : ''}>Tunisia</option>
+              <option value="Turkey" ${existingCountry === 'Turkey' ? 'selected' : ''}>Turkey</option>
+              <option value="Turkmenistan" ${existingCountry === 'Turkmenistan' ? 'selected' : ''}>Turkmenistan</option>
+              <option value="Tuvalu" ${existingCountry === 'Tuvalu' ? 'selected' : ''}>Tuvalu</option>
+              <option value="Uganda" ${existingCountry === 'Uganda' ? 'selected' : ''}>Uganda</option>
+              <option value="Ukraine" ${existingCountry === 'Ukraine' ? 'selected' : ''}>Ukraine</option>
+              <option value="United Arab Emirates" ${existingCountry === 'United Arab Emirates' ? 'selected' : ''}>United Arab Emirates</option>
               <option value="United Kingdom" ${existingCountry === 'United Kingdom' ? 'selected' : ''}>United Kingdom</option>
               <option value="United States" ${existingCountry === 'United States' ? 'selected' : ''}>United States</option>
+              <option value="Uruguay" ${existingCountry === 'Uruguay' ? 'selected' : ''}>Uruguay</option>
+              <option value="Uzbekistan" ${existingCountry === 'Uzbekistan' ? 'selected' : ''}>Uzbekistan</option>
+              <option value="Vanuatu" ${existingCountry === 'Vanuatu' ? 'selected' : ''}>Vanuatu</option>
+              <option value="Vatican City" ${existingCountry === 'Vatican City' ? 'selected' : ''}>Vatican City</option>
+              <option value="Venezuela" ${existingCountry === 'Venezuela' ? 'selected' : ''}>Venezuela</option>
+              <option value="Vietnam" ${existingCountry === 'Vietnam' ? 'selected' : ''}>Vietnam</option>
+              <option value="Yemen" ${existingCountry === 'Yemen' ? 'selected' : ''}>Yemen</option>
+              <option value="Zambia" ${existingCountry === 'Zambia' ? 'selected' : ''}>Zambia</option>
+              <option value="Zimbabwe" ${existingCountry === 'Zimbabwe' ? 'selected' : ''}>Zimbabwe</option>
               <option value="Other" ${existingCountry === 'Other' ? 'selected' : ''}>Other</option>
             </select>
           </div>
-          <div class="pt-4 flex gap-3">
-            <button onclick="window.saveLegalName()" class="flex-1 bg-green-600 hover:bg-green-500 py-3 rounded-xl font-bold transition">💾 Save Legal Name</button>
-            <button onclick="closeModal('legalNameModal')" class="flex-1 glass py-3 rounded-xl font-bold">Cancel</button>
+          <div class="pt-2 flex gap-3">
+            <button onclick="window.saveLegalName()" class="flex-1 py-3 rounded-xl font-bold transition" style="background:#2563eb;color:#ffffff;border:0;cursor:pointer">Save Legal Name</button>
+            <button onclick="closeModal('legalNameModal')" class="flex-1 py-3 rounded-xl font-bold" style="background:#ffffff;color:#000000;border:1px solid #2563eb;cursor:pointer">Cancel</button>
           </div>
         </div>
       </div>
@@ -3834,7 +4019,7 @@ function __renderExamCard(courseId, progress) {
         '<div class="flex-1 text-center sm:text-left">' +
           '<h3 class="font-black text-lg">Final Exam Ready!</h3>' +
           '<p class="text-xs text-gray-300 mt-1">All lessons complete. Take the exam to earn your certificate.</p>' +
-          '<p class="text-xs text-gray-400 mt-1"> 120 questions . ⏱ 45 minutes . 70% to pass</p>' +
+          '<p class="text-xs text-gray-400 mt-1"> 30 questions . ⏱ 45 minutes . 70% to pass</p>' +
         '</div>' +
         '<button onclick="window.startExamCheck(\'' + courseId + '\')" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold text-sm glow whitespace-nowrap mt-2 sm:mt-0">Start Final Exam</button>' +
       '</div>' +
@@ -4500,6 +4685,21 @@ async function renderCourseDashboard(courseId) { savePlace({type:'course',course
       `;
     }).join('');
 
+    const __examUnlocked = !!(progress.examUnlocked || (totalModules>0 && completedCount>=totalModules) || (progress.modules && progress.modules.length>=totalModules && progress.modules.every(function(p){return p.unlocked||p.completed;})));
+    const __examQ = courseId==='learn-ai-prompting' ? 30 : 120;
+    const finalExamTileHtml = `
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between ${__examUnlocked?'cursor-pointer hover:scale-[1.02]':'cursor-not-allowed'} transition-all duration-200 relative overflow-hidden group" style="border:2px solid #7c3aed" data-module="final-exam" data-status="${__examUnlocked?'todo':'locked'}" ${__examUnlocked?`onclick="window.startExamCheck('${courseId}')"`:''}>
+          <div class="flex items-start gap-3">
+            <i class="fa-solid ${__examUnlocked?'fa-graduation-cap text-purple-400':'fa-lock text-gray-500'} text-xl mt-0.5"></i>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-mono" style="color:#7c3aed;font-weight:800">FINAL EXAM</span></div>
+              <h4 class="font-bold text-sm leading-tight mb-1">Final Exam & Certificate</h4>
+              <div class="flex items-center gap-3 text-xs text-gray-400 mt-2 flex-wrap"><span><i class="fa-solid fa-list-check mr-1"></i>${__examQ} questions</span><span><i class="fa-solid fa-trophy mr-1"></i>70% to pass</span></div>
+              ${__examUnlocked?'<p class="text-xs mt-2" style="color:#7c3aed;font-weight:800">Start exam, pass and get certified</p>':'<p class="text-xs text-gray-500 mt-2 italic">Complete all lessons to unlock</p>'}
+            </div>
+          </div>
+        </div>`;
+
     root.innerHTML = `
       <div id="coursePageWrap" class="max-w-7xl mx-auto px-4 py-6">
 
@@ -4542,11 +4742,9 @@ async function renderCourseDashboard(courseId) { savePlace({type:'course',course
 ${lessons.map(m=>'<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid #f0f0f0"><span style="width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#eff6ff;color:#2563eb;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">'+m.moduleId+'</span><div style="flex:1;min-width:0"><b style="color:#1c1d1f;font-size:14px">'+escapeHtml(m.name||'')+'</b>'+((m.description||m.summary)?'<p style="margin:3px 0 0;color:#6a6f73;font-size:13px;line-height:1.45">'+escapeHtml(m.description||m.summary)+'</p>':'')+((m.topics&&m.topics.length)?'<p style="margin:5px 0 0;color:#2563eb;font-size:12px;font-weight:700">'+m.topics.map(t=>escapeHtml(typeof t==='string'?t:(t.title||t.name||''))).join(' · ')+'</p>':'')+'</div><span style="color:#6a6f73;font-size:12px;white-space:nowrap">'+(m.estimatedMinutes||30)+' min</span></div>').join('')}
 </div>
             <div class="space-y-3" id="moduleListContainer">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">${moduleCardsHtml}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">${moduleCardsHtml}${finalExamTileHtml}</div>
             </div>
 
-            <!-- __renderExamCard call -->
-<div style="margin-top:24px;">${__renderExamCard(courseId, progress)}</div>
           </div>
 
           <!-- SIDE PANEL -->
@@ -5620,7 +5818,7 @@ async function renderModulePage(courseId, moduleId) { savePlace({type:'lesson',c
           ${m.moduleId < totalL ? (prog.completed
             ? `<button onclick="window.leaveModule('${courseId}', ${m.moduleId + 1})" style="width:100%;height:48px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:900;font-size:15px;cursor:pointer">Next Lesson →</button>`
             : `<button onclick="window.__moduleExamGate('${courseId}', ${m.moduleId})" style="width:100%;height:48px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:900;font-size:15px;cursor:pointer">🔒 Pass exam to continue</button>`)
-            : `<button onclick="window.leaveModule('${courseId}')" style="width:100%;height:48px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:900;font-size:15px;cursor:pointer">All Lessons</button>`}
+            : `<button onclick="window.startExamCheck('${courseId}')" style="width:100%;height:52px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin-bottom:10px">Take Final Exam - Get Certified</button><button onclick="window.leaveModule('${courseId}')" style="width:100%;height:48px;border:1px solid #e5e7eb;border-radius:999px;background:#fff;color:#1c1d1f;font-weight:900;font-size:15px;cursor:pointer">All Lessons</button>`}
           </div>
         </div>
       </div>
@@ -6019,6 +6217,9 @@ window.stopAntiCheat = function() {
 window.stopAntiCheat = stopAntiCheat;
 
 function renderExamPage(courseId, examData) {
+  document.body.classList.add('exam-full');
+  if(!document.getElementById('exam-full-style')){var st=document.createElement('style');st.id='exam-full-style';st.textContent='body.exam-full{padding-left:0!important}body.exam-full #udSide{display:none!important}body.exam-full #udBottom,body.exam-full .bottom-nav,body.exam-full nav[class*=bottom]{display:none!important}body.exam-full #app-root{margin-left:0!important;width:100%!important}';document.head.appendChild(st);}
+
   window._currentExamCourseId = courseId;
   window._currentExamSessionId = (examData && examData.sessionId) ? examData.sessionId : '';
 
@@ -6075,6 +6276,7 @@ function renderExamPage(courseId, examData) {
     }, 1000);
   }
   async function submitFinalExam() {
+  document.body.classList.remove('exam-full'); if(window.__udShell)window.__udShell();
   const _ovp = document.getElementById('exam-pause-overlay'); if (_ovp) _ovp.remove();
   const _ovv = document.getElementById('exam-void-overlay'); if (_ovv) _ovv.remove();
   const _rt = document.getElementById('app-root'); if (_rt) _rt.style.filter = 'none';
@@ -6097,12 +6299,12 @@ function renderExamPage(courseId, examData) {
                 <p class="text-sm text-gray-300 mb-2">🏅 Your Certificate is Ready!</p>
                 <p class="text-sm text-gray-400">Issued to: ${escapeHtml(studentName)}</p>
                 <div class="certificate-code-display text-2xl mb-1">${result.certificateCode}</div>
-                <p class="text-xs text-green-400 mt-2">✅ Auto-issued - Download now!</p>
+                <p class="text-xs text-green-400 mt-2"><i class="fa-solid fa-circle-check"></i> Auto-issued - Download now!</p>
               </div>
               <div class="flex gap-3 flex-wrap">
-                <button onclick="window.location.href='/certificate-generator.html?id=${result.certificateCode}'" class="flex-1 bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-3 rounded-xl font-bold">¥ Download Certificate</button>
+                <button onclick="window.location.href='/certificate-generator.html?id=${result.certificateCode}'" class="flex-1 px-6 py-3 rounded-xl font-bold" style="background:#2563eb;color:#fff"><i class="fa-solid fa-download"></i> Download Certificate</button>
               </div>
-              <button onclick="window.renderPage('certificates')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">🏅 View All Certificates →</button>
+              <button onclick="document.body.classList.remove('exam-full');window.renderPage('certificates')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">🏅 View All Certificates →</button>
             </div>
           </div>
         `;
@@ -6141,7 +6343,7 @@ function renderExamPage(courseId, examData) {
               ${reviewTopicsHTML}
               ${wrongAnswersHTML}
               <div class="flex gap-3 flex-wrap">
-                <button onclick="window.renderCourseDashboard('${courseId}')" class="flex-1 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-xl font-bold transition">– Review Course Material</button>
+                <button onclick="window.renderCourseDashboard('${courseId}')" class="flex-1 px-6 py-3 rounded-xl font-bold transition" style="background:#2563eb;color:#fff">– Review Course Material</button>
               </div>
               <button onclick="window.renderPage('dashboard')" class="glass px-6 py-3 rounded-xl font-bold mt-3 w-full">← Back to Dashboard</button>
             </div>
@@ -6350,7 +6552,6 @@ window.downloadCertificatePDF = async function(certificateId) {
     addText(cert.issueDate, pos.dateX || 470, pos.dateY || 885, sty.dateFontSize || 28, sty.dateFontColor || "#1a1a1a", "normal");
     if (cert.expiryDate) addText(cert.expiryDate, pos.expiryDateX || 470, pos.expiryDateY || 920, sty.expiryDateFontSize || 24, sty.expiryDateFontColor || "#1a1a1a", "normal");
     addText(cert.certificateId, pos.certIdX || 1180, pos.certIdY || 885, sty.certIdFontSize || 28, sty.certIdFontColor || "#1a1a1a", "normal");
-    if (cert.verifyUrl) addText(cert.verifyUrl, pos.verifyUrlX || 1180, pos.verifyUrlY || 920, sty.verifyUrlFontSize || 20, sty.verifyUrlFontColor || "#1a1a1a", "normal");
 
     // Signature
     if (tpl.signatureImage) {
@@ -6879,7 +7080,7 @@ function drawAllCertPreviewElements(ctx) {
   }
   
   // Cert ID
-  const certId = getVal('testCertId', 'OBX-CCP-TEST123');
+  const certId = getVal('testCertId', 'UDC-CCP-TEST123');
   const posCertIdX = parseInt(getVal('posCertIdX', '1180'));
   const posCertIdY = parseInt(getVal('posCertIdY', '885'));
   const certIdSize = parseInt(getVal('fontCertIdSize', '28'));
@@ -6900,7 +7101,6 @@ function drawAllCertPreviewElements(ctx) {
     
     ctx.font = verifySize + 'px ' + ff;
     ctx.fillStyle = verifyColor;
-    ctx.fillText(fullVerifyUrl, posVerifyX, posVerifyY);
   }
   
   // Custom Text Fields
@@ -6961,7 +7161,7 @@ window.getAutoCalculatedExpiry = getAutoCalculatedExpiry;
 
 // ==================== CERTIFICATE PREVIEW MODAL (v13.0 - CLEAN EXPIRY) ====================
 function showCertPreviewModal(imageUrl, positions, styles, testData, signatureImage, expiryPeriod, verifyUrlBase, customTexts) {
-  var td = testData || { studentName: 'John Doe', courseName: 'Computer Certified Professional (CCP)', issueDate: '24 June 2026', certId: 'OBX-CCP-TEST123' };
+  var td = testData || { studentName: 'John Doe', courseName: 'Computer Certified Professional (CCP)', issueDate: '24 June 2026', certId: 'UDC-CCP-TEST123' };
   var sigImg = signatureImage || window._certTemplate?.signatureImage || '';
   var expPeriod = expiryPeriod || window._certTemplate?.expiryPeriod || 'never';
   var vrfBase = verifyUrlBase || window._certTemplate?.verifyUrlBase || '';
@@ -7030,7 +7230,6 @@ function showCertPreviewModal(imageUrl, positions, styles, testData, signatureIm
       if (vrfBase) {
         ctx.font = ((styles && styles.verifyUrlFontSize) || 20) + 'px ' + ff;
         ctx.fillStyle = (styles && styles.verifyUrlFontColor) || '#1a1a1a';
-        ctx.fillText(vrfBase + td.certId, (positions && positions.verifyUrlX) || 1180, (positions && positions.verifyUrlY) || 920);
       }
       
       // Custom texts
@@ -8443,7 +8642,7 @@ function renderAdminCertTemplateContent() {
   h += '<input type="text" id="testStudentName" value="John Doe" placeholder="Student name" class="admin-search" style="padding-left:12px;width:100%;">';
   h += '<input type="text" id="testCourseName" value="Computer Certified Professional (CCP)" placeholder="Course name" class="admin-search" style="padding-left:12px;width:100%;">';
   h += '<input type="text" id="testIssueDate" value="24 June 2026" placeholder="Issue date" class="admin-search" style="padding-left:12px;width:100%;">';
-  h += '<input type="text" id="testCertId" value="OBX-CCP-TEST123" placeholder="Certificate ID" class="admin-search" style="padding-left:12px;width:100%;">';
+  h += '<input type="text" id="testCertId" value="UDC-CCP-TEST123" placeholder="Certificate ID" class="admin-search" style="padding-left:12px;width:100%;">';
   h += '</div>';
 
   h += '</div>'; // end LEFT
@@ -15678,12 +15877,33 @@ async function renderDashboard(){
  if(window.__udShell)window.__udShell();renderMobileBottomNav('dashboard');
  var root=document.getElementById('app-root');root.innerHTML='<style>.ud-skel{background:linear-gradient(100deg,#eef0f3 40%,#f7f8fa 50%,#eef0f3 60%);background-size:200% 100%;animation:udShimmer 1.3s infinite linear}@keyframes udShimmer{to{background-position:-200% 0}}html,body{overflow:hidden!important;height:100dvh!important}#app-root{min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}@media(min-width:900px){html,body{overflow:hidden!important;height:100dvh!important}#app-root{height:calc(100dvh - 64px)!important;overflow:hidden!important}}</style><div style="height:calc(100dvh - 152px);display:flex;flex-direction:column;gap:10px;padding:12px 16px 6px;box-sizing:border-box;background:#fff;max-width:1100px;margin:0 auto;width:100%"><div><div class="ud-skel" style="height:26px;width:68%;border-radius:7px;margin-bottom:2px"></div><div class="ud-skel" style="height:21px;width:58%;border-radius:6px"></div></div><div style="border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;flex:1.25;display:flex;flex-direction:column;min-height:0"><div class="ud-skel" style="flex:1;min-height:132px;width:100%"></div><div style="padding:12px 16px 14px"><div class="ud-skel" style="height:13px;width:38%;border-radius:5px;margin-bottom:4px"></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="ud-skel" style="height:22px;width:76%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:16px;width:58%;border-radius:6px"></div></div><div class="ud-skel" style="height:46px;width:118px;flex:0 0 118px;border-radius:999px"></div></div><div class="ud-skel" style="height:7px;width:100%;border-radius:999px;margin-top:10px"></div></div></div><div style="flex:1;border:1px solid #e5e7eb;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:0"><div class="ud-skel" style="width:52px;height:52px;flex:0 0 52px;border-radius:14px"></div><div style="flex:1"><div class="ud-skel" style="height:20px;width:38%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:19px;width:84%;border-radius:6px"></div></div><div class="ud-skel" style="width:10px;height:18px;border-radius:5px"></div></div><div style="flex:1;border:1px solid #e5e7eb;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:0"><div class="ud-skel" style="width:52px;height:52px;flex:0 0 52px;border-radius:14px"></div><div style="flex:1"><div class="ud-skel" style="height:20px;width:38%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:19px;width:84%;border-radius:6px"></div></div><div class="ud-skel" style="width:10px;height:18px;border-radius:5px"></div></div><div style="flex:1;border:1px solid #e5e7eb;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:0"><div class="ud-skel" style="width:52px;height:52px;flex:0 0 52px;border-radius:14px"></div><div style="flex:1"><div class="ud-skel" style="height:20px;width:38%;border-radius:6px;margin-bottom:2px"></div><div class="ud-skel" style="height:19px;width:84%;border-radius:6px"></div></div><div class="ud-skel" style="width:10px;height:18px;border-radius:5px"></div></div></div>';
  try{
-  var both=await Promise.all([getUserProfile(),(coursesData&&coursesData.length)?Promise.resolve(coursesData):loadCourses()]);var profile=both[0];var enrollments=profile.enrollments||[];
+  var both=await Promise.all([getUserProfile(),(coursesData&&coursesData.length)?Promise.resolve(coursesData):loadCourses(),getMyCertificates().catch(function(){return{earned:[]}})]);var profile=both[0];var enrollments=profile.enrollments||[];var myCerts=(both[2]&&both[2].earned)||[];
   var all=coursesData||[];var cats=['All'].concat([...new Set(all.map(function(c){return c.category}).filter(Boolean))].slice(0,7));
   var sel=window.__appCatSel||'All';
   var list=(sel==='All'?all:all.filter(function(c){return c.category===sel})).slice(0,2);
   var first=enrollments[0];var cont=first?all.find(function(x){return x.id===first.courseId}):all[0];
   var prog=first?Math.round(first.progress||0):0;var has=!!first;var contLabel=has?'CONTINUE LEARNING':'TRENDING NOW';if(!has&&all.length){if(window.__recI==null)window.__recI=Math.floor(Date.now()/86400000)%all.length;cont=all[window.__recI%all.length];}if(!has){clearInterval(window.__recTimer);window.__recTimer=setInterval(function(){if(!document.getElementById('udContImg')){clearInterval(window.__recTimer);return;}window.__recNext();},5500);}window.__recNext=function(){if(!all.length)return;window.__recI=((window.__recI||0)+1)%all.length;var c=all[window.__recI];var i=document.getElementById('udContImg');if(i)i.src=window.__courseThumb(c);var t=document.getElementById('udContTitle');if(t)t.textContent=c.name||'Course';var u=document.getElementById('udContSub');if(u)u.innerHTML='Udecca Faculty · <b style="color:#1c1d1f">'+fmtPrice(c.price||19.99)+'</b>';var b=document.getElementById('udContBtn');if(b)b.setAttribute('onclick',"window.handleEnrollClick('"+c.id+"')");};var contSub=has?('Udecca Faculty · <b style="color:#1c1d1f">'+prog+'% complete</b>'):('Udecca Faculty · <b style="color:#1c1d1f">'+(cont?fmtPrice(cont.price||19.99):'')+'</b>');var contBtn=has?'▶ Resume':'Enroll now';
+  var certFor=first?myCerts.find(function(c){return c.courseId===first.courseId}):null;
+  var contAction=has?("window.handleEnrollClick('"+cont.id+"')"):("window.handleEnrollClick('"+(cont?cont.id:'')+"')");
+  if(certFor){contLabel='CERTIFIED';contSub='Udecca Faculty - <b style="color:#1c1d1f">Passed - '+escapeHtml(certFor.certificateId||'')+'</b>';contBtn='Download Certificate';contAction="window.downloadCertificate('"+certFor.certificateId+"')";}
+  else if(has&&prog>=100){contLabel='COMPLETED';contSub='Udecca Faculty - <b style="color:#1c1d1f">100% complete - take the final exam</b>';contBtn='Final Exam';}
+  else if(has){contBtn='Resume';}
+  var slides=[];
+  enrollments.forEach(function(e){var c=all.find(function(x){return x.id===e.courseId});if(!c)return;var ct=myCerts.find(function(x){return x.courseId===e.courseId});var pr=Math.round(e.progress||0);
+    if(ct)slides.push({c:c,label:'CERTIFIED',sub:'Udecca Faculty - <b style="color:#1c1d1f">Passed - '+escapeHtml(ct.certificateId||'')+'</b>',btn:'Download Certificate',act:"window.downloadCertificate('"+ct.certificateId+"')",prog:100});
+    else slides.push({c:c,label:pr>=100?'COMPLETED':'CONTINUE LEARNING',sub:'Udecca Faculty - <b style="color:#1c1d1f">'+pr+'% complete</b>',btn:pr>=100?'Final Exam':'Resume',act:"window.handleEnrollClick('"+c.id+"')",prog:pr});});
+  all.filter(function(c){return !enrollments.some(function(e){return e.courseId===c.id})}).slice(0,5).forEach(function(c){slides.push({c:c,label:'TRENDING NOW',sub:'Udecca Faculty - <b style="color:#1c1d1f">'+fmtPrice(c.price||19.99)+'</b>',btn:'Enroll now',act:"window.handleEnrollClick('"+c.id+"')",prog:0});});
+  window.__dashSlides=slides;window.__dashI=0;
+  clearInterval(window.__dashTimer);
+  if(slides.length>1){window.__dashTimer=setInterval(function(){var img=document.getElementById('udContImg');if(!img){clearInterval(window.__dashTimer);return;}
+    window.__dashI=(window.__dashI+1)%window.__dashSlides.length;var sl=window.__dashSlides[window.__dashI];
+    img.src=window.__courseThumb(sl.c);
+    var t=document.getElementById('udContTitle');if(t)t.textContent=sl.c.name||'Course';
+    var u=document.getElementById('udContSub');if(u)u.innerHTML=sl.sub;
+    var lb=document.getElementById('udContLabel');if(lb)lb.textContent=sl.label;
+    var b=document.getElementById('udContBtn');if(b){b.textContent=sl.btn;b.setAttribute('onclick',sl.act);}
+    var bar=document.getElementById('udContBar');if(bar)bar.style.width=sl.prog+'%';
+  },5500);}
   var name=escapeHtml(((currentUser.name||'Student').split(' ')[0]));
   var tile=function(c){
    var en=enrollments.some(function(e){return e.courseId===c.id});
@@ -15701,7 +15921,7 @@ async function renderDashboard(){
   var h='<style>html,body{overflow:hidden!important;height:100dvh!important}body{padding-top:0!important}body:not(.landing-mode) #app-root{min-height:0!important;height:100dvh!important;overflow:hidden!important;padding-top:0!important;background:#fff!important;box-sizing:border-box!important}.udhome{height:100%!important;display:flex;flex-direction:column;gap:10px;padding:12px 16px 6px;box-sizing:border-box;overflow:hidden;background:#fff;font-family:Inter,system-ui,Arial,sans-serif;letter-spacing:-.2px}.udhome h1,.udhome h2{color:#1c1d1f!important}.udhome h1{font-size:min(19px,4.8vw)!important;line-height:1.2!important}.udhome h2{font-size:min(17px,4.4vw)!important;line-height:1.2!important}.udhome p{font-size:min(13px,3.6vw)!important}.udcard b{font-size:min(15px,4vw)!important}.udcard p{font-size:min(12.5px,3.5vw)!important;line-height:1.35!important}.udcont p{white-space:nowrap!important}.udcont h2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.udcont button{flex:0 0 auto!important}.udcont button{font-size:min(14px,3.8vw)!important;padding:10px 16px!important}.udcard{border:1px solid #e5e7eb;border-radius:20px;background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:0}.udcard b{color:#1c1d1f;font-size:clamp(13px,4vw,15px);white-space:nowrap}.udcard p{color:#6a6f73;margin:2px 0 0;font-size:clamp(11px,3.4vw,13px);line-height:1.35}.udico{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#f3efff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:19px}@media(min-width:900px){html,body{overflow:hidden!important;height:100dvh!important}#app-root{height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important}.udhome{height:100dvh!important;max-width:none;margin:0;padding:84px 28px 20px;box-sizing:border-box;gap:14px;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr 1fr 1fr}.udhome>div:first-child{grid-column:1/3}.udcont{grid-row:2/5}.udhome h1{font-size:28px!important}.udhome p{font-size:15px!important}.udhome h2{font-size:22px!important}.udcont{flex:1.35;display:flex;flex-direction:column;min-height:0}.udcont img{flex:1;height:auto!important;min-height:0;width:100%;object-fit:cover}.udcard{padding:18px 22px;min-height:0}.udcard b{font-size:18px!important}.udcard p{font-size:14px!important}.udico{width:56px;height:56px;flex-basis:56px;font-size:24px}}@media(max-width:899px){.udhome{height:100dvh!important;padding:76px 16px 76px!important;gap:8px!important}.udcont{flex:1!important;min-height:170px!important}.udcard{flex:0 0 auto!important;padding:12px 14px!important}}@media(max-width:899px) and (max-height:700px){.udhome{gap:7px!important;padding:72px 14px 72px!important}.udcont img{height:84px!important}.udcard{padding:10px 14px}.udico{width:38px;height:38px;flex-basis:38px}}</style>';
   h+='<div class="udhome">';
   h+='<div><h1 style="font-size:clamp(14px,4.6vw,20px);font-weight:800;letter-spacing:-.4px;margin:0;white-space:nowrap">Welcome back, '+name+'</h1><p style="color:#6a6f73;margin:2px 0 0;font-size:clamp(12px,3.8vw,14px);white-space:nowrap">What do you want to learn today?</p></div>';
-  if(cont)h+='<section class="udcont" style="position:relative;border:0;border-radius:20px;overflow:hidden;background:#111;flex:1;min-height:230px"><img id="udContImg" src="'+window.__courseThumb(cont)+'" style="position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;display:block"><div style="position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(255,255,255,.96) 42%)"><div style="display:flex;align-items:center;gap:10px;margin:0 0 6px"><p style="color:#2563eb!important;font-weight:900;font-size:11px;letter-spacing:1px;margin:0;flex:1">'+contLabel+'</p>'+'<button id="udContBtn" onclick="window.handleEnrollClick(\''+cont.id+'\')" style="background:#2563eb!important;color:#fff!important;border:0;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;white-space:nowrap;flex:0 0 auto">'+contBtn+'</button></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><h2 id="udContTitle" style="margin:0;color:#1c1d1f;font-size:clamp(14px,4.4vw,18px);white-space:nowrap">'+escapeHtml(cont.name||'Course')+'</h2><p id="udContSub" style="color:#6a6f73!important;margin:2px 0 0;font-size:13px">'+contSub+'</p></div></div><div style="height:7px;background:#d9ccff;border-radius:999px;overflow:hidden;margin-top:10px"><div style="height:100%;width:'+prog+'%;background:#2563eb"></div></div></div></section>';
+  if(cont)h+='<section class="udcont" style="position:relative;border:0;border-radius:20px;overflow:hidden;background:#111;flex:1;min-height:230px"><img id="udContImg" src="'+window.__courseThumb(cont)+'" style="position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;display:block"><div style="position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(255,255,255,.96) 42%)"><div style="display:flex;align-items:center;gap:10px;margin:0 0 6px"><p style="color:#2563eb!important;font-weight:900;font-size:11px;letter-spacing:1px;margin:0;flex:1" id="udContLabel">'+contLabel+'</p>'+'<button id="udContBtn" onclick="'+contAction+'" style="background:#2563eb!important;color:#fff!important;border:0;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;white-space:nowrap;flex:0 0 auto">'+contBtn+'</button></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><h2 id="udContTitle" style="margin:0;color:#1c1d1f;font-size:clamp(14px,4.4vw,18px);white-space:nowrap">'+escapeHtml(cont.name||'Course')+'</h2><p id="udContSub" style="color:#6a6f73!important;margin:2px 0 0;font-size:13px">'+contSub+'</p></div></div><div style="height:7px;background:#d9ccff;border-radius:999px;overflow:hidden;margin-top:10px"><div id="udContBar" style="height:100%;width:'+prog+'%;background:#2563eb;transition:width .4s"></div></div></div></section>';
   h+='<div class="udcard" style="flex:1" onclick="window.openAIChatModal&&window.openAIChatModal()"><span class="udico"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div style="flex:1;min-width:0"><b>Ask AI</b><p>Stuck on a lesson? Ask Ada anything, anytime.</p></div><span style="color:#2563eb;font-weight:900">›</span></div>';
   h+='<div class="udcard" style="flex:1" onclick="window.renderPage(\'library\')"><span class="udico"><i class="fa-solid fa-book-open"></i></span><div style="flex:1;min-width:0"><b>Library</b><p>Books and resources to grow beyond the course.</p></div><span style="color:#2563eb;font-weight:900">›</span></div>';
   h+='<div class="udcard" style="flex:1;cursor:default"><span class="udico"><i class="fa-solid fa-briefcase"></i></span><div style="flex:1;min-width:0"><b>Career tip</b><p id="udTip">'+tips[tipI]+'</p></div><a onclick="window.__careerNext()" style="color:#2563eb;font-weight:900;cursor:pointer;white-space:nowrap;font-size:13px">Next ›</a></div>';
@@ -15728,34 +15948,65 @@ async function renderMyLearning(){
  if(!currentUser){if(localStorage.getItem('auth_token')&&!window.__authChecked){document.getElementById('app-root').innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';setTimeout(renderMyLearning,250);return;}renderPage('login');return;}
  if(window.__udShell)window.__udShell();renderMobileBottomNav('mylearning');
  var root=document.getElementById('app-root');root.innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';
- var enrollments=[];try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
+ var enrollments=[],certs=[];
+ try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
+ try{var d=await getMyCertificates();certs=(d&&d.earned)||[];}catch(e){}
  var all=coursesData||[];
+ var certifiedCount=enrollments.filter(function(e){return certs.some(function(c){return c.courseId===e.courseId})}).length;
+ var progressCount=enrollments.length-certifiedCount;
+ var summary=[];
+ if(progressCount)summary.push(progressCount+' course'+(progressCount===1?'':'s')+' in progress');
+ if(certifiedCount)summary.push(certifiedCount+' certified');
  var rows=enrollments.map(function(e){
   var c=all.find(function(x){return x.id===e.courseId})||{id:e.courseId,name:e.courseName};
   var prog=Math.round(e.progress||0);
-  return '<article style="display:flex;gap:14px;border:1px solid #e5e7eb;border-radius:18px;padding:12px;margin-bottom:12px;background:#fff;align-items:center">'
+  var cert=certs.find(function(x){return x.courseId===e.courseId});
+  var status=cert?('Certified - Passed - '+escapeHtml(cert.certificateId||'')):(prog>=100?'100% complete - take the final exam':prog+'% complete');
+  var btn=cert
+   ?'<button onclick="window.downloadCertificate(\''+cert.certificateId+'\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer">Download Certificate</button>'
+    +'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13px;cursor:pointer">View lessons</button>'
+   :'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:800;font-size:13px;cursor:pointer">'+(prog>=100?'Take Final Exam':prog>0?'Continue':'Start course')+'</button>';
+  return '<article style="display:flex;gap:14px;border:1px solid #e5e7eb;border-radius:18px;padding:12px;margin-bottom:12px;background:#fff;align-items:center;flex-wrap:wrap">'
   +'<img src="'+window.__courseThumb(c)+'" style="width:104px;height:64px;object-fit:cover;border-radius:12px;flex:0 0 auto">'
-  +'<div style="flex:1;min-width:0"><h3 style="margin:0 0 3px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escapeHtml(c.name||'Course')+'</h3>'
-  +'<p style="margin:0 0 8px;font-size:12px">Udecca Faculty · '+prog+'% complete</p>'
-  +'<div style="height:7px;background:#e9e2ff;border-radius:999px;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:'+prog+'%;background:#2563eb"></div></div>'
-  +'<button onclick="window.handleEnrollClick(\''+c.id+'\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:800;font-size:13px;cursor:pointer">'+(prog>0?'Continue':'Start course')+'</button></div></article>';}).join('');
- root.innerHTML='<div style="background:#fff;min-height:100vh"><div class="udapp-wrap udfit">'
- +'<h1 style="font-size:26px;font-weight:800;margin:4px 0 4px">My Learning</h1><p style="margin:0 0 20px">'+enrollments.length+' course'+(enrollments.length===1?'':'s')+' in progress</p>'
- +(rows||'<div style="text-align:center;padding:50px 20px;border:1px dashed #d1d2e0;border-radius:20px"><i class="fa-solid fa-book-open" style="color:#2563eb;font-size:42px"></i><h3 style="margin:14px 0 6px">Nothing here yet</h3><p style="margin:0 0 18px">Pick a course and start learning.</p><button onclick="window.renderPage(\'courses\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Browse courses</button></div>')
+  +'<div style="flex:1;min-width:200px"><h3 style="margin:0 0 3px;font-size:15px;color:#111">'+escapeHtml(c.name||'Course')+'</h3>'
+  +'<p style="margin:0 0 8px;font-size:12px;color:#111">Udecca Faculty - '+status+'</p>'
+  +'<div style="height:7px;background:#dbeafe;border-radius:999px;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:'+(cert?100:prog)+'%;background:#2563eb"></div></div>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+btn+'</div></div></article>';}).join('');
+ root.innerHTML='<div style="background:#fff;min-height:100vh;color:#111"><div style="max-width:900px;margin:0 auto;padding:24px 16px 110px">'
+ +'<h1 style="font-size:26px;font-weight:800;margin:0 0 4px;color:#111">My Learning</h1><p style="margin:0 0 20px;color:#111">'+(summary.join(' - ')||'No courses yet')+'</p>'
+ +(rows||'<div style="text-align:center;padding:50px 20px;border:1px dashed #d1d5db;border-radius:20px"><i class="fa-solid fa-book-open" style="color:#2563eb;font-size:42px"></i><h3 style="margin:14px 0 6px;color:#111">Nothing here yet</h3><p style="margin:0 0 18px;color:#111">Pick a course and start learning.</p><button onclick="window.renderPage(\'courses\')" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Browse courses</button></div>')
  +'</div></div>';window.scrollTo(0,0);
 }
 window.renderMyLearning=renderMyLearning;
 async function renderCertificates(){
  if(!currentUser){if(localStorage.getItem('auth_token')&&!window.__authChecked){document.getElementById('app-root').innerHTML='<div style="padding:60px;text-align:center;color:#2563eb;font-weight:800">Loading...</div>';setTimeout(renderCertificates,250);return;}renderPage('login');return;}
+ document.body.classList.remove('exam-full');
  if(window.__udShell)window.__udShell();renderMobileBottomNav('certificates');
- var root=document.getElementById('app-root');var enrollments=[];try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
- var done=enrollments.filter(function(e){return (e.progress||0)>=100});
+ var root=document.getElementById('app-root');
+ root.innerHTML='<div style="background:#fff;min-height:100vh;color:#111"><div style="max-width:900px;margin:0 auto;padding:24px 16px 110px"><h1 style="font-size:26px;font-weight:800;margin:0 0 4px;color:#111">Certificates</h1><p style="margin:0;color:#111">Loading your certificates...</p></div></div>';
+ var certs=[],enrollments=[];
+ try{var d=await getMyCertificates();certs=(d&&d.earned)||[];}catch(e){}
+ try{var p=await getUserProfile();enrollments=p.enrollments||[];}catch(e){}
  var doing=enrollments.filter(function(e){return (e.progress||0)<100});
- root.innerHTML='<div style="background:#fff;min-height:100vh"><div class="udapp-wrap udfit">'
- +'<h1 style="font-size:26px;font-weight:800;margin:4px 0 4px">Certificates</h1><p style="margin:0 0 20px">Your achievements, all in one place.</p>'
- +'<div style="display:flex;gap:12px;margin-bottom:22px"><div style="flex:1;background:#f3f0ff;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#2563eb">'+done.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700">Earned</p></div><div style="flex:1;background:#f7f7f8;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#1c1d1f">'+doing.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700">In progress</p></div></div>'
- +(done.length?done.map(function(e){return '<div style="border:1px solid #e5e7eb;border-radius:18px;padding:20px;margin-bottom:12px"><i class="fa-solid fa-award" style="color:#2563eb;font-size:30px"></i><h3 style="margin:10px 0 4px">'+escapeHtml(e.courseName||'Course')+'</h3><p style="margin:0">Completed · Udecca Faculty</p></div>'}).join('')
- :'<div style="text-align:center;padding:44px 20px;border:1px dashed #d1d2e0;border-radius:20px"><i class="fa-solid fa-award" style="color:#2563eb;font-size:42px"></i><h3 style="margin:14px 0 6px">No certificates yet</h3><p style="margin:0 0 18px">Finish a course to earn your first one.</p><button onclick="window.__appMine()" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Go to My Learning</button></div>')
+ function fmt(v){if(!v)return '';var dt=new Date(v);return isNaN(dt)?String(v):dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+ var cards=certs.map(function(c){
+  return '<div style="border:1px solid #e5e7eb;border-radius:18px;padding:20px;margin-bottom:14px;background:#fff;color:#111">'
+  +'<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><i class="fa-solid fa-award" style="color:#2563eb;font-size:34px"></i><div style="flex:1;min-width:220px">'
+  +'<h3 style="margin:0 0 6px;color:#111;font-size:19px">'+escapeHtml(c.courseName||'Course')+'</h3>'
+  +'<p style="margin:0 0 4px;color:#111"><b>Certificate number:</b> '+escapeHtml(c.certificateId||'')+'</p>'
+  +(c.issueDate||c.issuedAt?'<p style="margin:0 0 4px;color:#111"><b>Issued:</b> '+escapeHtml(fmt(c.issueDate||c.issuedAt))+'</p>':'')
+  +(c.expiryDate?'<p style="margin:0 0 4px;color:#111"><b>Expires:</b> '+escapeHtml(fmt(c.expiryDate))+'</p>':'')
+  +(c.score!=null?'<p style="margin:0;color:#111"><b>Score:</b> '+escapeHtml(String(c.score))+'%</p>':'')
+  +'</div></div>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'
+  +'<button onclick="window.downloadCertificate(\''+escapeHtml(c.certificateId||'')+'\')" style="flex:1;min-width:180px;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer">Download Certificate</button>'
+  +'<button onclick="window.open(\'/verify/'+encodeURIComponent(c.certificateId||'')+'\',\'_blank\')" style="flex:1;min-width:140px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer">Verify</button>'
+  +'</div></div>';
+ }).join('');
+ root.innerHTML='<div style="background:#fff;min-height:100vh;color:#111"><div style="max-width:900px;margin:0 auto;padding:24px 16px 110px">'
+ +'<h1 style="font-size:26px;font-weight:800;margin:0 0 4px;color:#111">Certificates</h1><p style="margin:0 0 20px;color:#111">Your achievements, all in one place.</p>'
+ +'<div style="display:flex;gap:12px;margin-bottom:22px"><div style="flex:1;background:#eff6ff;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#2563eb">'+certs.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700;color:#111">Earned</p></div><div style="flex:1;background:#f7f7f8;border-radius:18px;padding:18px;text-align:center"><div style="font-size:28px;font-weight:900;color:#111">'+doing.length+'</div><p style="margin:2px 0 0;font-size:13px;font-weight:700;color:#111">In progress</p></div></div>'
+ +(certs.length?cards:'<div style="text-align:center;padding:44px 20px;border:1px dashed #d1d5db;border-radius:20px;color:#111"><i class="fa-solid fa-award" style="color:#2563eb;font-size:42px"></i><h3 style="margin:14px 0 6px;color:#111">No certificates yet</h3><p style="margin:0 0 18px;color:#111">Finish a course and pass the final exam to earn your first one.</p><button onclick="window.__appMine()" style="background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer">Go to My Learning</button></div>')
  +'</div></div>';window.scrollTo(0,0);
 }
 async function renderProfile(){
