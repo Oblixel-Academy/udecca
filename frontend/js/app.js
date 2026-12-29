@@ -15823,19 +15823,22 @@ window.__courseThumb=function(c){var idx=0;try{idx=(coursesData||[]).findIndex(f
 try{__getCourseThumbnail__=window.__courseThumb;__getUniqueCourseImage__=window.__courseThumb}catch(e){}
 
 
-// __communityNew no old UI
+// __communityNew
 (function(){
  window.renderCommunity=function(){
   if(window.__udShell)window.__udShell();
-  var root=document.getElementById('app-root');
-  function card(t,d,btn,act){return '<div style="border:1px solid #d1d7dc;padding:24px;background:#fff"><h3 style="color:#1c1d1f!important;margin:0 0 8px">'+t+'</h3><p style="color:#2d2f31!important">'+d+'</p><button onclick="'+act+'" style="background:#2563eb;color:#fff;border:0;padding:11px 18px;font-weight:700;cursor:pointer">'+btn+'</button></div>'}
-  var h='<div style="background:#2d2f31"><div style="max-width:1180px;margin:0 auto;padding:32px 24px"><h1 style="font-family:Georgia,serif;font-size:40px;margin:0;color:#fff!important">Community</h1><p style="color:#fff!important">Learn together with other students</p></div></div>';
-  h+='<div style="max-width:1180px;margin:0 auto;padding:32px 24px;background:#fff"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">';
-  h+=card('WhatsApp Community','Join students worldwide. Exam tips, study groups, updates.','Join',"window.open('https://whatsapp.com/channel/0029VbEf9hULI8YeDyA87Y3H','_blank')");
-  h+=card('AI Study Tutor','Get instant help with any course, quiz, or exam topic.','Ask AI',"window.renderPage('dashboard')");
-  h+=card('Support','Questions about payments, vouchers, or certificates?','Chat',"window.location.href='mailto:support@udecca.com'");
-  h+='</div><h2 style="color:#1c1d1f!important;margin-top:40px">Coming soon</h2><p style="color:#2d2f31!important">Study Groups · Leaderboards · Challenges</p></div>';
+  var root=document.getElementById('app-root'); if(!root)return;
+  var wa='https://whatsapp.com/channel/0029VbEf9hULI8YeDyA87Y3H';
+  function card(icon,bg,color,t,d,btn,href,btnBg){return '<div style="border:1px solid #d1d7dc;border-radius:16px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:10px"><div style="width:52px;height:52px;border-radius:14px;background:'+bg+';color:'+color+';display:flex;align-items:center;justify-content:center;font-size:26px"><i class="'+icon+'"></i></div><h3 style="color:#1c1d1f!important;margin:0;font-size:19px">'+t+'</h3><p style="color:#2d2f31!important;margin:0;line-height:1.5;flex:1">'+d+'</p><a href="'+href+'" target="_blank" rel="noopener" style="background:'+btnBg+';color:#fff!important;text-decoration:none;text-align:center;padding:13px 18px;border-radius:999px;font-weight:800">'+btn+'</a></div>'}
+  var h='<div style="background:#1c1d1f"><div style="max-width:1180px;margin:0 auto;padding:40px 24px"><p style="color:#25D366!important;font-weight:900;letter-spacing:1px;margin:0 0 6px;font-size:12px">UDECCA COMMUNITY</p><h1 style="font-size:clamp(30px,5vw,44px);margin:0;color:#fff!important;line-height:1.1">Learn together,<br>win together.</h1><p style="color:#d1d7dc!important;font-size:17px;margin:12px 0 22px;max-width:620px">Exam tips, new courses, study reminders and student wins, straight to your phone.</p><a href="'+wa+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff!important;text-decoration:none;padding:15px 26px;border-radius:999px;font-weight:900;font-size:16px"><i class="fa-brands fa-whatsapp" style="font-size:22px"></i> Follow WhatsApp Channel</a></div></div>';
+  h+='<div style="max-width:1180px;margin:0 auto;padding:28px 24px 48px;background:#fff"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">';
+  h+=card('fa-brands fa-whatsapp','#e7f8ee','#128C4B','WhatsApp Channel','Daily exam tips, new lesson alerts, voucher drops and certificate celebrations. No spam, only learning.','Follow Channel',wa,'#25D366');
+  h+=card('fa-brands fa-instagram','#fdeef4','#D62976','Instagram','Short lessons, prompting tricks and student stories. Follow @udecca_university and learn in your feed.','Follow on Instagram','https://www.instagram.com/udecca_university/','#2563eb');
+  h+=card('fa-solid fa-comments','#eaf1fe','#2563eb','AI Study Tutor','Stuck on a lesson, quiz or exam topic? Ask Ada and Nova anytime, explained like a real teacher.','Ask AI','#',' #2563eb'.trim());
+  h+=card('fa-solid fa-headset','#fff4e0','#B45309','Support','Payments, vouchers or certificates, email us and a human replies.','Email Support','mailto:udecca.com@gmail.com','#1c1d1f');
+  h+='</div><div style="margin-top:28px;border:1px solid #d1d7dc;border-radius:16px;padding:24px;background:#f7f9fa"><h2 style="color:#1c1d1f!important;margin:0 0 12px">What you get in the channel</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;color:#1c1d1f!important;font-weight:700"><span><i class="fa-solid fa-bullseye" style="color:#2563eb"></i> Exam tips weekly</span><span><i class="fa-solid fa-book-open" style="color:#2563eb"></i> New lessons first</span><span><i class="fa-solid fa-ticket" style="color:#2563eb"></i> Voucher drops</span><span><i class="fa-solid fa-certificate" style="color:#2563eb"></i> Student certificates</span></div></div></div>';
   root.innerHTML=h;
+  var ai=root.querySelectorAll('a')[3]; if(ai)ai.onclick=function(e){e.preventDefault(); if(window.showAIWidget)window.showAIWidget(); else window.renderPage('dashboard');};
  };
  try{renderCommunity=window.renderCommunity}catch(e){}
 })();
