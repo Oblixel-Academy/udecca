@@ -4,6 +4,8 @@ const Certificate = require('../models/Certificate');
 const CertificateTemplate = require('../models/CertificateTemplate');
 const User = require('../models/User');
 const authenticate = require('../middleware/auth');
+const Course = require('../models/Course');
+const { parseExpiryPeriod, calculateExpiryDate } = require('../utils/certExpiry');
 
 // ==================== GET MY CERTIFICATES ====================
 router.get('/my-certificates', authenticate, async (req, res) => {
@@ -71,8 +73,10 @@ router.get('/:certificateId/download', authenticate, async (req, res) => {
           day: 'numeric', month: 'long', year: 'numeric'
         });
 
-    const expiryDateFormatted = certificate.expiryDate
-      ? new Date(certificate.expiryDate).toLocaleDateString('en-US', {
+    let _expiryDate = certificate.expiryDate;
+    if (!_expiryDate) { const _c = await Course.findOne({ courseId: certificate.courseId }); const _p = (_c && _c.certExpiryPeriod) ? _c.certExpiryPeriod : template.expiryPeriod; _expiryDate = calculateExpiryDate(certificate.issueDate || certificate.issuedAt || certificate.createdAt || new Date(), parseExpiryPeriod(_p)); }
+    const expiryDateFormatted = _expiryDate
+      ? new Date(_expiryDate).toLocaleDateString('en-US', {
           day: 'numeric', month: 'long', year: 'numeric'
         })
       : '';

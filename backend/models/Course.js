@@ -48,7 +48,8 @@ const courseSchema = new mongoose.Schema({
   learningOutcomes: { type: [String], default: [] },
   careerPaths:   { type: [String], default: [] },
   isActive:      { type: Boolean, default: true },
-  displayOrder:  { type: Number, default: 0 }
+  displayOrder:  { type: Number, default: 0 },
+  certExpiryPeriod: { type: String, default: '' }
 }, { timestamps: true });
 
 courseSchema.index({ name: 'text', description: 'text', category: 'text' });

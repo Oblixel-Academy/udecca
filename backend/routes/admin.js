@@ -415,7 +415,8 @@ router.get('/courses', async (req, res) => {
       enrolledCount: c.enrolledCount || 0,
       totalModules: c.totalModules || 8,
       modules: c.modules || [],
-      displayOrder: c.displayOrder || 0
+      displayOrder: c.displayOrder || 0,
+      certExpiryPeriod: c.certExpiryPeriod || ''
     }));
 
     console.log('[ADMIN] Courses fetched:', courses.length);
@@ -901,7 +902,8 @@ router.put('/certificate-template/image', async (req, res) => {
 // Update template positions and styles
 router.put('/certificate-template/settings', async (req, res) => {
   try {
-    const { positions, styles, signatureImage } = req.body;
+    const { positions, styles, signatureImage, expiryPeriod, expiryDateText, verifyUrlBase, customTexts } = req.body;
+    console.log('[CERT-TEMPLATE] Saving expiryPeriod:', expiryPeriod);
     let template = await CertificateTemplate.findOne();
     if (!template) { 
       template = await CertificateTemplate.create({ 
@@ -913,6 +915,10 @@ router.put('/certificate-template/settings', async (req, res) => {
       if (positions) { template.positions = { ...template.positions.toObject(), ...positions }; }
       if (styles) { template.styles = { ...template.styles.toObject(), ...styles }; }
       if (signatureImage !== undefined) { template.signatureImage = signatureImage; }
+      if (expiryPeriod !== undefined) { template.expiryPeriod = expiryPeriod; }
+      if (expiryDateText !== undefined) { template.expiryDateText = expiryDateText; }
+      if (verifyUrlBase !== undefined) { template.verifyUrlBase = verifyUrlBase; }
+      if (customTexts !== undefined) { template.customTexts = customTexts; }
       template.updatedAt = new Date();
       await template.save();
     }
@@ -1851,7 +1857,7 @@ router.post('/users/:userId/force-pass', isMainAdmin, async (req, res) => {
 
     const now = new Date();
     const template = await CertificateTemplate.findOne();
-    const expiryPeriodStr = template ? template.expiryPeriod : null;
+    const expiryPeriodStr = (course && course.certExpiryPeriod) ? course.certExpiryPeriod : (template ? template.expiryPeriod : null);
     const expiryPeriod = parseExpiryPeriod(expiryPeriodStr);
     const expiryDate = calculateExpiryDate(now, expiryPeriod);
     console.log('[ADMIN/FORCE-PASS] Expiry:', expiryDate ? expiryDate.toISOString() : 'never (period: ' + expiryPeriodStr + ')');

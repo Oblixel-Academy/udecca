@@ -714,6 +714,19 @@ async function updateCertificateTemplateSettings(positions, styles, signatureIma
   return apiRequest('/admin/certificate-template/settings', { method: 'PUT', body: JSON.stringify(body) });
 }
 
+window.saveCourseExpiry = async function(courseId, btn) {
+  const row = btn.closest('[data-expiry-course]');
+  const sel = row.querySelector('select').value;
+  const yrs = parseInt(row.querySelector('input').value) || 4;
+  const val = sel === 'custom' ? yrs + 'years' : sel;
+  try {
+    await apiRequest('/admin/courses/' + courseId, { method: 'PUT', body: JSON.stringify({ certExpiryPeriod: val }) });
+    const c = (_adminState.courses || []).find(x => (x.id || x.courseId) === courseId);
+    if (c) c.certExpiryPeriod = val;
+    showToast('Expiry saved for ' + courseId + ': ' + (val || 'default'), 'success');
+  } catch (e) { showToast('Failed: ' + e.message, 'error'); }
+};
+
 // ==================== PAYMENT API CALLS ====================
 async function createCheckout(courseId, type, voucherCode, billingInfo) {
   return apiRequest('/payments/create-checkout', { method: 'POST', body: JSON.stringify({ courseId, type, voucherCode, billingInfo }) });
@@ -6775,26 +6788,14 @@ window.updateCustomTextField = updateCustomTextField;
 
 // ==================== AUTO-CALCULATE EXPIRY DATE (CLEAN - NO PREFIX) ====================
 function getAutoCalculatedExpiry() {
-  const issueDateStr = document.getElementById('testIssueDate')?.value || '24 June 2026';
-  const expiryPeriod = document.getElementById('expiryPeriod')?.value || window._certTemplate?.expiryPeriod || 'never';
-  
-  if (expiryPeriod === 'never' || !expiryPeriod) return '';
-  
-  try {
-    const issueDate = new Date(issueDateStr);
-    if (isNaN(issueDate.getTime())) return '';
-    
-    const yearsToAdd = parseInt(expiryPeriod.replace('year', '').replace('s', '').trim()) || 0;
-    if (yearsToAdd <= 0) return '';
-    
-    const expiryDate = new Date(issueDate);
-    expiryDate.setFullYear(expiryDate.getFullYear() + yearsToAdd);
-    
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return expiryDate.toLocaleDateString('en-US', options);
-  } catch(e) {
-    return '';
-  }
+  const str=document.getElementById('testIssueDate')?.value||'24 June 2026';
+  const period=document.getElementById('expiryPeriod')?.value||window._certTemplate?.expiryPeriod||'never';
+  const years=period==='custom'?(parseInt(document.getElementById('expiryCustomYears')?.value)||0):(parseInt(period)||0); if(!years) return '';
+  const m=str.trim().match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/); if(!m) return '';
+  const months=['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const mi=months.indexOf(m[2].toLowerCase()); if(mi<0) return '';
+  const yy=+m[3]+years,last=new Date(yy,mi+1,0).getDate(),d=Math.min(+m[1],last);
+  return d+' '+months[mi][0].toUpperCase()+months[mi].slice(1)+' '+yy;
 }
 
 // ==================== REDRAW CERTIFICATE PREVIEW CANVAS (v13.0 - CLEAN EXPIRY) ====================
@@ -6889,7 +6890,7 @@ function drawAllCertPreviewElements(ctx) {
   ctx.fillText(certId, posCertIdX, posCertIdY);
   
   // Verify URL
-  const verifyBase = document.getElementById('verifyUrlBase')?.value || window._certTemplate?.verifyUrlBase || '';
+  const verifyBase = '';
   if (verifyBase) {
     const posVerifyX = parseInt(getVal('posVerifyUrlX', '1180'));
     const posVerifyY = parseInt(getVal('posVerifyUrlY', '920'));
@@ -7240,7 +7241,7 @@ let _adminState = {
 async function renderAdmin() {
   document.body.classList.remove('landing-mode');
   hideAIWidget();
-  if (!currentUser || currentUser.role !== 'admin') { renderPage('dashboard'); showToast('Admin access required', 'error'); return; }
+  if(!currentUser&&localStorage.getItem('auth_token')&&!window.__authChecked){document.getElementById('app-root').innerHTML='<div style="padding:80px;text-align:center;color:#2563eb;background:#fff;min-height:100vh">Loading admin panel...</div>';return;} if(!currentUser||currentUser.role!=='admin'){renderPage('dashboard');if(!window.__adminToastShown){window.__adminToastShown=true;showToast('Admin access required','error');}return;}
   const root = document.getElementById('app-root');
   root.innerHTML = '<div class="text-center py-20" style="background:#F7F7F8;color:#2563eb;min-height:100vh;"><div class="thinking-dots"><span></span><span></span><span></span></div><p class="mt-4">Loading admin panel...</p></div>';
 
@@ -8432,7 +8433,8 @@ function renderAdminCertTemplateContent() {
   h += '<div><strong style="font-size:13px;">' + (hasSignature ? 'Signature Ready' : 'No Signature') + '</strong><div style="font-size:11px;color:var(--a-muted);">' + (hasSignature ? 'Drag to position' : 'Draw below') + '</div></div>';
   h += '</div>';
   h += '<div style="display:flex;gap:8px;">';
-  h += '<button class="admin-btn" style="background:var(--a-warning);color:#000;flex:1;" onclick="window.openSignaturePadModal()"><i class="fa-solid fa-pen"></i> ' + (hasSignature ? 'Redraw' : 'Draw Signature') + '</button>';
+  h += '<button class="admin-btn" style="background:var(--a-warning);color:#fff;flex:1;" onclick="window.openSignaturePadModal()"><i class="fa-solid fa-pen"></i> ' + (hasSignature ? 'Redraw' : 'Draw Signature') + '</button>';
+  h += '<label class="admin-btn admin-btn-ghost" style="flex:1;cursor:pointer;justify-content:center;">Upload Signature<input type="file" accept="image/*" style="display:none;" onchange="var r=new FileReader();r.onload=function(e){window._certTemplate=window._certTemplate||{};window._certTemplate.signatureImage=e.target.result;var p=document.getElementById(\'signaturePreviewImg\');if(p){p.src=e.target.result;p.style.display=\'block\';}redrawCertPreviewCanvas();};r.readAsDataURL(this.files[0]);"></label>';
   if (hasSignature) h += '<button class="admin-btn admin-btn-danger" onclick="window.clearSavedSignature()"><i class="fa-solid fa-trash"></i></button>';
   h += '</div></div>';
 
@@ -8504,11 +8506,11 @@ function renderAdminCertTemplateContent() {
 
   // Expiry date
   h += '<div style="padding:12px;background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;margin-top:14px;">';
-  h += '<div style="font-size:12px;font-weight:700;color:var(--a-warning);margin-bottom:8px;">… Expiry Date (Auto-calculated)</div>';
+  h += '<div style="font-size:12px;font-weight:700;color:var(--a-warning);margin-bottom:8px;">… Expiry Date (Auto-calculated) � DEFAULT for all courses</div>';
   h += '<select id="expiryPeriod" class="admin-search" style="padding-left:12px;width:100%;" onchange="redrawCertPreviewCanvas();">';
-  ['never','1year','2years','3years'].forEach(v => {
-    const label = { never: 'Never Expires', '1year': '1 Year', '2years': '2 Years', '3years': '3 Years' }[v];
-    h += '<option value="' + v + '"' + (expPeriod === v ? ' selected' : '') + '>' + label + '</option>';
+  ['never','1year','2years','3years','4years','5years'].forEach(v => {
+    const label = { never: 'Never Expires', '1year': '1 Year', '2years': '2 Years', '3years': '3 Years', '4years': '4 Years', '5years': '5 Years' }[v];
+    var isSel=(v==='custom')?!['never','1year','2years','3years','4years','5years'].includes(expPeriod):(expPeriod===v); h += '<option value="' + v + '"' + (isSel ? ' selected' : '') + '>' + label + '</option>';
   });
   h += '</select>';
   h += '<p style="font-size:11px;color:var(--a-muted);margin-top:8px;">Preview: <strong id="expiryAutoPreview" style="color:var(--a-success);"></strong></p>';
@@ -8521,16 +8523,29 @@ function renderAdminCertTemplateContent() {
   h += '<div><label style="font-size:10px;color:var(--a-muted);">Color</label><div style="display:flex;gap:4px;"><input type="color" id="fontExpiryDateColor" value="' + (sty.expiryDateFontColor || '#1a1a1a') + '" style="width:28px;height:28px;border:0;border-radius:6px;cursor:pointer;" oninput="document.getElementById(\'fontExpiryDateColorText\').value=this.value;redrawCertPreviewCanvas();"><input type="text" id="fontExpiryDateColorText" value="' + (sty.expiryDateFontColor || '#1a1a1a') + '" class="admin-search" style="padding-left:8px;flex:1;height:28px;font-size:11px;"></div></div>';
   h += '</div></div>';
 
-  // Verify URL
-  h += '<div style="padding:12px;background:rgba(6,182,212,0.05);border:1px solid rgba(6,182,212,0.2);border-radius:10px;margin-top:14px;">';
-  h += '<div style="font-size:12px;font-weight:700;color:#22d3ee;margin-bottom:8px;">🔗 Verify URL</div>';
-  h += '<input type="text" id="verifyUrlBase" value="' + escapeHtml(vrfBase) + '" class="admin-search" style="padding-left:12px;width:100%;" placeholder="e.g., udecca.com/verify/">';
-  h += '<p style="font-size:11px;color:var(--a-muted);margin-top:6px;">Certificate ID auto-appends → <strong style="color:#22d3ee;">' + escapeHtml(vrfBase) + 'OBX-CCP-TEST123</strong></p>';
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">';
-  h += '<div><label style="font-size:10px;color:var(--a-muted);">X: <span id="posVerifyUrlXVal">' + (pos.verifyUrlX || 1180) + '</span></label><input type="range" id="posVerifyUrlX" min="0" max="1600" value="' + (pos.verifyUrlX || 1180) + '" style="width:100%" oninput="document.getElementById(\'posVerifyUrlXVal\').textContent=this.value;redrawCertPreviewCanvas();"></div>';
-  h += '<div><label style="font-size:10px;color:var(--a-muted);">Y: <span id="posVerifyUrlYVal">' + (pos.verifyUrlY || 920) + '</span></label><input type="range" id="posVerifyUrlY" min="0" max="1131" value="' + (pos.verifyUrlY || 920) + '" style="width:100%" oninput="document.getElementById(\'posVerifyUrlYVal\').textContent=this.value;redrawCertPreviewCanvas();"></div>';
-  h += '</div></div>';
+  // Per-course expiry list (blank = default above)
+  h += '<details style="padding:12px;background:#fff;border:1px solid var(--a-border,#e5e7eb);border-radius:10px;margin-top:14px;">';
+  h += '<summary style="font-size:12px;font-weight:700;color:var(--a-text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">Per-Course Certificate Expiry <span style="font-size:11px;color:var(--a-muted);font-weight:600;">Open / Close ?</span></summary>';
+  h += '<p style="font-size:11px;color:var(--a-muted);margin-bottom:10px;">Set each course. <strong>Use default</strong> = the Expiry Date (Auto-calculated) above (' + expPeriod + ').</p>';
+  (_adminState.courses || []).forEach(function(c) {
+    const cid = c.id || c.courseId;
+    const cur = c.certExpiryPeriod || '';
+    const isCustom = cur && !['never','1year','2years','3years','4years','5years'].includes(cur);
+    h += '<div data-expiry-course="' + cid + '" style="display:flex;gap:6px;align-items:center;padding:7px 0;border-top:1px solid #f1f5f9;">';
+    h += '<div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:600;color:var(--a-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (c.name || cid) + '</div><div style="font-size:10px;color:var(--a-muted);">' + cid + '</div></div>';
+    h += '<select class="admin-search" style="padding-left:8px;width:128px;height:32px;font-size:11px;">';
+    [['','Use default'],['never','Never'],['1year','1 Year'],['2years','2 Years'],['3years','3 Years'],['4years','4 Years'],['5years','5 Years'],['custom','Custom years']].forEach(function(o){
+      const sel = o[0] === 'custom' ? isCustom : cur === o[0];
+      h += '<option value="' + o[0] + '"' + (sel ? ' selected' : '') + '>' + o[1] + '</option>';
+    });
+    h += '</select>';
+    h += '<input type="number" min="1" max="50" value="' + (parseInt(cur) || 4) + '" title="Custom years" class="admin-search" style="padding-left:6px;width:54px;height:32px;font-size:11px;">';
+    h += '<button class="admin-btn admin-btn-primary" style="height:32px;font-size:11px;padding:0 10px;" onclick="window.saveCourseExpiry(\'' + cid + '\', this)">Save</button>';
+    h += '</div>';
+  });
+  h += '</details>';
 
+  // Verify URL
   // Custom text fields
   h += '<div style="padding:12px;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);border-radius:10px;margin-top:14px;">';
   h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">';
@@ -8578,13 +8593,13 @@ function renderAdminCertTemplateContent() {
         certId: document.getElementById('testCertId')?.value || ''
       };
       const sig = window._certTemplate?.signatureImage || '';
-      const expP = document.getElementById('expiryPeriod')?.value || 'never';
-      const vBase = document.getElementById('verifyUrlBase')?.value || '';
+      let expP = document.getElementById('expiryPeriod')?.value || 'never'; if(expP==='custom') expP=(parseInt(document.getElementById('expiryCustomYears')?.value)||4)+'years';
+      const vBase = '';
       showCertPreviewModal(imageUrl, positions, styles, testData, sig, expP, vBase, customTextFields);
     });
 
     // Live input wiring (image URL, test data)
-    ['certTemplateImage','testStudentName','testCourseName','testIssueDate','testCertId','verifyUrlBase'].forEach(id => {
+    ['certTemplateImage','testStudentName','testCourseName','testIssueDate','testCertId'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', () => {
@@ -8640,11 +8655,11 @@ async function saveAdminCertSettings() {
     const positions = collectAdminCertPositions();
     const styles = collectAdminCertStyles();
     const sig = window._certTemplate?.signatureImage || '';
-    const expP = document.getElementById('expiryPeriod')?.value || 'never';
-    const vBase = document.getElementById('verifyUrlBase')?.value || '';
+    let expP = document.getElementById('expiryPeriod')?.value || 'never'; if(expP==='custom') expP=(parseInt(document.getElementById('expiryCustomYears')?.value)||4)+'years';
+    const vBase = '';
 
     if (typeof updateCertificateTemplateImage === 'function') await updateCertificateTemplateImage(imageUrl);
-    if (typeof updateCertificateTemplateSettings === 'function') await updateCertificateTemplateSettings(positions, styles, sig, expP, vBase, customTextFields);
+    if (typeof updateCertificateTemplateSettings === 'function') await updateCertificateTemplateSettings(positions, styles, sig, '', expP, '', customTextFields);
 
     if (window._certTemplate) {
       window._certTemplate.expiryPeriod = expP;

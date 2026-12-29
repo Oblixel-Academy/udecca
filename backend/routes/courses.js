@@ -33,7 +33,8 @@ router.get('/', async (req, res) => {
       modules: c.totalModules,
       totalMinutes: c.totalMinutes || 0,
       bannerImage: c.bannerImage,
-      prerequisite: c.prerequisite || null
+      prerequisite: c.prerequisite || null,
+      certExpiryPeriod: c.certExpiryPeriod || ''
     }));
 
     res.json({ courses: result });

@@ -341,7 +341,8 @@ router.post('/submit', authenticate, async (req, res) => {
         const certificateCode = generateCertificateCode(courseId);        const now = new Date();
         const CertificateTemplate = require('../models/CertificateTemplate');
         const template = await CertificateTemplate.findOne();
-        const expiryPeriodStr = template ? template.expiryPeriod : null;
+        const _courseForExpiry = await require('../models/Course').findOne({ courseId: courseId.toLowerCase() });
+        const expiryPeriodStr = (_courseForExpiry && _courseForExpiry.certExpiryPeriod) ? _courseForExpiry.certExpiryPeriod : (template ? template.expiryPeriod : null);
         const expiryPeriod = parseExpiryPeriod(expiryPeriodStr);
         const expiryDate = calculateExpiryDate(now, expiryPeriod);
         const verifyBase = (template && template.verifyUrlBase) ? template.verifyUrlBase : 'udecca.com/verify/';
