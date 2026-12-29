@@ -1,7 +1,7 @@
 require('dotenv').config({path:'backend/.env'}); require('dotenv').config({path:'.env'});
 const mongoose=require('mongoose');
 const img=(s,c)=>`<figure style="margin:16px 0"><img src="${s}" alt="${c}" style="width:100%;border-radius:14px;display:block"><figcaption style="font-size:12px;color:#6a6f73;margin-top:6px">${c}</figcaption></figure>`;
-const box=(t,b)=>`<div style="background:#f7f9fa;border:1px solid #e5e7eb;border-left:4px solid #7c3aed;border-radius:10px;padding:12px 14px;margin:14px 0"><strong>${t}</strong><p style="margin:6px 0 0">${b}</p></div>`;
+const box=(t,b)=>`<div style="background:#f7f9fa;border:1px solid #e5e7eb;border-left:4px solid #2563eb;border-radius:10px;padding:12px 14px;margin:14px 0"><strong>${t}</strong><p style="margin:6px 0 0">${b}</p></div>`;
 const I={
 typing:'https://images.pexels.com/photos/16094055/pexels-photo-16094055.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200',
 formula:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtvXyiho5O2L8fWn2glt6jwKq6w5UiBpFOyS7r8nbuBmNISW1PWrPh55P6Sm3KGRXotGymwERE-eNtyQPLec6OkhCSVFXzSvZb_2835P4Gpj3nSQtgfAXcM_aX6FvKBAEmS_xPJQyjjm4R_5Mr2nhnx5C6jofbbL16qJsNsoLcqrYvOc3O_QOylQVttnI/w1200-h630-p-k-no-nu/prompt-engineering.webp',
