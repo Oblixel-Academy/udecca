@@ -216,4 +216,14 @@ router.get('/xp', authenticate, async (req, res) => {
   }
 });
 
+
+// ==================== CART SYNC (all devices) ====================
+router.get('/cart', authenticate, async (req,res)=>{ try{ const user=await User.findById(req.user._id).select('cart'); res.json({items:(user&&user.cart)||[]}); }catch(e){res.status(500).json({error:'Failed to load cart'});} });
+router.put('/cart', authenticate, async (req,res)=>{ try{
+  let items=Array.isArray(req.body.items)?req.body.items:[];
+  const seen=new Set(); items=items.filter(x=>x&&x.id&&!seen.has(String(x.id))&&seen.add(String(x.id))).slice(0,50)
+    .map(x=>({id:String(x.id).slice(0,120),name:String(x.name||'').slice(0,200),price:Number(x.price||0),category:String(x.category||'').slice(0,120),thumb:String(x.thumb||'').slice(0,500)}));
+  await User.findByIdAndUpdate(req.user._id,{cart:items});
+  res.json({items});
+}catch(e){res.status(500).json({error:'Failed to save cart'});} });
 module.exports = router;

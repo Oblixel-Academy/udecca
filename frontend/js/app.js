@@ -15674,7 +15674,10 @@ window.__courseThumb=function(c){
 try{ __getUniqueCourseImage__=window.__courseThumb; }catch(e){}
 
 window.__cartGet=function(){ try{return JSON.parse(localStorage.getItem('udecca_cart')||'[]')}catch(e){return[]} };
-window.__cartSet=function(v){ localStorage.setItem('udecca_cart',JSON.stringify(v)); window.__cartBadge(); };
+window.__cartSet=function(v){ localStorage.setItem('udecca_cart',JSON.stringify(v)); window.__cartBadge(); if(window.__cartPush)window.__cartPush(); };
+window.__cartPush=function(){ var t=localStorage.getItem('auth_token'); if(!t)return; clearTimeout(window.__cartPushT); window.__cartPushT=setTimeout(function(){ fetch(API_BASE_URL+'/user/cart',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({items:window.__cartGet()})}).catch(function(){}); },400); };
+window.__cartPull=async function(){ var t=localStorage.getItem('auth_token'); if(!t||window.__cartPulling)return; window.__cartPulling=true; try{ var res=await fetch(API_BASE_URL+'/user/cart',{headers:{'Authorization':'Bearer '+t}}); if(!res.ok)return; var data=await res.json(); var server=data.items||[], local=window.__cartGet(), map={}; server.forEach(function(x){map[x.id]=x}); local.forEach(function(x){map[x.id]=x}); var merged=Object.values(map); localStorage.setItem('udecca_cart',JSON.stringify(merged)); window.__cartBadge(); if(window.__cartBtnSync)window.__cartBtnSync(); if(merged.length!==server.length)window.__cartPush(); }catch(e){} finally{window.__cartPulling=false;} };
+window.__cartLastToken=null; setInterval(function(){ var t=localStorage.getItem('auth_token'); if(t&&t!==window.__cartLastToken){window.__cartLastToken=t; window.__cartPull();} if(!t)window.__cartLastToken=null; },1500);
 window.__cartBadge=function(){
  var n=window.__cartGet().length;
  document.querySelectorAll('.ud-cart-count').forEach(function(el){ el.textContent=n; el.style.display=n?'flex':'none'; });

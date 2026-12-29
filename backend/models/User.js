@@ -46,6 +46,7 @@ const userSchema = new mongoose.Schema({
   resetCodeAttempts: { type: Number, default: 0 },
   resetPasswordToken: String,
   resetPasswordExpire: Date,
+  cart: [{ _id:false, id:String, name:String, price:Number, category:String, thumb:String, addedAt:{type:Date,default:Date.now} }],
   lastLogin: Date
 }, { timestamps: true });
 
