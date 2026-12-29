@@ -16,15 +16,13 @@ async function generateCertificatePdfBuffer(o){
     if(!text)return; const fs2=(size||32)*sx;
     doc.font(bold?'Times-Bold':'Times-Roman').fontSize(fs2).fillColor(color||'#1a1a1a');
     const w=doc.widthOfString(String(text));
-    doc.text(String(text),x*sx-w/2,y*sy-fs2/2,{lineBreak:false});
+    doc.text(String(text),x*sx-w/2,y*sy-fs2*0.88,{lineBreak:false});
   }
   addText(o.name,pos.nameX||800,pos.nameY||455,sty.nameFontSize||52,sty.nameFontColor,true);
-  addText(credTitle(o.courseName),pos.courseX||800,pos.courseY||620,sty.courseFontSize||36,sty.courseFontColor,false);
+  addText(credTitle(o.courseName).toUpperCase(),pos.courseX||800,pos.courseY||620,sty.courseFontSize||36,sty.courseFontColor,false);
   addText(fmt(o.issueDate)||fmt(new Date()),pos.dateX||470,pos.dateY||885,sty.dateFontSize||28,sty.dateFontColor,false);
   if(o.expiryDate)addText(fmt(o.expiryDate),pos.expiryDateX||470,pos.expiryDateY||920,sty.expiryDateFontSize||24,sty.expiryDateFontColor,false);
   addText(o.certificateId,pos.certIdX||1180,pos.certIdY||885,sty.certIdFontSize||28,sty.certIdFontColor,false);
-  const verify=String(o.verifyUrl||('udecca.com/verify/'+o.certificateId)).replace(/^https?:\/\//,'');
-  addText(verify,pos.verifyUrlX||1180,pos.verifyUrlY||920,sty.verifyUrlFontSize||20,sty.verifyUrlFontColor,false);
   if(tpl&&Array.isArray(tpl.customTexts))tpl.customTexts.forEach(ct=>{if(ct.text)addText(ct.text,ct.x,ct.y,ct.fontSize||24,ct.fontColor,false);});
   doc.end();
  });
