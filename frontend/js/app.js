@@ -406,9 +406,39 @@ async function forgotPassword(email) {
   return apiRequest('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) });
 }
 
+window.__googleLogin=function(){
+  function start(){
+    var old=document.getElementById('googleLoginModal'); if(old)old.remove();
+    var m=document.createElement('div'); m.id='googleLoginModal';
+    m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
+    m.innerHTML='<div style="background:#fff;border-radius:22px;padding:28px 24px;width:100%;max-width:380px;text-align:center;box-shadow:0 18px 45px rgba(0,0,0,.2)"><img src="/images/udecca-logo.jpg?v=4" style="width:52px;height:52px;border-radius:50%;object-fit:cover"><div style="font-size:20px;font-weight:800;color:#0d0d0d;margin:12px 0 6px">Continue to Udecca</div><div style="font-size:14px;color:#555;margin-bottom:20px">Choose your Google account</div><div id="googleBtnSlot" style="display:flex;justify-content:center;min-height:44px"></div><button id="googleModalClose" type="button" style="margin-top:18px;background:none;border:0;color:#2563eb;font-size:14px;font-weight:700;cursor:pointer">Cancel</button></div>';
+    document.body.appendChild(m);
+    document.getElementById('googleModalClose').onclick=function(){m.remove();};
+    m.onclick=function(e){if(e.target===m)m.remove();};
+    google.accounts.id.initialize({use_fedcm_for_prompt:false,client_id:'665353268707-fo1tu9c5a2tcnom2i33uofi0grb49tji.apps.googleusercontent.com',callback:async function(resp){
+      m.remove();
+      try{
+        var r=await fetch(API_BASE_URL+'/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})});
+        var data=await r.json(); if(!r.ok)throw new Error(data.error||'Google sign-in failed');
+        localStorage.setItem('auth_token',data.token); currentUser=data.user;
+        try{var ed=await getMyEnrollments(); userEnrollmentsCache=ed.enrollments||[];}catch(e){userEnrollmentsCache=[];}
+        showToast((data.isNew?'Welcome to Udecca, ':'Welcome back, ')+(currentUser.name||'').split(' ')[0]+'!','success');
+        updateAuthUI(); updateNavbarStyle(); await loadCourses(); renderPage('dashboard');
+      }catch(e){showToast(e.message||'Google sign-in failed','error');}
+    }});
+    google.accounts.id.renderButton(document.getElementById('googleBtnSlot'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:320});
+  }
+  if(window.google&&google.accounts&&google.accounts.id){start();return;}
+  var s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true;
+  s.onload=start; s.onerror=function(){showToast('Could not load Google sign-in','error');};
+  document.head.appendChild(s);
+}
+
 function logout() {
   localStorage.removeItem('auth_token');
-  window.__cartItems=[]; localStorage.removeItem('udecca_cart'); localStorage.removeItem('udecca_cart_owner'); if(window.__cartBadge)window.__cartBadge();
+  
+
+window.__cartItems=[]; localStorage.removeItem('udecca_cart'); localStorage.removeItem('udecca_cart_owner'); if(window.__cartBadge)window.__cartBadge();
   localStorage.removeItem('remember_me');
   currentUser = null;
   if(window.__udShell)window.__udShell(); var _sh=document.getElementById('udShell'); if(_sh)_sh.remove(); document.body.style.paddingTop='';
@@ -2872,7 +2902,7 @@ function renderRegister() {
 
         <img class="auth-logo" src="/images/udecca-logo.jpg?v=4" alt="" style="width:56px!important;height:56px!important;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px">
         <div class="auth-title" style="font-size:27px;font-weight:800;color:#0d0d0d;margin-bottom:22px;letter-spacing:-.3px">Create your account</div>
-        <div class="cg-social" style="display:grid;gap:12px"><button style="height:48px;border:1px solid #c2c8d0;background:#fff;border-radius:999px;font-size:16px;color:#0d0d0d;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%" type="button" onclick="showToast('Google sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" style="width:20px;height:20px">Continue with Google</button><button type="button" onclick="showToast('Microsoft sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" style="width:20px;height:20px">Continue with Microsoft</button><button type="button" onclick="showToast('Apple sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" style="width:18px;height:22px">Continue with Apple</button></div><div class="cg-or" style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6e6e80;font-size:12px"><span>OR</span></div>
+        <div class="cg-social" style="display:grid;gap:12px"><button style="height:48px;border:1px solid #c2c8d0;background:#fff;border-radius:999px;font-size:16px;color:#0d0d0d;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%" type="button" onclick="window.__googleLogin()"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" style="width:20px;height:20px">Continue with Google</button><button type="button" onclick="showToast('Microsoft sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" style="width:20px;height:20px">Continue with Microsoft</button><button type="button" onclick="showToast('Apple sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" style="width:18px;height:22px">Continue with Apple</button></div><div class="cg-or" style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6e6e80;font-size:12px"><span>OR</span></div>
 
         <div id="regError" class="auth-error hidden"><i class="fa-solid fa-circle-exclamation"></i><span id="regErrorText"></span></div>
 
@@ -3062,7 +3092,7 @@ function renderLogin() {
 
         <img class="auth-logo" src="/images/udecca-logo.jpg?v=4" alt="" style="width:56px!important;height:56px!important;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px">
         <div class="auth-title" style="font-size:27px;font-weight:800;color:#0d0d0d;margin-bottom:22px;letter-spacing:-.3px">Welcome back</div>
-        <div class="cg-social" style="display:grid;gap:12px"><button style="height:48px;border:1px solid #c2c8d0;background:#fff;border-radius:999px;font-size:16px;color:#0d0d0d;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%" type="button" onclick="showToast('Google sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" style="width:20px;height:20px">Continue with Google</button><button type="button" onclick="showToast('Microsoft sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" style="width:20px;height:20px">Continue with Microsoft</button><button type="button" onclick="showToast('Apple sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" style="width:18px;height:22px">Continue with Apple</button></div><div class="cg-or" style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6e6e80;font-size:12px"><span>OR</span></div>
+        <div class="cg-social" style="display:grid;gap:12px"><button style="height:48px;border:1px solid #c2c8d0;background:#fff;border-radius:999px;font-size:16px;color:#0d0d0d;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%" type="button" onclick="window.__googleLogin()"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" style="width:20px;height:20px">Continue with Google</button><button type="button" onclick="showToast('Microsoft sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" style="width:20px;height:20px">Continue with Microsoft</button><button type="button" onclick="showToast('Apple sign-in coming soon','info')"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" style="width:18px;height:22px">Continue with Apple</button></div><div class="cg-or" style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6e6e80;font-size:12px"><span>OR</span></div>
 
         <div id="loginError" class="auth-error hidden"><i class="fa-solid fa-circle-exclamation"></i><span id="loginErrorText"></span></div>
 
@@ -16085,3 +16115,4 @@ setInterval(function(){try{if(localStorage.getItem('udecca_open_mine')&&typeof c
 
 // udSide-lines faint separators desktop only
 (function(){var st=document.createElement('style');st.id='udSide-lines';st.textContent='@media(min-width:900px){#udSide a{border-bottom:1px solid #d4d8e0!important;border-radius:0!important;margin-bottom:0!important;padding-bottom:15px!important}#udSide a:last-child{border-bottom:none!important}}';document.head.appendChild(st);})();
+

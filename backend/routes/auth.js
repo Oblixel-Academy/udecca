@@ -42,6 +42,31 @@ router.post('/register', async (req, res) => {
 });
 
 // Login
+router.post('/google', async (req, res) => {
+  try {
+    const credential = req.body && req.body.credential;
+    if (!credential) return res.status(400).json({ error: 'Missing Google credential' });
+    const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(credential));
+    if (!r.ok) return res.status(401).json({ error: 'Invalid Google sign-in' });
+    const g = await r.json();
+    const expectedAud = process.env.GOOGLE_CLIENT_ID || '665353268707-fo1tu9c5a2tcnom2i33uofi0grb49tji.apps.googleusercontent.com';
+    if (g.aud !== expectedAud) return res.status(401).json({ error: 'Invalid Google sign-in' });
+    if (g.email_verified !== 'true' && g.email_verified !== true) return res.status(401).json({ error: 'Google email not verified' });
+    const email = String(g.email || '').toLowerCase();
+    let user = await User.findOne({ email });
+    let isNew = false;
+    if (!user) {
+      const randomPass = require('crypto').randomBytes(24).toString('hex');
+      user = await User.create({ name: g.name || email.split('@')[0], email, password: await bcrypt.hash(randomPass, 10), avatar: g.picture || '' });
+      isNew = true;
+      sendWelcomeEmail({ to: user.email, name: user.name }).catch(err => console.error('[EMAIL] Welcome failed:', err.message));
+    }
+    user.lastLogin = new Date(); await user.save();
+    console.log('[LOGIN] Google success:', user.email, isNew ? '(new account)' : '');
+    res.json({ success: true, token: generateToken(user), isNew, user: { id: user._id, name: user.name, email: user.email, role: user.role, avatar: user.avatar, xp: user.xp, level: user.level, streak: user.streak, totalSpent: user.totalSpent, createdAt: user.createdAt } });
+  } catch (error) { console.error('[AUTH] Google error:', error.message); res.status(500).json({ error: 'Google sign-in failed' }); }
+});
+
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) return res.status(400).json({ error: 'Email and password required' });
