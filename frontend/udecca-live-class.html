@@ -243,7 +243,7 @@ body.controls-on #subtitleBox{bottom:104px!important}
 .chapter-tick{position:absolute;top:50%;width:2px;height:9px;background:rgba(255,255,255,.75);transform:translate(-50%,-50%);pointer-events:none;z-index:3;border-radius:2px}
 /* SCRUBBER-OFF */ .video-track{display:none!important}
 </style>
-</head>
+<style>#subtitleBox{position:static!important;height:52px!important;max-height:52px!important;overflow:hidden!important;width:100%!important;max-width:100%!important;margin:8px 0 0!important;padding:6px 14px!important;font-size:16px!important;line-height:1.25!important;border-radius:12px!important;box-sizing:border-box!important}#subtitleText{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}.board{height:calc(100dvh - 322px)!important}@media(max-width:600px){.board{height:calc(100dvh - 312px)!important}#subtitleBox{font-size:15px!important}}#consentBar{display:none!important}</style></head>
 <body>
 <div class="app" id="app">
 <header>
@@ -266,10 +266,9 @@ body.controls-on #subtitleBox{bottom:104px!important}
 <section class="lesson" id="lesson">
 <div class="board-wrap"><div class="live-badge">LIVE</div><div class="name-plate" id="namePlate">Professor<small>Live lesson</small></div><div id="stageTap" onclick="stageTap(event)"></div><div id="ytControls" onclick="if(event.target===this)hideYt()"><button type="button" onclick="seekBy(-10);showYt()"><svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M20 12a8 8 0 1 1-2.3-5.6"/></svg><b>10</b></button><button type="button" id="ytPlay" onclick="togglePause();syncYt();showYt()"></button><button type="button" onclick="seekBy(10);showYt()"><svg viewBox="0 0 24 24"><path d="M13 5l5 4-5 4"/><path d="M20 12a8 8 0 1 1-2.3-5.6"/></svg><b>10</b></button></div><div id="seekFlash"></div><div id="centerFlash"><span></span></div><div id="pausedIcon"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
   <div class="board" id="teachingBoard">
-  <div id="subtitleBox" style="display: none; width: 100%; text-align: center; font-size: 16px; font-weight: 600; line-height: 1.6; color: #f8fafc; margin-top: 20px; margin-bottom: 20px; padding: 0 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
-    <div id="subtitleText" style="display: inline;"></div>
+  
   </div>
-  </div>
+<div id="subtitleBox" style="display:none;text-align:center;color:#f8fafc"><div id="subtitleText"></div></div>
   </div>
 </div>
 </div>
@@ -1108,7 +1107,7 @@ console.log('[ultra] syllabus',headings);
 var hasScript=false;
 try{ var scr=await fetch(API_BASE+'/ai/script/'+courseId+'/'+moduleId); hasScript=scr.ok; }catch(e){}
 /* Professor asks name naturally by voice */
-var cb=document.getElementById('consentBar'); if(cb)cb.style.display='flex'; showLessonBoard();
+showLessonBoard(); setTimeout(function(){if(window.startLesson)startLesson();},700);
 }
 boot();
 </script>

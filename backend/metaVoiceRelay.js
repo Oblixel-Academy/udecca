@@ -18,12 +18,13 @@ function attachMetaVoice(server){
     const course=String(msg.courseName||'this course').slice(0,120);
     const lesson=String(msg.lessonTitle||'').slice(0,160);
     const syllabus=String(msg.syllabus||'').slice(0,6000);
+     const resume=String(msg.resume||'').slice(0,800);
     const instructions=[
      'You are a warm human professor at Udecca teaching a live one-to-one class.',
      name?('Student name is '+name+'. Use the name naturally many times.'):'You do not know the student name yet. First ask their name, wait, then use it naturally many times.',
      'Course: '+course+'. Lesson: '+lesson+'.',
      syllabus?('Syllabus in order: '+syllabus):'',
-     'Greet the student, ask if ready, then teach syllabus points in order, one concept at a time, with everyday examples.',
+     resume?('RETURNING STUDENT. You last taught this, transcript tail: '+resume+' Continue teaching exactly from that point. Do not restart the lesson. Do not repeat covered points.'):'Teach syllabus points in order, one concept at a time, with everyday examples.',
      'After each concept ask if understood. Ask checkpoint questions and wait. If interrupted, answer, then resume the exact point you left.',
      'If a question belongs to a future lesson, park it warmly: say you will find out in that lesson, for now know this much.',
      'Sound human: laugh, sigh, cough or whisper only when truly natural. Short spoken sentences. No markdown.'
@@ -44,7 +45,7 @@ function attachMetaVoice(server){
  try{const d=JSON.parse(data.toString());
  if(d.type==='session.created'&&!greeted){greeted=true;
   const ev=function(type,msg){meta.send(JSON.stringify({event_id:'evt_'+Date.now()+Math.random(),type:type,message:Object.assign({type:type},msg||{})}));};
-  ev('conversation.item.create', {item:{type:'instruction',role:'developer',content:[{type:'input_text',text:''+(name?'Start the live class now. Greet '+name+', ask if ready, then begin teaching the first syllabus point.':'Start the live class now. Greet warmly, introduce yourself as the professor, ask what you should call the student, then wait for their answer. Do not teach yet.')+''}]}});
+  ev('conversation.item.create', {item:{type:'instruction',role:'developer',content:[{type:'input_text',text:''+((name&&resume)?'Start now. Say hello again '+name+', remind them in one short sentence where you left off, then continue teaching exactly from there.':name?'Start the live class now. Greet '+name+', then begin teaching the first syllabus point.':'Start the live class now. Greet warmly, introduce yourself as the professor, ask what you should call the student, then wait for their answer. Do not teach yet.')+''}]}});
   ev('response.create');
  }}catch(e){}
 });
