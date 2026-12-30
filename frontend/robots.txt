@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://udecca.com/sitemap.xml
+Sitemap: https://www.udecca.com/sitemap.xml
