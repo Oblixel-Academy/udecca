@@ -1107,7 +1107,7 @@ console.log('[ultra] syllabus',headings);
 }catch(e){ console.log('[ultra] course load fail',e); }
 var hasScript=false;
 try{ var scr=await fetch(API_BASE+'/ai/script/'+courseId+'/'+moduleId); hasScript=scr.ok; }catch(e){}
-if(!window.__studentName && !hasScript){ await askStudentName(); }
+/* Professor asks name naturally by voice */
 var cb=document.getElementById('consentBar'); if(cb)cb.style.display='flex'; showLessonBoard();
 }
 boot();

@@ -42,7 +42,7 @@ async function startMetaVoice(){
    if(box&&txt){box.style.display='block';txt.textContent=__mv.transcript;}
   }
   else if(d.type==='input_audio_buffer.speech_started'){__mv.interrupted=true;mvFlush();setOrbState('listening');}
-  else if(d.type==='response.done'){setOrbState('listening');}
+  else if(d.type==='conversation.item.input_audio_transcription.completed'&&m.transcript){mvLearnName(m.transcript);} else if(d.type==='response.done'){setOrbState('listening');}
   else if(d.type==='error'){console.log('[muse voice] error',m);}
  };
  ws.onclose=function(){if(__mv)mvStop();};
@@ -87,4 +87,11 @@ function mvVisual(speech){
   .then(function(r){return r.json();})
   .then(function(d){if(d.visual){renderVisual(d.visual);console.log('[muse voice] visual drawn');}})
   .catch(function(e){console.log('[muse voice] visual fail',e);});
+}
+function mvLearnName(text){
+ if(window.__studentName||!text)return;
+ var t=String(text).trim();
+ var m=t.match(/(?:my name is|call me|i am|i'm|its|it's)\s+([A-Za-z]{2,20})/i);
+ var n=m?m[1]:(t.split(/\s+/).length<=2?t.replace(/[^A-Za-z]/g,''):'');
+ if(n&&n.length>=2){n=n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();window.__studentName=n;try{localStorage.setItem('udecca_student_name',n);}catch(e){}console.log('[muse voice] student name',n);}
 }

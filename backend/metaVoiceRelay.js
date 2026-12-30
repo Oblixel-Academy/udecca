@@ -44,7 +44,7 @@ function attachMetaVoice(server){
  try{const d=JSON.parse(data.toString());
  if(d.type==='session.created'&&!greeted){greeted=true;
   const ev=function(type,msg){meta.send(JSON.stringify({event_id:'evt_'+Date.now()+Math.random(),type:type,message:Object.assign({type:type},msg||{})}));};
-  ev('conversation.item.create', {item:{type:'instruction',role:'developer',content:[{type:'input_text',text:'Start the live class now. Greet the student, ask if ready, then begin teaching the first syllabus point.'}]}});
+  ev('conversation.item.create', {item:{type:'instruction',role:'developer',content:[{type:'input_text',text:''+(name?'Start the live class now. Greet '+name+', ask if ready, then begin teaching the first syllabus point.':'Start the live class now. Greet warmly, introduce yourself as the professor, ask what you should call the student, then wait for their answer. Do not teach yet.')+''}]}});
   ev('response.create');
  }}catch(e){}
 });
