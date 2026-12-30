@@ -120,7 +120,7 @@ app.get('/:shortId([a-z0-9\-]{2,20})', async (req, res, next) => {
   const shortId = req.params.shortId;
 
   // Hard-block everything that has a subpath or is a known static file
-  const reserved = ['api', 'verify', 'payment-complete', 'payments', 'general-complete', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'manifest.json', 'library', 'investors', 'investor-terms', 'investor-dashboard', 'terms'];
+  const reserved = ['api', 'verify', 'payment-complete', 'payments', 'general-complete', 'course', 'uploads', 'js', 'css', 'images', 'favicon.ico', 'favicon', 'robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.json', 'library', 'investors', 'investor-terms', 'investor-dashboard', 'terms'];
   if (reserved.includes(shortId)) return next();
 
   // If the URL has any dot (file extension) OR additional slashes, skip

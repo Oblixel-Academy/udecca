@@ -1,0 +1,26 @@
+﻿# Udecca
+
+> Udecca is a global online university for tertiary skills training. Top degrees and courses in business, cybersecurity, artificial intelligence, cloud computing, data science, networking and web development. Learn a skill. Get certified. Build your future.
+
+Udecca helps students worldwide reimagine their career in the AI era with online courses, AI certifications, practical labs, AI tutors and exams, and verifiable certificates.
+
+## Top degrees and courses
+- Business degree and business courses: management, marketing, entrepreneurship and leadership
+- Cybersecurity courses: network security, ethical hacking, security operations and cyber defence
+- Artificial intelligence courses: generative AI, prompting, machine learning and AI tools for work
+- Cloud computing courses: cloud platforms, deployment, networking and cloud security
+- Data science courses: data analysis, Python, statistics and machine learning
+- Web development courses: HTML, CSS, JavaScript and building websites and web apps
+- IT certifications and networking courses
+
+## Key pages
+- [Home](https://www.udecca.com/): Udecca online university overview
+- [Courses](https://www.udecca.com/courses): Browse top degrees and courses
+- [Community](https://www.udecca.com/community): Student community
+- [Verify certificate](https://www.udecca.com/verify): Verify a Udecca certificate
+- [Terms](https://www.udecca.com/terms): Terms and policies
+- [Sitemap](https://www.udecca.com/sitemap.xml): All public pages
+
+## Contact
+- Email: support@udecca.com
+- Instagram: https://www.instagram.com/udecca_university/
