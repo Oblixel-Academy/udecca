@@ -1204,18 +1204,19 @@ function renderPage(page) {
   // __routeRestore: refresh returns to exact page from URL
   if(!window.__routeRestored){
     window.__routeRestored=true;
+    try{var __dp=JSON.parse(localStorage.getItem('udecca_place')||'null'); window.__deepPlace=(__dp&&__dp.courseId&&(__dp.type==='course'||__dp.type==='lesson'||__dp.type==='live'))?__dp:null;}catch(e){window.__deepPlace=null;}
     var __routes={'/courses':'courses','/library':'library','/certificates':'certificates','/profile':'profile','/admin':'admin','/exams':'exams','/community':'community','/dashboard':'dashboard','/home':'dashboard','/login':'login','/register':'register'};
     var __rp=window.location.pathname.replace(/\/+$/,'')||'/';
     if(__routes[__rp])window.__routePage=__routes[__rp];
-    if((page==='dashboard'||page==='landing')&&__routes[__rp])page=__routes[__rp];
-    if(__rp==='/my-learning')window.__routePage='my-learning';
+    if(!window.__deepPlace&&(page==='dashboard'||page==='landing')&&__routes[__rp])page=__routes[__rp];
+    if(__rp==='/my-learning'&&!window.__deepPlace)window.__routePage='my-learning';
     document.addEventListener('click',function(){window.__userNav=true;},true);
-    if((page==='dashboard'||page==='landing')&&__rp==='/my-learning'){ page='dashboard'; setTimeout(function(){if(window.__appMine)window.__appMine();},80); }
+    if(!window.__deepPlace&&(page==='dashboard'||page==='landing')&&__rp==='/my-learning'){ page='dashboard'; setTimeout(function(){if(window.__appMine)window.__appMine();},80); }
     if(!window.__popstateBound){window.__popstateBound=true;window.addEventListener('popstate',function(){window.__routeRestored=false;renderPage('dashboard');});}
   }
-  if(!window.__userNav&&window.__routePage&&(page==='dashboard'||page==='landing')){if(window.__routePage==='my-learning'){page='dashboard';setTimeout(function(){if(window.__appMine&&!window.__userNav)window.__appMine();},80);}else page=window.__routePage;}
+  if(!window.__deepPlace&&!window.__userNav&&window.__routePage&&(page==='dashboard'||page==='landing')){if(window.__routePage==='my-learning'){page='dashboard';setTimeout(function(){if(window.__appMine&&!window.__userNav)window.__appMine();},80);}else page=window.__routePage;}
   if(page==='dashboard')console.trace('[DASH CALLER] userNav='+window.__userNav+' route='+window.__routePage);
-  if(page&&page!=='landing'&&page!=='login'&&page!=='register'&&page!=='__restore') savePlace({type:'page',page:page});
+  if(page&&page!=='landing'&&page!=='login'&&page!=='register'&&page!=='__restore'){ var __ex=null; try{__ex=JSON.parse(localStorage.getItem('udecca_place')||'null');}catch(e){} if(window.__userNav||!__ex||!(__ex.type==='course'||__ex.type==='lesson'||__ex.type==='live'))savePlace({type:'page',page:page}); }
   if(page==='dashboard'&&currentUser&&!window.__placeRestored){
     window.__placeRestored=true;
     try{
@@ -1226,7 +1227,7 @@ function renderPage(page) {
         else{renderModulePage(pl.courseId,pl.moduleId||1); if(pl.type==='live')window.startLiveClass(pl.courseId,pl.moduleId||1);}
       }
     }catch(e){}
-  } else if(page==='dashboard'){savePlace({type:'dashboard'});}
+  } else if(page==='dashboard'&&window.__userNav){savePlace({type:'dashboard'});}
   if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
   if (page === 'library') { window.__allowLeaveLibrary = false; }
   if (page === 'landing' && window.location.pathname === '/library' && !window.__allowLeaveLibrary) { page = 'library'; }
@@ -5808,22 +5809,17 @@ async function renderModulePage(courseId, moduleId) { savePlace({type:'lesson',c
 ﻿    // ---- Render full page ----
     var totalL = (currentModuleProgress && currentModuleProgress.totalModules) || 8;
     root.innerHTML = `
-      <style>html,body{overflow:hidden!important;height:100dvh!important}#app-root{min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}.lesson-drawer:not(.active){visibility:hidden!important}.udlesson{height:calc(100dvh - 152px);max-width:760px;margin:0 auto;padding:10px 16px 6px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;background:#fff;font-family:Inter,system-ui,Arial,sans-serif}</style><div class="udlesson">
+      <style>html,body{overflow:hidden!important;height:100dvh!important}body:not(.landing-mode) #app-root{padding-top:64px!important;min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}.lesson-drawer:not(.active){visibility:hidden!important}.udlesson{height:calc(100dvh - 152px);max-width:760px;margin:0 auto;padding:6px 16px 6px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;background:#fff;font-family:Inter,system-ui,Arial,sans-serif}@media(min-width:769px){html,body,#app-root{background:#f7f7f8!important}.udlesson{max-width:none!important;width:100%!important;height:calc(100dvh - 96px)!important;margin-top:-16px!important;padding:16px 28px 12px!important;background:#f7f7f8!important}.udlesson>div{width:100%}}</style><div class="udlesson">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex:0 0 auto">
           <button onclick="window.leaveModule('${courseId}')" style="background:none;border:0;color:#1c1d1f;font-weight:800;font-size:14px;cursor:pointer;padding:0">← Back to Course</button>
           <span style="color:#6a6f73;font-size:13px;font-weight:700">Lesson ${m.moduleId} of ${totalL} · <span id="studyTimer">0:00</span></span>
         </div>
-        <button onclick="window.openLiveLesson('${courseId}', ${moduleId})" style="display:block;width:100%;border:0;padding:0;cursor:pointer;border-radius:20px;overflow:hidden;position:relative;background:#111827;text-align:left;flex:0 1 auto;min-height:0">
-          <img src="${/ai|prompt/i.test(courseId+' '+(m.name||'')) ? 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&q=75&fit=crop' : (m.imageUrl || __getModuleHeaderBg(courseId))}" style="width:100%;aspect-ratio:16/9;object-fit:cover;max-height:165px;width:100%;display:block;opacity:.85">
-          <span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
-            <span style="width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span>
-            <span style="color:#fff!important;font-weight:900;font-size:16px;text-shadow:0 1px 8px #000">🎓 Open Live Lesson</span>
-            <span style="color:#fff!important;font-size:12px;opacity:.95;text-shadow:0 1px 8px #000;padding:0 16px;text-align:center">Join live when class is on, or watch the recorded lesson</span>
-          </span>
-        </button>
-        <h1 style="margin:12px 0 2px;font-size:20px;font-weight:900;color:#1c1d1f;line-height:1.25">${escapeHtml(m.name)}</h1>
-        <p style="margin:0 0 12px;color:#6a6f73;font-size:12px;flex:0 0 auto">⏱ ${readingMin} min read</p>
+        <h1 style="margin:2px 0 2px;font-size:20px;font-weight:900;color:#1c1d1f;line-height:1.25">${escapeHtml(m.name)}</h1>
         <div style="border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:0">
+          <button onclick="window.openLiveLesson('${courseId}', ${moduleId})" style="display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-bottom:1px solid #f0f0f0;padding:8px 14px;cursor:pointer;text-align:left;flex:1;min-height:0">
+            <span style="width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-video"></i></span>
+            <span style="flex:1"><b style="color:#1c1d1f;font-size:15px">Open Live Lesson</b><br><span style="color:#6a6f73;font-size:12px">Join live when class is on, or watch recorded</span></span><span style="color:#2563eb;font-weight:900">&rsaquo;</span>
+          </button>
           <button onclick="window.openLessonDrawer('${courseId}', ${moduleId})" style="display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-bottom:1px solid #f0f0f0;padding:8px 14px;cursor:pointer;text-align:left;flex:1;min-height:0">
             <span style="width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-book-open"></i></span>
             <span style="flex:1"><b style="color:#1c1d1f;font-size:15px">Notes</b><br><span style="color:#6a6f73;font-size:12px">${readingMin} min read${prog.lessonRead ? ' · ✓ Read' : ''}</span></span><span style="color:#2563eb;font-weight:900">›</span>
@@ -10420,7 +10416,9 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (loader) loader.style.display = 'none';
     // 2. Show landing INSTANTLY - don't wait for API
     var __initRoutes={'/library':'library','/courses':'courses','/certificates':'certificates','/profile':'profile','/admin':'admin','/exams':'exams','/community':'community'};
-    if(window.location.pathname==='/my-learning'){if(window.__appMine)window.__appMine();else renderPage('dashboard');}
+    var __dp2=null; try{__dp2=JSON.parse(localStorage.getItem('udecca_place')||'null');}catch(e){} var __isDeep=__dp2&&__dp2.courseId&&(__dp2.type==='course'||__dp2.type==='lesson'||__dp2.type==='live');
+    if(__isDeep&&localStorage.getItem('auth_token')){ /* auth restore owns boot, render exact place */ }
+    else if(window.location.pathname==='/my-learning'){if(window.__appMine)window.__appMine();else renderPage('dashboard');}
     else if(__initRoutes[window.location.pathname]){renderPage(__initRoutes[window.location.pathname]);}
     else {
       if(!document.querySelector('.auth-wrap'))renderPage('landing');
