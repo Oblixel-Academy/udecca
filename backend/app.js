@@ -375,7 +375,8 @@ app.get('/api/courses', async (req, res) => {
 
 // Clean URL for Personal Plan
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
+require("./metaVoiceRelay").attachMetaVoice(server);
     console.log(`\nÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬ Udecca v13.0 running on http://localhost:${PORT}`);
     console.log(`ðŸ“š API: http://localhost:${PORT}/api`);
     console.log(`ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â Frontend: http://localhost:${PORT}`);
@@ -386,6 +387,7 @@ app.listen(PORT, () => {
 
 startServer();
 module.exports = app;
+
 
 
 

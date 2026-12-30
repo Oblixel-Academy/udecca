@@ -1,0 +1,90 @@
+var __mv=null;
+function mvSend(type,fields){
+ if(!__mv||__mv.ws.readyState!==1)return;
+ var m={type:type}; for(var k in fields)m[k]=fields[k];
+ __mv.ws.send(JSON.stringify({event_id:'evt_'+Date.now()+'_'+Math.random().toString(36).slice(2),type:type,message:m}));
+}
+function mvStop(){
+ if(!__mv)return;
+ try{__mv.stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
+ try{__mv.proc.disconnect();}catch(e){}
+ try{__mv.ws.close();}catch(e){}
+ try{__mv.ctx.close();}catch(e){}
+ __mv=null; micActive=false;
+ var b=document.getElementById('micBtn'); if(b)b.classList.remove('recording');
+ setOrbState('idle');
+}
+async function startMetaVoice(){
+ if(__mv){mvStop();return;}
+ stopSpeaking(); showLessonBoard();
+ var stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+ var ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
+ await ctx.resume();
+ var proto=location.protocol==='https:'?'wss:':'ws:';
+ var host=location.hostname==='localhost'?'localhost:5002':location.host;
+ var ws=new WebSocket(proto+'//'+host+'/api/ai/meta-voice');
+ __mv={ws:ws,ctx:ctx,stream:stream,nextTime:0,sources:[],transcript:''};
+ micActive=true;
+ var btn=document.getElementById('micBtn'); if(btn)btn.classList.add('recording');
+ setOrbState('thinking');
+ ws.onopen=function(){
+  ws.send(JSON.stringify({type:'start',studentName:window.__studentName||'',courseName:moduleContext.courseName||'',lessonTitle:moduleContext.title||'',syllabus:(window.__syllabus||[]).map(function(s,i){return (i+1)+'. '+s;}).join(' ')}));
+ };
+ ws.onmessage=function(ev){
+  var d; try{d=JSON.parse(ev.data);}catch(e){return;}
+  var m=d.message||{};
+  if(d.type==='session.created'){console.log('[muse voice] live',m.session&&m.session.audio.output.voice);setOrbState('speaking');}
+  else if(d.type==='response.created'){__mv.transcript='';__mv.interrupted=false;__mv.drewAt=0;setOrbState('speaking');}
+  else if(d.type==='response.output_audio.delta'&&m.delta&&!__mv.interrupted){mvPlay(m.delta);}
+  else if(d.type==='response.output_audio_transcript.delta'&&m.delta){
+   __mv.transcript+=m.delta; if(__mv.transcript.length-__mv.drewAt>220){__mv.drewAt=__mv.transcript.length;mvVisual(__mv.transcript.slice(-500));}
+   var box=document.getElementById('subtitleBox');var txt=document.getElementById('subtitleText');
+   if(box&&txt){box.style.display='block';txt.textContent=__mv.transcript;}
+  }
+  else if(d.type==='input_audio_buffer.speech_started'){__mv.interrupted=true;mvFlush();setOrbState('listening');}
+  else if(d.type==='response.done'){setOrbState('listening');}
+  else if(d.type==='error'){console.log('[muse voice] error',m);}
+ };
+ ws.onclose=function(){if(__mv)mvStop();};
+ ws.onerror=function(){console.log('[muse voice] ws error');};
+ var src=ctx.createMediaStreamSource(stream);
+ var proc=ctx.createScriptProcessor(4096,1,1);
+ __mv.proc=proc;
+ proc.onaudioprocess=function(e){
+  if(!__mv||ws.readyState!==1)return;
+  var input=e.inputBuffer.getChannelData(0);
+  var ratio=ctx.sampleRate/24000;
+  var len=Math.floor(input.length/ratio);
+  var pcm=new Int16Array(len);
+  for(var i=0;i<len;i++){var v=input[Math.floor(i*ratio)];v=Math.max(-1,Math.min(1,v));pcm[i]=v*32767;}
+  var bytes=new Uint8Array(pcm.buffer);var bin='';
+  for(var j=0;j<bytes.length;j+=8192){bin+=String.fromCharCode.apply(null,bytes.subarray(j,j+8192));}
+  mvSend('input_audio_buffer.append',{audio:btoa(bin)});
+ };
+ src.connect(proc); proc.connect(ctx.destination);
+}
+function mvPlay(b64){
+ var bin=atob(b64);var bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ var pcm=new Int16Array(bytes.buffer);
+ var buf=__mv.ctx.createBuffer(1,pcm.length,24000);
+ var ch=buf.getChannelData(0);
+ for(var j=0;j<pcm.length;j++)ch[j]=pcm[j]/32768;
+ var src=__mv.ctx.createBufferSource();src.buffer=buf;src.connect(__mv.ctx.destination);
+ var t=Math.max(__mv.ctx.currentTime,__mv.nextTime);
+ src.start(t);__mv.nextTime=t+buf.duration;__mv.sources.push(src);
+}
+function mvFlush(){
+ if(!__mv)return;
+ __mv.sources.forEach(function(s){try{s.stop();}catch(e){}});
+ __mv.sources=[];__mv.nextTime=0;
+}
+window.toggleMic=function(){startMetaVoice().catch(function(e){console.log('[muse voice]',e);alert('Allow microphone so Professor can hear you.');});};
+window.startLesson=function(){var c=document.getElementById('consentBar');if(c)c.style.display='none';window.toggleMic();};
+function mvVisual(speech){
+ console.log('[muse voice] drawing visual');
+ fetch(API_BASE+'/ai/visual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speech:speech,courseName:moduleContext.courseName||'',lessonTitle:moduleContext.title||''})})
+  .then(function(r){return r.json();})
+  .then(function(d){if(d.visual){renderVisual(d.visual);console.log('[muse voice] visual drawn');}})
+  .catch(function(e){console.log('[muse voice] visual fail',e);});
+}

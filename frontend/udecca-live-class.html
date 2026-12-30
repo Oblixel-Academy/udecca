@@ -239,7 +239,7 @@ body.controls-on #subtitleBox{bottom:104px!important}
 .board::-webkit-scrollbar-thumb{background:#8b5cf6;border-radius:99px}
 .cc-btn:not(.off){box-shadow:inset 0 -3px 0 #8b5cf6}
 #ccToast{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(10,10,14,.92);color:#fff;font-weight:700;font-size:14px;padding:8px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .25s}
-#consentBar{display:none!important}
+
 .chapter-tick{position:absolute;top:50%;width:2px;height:9px;background:rgba(255,255,255,.75);transform:translate(-50%,-50%);pointer-events:none;z-index:3;border-radius:2px}
 /* SCRUBBER-OFF */ .video-track{display:none!important}
 </style>
@@ -294,18 +294,8 @@ body.controls-on #subtitleBox{bottom:104px!important}
 </div>
 </div>
 <script>
-var teacherNames = {
-  'ncp': 'Professor Carlos',
-  'ccp': 'Professor Samuel Chen',
-  'clp': 'Professor Mike Ross',
-  'aip': 'Professor Noah Turing',
-  'oca': 'Professor David (Cybersecurity)',
-  'wdp': 'Professor Alex (Web Dev)',
-  'pyd': 'Professor Adam',
-  'ehp': 'Professor Marcus'
-};
-var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
-var currentTeacherName = teacherNames[courseId] || 'Professor Samuel';
+var courseId = new URLSearchParams(window.location.search).get('courseId') || 'learn-ai-prompting';
+var currentTeacherName = "Professor";
 
 // Update the UI instantly
 window.addEventListener('DOMContentLoaded', function() {
@@ -318,7 +308,7 @@ window.addEventListener('DOMContentLoaded', function() {
   document.title = currentTeacherName + ' | Udecca';
 });
 var API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:5002/api' : '/api';
-var courseId = new URLSearchParams(window.location.search).get('courseId') || 'ncp';
+var courseId = new URLSearchParams(window.location.search).get('courseId') || 'learn-ai-prompting';
 var moduleId = new URLSearchParams(window.location.search).get('moduleId') || '1';
 
 var moduleContext = { courseName: courseId.toUpperCase(), title: 'Module ' + moduleId, description: '' };
@@ -1111,17 +1101,18 @@ var headings=[]; var hm; var hre=/<h2[^>]*>([\s\S]*?)<\/h2>/gi;
 while((hm=hre.exec(raw))){ headings.push(hm[1].replace(/<[^>]+>/g,'').trim()); }
 var text=raw.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 moduleContext={courseName:(cdata.course&&cdata.course.name)||courseId,title:mod.name||('Lesson '+moduleId),description:text.slice(0,7000),syllabus:headings};
-window.__syllabus=headings;
+window.__syllabus=headings; document.title=currentTeacherName+" | Udecca"; var q=document.getElementById("question"); if(q)q.placeholder="Ask "+currentTeacherName+" anything...";
 console.log('[ultra] syllabus',headings);
 }
 }catch(e){ console.log('[ultra] course load fail',e); }
 var hasScript=false;
 try{ var scr=await fetch(API_BASE+'/ai/script/'+courseId+'/'+moduleId); hasScript=scr.ok; }catch(e){}
 if(!window.__studentName && !hasScript){ await askStudentName(); }
-callTeach('__START_CLASS__');
+var cb=document.getElementById('consentBar'); if(cb)cb.style.display='flex'; showLessonBoard();
 }
 boot();
 </script>
+<script src='meta-voice.js'></script>
 </body>
 </html>
 

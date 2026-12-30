@@ -196,21 +196,7 @@ router.post('/teach', async (req, res) => {
     }
 
     const context = moduleContext || {};
-    const teacherNames = {
-      'ncp': 'Professor Carlos', 'cnp': 'Professor Carlos', 'one': 'Professor Carlos', 'sdn': 'Professor Carlos', 'tcp': 'Professor Carlos',
-      'oca': 'Professor David', 'ocp': 'Professor David', 'oce': 'Professor David', 'nse': 'Professor David', 'csa': 'Professor David',
-      'cet': 'Professor Marcus', 'ehc': 'Professor Marcus',
-      'clp': 'Professor Mike Ross', 'aws': 'Professor Mike Ross', 'azr': 'Professor Mike Ross', 'k8s': 'Professor Grant', 'dev': 'Professor Grant',
-      'wdp': 'Professor Alex', 'fsw': 'Professor Alex', 'pyw': 'Professor Alex', 'jsd': 'Professor Ryan', 'rjp': 'Professor Ryan', 'adp': 'Professor Sam',
-      'llm': 'Professor Victor', 'aip': 'Professor Noah Turing', 'mlf': 'Professor Noah Turing', 'dlp': 'Professor Noah Turing', 'cvp': 'Professor Noah Turing',
-      'pyd': 'Professor Adam', 'dap': 'Professor Adam', 'nlp': 'Professor Noam', 'mld': 'Professor Noam',
-      'hsp': 'Professor Tesla', 'ecp': 'Professor Tesla', 'mcp': 'Professor Tesla', 'acp-auto': 'Professor Tesla',
-      'bap': 'Professor Sterling', 'fmp': 'Professor Sterling', 'acp': 'Professor Sterling', 'pmp': 'Professor Sterling',
-      'hrp': 'Professor Reginald', 'csp': 'Professor Reginald', 'lcp': 'Professor Reginald', 'esp': 'Professor Reginald',
-      'gdp': 'Professor Leo', 'mep': 'Professor Leo', 'dmp': 'Professor Cole', 'ttp': 'Professor Cole',
-      'sqm': 'Professor Samuel Chen', 'bis': 'Professor Samuel Chen', 'ccp': 'Professor Samuel Chen'
-    };
-    const teacherName = teacherNames[String(courseId).toLowerCase()] || 'Professor Samuel';
+    const teacherName = "Professor";
     const moduleTitle = context.title || ('Module ' + moduleId);
     const moduleDescription = context.description || '';
     const courseName = context.courseName || courseId.toUpperCase();
@@ -420,6 +406,22 @@ if(visual&&!res.writableEnded) res.write('data: '+JSON.stringify({visual:visual}
     response.data.on('error',function(){try{res.end();}catch(e){}});
   }catch(e){console.error('[TeachStream]',e.response?e.response.status:e.message);
     try{res.write('data: '+JSON.stringify({t:'Sorry, I had trouble connecting. Please ask again.'})+'\n\n');res.end();}catch(x){}}
+});
+
+router.post('/visual', async function(req,res){
+ try{
+  var b=req.body||{};
+  var speech=String(b.speech||'').slice(0,900);
+  if(speech.length<30)return res.json({visual:null});
+  var vp='Draw ONE simple teaching diagram as SVG only. No markdown, no explanation. Use viewBox 0 0 720 390. Dark transparent background. Rounded rectangles, circles, arrows, stick figures or real-world objects. Labels white, accents purple and cyan, font-size at least 17, font-family Arial. Maximum 12 shapes, short labels only. No script, no foreignObject, no external links. Course: '+String(b.courseName||'')+'. Lesson: '+String(b.lessonTitle||'')+'. Professor is saying: '+speech+' Draw exactly the concept in those words, with the key words as labels.';
+  var vr=await axios.post(DEEPSEEK_API_URL,{model:DEEPSEEK_MODEL,messages:[{role:'user',content:vp}],temperature:0.4,max_tokens:2600},{headers:{'Authorization':'Bearer '+DEEPSEEK_API_KEY,'Content-Type':'application/json'},timeout:30000});
+  var markup=String(vr.data.choices[0].message.content||'').split(String.fromCharCode(96)).join('').trim();
+  var open=String.fromCharCode(60)+'svg';var close=String.fromCharCode(60)+'/svg'+String.fromCharCode(62);
+  var start=markup.indexOf(open);var end=markup.lastIndexOf(close);
+  if(start>=0&&end>start)markup=markup.slice(start,end+6);
+  var visual=cleanVisual({type:'svg',markup:markup,caption:String(b.lessonTitle||'Visual explanation')});
+  res.json({visual:visual||null});
+ }catch(e){console.error('[Visual]',e.response?e.response.status:e.message);res.json({visual:null});}
 });
 
 module.exports = router;
