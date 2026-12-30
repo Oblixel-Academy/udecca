@@ -42,7 +42,7 @@ app.use(cors({
   origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'http://localhost:5002', process.env.FRONTEND_URL],
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: '12mb' }));
 app.use('/api/sessions', require('./routes/sessions'));
 app.use(express.urlencoded({ extended: true }));
 

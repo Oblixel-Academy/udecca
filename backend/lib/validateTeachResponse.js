@@ -79,6 +79,7 @@ function validateTeachResponse(obj) {
       const visuals = Array.isArray(seg.visuals) ? seg.visuals.map(cleanVisual).filter(Boolean) : [];
       const out = { speech: String(seg.speech || '').slice(0, 4000), visuals };
       if (seg.ask === true) out.ask = true;
+      if (seg.timer) out.timer = Math.min(30, Math.max(5, Number(seg.timer) || 10));
       return (out.speech || visuals.length) ? out : null;
     }).filter(Boolean);
   }

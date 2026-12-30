@@ -18,8 +18,8 @@ router.post('/admin/seed-python', authenticate, async (req, res) => {
         courseId: 'python',
         name: 'Python Programming',
         description: 'Learn Python from zero to AI-powered coder',
-        longDescription: 'Master Python fundamentals, prompt engineering, and build real projects with Professor Ada.',
-        instructor: 'Professor Ada',
+        longDescription: 'Master Python fundamentals, prompt engineering, and build real projects with Professor Adam.',
+        instructor: 'Professor Adam',
         category: 'Programming',
         level: 'Beginner',
         price: 99,
@@ -48,7 +48,7 @@ router.post('/admin/seed-python', authenticate, async (req, res) => {
         script: [
           {
             type: 'say',
-            speech: 'Welcome to Python Programming! I am Professor Ada. Today we write your very first program. Python is a language that lets you tell computers what to do.',
+            speech: 'Welcome to Python Programming! I am Professor Adam. Today we write your very first program. Python is a language that lets you tell computers what to do.',
             board_actions: [{ type: 'text', text: 'Module 1: Hello, World!', x: 500, y: 200, color: '#a78bfa' }],
             wait_for: 'next'
           },

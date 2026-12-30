@@ -525,7 +525,7 @@ input[type="password"] {
   background: linear-gradient(135deg, #1e40af, #3b82f6);
 }
 
-/* Professor Sarah Chen - CCP (Amber/Academic theme) */
+/* Professor Samuel Chen - CCP (Amber/Academic theme) */
 .teacher-header-ccp {
   background: linear-gradient(135deg, #3d1a00, #6b3a0a, #8b5e14);
   border-bottom: 1px solid rgba(245, 158, 11, 0.3);
@@ -553,7 +553,7 @@ input[type="password"] {
   background: linear-gradient(135deg, #0284c7, #38bdf8);
 }
 
-/* Professor Nova Turing - AI (Purple/Neural theme) */
+/* Professor Noah Turing - AI (Purple/Neural theme) */
 .teacher-header-aip {
   background: linear-gradient(135deg, #1a0033, #3b0a6b, #5b1a8b);
   border-bottom: 1px solid rgba(168, 85, 247, 0.3);

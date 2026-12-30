@@ -7,7 +7,7 @@ const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_API_URL = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/chat/completions';
 const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
 const { buildTeachSystemPrompt } = require('../prompts/teachSystemPrompt');
-const { validateTeachResponse } = require('../lib/validateTeachResponse');
+const { validateTeachResponse, cleanVisual } = require('../lib/validateTeachResponse');
 function formatAIResponse(text) {
   if (!text) return '';
   let f = text;
@@ -189,7 +189,7 @@ function repairJson(str) {
 // =====================================================
 router.post('/teach', async (req, res) => {
   try {
-    const { courseId, moduleId, stage, userMessage, moduleContext, history, answeringQuestion, pendingQuestion } = req.body;
+    const { courseId, moduleId, stage, userMessage, moduleContext, history, answeringQuestion, pendingQuestion, studentName } = req.body;
 
     if (!DEEPSEEK_API_KEY) {
       return res.status(500).json({ error: 'DeepSeek API key not configured.' });
@@ -200,17 +200,17 @@ router.post('/teach', async (req, res) => {
       'ncp': 'Professor Carlos', 'cnp': 'Professor Carlos', 'one': 'Professor Carlos', 'sdn': 'Professor Carlos', 'tcp': 'Professor Carlos',
       'oca': 'Professor David', 'ocp': 'Professor David', 'oce': 'Professor David', 'nse': 'Professor David', 'csa': 'Professor David',
       'cet': 'Professor Marcus', 'ehc': 'Professor Marcus',
-      'clp': 'Professor Mike Ross', 'aws': 'Professor Mike Ross', 'azr': 'Professor Mike Ross', 'k8s': 'Professor Grace', 'dev': 'Professor Grace',
-      'wdp': 'Professor Alex', 'fsw': 'Professor Alex', 'pyw': 'Professor Alex', 'jsd': 'Professor Rachel', 'rjp': 'Professor Rachel', 'adp': 'Professor Sam',
-      'llm': 'Professor Victor', 'aip': 'Professor Nova Turing', 'mlf': 'Professor Nova Turing', 'dlp': 'Professor Nova Turing', 'cvp': 'Professor Nova Turing',
-      'pyd': 'Professor Ada', 'dap': 'Professor Ada', 'nlp': 'Professor Noam', 'mld': 'Professor Noam',
+      'clp': 'Professor Mike Ross', 'aws': 'Professor Mike Ross', 'azr': 'Professor Mike Ross', 'k8s': 'Professor Grant', 'dev': 'Professor Grant',
+      'wdp': 'Professor Alex', 'fsw': 'Professor Alex', 'pyw': 'Professor Alex', 'jsd': 'Professor Ryan', 'rjp': 'Professor Ryan', 'adp': 'Professor Sam',
+      'llm': 'Professor Victor', 'aip': 'Professor Noah Turing', 'mlf': 'Professor Noah Turing', 'dlp': 'Professor Noah Turing', 'cvp': 'Professor Noah Turing',
+      'pyd': 'Professor Adam', 'dap': 'Professor Adam', 'nlp': 'Professor Noam', 'mld': 'Professor Noam',
       'hsp': 'Professor Tesla', 'ecp': 'Professor Tesla', 'mcp': 'Professor Tesla', 'acp-auto': 'Professor Tesla',
       'bap': 'Professor Sterling', 'fmp': 'Professor Sterling', 'acp': 'Professor Sterling', 'pmp': 'Professor Sterling',
-      'hrp': 'Professor Regina', 'csp': 'Professor Regina', 'lcp': 'Professor Regina', 'esp': 'Professor Regina',
-      'gdp': 'Professor Leo', 'mep': 'Professor Leo', 'dmp': 'Professor Chloe', 'ttp': 'Professor Chloe',
-      'sqm': 'Professor Sarah Chen', 'bis': 'Professor Sarah Chen', 'ccp': 'Professor Sarah Chen'
+      'hrp': 'Professor Reginald', 'csp': 'Professor Reginald', 'lcp': 'Professor Reginald', 'esp': 'Professor Reginald',
+      'gdp': 'Professor Leo', 'mep': 'Professor Leo', 'dmp': 'Professor Cole', 'ttp': 'Professor Cole',
+      'sqm': 'Professor Samuel Chen', 'bis': 'Professor Samuel Chen', 'ccp': 'Professor Samuel Chen'
     };
-    const teacherName = teacherNames[String(courseId).toLowerCase()] || 'Professor Sarah';
+    const teacherName = teacherNames[String(courseId).toLowerCase()] || 'Professor Samuel';
     const moduleTitle = context.title || ('Module ' + moduleId);
     const moduleDescription = context.description || '';
     const courseName = context.courseName || courseId.toUpperCase();
@@ -220,7 +220,10 @@ router.post('/teach', async (req, res) => {
       title: moduleTitle,
       description: moduleDescription,
       stage: stage || 'greeting',
-      teacherName: teacherName
+      teacherName: teacherName,
+      studentName: studentName || '',
+      syllabus: context.syllabus || [],
+      stage: stage || 'greeting'
     });
 
     
@@ -324,6 +327,101 @@ router.post('/teach', async (req, res) => {
   }
 });
 // ==================== END TEACHING ====================
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+function teacherVoice(courseId){
+  var c=String(courseId||'').toLowerCase();
+  if(['ccp','sqm','bis','jsd','rjp','gdp','mep'].includes(c)) return 'Puck';
+  if(['pyd','dap'].includes(c)) return 'Iapetus';
+  if(['aip','mlf','dlp','cvp','ttp','dmp'].includes(c)) return 'Umbriel';
+  if(['hrp','csp','lcp','esp'].includes(c)) return 'Algenib';
+  if(['clp','aws','azr'].includes(c)) return 'Fenrir';
+  if(['cet','ehc','oca','ocp','oce','nse','csa'].includes(c)) return 'Orus';
+  if(['k8s','dev'].includes(c)) return 'Rasalgethi';
+  return 'Charon';
+}
+function pcmToWav(pcm){
+  if(pcm.length%2) pcm=pcm.slice(0,pcm.length-1);
+  // fade-out last 50ms to kill end scratch/click
+  var fade=Math.min(1200, Math.floor(pcm.length/2));
+  for(var i=0;i<fade;i++){
+    var idx=pcm.length-(fade-i)*2;
+    var s=pcm.readInt16LE(idx);
+    pcm.writeInt16LE(Math.round(s*(i/fade)),idx);
+  }
+  var h=Buffer.alloc(44);
+  h.write('RIFF',0);h.writeUInt32LE(36+pcm.length,4);h.write('WAVEfmt ',8);
+  h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);
+  h.writeUInt32LE(24000,24);h.writeUInt32LE(48000,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);
+  h.write('data',36);h.writeUInt32LE(pcm.length,40);
+  return Buffer.concat([h,pcm]);
+}
+router.post('/tts', async (req,res)=>{
+  try{
+    var text=String((req.body&&req.body.text)||'').trim().slice(0,700);
+    if(!text) return res.status(400).json({error:'text required'});
+    if(!GEMINI_API_KEY) return res.status(500).json({error:'Gemini key missing'});
+    var r=await axios.post('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent',{
+      contents:[{parts:[{text:text}]}],
+      generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:teacherVoice(req.body&&req.body.courseId)}}}}
+    },{headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_API_KEY},timeout:30000});
+    var part=r.data.candidates[0].content.parts.find(function(p){return p.inlineData;});
+    if(!part) return res.status(502).json({error:'no audio'});
+    res.setHeader('Content-Type','audio/wav');res.setHeader('Cache-Control','no-store');
+    return res.send(pcmToWav(Buffer.from(part.inlineData.data,'base64')));
+  }catch(e){console.error('[TTS]',e.response?JSON.stringify(e.response.data).slice(0,400):e.message);return res.status(502).json({error:'tts failed'});}
+});
+router.post('/stt', async (req,res)=>{
+  try{
+    var audio=String((req.body&&req.body.audio)||'');
+    var mime=String((req.body&&req.body.mimeType)||'audio/webm').split(';')[0];
+    if(!audio) return res.status(400).json({error:'audio required'});
+    if(audio.length>9000000) return res.status(413).json({error:'audio too large'});
+    var r=await axios.post('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',{
+      contents:[{parts:[{text:'Transcribe this student speech exactly. Return only the transcript text, no quotes, no explanation.'},{inlineData:{mimeType:mime,data:audio}}]}]
+    },{headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_API_KEY},timeout:30000});
+    var text=((r.data.candidates[0].content.parts||[]).map(function(p){return p.text||'';}).join(' ')).trim();
+    return res.json({text:text});
+  }catch(e){console.error('[STT]',e.response?JSON.stringify(e.response.data).slice(0,400):e.message);return res.status(502).json({error:'stt failed'});}
+});
+router.post('/teach-stream', async (req,res)=>{
+  try{
+    var b=req.body||{};var context=b.moduleContext||{};
+    res.setHeader('Content-Type','text/event-stream');res.setHeader('Cache-Control','no-cache');res.setHeader('Connection','keep-alive');
+    if(res.flushHeaders)res.flushHeaders();
+    var system='You are a warm human teacher at Udecca. Student name: '+(b.studentName||'friend')+'. Use the name naturally. Emotions sparingly: <chuckle> funny, <sigh> gentle correction, <cough> serious point, <whisper>secret</whisper>. If question belongs to a future lesson, park it: say you will find out in that lesson, for now know this. Teaching '+(context.courseName||b.courseId||'this course')+'. Lesson: '+(context.title||'')+'. '+(context.description||'')+' Answer ONLY the student question like a human teacher. FIRST sentence maximum 10 words, direct answer immediately, no greeting, no repeating the question. Match depth to the question: simple question maximum 80 words. If student asks explain everything, history, where it started, or deep question, teach 220 to 300 words in 10 to 14 short spoken sentences: simple definition, where it started, key turning points in order, what it became today, one real-world example, then one question back to the student. Short sentences only so speech starts fast. You may use <chuckle> once only if truly natural. Plain spoken text only, no JSON, no markdown, no lists.';
+    var messages=[{role:'system',content:system}];
+    if(Array.isArray(b.history)) b.history.slice(-4).forEach(function(h){if(h.role==='user'||h.role==='assistant')messages.push({role:h.role,content:String(h.content).slice(0,600)});});
+    messages.push({role:'user',content:String(b.userMessage||'Explain this part again simply.')});
+var visualPromise=(async function(){
+try{
+var vp='Draw ONE simple teaching diagram as SVG only. No markdown, no explanation. Use viewBox 0 0 720 390. Dark transparent background. Rounded rectangles, circles, arrows, stick figures or real-world objects. Labels white, accents purple and cyan, font-size at least 17, font-family Arial. Maximum 12 shapes, short labels only. No script, no foreignObject, no external links. Course: '+(context.courseName||b.courseId||'')+'. Lesson: '+(context.title||'')+'. Student question: '+String(b.userMessage||'');
+var vr=await axios.post(DEEPSEEK_API_URL,{model:DEEPSEEK_MODEL,messages:[{role:'user',content:vp}],temperature:0.4,max_tokens:2600},{headers:{'Authorization':'Bearer '+DEEPSEEK_API_KEY,'Content-Type':'application/json'},timeout:30000});
+var markup=String(vr.data.choices[0].message.content||'').split(String.fromCharCode(96)).join('').trim();
+var start=markup.indexOf('<svg'); var end=markup.lastIndexOf('</svg>');
+if(start>=0&&end>start) markup=markup.slice(start,end+6);
+var visual=cleanVisual({type:'svg',markup:markup,caption:String(context.title||'Visual explanation')});
+if(visual&&!res.writableEnded) res.write('data: '+JSON.stringify({visual:visual})+'\n\n');
+}catch(e){ console.error('[TeachVisual]',e.response?e.response.status:e.message); }
+})();
+    var response=await axios.post(DEEPSEEK_API_URL,{model:DEEPSEEK_MODEL,messages:messages,temperature:0.55,max_tokens:420,stream:true},
+      {headers:{'Authorization':'Bearer '+DEEPSEEK_API_KEY,'Content-Type':'application/json'},responseType:'stream',timeout:60000});
+    var buf='';
+    response.data.on('data',function(chunk){
+      buf+=chunk.toString();var lines=buf.split('\n');buf=lines.pop();
+      lines.forEach(function(line){
+        line=line.trim();if(line[0]!=='d')return;
+        var data=line.slice(5).trim();if(data==='[DONE]')return;
+        try{var j=JSON.parse(data);var t=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+          if(t)res.write('data: '+JSON.stringify({t:t})+'\n\n');}catch(e){}
+      });
+    });
+    response.data.on('end',async function(){await Promise.race([visualPromise,new Promise(function(r){setTimeout(r,15000);})]);if(!res.writableEnded){res.write('data: '+JSON.stringify({done:true})+'\n\n');res.end();}});
+    response.data.on('error',function(){try{res.end();}catch(e){}});
+  }catch(e){console.error('[TeachStream]',e.response?e.response.status:e.message);
+    try{res.write('data: '+JSON.stringify({t:'Sorry, I had trouble connecting. Please ask again.'})+'\n\n');res.end();}catch(x){}}
+});
+
 module.exports = router;
 
 
