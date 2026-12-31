@@ -192,7 +192,7 @@ router.post('/create-checkout', authenticate, async (req, res) => {
         failureUrl: urls.failureUrl,
         phone: phone || req.user.phone,
         email: req.user.email,
-        imageUrl: appUrl + '/favicon.svg'
+        imageUrl: 'https://www.udecca.com/images/udecca-logo.jpg'
       });
 
       if (!examLink.success) return res.status(400).json({ error: examLink.message || 'Linkwa failed' });
@@ -344,7 +344,7 @@ router.post('/cart/initiate', authenticate, async (req, res) => {
     const sessionId='OMX-'+Date.now()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
     const appUrl=process.env.APP_URL||'http://localhost:5002';
     const urls=buildEnrollCallbackUrls(sessionId);
-    const link=await linkwa.createPaymentLink({amount:total,name:'Udecca - '+items.length+' course'+(items.length>1?'s':''),description:items.map(i=>i.name).join(', '),returnUrl:urls.returnUrl,cancelUrl:urls.cancelUrl,failureUrl:urls.failureUrl,phone:req.body.phone||req.user.phone,email:req.user.email,imageUrl:appUrl+'/favicon.svg'});
+    const link=await linkwa.createPaymentLink({amount:total,name:'Udecca - '+items.length+' course'+(items.length>1?'s':''),description:items.map(i=>i.name).join(', '),returnUrl:urls.returnUrl,cancelUrl:urls.cancelUrl,failureUrl:urls.failureUrl,phone:req.body.phone||req.user.phone,email:req.user.email,imageUrl:'https://www.udecca.com/images/udecca-logo.jpg'});
     if(!link.success) return res.status(400).json({error:link.message||'Linkwa failed'});
     await Payment.create({sessionId,userId:req.user._id,courseId:items[0].courseId,type:'cart',items,originalAmount:total,discountAmount:0,amount:total,status:'pending',paymentMethod:'linkwa',linkwaCheckoutUrl:link.checkoutUrl,linkwaExternalLinkId:link.externalPaymentLinkId,linkwaShortUrl:link.shortUrl||null,billingInfo:{firstName:req.user.name||'Student',lastName:'',email:req.user.email,phone:'',country:'Zimbabwe'}});
     console.log('[CART] Linkwa initiated:',sessionId,items.length,'courses total',total);
@@ -370,7 +370,7 @@ router.post('/general/initiate', async (req, res) => {
       name: `Udecca - ${label}`,
       description: `General payment: ${label}${note ? ' - ' + note : ''}`,
       returnUrl: urls.returnUrl, cancelUrl: urls.cancelUrl, failureUrl: urls.failureUrl,
-      phone: phone || '', email: email || '', imageUrl: appUrl + '/favicon.svg'
+      phone: phone || '', email: email || '', imageUrl: 'https://www.udecca.com/images/udecca-logo.jpg'
     });
     if (!link.success) return res.status(400).json({ error: link.message || 'Linkwa failed' });
     await GeneralPayment.create({
@@ -423,7 +423,7 @@ router.post('/initiate', authenticate, async (req, res) => {
         failureUrl: urls.failureUrl,
         phone: phone || req.user.phone,
         email: req.user.email,
-        imageUrl: appUrl + '/favicon.svg'
+        imageUrl: 'https://www.udecca.com/images/udecca-logo.jpg'
       });
 
       if (!retakeLink.success) return res.status(400).json({ error: retakeLink.message || 'Linkwa failed' });
@@ -485,7 +485,7 @@ router.post('/initiate', authenticate, async (req, res) => {
       failureUrl: urls.failureUrl,
       phone: phone || req.user.phone,
       email: req.user.email,
-      imageUrl: `${appUrl}/favicon.svg`
+      imageUrl: 'https://www.udecca.com/images/udecca-favicon.jpg'
     });
 
     if (!link.success) {

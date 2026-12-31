@@ -49,7 +49,7 @@ router.get('/', async (req, res) => {
 router.get('/by-slug/:slug', async (req, res) => {
   try {
     const slugParam = req.params.slug.toLowerCase().trim();
-    // __slugFlexMatch — accept slug OR courseId OR slugified-name to survive legacy share links
+    // __slugFlexMatch ï¿½ accept slug OR courseId OR slugified-name to survive legacy share links
     let course = await Course.findOne({ slug: slugParam, isActive: true });
     if (!course) course = await Course.findOne({ courseId: slugParam, isActive: true });
     if (!course) {
@@ -213,7 +213,7 @@ router.get('/:id/progress', authenticate, async (req, res) => {
     const completedCount = completedModuleIds.length;
     const examUnlocked = completedCount >= totalModules && totalModules > 0;
 
-    // __examStatus — rich status for the dashboard
+    // __examStatus ï¿½ rich status for the dashboard
     const enrollment = await Enrollment.findOne({ userId, courseId: id.toLowerCase() });
     let examStatus = { state: 'not_attempted', score: null, bestScore: null };
     if (enrollment) {
@@ -299,7 +299,7 @@ router.get('/:id/modules/:moduleId/progress', authenticate, async (req, res) => 
       moduleId: parseInt(moduleId)
     }).lean();
 
-    // __moduleLock__ — check if previous module is completed
+    // __moduleLock__ ï¿½ check if previous module is completed
     const mid = parseInt(moduleId);
     let locked = false;
     let lockedReason = null;
@@ -434,7 +434,7 @@ router.post('/:id/modules/:moduleId/complete', authenticate, async (req, res) =>
     const xpReward = courseModule?.xpReward || 50;
     const passScore = courseModule?.passScore || 70;
 
-    // Practice mode — don't mark complete, just track attempt
+    // Practice mode ï¿½ don't mark complete, just track attempt
     if (isPractice) {
       await ModuleProgress.findOneAndUpdate(
         { userId, courseId: id.toLowerCase(), moduleId: mid },
@@ -524,8 +524,8 @@ router.post('/:id/modules/:moduleId/complete', authenticate, async (req, res) =>
       completedCount,
       totalModules: course.totalModules,
       message: passed
-        ? `Module ${mid} completed! Score: ${score}% · +${xpToAward} XP`
-        : `Score ${score}% — need ${passScore}% to pass. Try again!`
+        ? `Module ${mid} completed! Score: ${score}% ï¿½ +${xpToAward} XP`
+        : `Score ${score}% ï¿½ need ${passScore}% to pass. Try again!`
     });
   } catch (error) {
     console.error('[COURSES] Complete module error:', error.message);
@@ -598,7 +598,7 @@ router.get('/:id/modules/:moduleId/quiz', authenticate, async (req, res) => {
     const enrollment = await Enrollment.findOne({ userId: req.user._id, courseId: id.toLowerCase() });
     if (!enrollment) return res.status(403).json({ error: 'Not enrolled in this course' });
 
-    // __moduleCooldownCheck — block if user is in cooldown for this module
+    // __moduleCooldownCheck ï¿½ block if user is in cooldown for this module
     const _mid = parseInt(moduleId);
     const _isPractice = req.query.practice === '1';
     if (!_isPractice) {
@@ -614,7 +614,7 @@ router.get('/:id/modules/:moduleId/quiz', authenticate, async (req, res) => {
       }
     }
 
-    // __quizShuffle20 — Load all module questions, serve 20 random (no repeat per user)
+    // __quizShuffle20 ï¿½ Load all module questions, serve 20 random (no repeat per user)
     const ExamQuestion = require('../models/ExamQuestion');
     let allQuestions = await ExamQuestion.find({
       courseId: id.toLowerCase(),
@@ -645,14 +645,14 @@ router.get('/:id/modules/:moduleId/quiz', authenticate, async (req, res) => {
     const mid = parseInt(moduleId);
     const TARGET = 25;
 
-    // Practice mode — shuffle and return up to 20 (or all if fewer)
+    // Practice mode ï¿½ shuffle and return up to 20 (or all if fewer)
     if (isPractice) {
       const shuffledP = allQuestions.sort(() => Math.random() - 0.5).slice(0, Math.min(TARGET, allQuestions.length));
       const payloadP = shuffledP.map(q => ({ id: q._id, text: q.text, options: q.options, correct: q.correct }));
       return res.json({ questions: payloadP, total: payloadP.length, mode: 'practice' });
     }
 
-    // Real exam — no-repeat per user via servedQuestionIds
+    // Real exam ï¿½ no-repeat per user via servedQuestionIds
     const userProgress = await ModuleProgress.findOne({ userId: req.user._id, courseId: id.toLowerCase(), moduleId: mid });
     let served = (userProgress && userProgress.servedQuestionIds) ? userProgress.servedQuestionIds.map(String) : [];
 
@@ -704,7 +704,7 @@ router.post('/:id/modules/:moduleId/quiz/submit', authenticate, async (req, res)
     const courseModule = course.modules.find(m => m.moduleId === parseInt(moduleId));
     if (!courseModule) return res.status(404).json({ error: 'Module not found' });
 
-    // __gradeServed25 — load full pool (module + final), grade only questions the user was served
+    // __gradeServed25 ï¿½ load full pool (module + final), grade only questions the user was served
     const ExamQuestion = require('../models/ExamQuestion');
     const moduleQs = await ExamQuestion.find({
       courseId: id.toLowerCase(),
@@ -743,7 +743,7 @@ router.post('/:id/modules/:moduleId/quiz/submit', authenticate, async (req, res)
     const passScore = courseModule.passScore || 70;
     const passed = score >= passScore;
 
-    // Practice mode — don't mark complete, just track attempt
+    // Practice mode ï¿½ don't mark complete, just track attempt
     if (isPractice) {
       await ModuleProgress.findOneAndUpdate(
         { userId: req.user._id, courseId: id.toLowerCase(), moduleId: parseInt(moduleId) },
@@ -768,7 +768,7 @@ router.post('/:id/modules/:moduleId/quiz/submit', authenticate, async (req, res)
       });
     }
 
-    // Real quiz — save + possibly mark complete
+    // Real quiz ï¿½ save + possibly mark complete
     const mid = parseInt(moduleId);
     const existing = await ModuleProgress.findOne({
       userId: req.user._id, courseId: id.toLowerCase(), moduleId: mid
@@ -863,8 +863,8 @@ router.post('/:id/modules/:moduleId/quiz/submit', authenticate, async (req, res)
       completedCount,
       totalModules: course.totalModules,
       message: passed
-        ? `Module passed! Score: ${score}% · +${xpToAward} XP`
-        : `Score: ${score}% — need ${passScore}% to pass`
+        ? `Module passed! Score: ${score}% ï¿½ +${xpToAward} XP`
+        : `Score: ${score}% ï¿½ need ${passScore}% to pass`
     });
   } catch (error) {
     console.error('[QUIZ] Submit error:', error.message);

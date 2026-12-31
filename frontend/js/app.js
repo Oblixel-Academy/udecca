@@ -5807,7 +5807,7 @@ async function renderModulePage(courseId, moduleId) { savePlace({type:'lesson',c
     const readingMin = m.readingTime || m.estimatedMinutes || 25;
 
 ﻿    // ---- Render full page ----
-    var totalL = (currentModuleProgress && currentModuleProgress.totalModules) || 8;
+    var totalL = data.totalModules || (prog && prog.totalModules) || (currentModuleProgress && currentModuleProgress.totalModules) || 8;
     root.innerHTML = `
       <style>html,body{overflow:hidden!important;height:100dvh!important}body:not(.landing-mode) #app-root{padding-top:64px!important;min-height:0!important;height:calc(100dvh - 64px)!important;overflow:hidden!important}.lesson-drawer:not(.active){visibility:hidden!important}.udlesson{height:calc(100dvh - 152px);max-width:760px;margin:0 auto;padding:6px 16px 6px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;background:#fff;font-family:Inter,system-ui,Arial,sans-serif}@media(min-width:769px){html,body,#app-root{background:#f7f7f8!important}.udlesson{max-width:none!important;width:100%!important;height:calc(100dvh - 96px)!important;margin-top:-16px!important;padding:16px 28px 12px!important;background:#f7f7f8!important}.udlesson>div{width:100%}}</style><div class="udlesson">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex:0 0 auto">
