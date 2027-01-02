@@ -18,7 +18,7 @@ function getSeedCourses(){
   for(const [cat,,titles] of DATA) for(const t of titles){
     order++;
     const price=[14.99,19.99,24.99,12.99][order%4];
-    const lessons=t==='Ethical Hacking'?['Introduction to Ethical Hacking','Setting Up Your Hacking Lab','Networking for Hackers','Linux for Hackers','How the Internet and Websites Work','Reconnaissance: Finding Information Legally','Scanning with Nmap','Vulnerabilities and CVEs','Password Attacks and Defense','Social Engineering and Phishing Defense','Web Application Hacking Basics','SQL Injection and Defense','Cross-Site Scripting (XSS) and Defense','Wi-Fi Security Testing','Man-in-the-Middle Attacks and Defense','Malware: How It Works and How to Stop It','Privilege Escalation Concepts','Reporting Like a Professional','Bug Bounty and Careers','Final Project and Certificate']:['Introduction to '+t,'Getting Started','Core Concepts','Hands-On Practice','Real-World Projects','Advanced Techniques','Common Mistakes and Fixes','Final Project and Certificate'];
+    const lessons=t==='Ethical Hacking'?['Introduction to Ethical Hacking','Setting Up Your Hacking Lab','Linux for Hackers','Networking for Hackers','How the Internet and Websites Work','Reconnaissance: Finding Information Legally','Scanning with Nmap','Vulnerabilities and CVEs','Password Attacks and Defense','Social Engineering and Phishing Defense','Web Application Hacking Basics','SQL Injection and Defense','Cross-Site Scripting (XSS) and Defense','Wi-Fi Security Testing','Man-in-the-Middle Attacks and Defense','Malware: How It Works and How to Stop It','Privilege Escalation Concepts','Reporting Like a Professional','Bug Bounty and Careers','Final Project and Certificate']:['Introduction to '+t,'Getting Started','Core Concepts','Hands-On Practice','Real-World Projects','Advanced Techniques','Common Mistakes and Fixes','Final Project and Certificate'];
     out.push({
       courseId:slug(t), slug:slug(t), name:'Learn '+t, abbreviation:t.slice(0,18),
       level:order%3===0?'Professional':order%3===1?'Foundation':'Associate',
@@ -37,3 +37,4 @@ function getSeedCourses(){
   return out;
 }
 module.exports={getSeedCourses};
+
